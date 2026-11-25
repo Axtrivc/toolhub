@@ -80,7 +80,7 @@ const printer = ts.createPrinter({ removeComments: true })
 const zero = /^0+$/
 const snapshots = new Map()
 
-function readSnapshot(file, hash) {
+function readSnapshot(file, hash, blobs) {
   if (zero.test(hash)) return new Map()
   const key = file + ':' + hash
   if (snapshots.has(key)) return snapshots.get(key)
@@ -90,8 +90,9 @@ function readSnapshot(file, hash) {
   const result = new Map()
   const registry = registryNames.get(file)
   if (!registry) {
-    const english = declarations.find(d => d.name.getText(source) === 'en')?.initializer
-    result.set(file.split('/')[2], english ? render(english) : render(source))
+    const slug = owners.get(file) ?? file.split('/')[2]
+    const english = file.endsWith('/content.tsx') && declarations.find(d => d.name.getText(source) === 'en')?.initializer
+    result.set(slug, english ? render(english) : render(source))
   } else {
     const value = declarations.find(d => d.name.getText(source) === registry)?.initializer
     if (value && ts.isArrayLiteralExpression(value)) {
@@ -116,7 +117,6 @@ function mark(slug, date) {
 const history = git(['log', '--no-merges', '--raw', '--no-renames', '--no-abbrev', '--format=@@%H %ct', '--',
   'app/tools', 'components', ...registryNames.keys()])
 // Batch object reads per revision. On Windows, spawning Git per article is considerably slower.
-let blobs
 for (const revision of history.split('@@').filter(Boolean)) {
   const [header, ...lines] = revision.split('\n')
   const [hash, timestamp] = header.split(' ')
@@ -130,17 +130,14 @@ for (const revision of history.split('@@').filter(Boolean)) {
     const slug = file.match(/^app\/tools\/([^/]+)\//)?.[1] ?? owners.get(file)
     if (!slug && !registryNames.has(file)) continue
     if (slug && dates.get(slug) >= date) continue
-    if (!registryNames.has(file) && !/^app\/tools\/[^/]+\/content\.tsx$/.test(file)) {
-      mark(slug, date)
-      continue
-    }
+    if (!/\.[jt]sx?$/.test(file)) continue
     const [, , oldHash, newHash] = change.split(' ')
     changes.push({ file, oldHash, newHash })
     for (const id of [oldHash, newHash]) {
       if (!zero.test(id) && !snapshots.has(file + ':' + id)) needed.add(id)
     }
   }
-  blobs = new Map()
+  const blobs = new Map()
   if (needed.size) {
     const buffer = execFileSync('git', ['cat-file', '--batch'], {
       cwd: root, input: [...needed].join('\n') + '\n', maxBuffer: 256 * 1024 * 1024,
@@ -156,8 +153,8 @@ for (const revision of history.split('@@').filter(Boolean)) {
     }
   }
   for (const { file, oldHash, newHash } of changes) {
-    const before = readSnapshot(file, oldHash)
-    const after = readSnapshot(file, newHash)
+    const before = readSnapshot(file, oldHash, blobs)
+    const after = readSnapshot(file, newHash, blobs)
     for (const name of new Set([...before.keys(), ...after.keys()])) {
       if (before.get(name) !== after.get(name)) mark(name, date)
     }
