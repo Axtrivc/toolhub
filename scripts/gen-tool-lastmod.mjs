@@ -66,7 +66,13 @@ if (fs.existsSync(ignoreFile)) {
   }
 }
 
-const owners = new Map()
+// Before the bundle split these three modules each served one tool. Keep their
+// history attached to that tool when its route imports the new filename.
+const owners = new Map([
+  ['components/tools/batch27Tools.tsx', 'shoe-size-converter'],
+  ['components/tools/batch29Tools.tsx', 'generator-wattage-calculator'],
+  ['components/tools/batch30Tools.tsx', 'gps-coordinate-converter'],
+])
 for (const [slug, files] of componentImports) {
   for (const file of files) if (importers.get(file) === 1) owners.set(file, slug)
 }
