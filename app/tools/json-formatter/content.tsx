@@ -30,6 +30,8 @@ const en: ReactNode = (
         <li>Unquoted keys</li>
       </ul>
     </div>
+    <h2>Diagnose a trailing comma</h2>
+    <p>{"Paste {\"items\":[1,2,]} and look at the comma after 2. JSON permits separators between values, so removing that final comma gives a valid array inside an object. Try {\"items\":[\"2\",2]} next. Indentation makes the array easier to inspect while retaining the distinction between a quoted string and a number. Leave quotation marks around property names when copying the formatted result back into a configuration file."}</p>
   </section>
 )
 

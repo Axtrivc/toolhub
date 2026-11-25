@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { useApp } from '@/components/providers/AppProviders'
@@ -84,6 +85,9 @@ const en: ReactNode = (
         more than.&quot; 200% of 50 is 100; 200% more than 50 is 150.
       </li>
     </ul>
+    <h2>Choose the base before calculating a change</h2>
+    <p>{"An increase from $80 to $100 is $20 divided by the starting $80, or 25%. Returning from $100 to $80 uses the larger starting value and gives a 20% decrease. A loan rate moving from 6% to 7% rises one percentage point. Relative to the original rate, the increase is 1 divided by 6, or about 16.67%."}</p>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">What One Rate Point Does to a Loan</Link></p>
   </section>
 )
 
@@ -170,6 +174,7 @@ const es: ReactNode = (
         es 100; 200% más que 50 es 150.
       </li>
     </ul>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">Qué cambia un punto de interés en un préstamo</Link></p>
   </section>
 )
 
@@ -257,6 +262,7 @@ const de: ReactNode = (
         200% von 50 ist 100; 200% mehr als 50 ist 150.
       </li>
     </ul>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">Was ein Prozentpunkt beim Kredit verändert</Link></p>
   </section>
 )
 

@@ -67,6 +67,21 @@ const en: ReactNode = (
       <code>1 m³ = 1,000 liters</code>. A shipping container, swimming pool, or concrete pour is
       measured this way. For smaller-scale work, liters and milliliters are more practical.
     </p>
+    <h2>US measuring cups to milliliters</h2>
+    <p>A US customary cup contains 8 US fluid ounces or 16 tablespoons. One cup is 236.5882365 mL. For a recipe that specifies a 250 mL metric cup, use that quantity directly. Flour and water occupy the same volume in a cup but have different weights.</p>
+    <table>
+      <caption>US customary recipe measures, rounded to 0.1 mL</caption>
+      <thead><tr><th scope="col">US cups</th><th scope="col">US tablespoons</th><th scope="col">Milliliters</th></tr></thead>
+      <tbody>
+        <tr><td>¼</td><td>4</td><td>59.1</td></tr>
+        <tr><td>⅓</td><td>5⅓</td><td>78.9</td></tr>
+        <tr><td>½</td><td>8</td><td>118.3</td></tr>
+        <tr><td>⅔</td><td>10⅔</td><td>157.7</td></tr>
+        <tr><td>¾</td><td>12</td><td>177.4</td></tr>
+        <tr><td>1</td><td>16</td><td>236.6</td></tr>
+        <tr><td>2</td><td>32</td><td>473.2</td></tr>
+      </tbody>
+    </table>
   </section>
 )
 

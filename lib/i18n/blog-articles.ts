@@ -35,6 +35,7 @@ export type ArticleBlock =
   | string
   | { list: string[] }
   | { heading: string }
+  | { table: { headers: string[]; rows: string[][] } }
   | { code: string }
   | { card: { title: string; href: string; desc: string } }
 

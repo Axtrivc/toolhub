@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { useApp } from '@/components/providers/AppProviders'
@@ -15,152 +16,18 @@ const formulaStyle = { fontFamily: 'monospace', background: 'rgb(var(--bg-subtle
 // ──────────────────────────── en(与改造前渲染输出一致) ────────────────────────────
 const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
-    <h2>What Is This Tool?</h2>
-    <p>
-      The <strong>minimum payment</strong>{' '}
-      is the smallest amount your card issuer will accept
-      each month without charging a late fee or reporting you as delinquent. It is calculated
-      as a small percentage of your balance (usually 1%&ndash;3%) plus any interest and fees
-      accrued that month. This calculator shows exactly where your minimum payment goes &mdash;
-      how much is interest, how much actually reduces your debt, and how long you&apos;d be
-      paying if you only ever sent the minimum.
-    </p>
-    <p>
-      The math is brutal. On a typical balance, the minimum payment is deliberately set low
-      enough that most of it covers interest, leaving only a tiny sliver for principal. This
-      is by design: a low minimum keeps you paying for as long as possible. Understanding the
-      breakdown is the first step to escaping it.
-    </p>
-
-    <div>
-      <h2>How the Minimum Payment Is Calculated</h2>
-      <p>Every issuer uses a slightly different formula, but the common pattern is:</p>
-      <ul>
-        <li>
-          <strong>1%&ndash;3% of your statement balance</strong>, plus
-        </li>
-        <li>
-          <strong>That month&apos;s interest charges</strong>, plus
-        </li>
-        <li>
-          <strong>Any late fees or over-limit fees</strong> from the prior cycle.
-        </li>
-      </ul>
-      <p>
-        There&apos;s also usually a floor &mdash; a minimum dollar amount (often $25&ndash;$35)
-        that applies when the percentage calculation comes out lower. Some issuers instead use
-        a formula like &quot;interest + fees + 1% of principal,&quot; which pays the loan down
-        slightly faster. Your cardholder agreement spells out the exact method.
-      </p>
-    </div>
-
-    <div>
-      <h2>The Formula</h2>
-      <p>This calculator uses the most common model &mdash; a percentage of the balance with a floor:</p>
-      <p style={formulaStyle}>
-        Minimum&nbsp;Payment = max(Floor, Balance &times; Min%)
-      </p>
-      <p style={formulaStyle}>
-        Monthly&nbsp;Interest = Balance &times; (APR &divide; 12)
-      </p>
-      <p style={formulaStyle}>
-        Goes&nbsp;to&nbsp;Principal = Minimum&nbsp;Payment &minus; Monthly&nbsp;Interest
-      </p>
-      <p>
-        where <strong>Floor</strong> is typically $25&ndash;$35, <strong>Min%</strong>{' '}
-        is usually
-        1%&ndash;3%, and <strong>APR &divide; 12</strong> converts the annual rate to a monthly rate.
-        This is the formula the calculator above applies to your numbers in real time.
-      </p>
-    </div>
-
-    <div>
-      <h2>Example: $5,000 Balance at 19.99% APR</h2>
-      <p>This is the part that surprises people. Here is a worked example using this calculator&apos;s default values &mdash; a <strong>$5,000 balance at 19.99% APR</strong> with a 2% minimum payment:</p>
-      <ul>
-        <li>
-          <strong>Monthly interest:</strong> $83.29 (= $5,000 &times; 0.1999 &divide; 12)
-        </li>
-        <li>
-          <strong>Minimum payment (2%, floored at $25):</strong> $100.00 (= $5,000 &times; 2%)
-        </li>
-        <li>
-          <strong>Goes to principal:</strong>{' '}
-          only $16.71 (= $100.00 &minus; $83.29)
-        </li>
-      </ul>
-      <p>
-        In other words, about <strong>83% of your payment vanishes as interest</strong>, and just
-        17% reduces what you owe. At that rate it takes <strong>decades</strong>{' '}
-        to pay off &mdash; and
-        that&apos;s assuming you never charge another dollar. If your payment is at or below
-        the monthly interest, the balance never drops at all. You can verify every number above
-        by entering $5,000 / 19.99 / 2 into the calculator.
-      </p>
-    </div>
-
-    <div>
-      <h2>Why Banks Set Minimums So Low</h2>
-      <p>
-        Minimum payments used to be around 5% of the balance. In the 2000s, regulators pushed
-        issuers to raise minimums so consumers could actually pay off debt, and many moved to
-        the current ~1%&ndash;3% plus interest model. That formula still extends repayment over
-        many years &mdash; but it guarantees the loan is technically repayable, which satisfies
-        the rules. From the bank&apos;s perspective, a longer repayment schedule means more
-        interest income; from yours, it means thousands of dollars in avoidable interest. The
-        system is legal, but the only protection that truly helps you is paying more than the
-        minimum.
-      </p>
-    </div>
-
-    <div>
-      <h2>How to Read Your Statement</h2>
-      <ul>
-        <li>
-          <strong>Minimum payment warning box:</strong>{' '}
-          Required on US statements since 2010.
-          It shows how long repayment takes at the minimum vs. a 3-year payoff amount. Read it
-          &mdash; it&apos;s the clearest picture of your situation.
-        </li>
-        <li>
-          <strong>Late payment warning:</strong> The fee (up to ~$41) and penalty APR (often
-          29.99%) that apply if you miss the due date.
-        </li>
-        <li>
-          <strong>Interest charge:</strong>{' '}
-          The total interest accrued this month. Compare it
-          to your minimum payment &mdash; if interest is most of the payment, you&apos;re
-          treading water.
-        </li>
-      </ul>
-    </div>
-
-    <div>
-      <h2>The Fix: Pay Above the Minimum</h2>
-      <p>
-        Every dollar you pay above the interest goes 100% to principal. The effect compounds:
-        as the principal shrinks, next month&apos;s interest shrinks too, so even more of
-        your payment goes to principal. This is the mechanism that makes small extra payments
-        so powerful.
-      </p>
-      <ul>
-        <li>
-          <strong>$5,000 @ 19.99%, minimum (~$100):</strong> ~44 years, ~$20,150 interest
-        </li>
-        <li>
-          <strong>Same balance, $200/month:</strong> ~2.8 years, ~$1,520 interest
-        </li>
-        <li>
-          <strong>Same balance, $500/month:</strong> ~1 year, ~$515 interest
-        </li>
-      </ul>
-      <p>
-        See our related <em>Credit Card Payoff Calculator</em>{' '}
-        for full strategy (avalanche,
-        snowball, balance transfers) &mdash; this page focuses on understanding the minimum
-        payment itself.
-      </p>
-    </div>
+    <h2>How issuers calculate the minimum due</h2>
+    <p>Look for the minimum payment and due date on your statement. The formula depends on the card agreement. These two US examples use different floors.</p>
+    <ul>
+      <li><strong>Wells Fargo Choice Privileges Mastercard.</strong> The 2024 second-quarter agreement compares $25 with 1% of the new balance plus billed interest and specified fees. Past-due amounts, the small-balance rule and upward rounding can change the amount due. <a href="https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/QCCA2Q2024/WELLS_FARGO_BANK_NATIONAL_ASSOCIATION/Choice_Privileges%C2%AE_Mastercard%C2%AE_Credit_Card_Account_Agreement-377698.pdf">Agreement, section 20 (2024)</a>.</li>
+      <li><strong>Chase.</strong> Its public explanation describes most accounts as owing the greater of $40 or 1% of the statement balance plus interest and late fees. A balance below $40 is payable in full. Check your own terms. <a href="https://www.chase.com/personal/credit-cards/education/basics/how-to-calculate-your-minimum-credit-card-payment">Chase minimum-payment explanation (accessed 2026)</a>.</li>
+    </ul>
+    <h2>What the calculator measures</h2>
+    <p>The model applies the selected percentage to the opening balance with a $25 floor. Interest accrues monthly at APR divided by 12. The final payment cannot exceed the balance plus that month’s interest. It assumes a constant rate, no new spending and no fees.</p>
+    <p>Start with $5,000 at 19.99% and a 2% minimum. The first $100.00 payment covers $83.29 of interest and $16.71 of principal. As the balance falls, the payment shrinks until the floor takes over. The simulation takes 523 months and charges $20,151.45 in total interest. Figures shown are rounded to cents.</p>
+    <p>For a purchase balance with an active grace period, paying the $5,000 statement in full by the due date can leave $0 purchase interest. This comparison assumes no residual interest. Cash advances and balances already accruing interest can still incur charges.</p>
+    <p>The simulation stops at 600 months. An over-limit result means this model did not reach payoff within 50 years. Compare the first payment with monthly interest before interpreting that result.</p>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Reading the 36-Month Payoff Box</Link></p>
   </section>
 )
 
@@ -282,6 +149,7 @@ const es: ReactNode = (
         entender el pago mínimo en sí.
       </p>
     </div>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Cómo leer la estimación de pago a 36 meses</Link></p>
   </section>
 )
 
@@ -403,6 +271,7 @@ const de: ReactNode = (
         Verständnis der Mindestzahlung selbst.
       </p>
     </div>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Die 36-Monats-Angabe auf der Kartenabrechnung</Link></p>
   </section>
 )
 

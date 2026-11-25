@@ -2,6 +2,7 @@
 
 /** Localized links to hubs, categories and popular tools. */
 
+import { categoryAnchor } from '@/lib/category-anchor'
 import Link from 'next/link'
 import { Flame } from 'lucide-react'
 import type { ToolLiteMeta } from '@/lib/related-tools'
@@ -65,14 +66,14 @@ export function HomeSitemapHubs({ tools }: { tools: ToolLiteMeta[] }) {
             <ul className="space-y-2.5">
               {/* 首行:主题聚合入口(?hub= 直接选中该主题视图) */}
               <li>
-                <Link href={`/?hub=${hub.id}#all-tools`} className={`${LINK_CLASS} font-medium`}>
+                <Link href={`/#hub-${hub.id}`} className={`${LINK_CLASS} font-medium`}>
                   {t(locale, 'hubExploreAll', { count: hub.categories.reduce((n, c) => n + (counts.get(c) ?? 0), 0) })}
                   <span aria-hidden="true" className={UNDERLINE_CLASS} />
                 </Link>
               </li>
               {hub.categories.map((cat) => (
                 <li key={cat}>
-                  <Link href={`/?category=${encodeURIComponent(cat)}#all-tools`} className={LINK_CLASS}>
+                  <Link href={`/tools/#${categoryAnchor(cat)}`} className={LINK_CLASS}>
                     {tc(locale, cat)}
                     <span aria-hidden="true" className={UNDERLINE_CLASS} />
                   </Link>

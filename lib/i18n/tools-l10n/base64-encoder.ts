@@ -36,6 +36,7 @@ export const base64EncoderL10n: ToolL10n = {
     useCases: ['codificar texto a Base64 para correo o API', 'generar data URIs para incrustar en HTML/CSS', 'codificar el header/payload de tokens JWT', 'transportar datos por sistemas basados en texto que no admiten binario'],
     faqs: [
       { q: '¿Por qué se ve mal mi texto que no está en inglés?', a: 'Esta herramienta usa un manejo UTF-8 correcto, así que letras acentuadas y emojis se codifican bien. Si ves mojibake, el decodificador que usas probablemente asume una codificación de caracteres distinta.' },
+      { q: '¿Puedo decodificar imágenes o archivos?', a: 'Esta herramienta solo decodifica a texto. Para datos binarios como imágenes, la salida puede verse alterada porque son bytes binarios interpretados como texto. Usa un conversor dedicado de Base64 a archivo para contenido binario.' },
     ],
   },
   de: {
@@ -68,6 +69,7 @@ export const base64EncoderL10n: ToolL10n = {
     useCases: ['Text für E-Mail oder API als Base64 codieren', 'Data-URIs zum Einbetten in HTML/CSS erzeugen', 'den Header/Payload von JWT-Tokens codieren', 'Daten über textbasierte Systeme transportieren, die keine Binärdaten unterstützen'],
     faqs: [
       { q: 'Warum sieht mein nicht-englischer Text falsch aus?', a: 'Dieses Tool nutzt korrekte UTF-8-Behandlung, sodass akzentuierte Buchstaben und Emojis richtig codiert werden. Wenn du Zeichensalat siehst, nimmt der Decoder, den du verwendest, wahrscheinlich eine andere Zeichenkodierung an.' },
+      { q: 'Kann ich Bilder oder Dateien decodieren?', a: 'Dieses Tool decodiert nur zu Text. Für binäre Daten wie Bilder kann die Ausgabe verstümmelt aussehen, da binäre Bytes als Text interpretiert werden. Verwende für binäre Inhalte einen dedizierten Base64-zu-Datei-Konverter.' },
     ],
   },
 }

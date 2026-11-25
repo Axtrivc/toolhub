@@ -29,6 +29,8 @@ const en: ReactNode = (
         <li>Feeding data into BI tools like Tableau or Power BI</li>
       </ul>
     </div>
+    <h2>When records have different fields</h2>
+    <p>{"Use [{\"id\":1},{\"id\":2,\"note\":\"tea, milk\"}]. The header includes id and note even though the first record has no note. Its last cell is empty. In the second row, the comma inside the note is quoted so that a spreadsheet imports the note as one cell. Missing fields and explicit null values both become empty cells in this export."}</p>
   </section>
 )
 

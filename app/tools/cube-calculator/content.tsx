@@ -25,6 +25,8 @@ const en: ReactNode = (
         <li>Sugar cubes (16mm side)</li>
       </ul>
     </div>
+    <h2>From edge length to packing volume</h2>
+    <p>{"A cube with a 3 cm edge has 27 cubic centimeters of internal volume if those are its inside dimensions. Its six square faces cover 54 square centimeters. Doubling the side to 6 cm multiplies the volume by eight, to 216, and the surface area by four, to 216 square centimeters. Those matching numbers measure different quantities."}</p>
   </section>
 )
 

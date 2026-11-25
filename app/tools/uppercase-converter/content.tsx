@@ -32,6 +32,8 @@ const en: ReactNode = (
         text, sentence case or title case reads much faster.
       </p>
     </div>
+    <h2>Check character counts after conversion</h2>
+    <p>{"The German word Straße becomes STRASSE. One input letter expands to two output letters, so uppercase text can occupy more character positions than its source. Digits, line breaks and punctuation keep their places relative to the surrounding words. If a form has a strict character limit, measure the converted result before submitting it."}</p>
   </section>
 )
 

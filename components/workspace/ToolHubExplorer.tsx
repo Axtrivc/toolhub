@@ -38,7 +38,7 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
   useEffect(() => {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search)
-      const hubId = params.get('hub')
+      const hubId = window.location.hash.match(/^#hub-([a-z]+)$/)?.[1] ?? params.get('hub')
       if (hubId && findHubById(hubId)) {
         setActiveHubId(hubId)
         return
@@ -52,7 +52,11 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
     }
     syncFromUrl()
     window.addEventListener('popstate', syncFromUrl)
-    return () => window.removeEventListener('popstate', syncFromUrl)
+    window.addEventListener('hashchange', syncFromUrl)
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl)
+      window.removeEventListener('hashchange', syncFromUrl)
+    }
   }, [])
 
   // Next.js 客户端路由的 ?category= 变更不触发 popstate,轮询比对兜底(轻量:仅字符串比较)
@@ -62,7 +66,7 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
       if (window.location.search !== last) {
         last = window.location.search
         const params = new URLSearchParams(last)
-        const hubId = params.get('hub')
+        const hubId = window.location.hash.match(/^#hub-([a-z]+)$/)?.[1] ?? params.get('hub')
         if (hubId && findHubById(hubId)) {
           setActiveHubId(hubId)
           return
@@ -81,7 +85,7 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
   const selectHub = (id: string) => {
     setActiveHubId(id)
     // 同步 URL(不触发导航/滚动),刷新或分享链接仍落在同一主题视图
-    window.history.replaceState(null, '', `?hub=${id}#all-tools`)
+    window.history.replaceState(null, '', `/#hub-${id}`)
   }
   const clearHub = () => {
     setActiveHubId(null)
@@ -142,7 +146,8 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
         {t(locale, 'hubBackToThemes')}
       </button>
       {HUB_THEMES.map(hub => (
-        <Link key={hub.id} href={`/?hub=${hub.id}#all-tools`}
+        <Link key={hub.id} href={`/#hub-${hub.id}`}
+          id={activeHub?.id === hub.id ? `hub-${hub.id}` : undefined}
           aria-current={activeHub?.id === hub.id ? 'page' : undefined}
           onClick={(e) => { e.preventDefault(); selectHub(hub.id) }}
           className={`rounded-lg px-3 py-2 text-sm ${activeHub?.id === hub.id ? 'bg-surface-card text-ink' : 'text-body'}`}>
@@ -228,7 +233,7 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
           const count = hubCounts.get(hub.id) ?? 0
           const featured = hub.id === 'finance'
           return (
-            <div key={hub.id}
+            <div key={hub.id} id={`hub-${hub.id}`}
               className={`flex flex-col rounded-xl p-6 md:p-8 ${featured ? 'bg-surface-dark text-on-dark' : 'bg-surface-card text-ink'}`}>
               <span className={`mb-4 flex h-10 w-10 items-center justify-center rounded-full ${featured ? 'bg-dark-elevated' : 'bg-canvas'}`} aria-hidden="true">
                 <Icon className="h-[18px] w-[18px]" />
@@ -250,7 +255,7 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
               </ul>
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className={`rounded-full px-2.5 py-1 font-mono text-xs ${featured ? 'bg-dark-elevated text-on-dark' : 'bg-canvas text-body'}`}>{count}</span>
-                <Link href={`/?hub=${hub.id}#all-tools`}
+                <Link href={`/#hub-${hub.id}`}
                   onClick={(e) => { e.preventDefault(); selectHub(hub.id) }}
                   className={`inline-flex items-center gap-1.5 text-sm font-medium ${featured ? 'text-primary' : 'text-brand-700 dark:text-primary'}`}>
                   {t(locale, 'hubExploreAll', { count })}<ArrowRight className="h-4 w-4" aria-hidden="true" />

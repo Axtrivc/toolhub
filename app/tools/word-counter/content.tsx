@@ -96,6 +96,8 @@ const en: ReactNode = (
         phrases, adverbs, and repetition. Cutting usually improves the writing.
       </li>
     </ol>
+    <h2>Check what counts as a word</h2>
+    <p>{"Paste “red bike” on one line and “blue bike” on the next. The word count is four. Adding another blank line separates the paragraphs without adding a word. If an assignment excludes a bibliography or figure captions, paste the body separately. That preserves the counting rule while changing exactly which material is measured."}</p>
   </section>
 )
 

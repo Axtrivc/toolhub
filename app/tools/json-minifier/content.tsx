@@ -35,6 +35,8 @@ const en: ReactNode = (
         debugging artifacts. The size savings aren&apos;t worth the lost readability.
       </p>
     </div>
+    <h2>Preserve meaningful spaces</h2>
+    <p>{"Minifying { \"label\": \"A  B\", \"count\": 2 } removes the layout spaces around the punctuation. Both spaces between A and B remain inside the string. If the input contains a comment or a trailing comma, correct that syntax first. For a file-size comparison, save the original and compact versions with the same encoding and line-ending convention."}</p>
   </section>
 )
 

@@ -20,6 +20,7 @@ import { llmPricingGuideArticle } from '@/lib/i18n/blog-article-llm-pricing'
 import { pricingMathArticle } from '@/lib/i18n/blog-article-pricing-math'
 import { canineNutritionArticle } from '@/lib/i18n/blog-article-canine-nutrition'
 import { renovationMathArticle } from '@/lib/i18n/blog-article-renovation-math'
+import { payoffBox, carTerms, ratePoint } from '@/lib/i18n/blog-article-loan-examples'
 import type { Locale } from '@/lib/i18n'
 import { t } from '@/lib/i18n'
 import { SITE_NAME } from '@/lib/seo'
@@ -41,6 +42,9 @@ import { SITE_NAME } from '@/lib/seo'
  */
 
 const ARTICLES: Record<string, Record<Locale, ArticleContent>> = {
+  'reading-the-36-month-payoff-box': payoffBox,
+  '36-48-or-60-months-on-the-same-car-loan': carTerms,
+  'what-one-rate-point-does-to-a-loan': ratePoint,
   'how-i-built-toolhub': howIBuiltToolHubArticle,
   'mortgage-loan-calculators': mortgageLoanCalculatorsArticle,
   // ── Pillar 集群(2026-09-05 批次)──
@@ -101,6 +105,12 @@ function renderInlineMarkdown(text: string, keyPrefix: string): ReactNode[] {
 function renderBlock(block: ArticleBlock, key: string): ReactNode {
   if (typeof block === 'string') {
     return <p key={key}>{renderInlineMarkdown(block, key)}</p>
+  }
+  if ('table' in block) {
+    return <div key={key} className="overflow-x-auto"><table>
+      <thead><tr>{block.table.headers.map((heading) => <th scope="col" key={heading}>{heading}</th>)}</tr></thead>
+      <tbody>{block.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
+    </table></div>
   }
   if ('code' in block) {
     return (

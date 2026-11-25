@@ -30,6 +30,8 @@ const en: ReactNode = (
         Stick to lowercase for all URLs and slugs.
       </p>
     </div>
+    <h2>Normalize a label without losing its spacing</h2>
+    <p>{"Paste “ORDER  07-A”. The result is “order  07-a”, with both spaces, the digits and the hyphen in their original positions. This is useful before comparing human-readable labels. Keep a copy of the source when working with file paths, identifiers or discount codes because the system that issued them may treat uppercase and lowercase letters as different values."}</p>
   </section>
 )
 

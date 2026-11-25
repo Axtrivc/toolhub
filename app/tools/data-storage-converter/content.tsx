@@ -34,6 +34,8 @@ const en: ReactNode = (
         <li>Laptop SSD: 256 GB - 2 TB</li>
       </ul>
     </div>
+    <h2>Reconcile a file-size limit</h2>
+    <p>{"A 10 MiB attachment is 10,485,760 bytes. A service that accepts up to 10 MB in decimal units allows 10,000,000 bytes. The file exceeds that limit by 485,760 bytes even if both interfaces display the number 10. Select bytes on the output side when a service publishes its exact upload limit."}</p>
   </section>
 )
 

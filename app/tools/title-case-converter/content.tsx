@@ -35,6 +35,8 @@ const en: ReactNode = (
         <li>Section headings in documents</li>
       </ul>
     </div>
+    <h2>Check short words and initialisms</h2>
+    <p>{"Enter “a guide to JSON”. The word-by-word conversion produces “A Guide To Json”. If your style guide keeps to lowercase or preserves the initialism JSON, make those editorial corrections after conversion. A headline containing an apostrophe also provides a quick check that the letter after the apostrophe stays inside the same word."}</p>
   </section>
 )
 

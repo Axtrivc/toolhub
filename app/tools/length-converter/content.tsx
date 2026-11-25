@@ -68,6 +68,33 @@ const en: ReactNode = (
       Canada is officially metric but still uses imperial for many everyday measurements due to US
       cultural influence.
     </p>
+    <h2>Feet and inches to centimeters</h2>
+    <p>For 6 feet 1 inch, enter 73 inches. Multiply the total inches by exactly 2.54 to get 185.42 cm. Entering 6.1 as decimal feet would give 185.928 cm.</p>
+    <table>
+      <caption>Adult height reference, rounded to two decimal places</caption>
+      <thead><tr><th scope="col">Height</th><th scope="col">Total inches</th><th scope="col">Centimeters</th></tr></thead>
+      <tbody>
+        <tr><td>5′0″</td><td>60</td><td>152.40</td></tr>
+        <tr><td>5′1″</td><td>61</td><td>154.94</td></tr>
+        <tr><td>5′2″</td><td>62</td><td>157.48</td></tr>
+        <tr><td>5′3″</td><td>63</td><td>160.02</td></tr>
+        <tr><td>5′4″</td><td>64</td><td>162.56</td></tr>
+        <tr><td>5′5″</td><td>65</td><td>165.10</td></tr>
+        <tr><td>5′6″</td><td>66</td><td>167.64</td></tr>
+        <tr><td>5′7″</td><td>67</td><td>170.18</td></tr>
+        <tr><td>5′8″</td><td>68</td><td>172.72</td></tr>
+        <tr><td>5′9″</td><td>69</td><td>175.26</td></tr>
+        <tr><td>5′10″</td><td>70</td><td>177.80</td></tr>
+        <tr><td>5′11″</td><td>71</td><td>180.34</td></tr>
+        <tr><td>6′0″</td><td>72</td><td>182.88</td></tr>
+        <tr><td>6′1″</td><td>73</td><td>185.42</td></tr>
+        <tr><td>6′2″</td><td>74</td><td>187.96</td></tr>
+        <tr><td>6′3″</td><td>75</td><td>190.50</td></tr>
+        <tr><td>6′4″</td><td>76</td><td>193.04</td></tr>
+        <tr><td>6′5″</td><td>77</td><td>195.58</td></tr>
+        <tr><td>6′6″</td><td>78</td><td>198.12</td></tr>
+      </tbody>
+    </table>
   </section>
 )
 

@@ -129,15 +129,15 @@ export const tools: ToolMeta[] = [
     description: 'See how your minimum payment is calculated and how little goes to principal. Free and instant.',
     keywords: ['credit card minimum payment', 'minimum payment calculator'],
     intent: 'commercial', category: 'Finance Calculators', h1: 'Credit Card Minimum Payment Calculator',
-    shortIntro: 'See how your minimum payment splits between interest and principal.', published: true,
+    shortIntro: 'Your card agreement sets the minimum due. This calculator takes the greater of a balance percentage or $25, then shows how much covers interest.', published: true,
     longTailKeywords: [
       'how is minimum payment calculated',
       'credit card minimum payment formula',
       'minimum payment vs interest',
       'how long paying minimum payment',
     ],
-    titleLongTail: 'How Is Minimum Payment Calculated?',
-    descriptionLongTail: 'See how your credit card minimum payment is calculated and how little goes to principal. Compare minimum vs fixed payments. Free, no signup.',
+    titleLongTail: 'How Is a Credit Card Minimum Payment Calculated?',
+    descriptionLongTail: 'Compare two issuer rules with a percentage-and-floor model. See your first payment, principal reduction, estimated payoff time and interest.',
   },
   {
     slug: 'cash-back-calculator', name: 'Cash Back Calculator',
@@ -1189,36 +1189,15 @@ export const tools: ToolMeta[] = [
       'Decode and inspect JWT tokens (JSON Web Tokens) online instantly. View header, payload, and signature with 100% local browser privacy.',
   },
   {
-    slug: 'base64-encoder', name: 'Base64 Encoder',
-    title: 'Free Base64 Encoder - Encode Text to Base64 Online',
-    description: 'Encode text to Base64 instantly. Handles UTF-8 properly. Free, fast, and private. No signup.',
-    keywords: ['base64 encoder', 'encode base64', 'text to base64'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Base64 Encoder',
-    shortIntro: 'Encode text to Base64 instantly with proper UTF-8 support.', published: true,
-    longTailKeywords: [
-      'base64 encode utf 8',
-      'text to base64 converter',
-      'encode string to base64',
-      'base64 with unicode support',
-    ],
-    titleLongTail: 'Base64 Encoder - Encode UTF-8 Text to Base64 Free',
-    descriptionLongTail: 'Encode text to Base64 instantly with proper UTF-8 support. Convert strings, emojis, and unicode safely in your browser, privately. Free, no signup.',
-  },
-  {
-    slug: 'base64-decoder', name: 'Base64 Decoder',
-    title: 'Free Base64 Decoder - Decode Base64 to Text Online',
-    description: 'Decode Base64 back to readable text instantly. Handles UTF-8. Free and private. No signup.',
-    keywords: ['base64 decoder', 'decode base64', 'base64 to text'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Base64 Decoder',
-    shortIntro: 'Decode Base64 back to text instantly.', published: true,
-    longTailKeywords: [
-      'base64 to text decoder',
-      'decode base64 with utf 8',
-      'base64 string to readable text',
-      'convert base64 back to text',
-    ],
-    titleLongTail: 'Base64 Decoder - Decode Base64 to Text Free',
-    descriptionLongTail: 'Decode Base64 back to text instantly with proper UTF-8 support. Convert Base64 strings to readable text including emojis and unicode. Free, no signup.',
+    slug: 'base64-encoder', name: 'Base64 Encode & Decode',
+    title: 'Base64 Encode & Decode',
+    description: 'Encode UTF-8 text to Base64 or decode a Base64 or Base64url string to readable text in your browser.',
+    keywords: ['base64 encoder', 'encode base64', 'text to base64', 'base64 decoder', 'decode base64', 'base64 to text'],
+    intent: 'informational', category: 'Developer Tools', h1: 'Base64 Encode & Decode',
+    shortIntro: 'Encode UTF-8 text to Base64 or decode a Base64 or Base64url string to readable text in your browser.', published: true,
+    longTailKeywords: ['base64 encode utf 8', 'text to base64 converter', 'encode string to base64', 'base64 with unicode support', 'base64 to text decoder', 'decode base64 with utf 8', 'base64 string to readable text', 'convert base64 back to text'],
+    titleLongTail: 'Base64 Encode & Decode',
+    descriptionLongTail: 'Encode UTF-8 text to Base64 or decode a Base64 or Base64url string to readable text in your browser.',
   },
   {
     slug: 'regex-tester',
@@ -1463,68 +1442,26 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Generate random numbers in any range with optional uniqueness. Pick unique numbers and generate many at once for draws, privately. Free, no signup.',
   },
   {
-    slug: 'html-escape', name: 'HTML Escape',
-    title: 'Free HTML Escape Tool - Escape Special Characters Online',
-    description: 'Escape HTML special characters (& < > ") to prevent XSS and display code. Free and instant.',
-    keywords: ['html escape', 'escape html characters', 'html entity encoder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'HTML Escape',
-    shortIntro: 'Escape HTML special characters to prevent XSS attacks.', published: true,
-    longTailKeywords: [
-      'html escape special characters',
-      'html entity encoder online',
-      'escape html for xss prevention',
-      'encode html ampersand and brackets',
-    ],
-    titleLongTail: 'HTML Escape Tool - Escape Special Characters Free',
-    descriptionLongTail: 'Escape HTML special characters to prevent XSS attacks. Encode ampersand, brackets, and quotes into entities for safe display. Free, no signup.',
+    slug: 'html-escape', name: 'HTML Entity Encode & Decode',
+    title: 'HTML Entity Encode & Decode',
+    description: 'Escape HTML characters and unescape named or numeric entities to readable text. Compare input and output and copy the result.',
+    keywords: ['html escape', 'escape html characters', 'html entity encoder', 'html unescape', 'decode html entities', 'html entity decoder'],
+    intent: 'informational', category: 'Developer Tools', h1: 'HTML Entity Encode & Decode',
+    shortIntro: 'Escape HTML characters and unescape named or numeric entities to readable text. Compare input and output and copy the result.', published: true,
+    longTailKeywords: ['html escape special characters', 'html entity encoder online', 'escape html for xss prevention', 'encode html ampersand and brackets', 'html unescape entities', 'decode html entities online', 'convert amp lt gt to characters', 'html entity to text decoder'],
+    titleLongTail: 'HTML Entity Encode & Decode',
+    descriptionLongTail: 'Escape HTML characters and unescape named or numeric entities to readable text. Compare input and output and copy the result.',
   },
   {
-    slug: 'html-unescape', name: 'HTML Unescape',
-    title: 'Free HTML Unescape Tool - Decode HTML Entities Online',
-    description: 'Unescape HTML entities (&amp; &lt; &gt;) back to characters. Free and instant. No signup.',
-    keywords: ['html unescape', 'decode html entities', 'html entity decoder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'HTML Unescape',
-    shortIntro: 'Convert HTML entities back to readable characters.', published: true,
-    longTailKeywords: [
-      'html unescape entities',
-      'decode html entities online',
-      'convert amp lt gt to characters',
-      'html entity to text decoder',
-    ],
-    titleLongTail: 'HTML Unescape Tool - Decode HTML Entities Free',
-    descriptionLongTail: 'Convert HTML entities back to readable characters. Decode named and numeric entities into plain text instantly and privately. Free, no signup.',
-  },
-  {
-    slug: 'url-encoder', name: 'URL Encoder',
-    title: 'Free URL Encoder - Encode Text for URLs Online',
-    description: 'Encode text for safe use in URLs. Spaces, special chars, and unicode all handled. Free and instant.',
-    keywords: ['url encoder', 'encode url', 'percent encoding', 'uri encoder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'URL Encoder',
-    shortIntro: 'Encode text for safe use in URLs.', published: true,
-    longTailKeywords: [
-      'url encode special characters',
-      'percent encoding online',
-      'encode text for url query',
-      'uri encoder for spaces and unicode',
-    ],
-    titleLongTail: 'URL Encoder - Percent Encoding for URLs Free',
-    descriptionLongTail: 'Encode text for safe use in URLs. Percent-encode spaces, special characters, and unicode for query strings, instantly and privately. Free, no signup.',
-  },
-  {
-    slug: 'url-decoder', name: 'URL Decoder',
-    title: 'Free URL Decoder - Decode URL-Encoded Text Online',
-    description: 'Decode percent-encoded URLs back to readable text. Free, fast, and private. No signup.',
-    keywords: ['url decoder', 'decode url', 'percent decoder', 'uri decoder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'URL Decoder',
-    shortIntro: 'Decode percent-encoded URLs back to text.', published: true,
-    longTailKeywords: [
-      'url decode percent encoding',
-      'decode url encoded string',
-      'percent decoder online',
-      'uri decoder to readable text',
-    ],
-    titleLongTail: 'URL Decoder - Decode Percent-Encoded URLs Free',
-    descriptionLongTail: 'Decode percent-encoded URLs back to readable text. Convert percent codes into spaces and characters instantly and privately. Free, no signup.',
+    slug: 'url-encoder', name: 'URL Encode & Decode',
+    title: 'URL Encode & Decode',
+    description: 'Encode a URL component or full URI and decode percent escapes. Choose how to interpret plus signs when reading form data.',
+    keywords: ['url encoder', 'encode url', 'percent encoding', 'uri encoder', 'url decoder', 'decode url', 'percent decoder', 'uri decoder'],
+    intent: 'informational', category: 'Developer Tools', h1: 'URL Encode & Decode',
+    shortIntro: 'Encode a URL component or full URI and decode percent escapes. Choose how to interpret plus signs when reading form data.', published: true,
+    longTailKeywords: ['url encode special characters', 'percent encoding online', 'encode text for url query', 'uri encoder for spaces and unicode', 'url decode percent encoding', 'decode url encoded string', 'percent decoder online', 'uri decoder to readable text'],
+    titleLongTail: 'URL Encode & Decode',
+    descriptionLongTail: 'Encode a URL component or full URI and decode percent escapes. Choose how to interpret plus signs when reading form data.',
   },
   {
     slug: 'slug-generator',
@@ -2585,9 +2522,9 @@ export const tools: ToolMeta[] = [
   {
     slug: 'volume-converter',
     name: 'Volume Converter',
-    title: 'Free Volume Converter - Liters, Gallons, Cups, ml & More',
+    title: 'Volume Converter & US Cup to Milliliter Chart',
     description:
-      'Free volume converter. Convert between liters, gallons, milliliters, cups, tablespoons, and more. For cooking, science, and industry. No signup.',
+      'Convert US cups, tablespoons and fluid ounces to milliliters. Look up fractional measuring cups and distinguish US customary cups from metric cups.',
     keywords: [
       'volume converter',
       'liters to gallons',
@@ -2606,15 +2543,15 @@ export const tools: ToolMeta[] = [
       'tablespoons to ml converter',
       'liters to gallons converter',
     ],
-    titleLongTail: 'Volume Converter - Cups to ml & Cooking Units',
-    descriptionLongTail: 'Convert cups to milliliters, tablespoons to grams, and gallons to liters for cooking and baking. US and metric volume conversion. Free, no signup.',
+    titleLongTail: 'Volume Converter & US Cup to Milliliter Chart',
+    descriptionLongTail: 'Convert US cups, tablespoons and fluid ounces to milliliters. Look up fractional measuring cups and distinguish US customary cups from metric cups.',
   },
   {
     slug: 'length-converter',
     name: 'Length Converter',
-    title: 'Free Length Converter - Convert Meters, Feet, Inches, Miles & More',
+    title: 'Length Converter & Height Chart in Feet, Inches and cm',
     description:
-      'Free length converter. Convert between meters, kilometers, feet, inches, miles, yards, and centimeters. Accurate, fast, and easy. No signup.',
+      'Convert feet and inches to centimeters. Find 6 feet 1 inch in cm and compare heights from 5 feet to 6 feet 6 inches in the reference table.',
     keywords: [
       'length converter',
       'distance converter',
@@ -2633,8 +2570,8 @@ export const tools: ToolMeta[] = [
       'cm to inches conversion',
       'miles to kilometers converter',
     ],
-    titleLongTail: 'Length Converter - Meters to Feet, cm to Inches',
-    descriptionLongTail: 'Convert meters to feet, centimeters to inches, and miles to kilometers. Accurate length and distance conversion for any use. Free, no signup.',
+    titleLongTail: 'Length Converter & Height Chart in Feet, Inches and cm',
+    descriptionLongTail: 'Convert feet and inches to centimeters. Find 6 feet 1 inch in cm and compare heights from 5 feet to 6 feet 6 inches in the reference table.',
   },
   {
     slug: 'shoe-size-converter', name: 'Shoe Size Converter',
@@ -6412,62 +6349,37 @@ function rankRelated(arr: ToolMeta[]): ToolMeta[] {
   })
 }
 
-/**
- * 获取某工具的相关工具(用于工具详情页底部「Related Tools」内链矩阵)
- *
- * 匹配逻辑(pSEO + 内链权重传递优化):
- *  1. Start after the current tool in its category's stable ring and select the
- *     next `limit` tools (default 4), preserving relevance without sending every
- *     page to the same featured destinations;
- *  2. Wrap around when reaching the category end, so every tool can receive links;
- *  3. If the category is too small, fill remaining slots with featured tools and
- *     then other published tools, excluding duplicates and the current page.
- *
- * The result is deterministic: identical inputs always produce identical links.
- */
+// Sequences follow a task from input to the next operation. The circular
+// neighbor slot keeps less prominent members discoverable as tools are added.
+const workflows = [
+  ['credit-card-minimum-payment-calculator', 'credit-card-payoff-calculator', 'dti-calculator', 'loan-calculator', 'amortization-table-generator', 'auto-loan-calculator', 'down-payment-calculator', 'student-loan-payment-calculator'],
+  ['json-formatter', 'json-minifier', 'json-to-csv', 'csv-to-json'],
+  ['url-encoder', 'html-escape', 'base64-encoder', 'jwt-decoder'],
+  ['word-counter', 'reading-speaking-time', 'character-frequency', 'text-diff'],
+  ['uppercase-converter', 'lowercase-converter', 'sentence-case-converter', 'title-case-converter'],
+  ['length-converter', 'area-converter', 'volume-converter', 'weight-converter'],
+]
+
 export function getRelatedTools(slug: string, limit = 4): ToolMeta[] {
   const current = getTool(slug)
-  if (!current) return []
-
+  if (!current || limit <= 0) return []
   const published = getPublishedTools()
-
-  // ① 显式配置的 tool.relatedTools 优先(已过滤未上线/自身/不存在者),
-  //    供跨分类或单成员分类工具稳定指定推荐(如唯一的 Speech to Text)。
-  const publishedSlugs = new Set(published.map((t) => t.slug))
-  const explicit = (current.relatedTools ?? []).filter((s) => s !== slug && publishedSlugs.has(s))
-  if (explicit.length > 0) {
-    return explicit.slice(0, limit).map((s) => getTool(s)!)
-  }
-
-  // Walk a stable same-category ring instead of repeatedly selecting the same
-  // featured tools. Every page still recommends close neighbors, while inbound
-  // links are distributed across the whole category.
-  const rankedCategory = rankRelated(published.filter((t) => t.category === current.category))
-  const currentIndex = rankedCategory.findIndex((t) => t.slug === slug)
-  const startIndex = currentIndex >= 0 ? currentIndex : 0
-  const picked: ToolMeta[] = []
-  for (let offset = 1; offset <= rankedCategory.length && picked.length < limit; offset += 1) {
-    const candidate = rankedCategory[(startIndex + offset) % rankedCategory.length]
-    if (candidate.slug !== slug) picked.push(candidate)
-  }
-
-  // ② 名额不足时,用全站热门工具(featured)补齐,排除当前工具与已选中工具
-  if (picked.length < limit) {
-    const pickedSlugs = new Set(picked.map((t) => t.slug))
-    const fallback = published.filter(
-      (t) => t.slug !== slug && !pickedSlugs.has(t.slug) && t.featured,
-    )
-    picked.push(...fallback.slice(0, limit - picked.length))
-  }
-
-  // ③ 若热门仍不足(极端边缘情况),用任意其它已上线工具兜底补满
-  if (picked.length < limit) {
-    const pickedSlugs = new Set(picked.map((t) => t.slug))
-    const fillers = published.filter((t) => t.slug !== slug && !pickedSlugs.has(t.slug))
-    picked.push(...fillers.slice(0, limit - picked.length))
-  }
-
-  return picked.slice(0, limit)
+  const group = workflows.find((members) => members.includes(slug))
+  const peers = published.filter((t) => t.category === current.category && t.slug !== slug)
+  const terms = (value: string) => value.split('-').filter((word) => !['calculator', 'converter', 'generator', 'to'].includes(word))
+  const tokens = terms(slug)
+  const score = (t: ToolMeta) => terms(t.slug).filter((word) => tokens.includes(word)).length
+  const matches = peers.filter((t) => score(t) > 0).sort((a, b) => score(b) - score(a) || a.slug.localeCompare(b.slug))
+  const ring = group ? group.map(getTool).filter((t): t is ToolMeta => !!t && t.published)
+    : rankRelated(published.filter((t) => t.category === current.category && !workflows.some((g) => g.includes(t.slug))))
+  const index = ring.findIndex((t) => t.slug === slug)
+  const neighbors = [...ring.slice(index + 1), ...ring.slice(0, index)].map((t) => t.slug)
+  const choices = [...new Set([...(current.nextTools ?? []), ...(current.relatedTools ?? []), ...(group ?? []), ...matches.map((t) => t.slug)])]
+    .filter((key) => key !== slug && getTool(key)?.published)
+  const reserved = neighbors.slice(0, 1)
+  const top = choices.filter((key) => !reserved.includes(key)).slice(0, Math.max(0, limit - reserved.length))
+  return [...new Set([...top, ...reserved, ...neighbors, ...peers.map((t) => t.slug)])]
+    .slice(0, limit).map((key) => getTool(key)!)
 }
 
 /**

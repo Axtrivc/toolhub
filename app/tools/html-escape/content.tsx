@@ -40,6 +40,24 @@ const en: ReactNode = (
         escape for the specific context — using the wrong one can leave vulnerabilities.
       </p>
     </div>
+
+    <div>
+      <h2>When You&apos;ll Need This</h2>
+      <ul>
+        <li>Cleaning up content scraped from websites</li>
+        <li>Reading escaped text from databases or APIs</li>
+        <li>Decoding content from CMS exports</li>
+        <li>Fixing double-escaped text (a common bug)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Named vs. Numeric Entities</h2>
+      <p>
+        HTML entities come in two forms: named (<code>&amp;amp;</code>) and numeric
+        (<code>&amp;#38;</code>). This tool handles both, plus hexadecimal numeric entities
+        (<code>&amp;#x26;</code>).
+      </p>
+    </div>
   </section>
 )
 
@@ -81,6 +99,24 @@ const es: ReactNode = (
         dejar vulnerabilidades.
       </p>
     </div>
+
+    <div>
+      <h2>Cuándo lo necesitarás</h2>
+      <ul>
+        <li>Limpiar contenido extraído de sitios web</li>
+        <li>Leer texto escapado de bases de datos o APIs</li>
+        <li>Decodificar contenido de exportaciones de CMS</li>
+        <li>Corregir texto doblemente escapado (un bug común)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Entidades con nombre vs. numéricas</h2>
+      <p>
+        Las entidades HTML vienen en dos formas: con nombre (<code>&amp;amp;</code>) y numéricas
+        (<code>&amp;#38;</code>). Esta herramienta maneja ambas, además de entidades numéricas
+        hexadecimales (<code>&amp;#x26;</code>).
+      </p>
+    </div>
   </section>
 )
 
@@ -119,6 +155,24 @@ const de: ReactNode = (
         HTML-Body-Escaping (dieses Werkzeug) unterscheidet sich von Attribut-Escaping,
         URL-Escaping oder JavaScript-String-Escaping. Escape immer für den spezifischen Kontext —
         das falsche Verfahren kann Sicherheitslücken hinterlassen.
+      </p>
+    </div>
+
+    <div>
+      <h2>Wann du es brauchst</h2>
+      <ul>
+        <li>Von Websites gescrapten Inhalt bereinigen</li>
+        <li>Escapten Text aus Datenbanken oder APIs lesen</li>
+        <li>Inhalt aus CMS-Exporten dekodieren</li>
+        <li>Doppelt escapten Text korrigieren (ein häufiger Bug)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Benannte vs. numerische Entitäten</h2>
+      <p>
+        HTML-Entitäten gibt es in zwei Formen: benannte (<code>&amp;amp;</code>) und numerische
+        (<code>&amp;#38;</code>). Dieses Werkzeug verarbeitet beide, zusätzlich zu hexadezimalen
+        numerischen Entitäten (<code>&amp;#x26;</code>).
       </p>
     </div>
   </section>

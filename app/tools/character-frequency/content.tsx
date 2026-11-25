@@ -22,6 +22,8 @@ const en: ReactNode = (
         <li>Detecting unusual character distributions</li>
       </ul>
     </div>
+    <h2>Counting repeated letters</h2>
+    <p>{"Paste “A a A”. The capital A occurs twice and the lowercase a once. Spaces and line breaks contribute nothing to the frequency list. Try replacing the second A with an accented Á to see three separate entries. When comparing two drafts, apply the same capitalization and accent conventions to each before comparing their most frequent letters."}</p>
   </section>
 )
 

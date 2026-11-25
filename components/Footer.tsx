@@ -1,5 +1,6 @@
 'use client'
 
+import { categoryAnchor } from '@/lib/category-anchor'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useApp } from './providers/AppProviders'
@@ -49,7 +50,7 @@ export function Footer({ nav, totalCount }: { nav: FooterNavCategory[]; totalCou
             {nav.map(({ category }) => (
               <h3 key={category} className="font-sans text-sm font-normal leading-relaxed">
                 <Link
-                  href={`/?category=${encodeURIComponent(category)}#all-tools`}
+                  href={`/tools/#${categoryAnchor(category)}`}
                   className="text-on-dark-soft underline-offset-4 hover:text-on-dark hover:underline"
                 >
                   {tc(locale, category)}

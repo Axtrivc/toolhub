@@ -22,6 +22,8 @@ const en: ReactNode = (
         <li>Removing formatting before pasting into a plain-text editor</li>
       </ul>
     </div>
+    <h2>Copy text from a marked-up paragraph</h2>
+    <p>{"Try <p>Tea &amp; milk</p><p>Serve <b>cold</b>.</p>. The two paragraphs become separate lines and the ampersand becomes a literal character. The bold tag disappears while its word stays in the sentence. Image descriptions stored in an alt attribute and link destinations stored in href are attributes, so copy those separately when preparing an accessible transcript or bibliography."}</p>
   </section>
 )
 

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { useApp } from '@/components/providers/AppProviders'
@@ -112,6 +113,11 @@ const en: ReactNode = (
         costs.
       </li>
     </ol>
+    <h2>Compare two fixed-rate offers</h2>
+    <p>{"Use $20,000 over five years and change only the annual rate from 6% to 7%. Monthly principal and interest rises from $386.66 to $396.02. At zero interest the same principal is spread evenly over 60 months, or $333.33 displayed. Full-precision payments are used internally, so multiplying a rounded monthly figure by 60 can differ from the displayed total."}</p>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Reading the 36-Month Payoff Box</Link></p>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 or 60 Months on the Same Car Loan</Link></p>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">What One Rate Point Does to a Loan</Link></p>
   </section>
 )
 
@@ -214,6 +220,9 @@ const es: ReactNode = (
         —solo pondera los gastos de cierre.
       </li>
     </ol>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Cómo leer la estimación de pago a 36 meses</Link></p>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 o 60 meses para el mismo coche</Link></p>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">Qué cambia un punto de interés en un préstamo</Link></p>
   </section>
 )
 
@@ -316,6 +325,9 @@ const de: ReactNode = (
         —wiege nur die Abschlusskosten ab.
       </li>
     </ol>
+    <p><Link href="/blog/reading-the-36-month-payoff-box/">Die 36-Monats-Angabe auf der Kartenabrechnung</Link></p>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 oder 60 Monate für denselben Autokredit</Link></p>
+    <p><Link href="/blog/what-one-rate-point-does-to-a-loan/">Was ein Prozentpunkt beim Kredit verändert</Link></p>
   </section>
 )
 

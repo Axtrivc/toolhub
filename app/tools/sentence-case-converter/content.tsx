@@ -31,6 +31,8 @@ const en: ReactNode = (
         cleanup tasks (text typed in all caps), this tool gets you 95% of the way there.
       </p>
     </div>
+    <h2>Review acronyms after changing case</h2>
+    <p>{"Paste “NASA LANDED. THE CREW RESTED!” and the result starts “Nasa landed. The crew rested!” Sentence boundaries restore initial capitals after punctuation, but the converter cannot infer which words are acronyms. Check names, company spellings and abbreviations after conversion. An all-caps headline with no sentence break becomes a single sentence with one initial capital."}</p>
   </section>
 )
 

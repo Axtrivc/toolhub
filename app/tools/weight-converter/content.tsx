@@ -49,6 +49,8 @@ const en: ReactNode = (
       that mass. Your mass is the same on Earth and the Moon; your weight is about 1/6 on the Moon.
       In everyday use, we treat them as interchangeable, and this converter does the same.
     </p>
+    <h2>Weigh a parcel in mixed units</h2>
+    <p>{"For a parcel marked 3 lb 8 oz, divide 8 by 16 and enter 3.5 lb. The mass is 1.587573295 kg before display rounding. Entering 3.8 lb would count the fractional part as eight tenths of a pound. For postage, apply the carrier’s rounding rule after converting the full measured mass."}</p>
   </section>
 )
 

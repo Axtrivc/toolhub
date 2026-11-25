@@ -790,8 +790,6 @@ export const toolFaqs: Record<string, FaqPair[]> = {
       q: 'Why does my non-English text look wrong?',
       a: "This tool uses proper UTF-8 handling, so accented letters and emoji encode correctly. If you see mojibake, the decoder you're using probably assumes a different character encoding.",
     },
-  ],
-  'base64-decoder': [
     {
       q: 'Can I decode images or files?',
       a: "This tool decodes to text only. For binary data like images, the output may look garbled because it's binary bytes interpreted as text. Use a dedicated Base64-to-file converter for binary content.",
@@ -814,8 +812,6 @@ export const toolFaqs: Record<string, FaqPair[]> = {
       q: 'Escaped text gets longer — does it matter?',
       a: 'Yes, it grows: &amp; is five characters instead of one, and long text can expand by 10-20%, which can hit length limits in database fields or textareas. When displayed, the browser reverses it — readers see exactly the original text.',
     },
-  ],
-  'html-unescape': [
     {
       q: 'Is unescaping safe?',
       a: 'This tool uses a detached textarea element, which decodes entities without executing any HTML. The output is plain text, so it cannot trigger scripts.',
@@ -838,8 +834,6 @@ export const toolFaqs: Record<string, FaqPair[]> = {
       q: 'Should I encode the whole URL or just parameters?',
       a: 'Encode individual parameter values, not the whole URL. Encoding the whole URL would break the /, ?, and & that define its structure.',
     },
-  ],
-  'url-decoder': [
     {
       q: 'What about + for spaces?',
       a: 'In query strings, + often represents a space (form encoding). This tool uses standard percent decoding, but the "Treat + as space when decoding" toggle converts + to spaces automatically.',

@@ -1,3 +1,4 @@
+import { categoryAnchor } from '@/lib/category-anchor'
 import type { Metadata } from 'next'
 import { getToolsByCategory, getPublishedTools } from '@/lib/tools'
 import { SITE_NAME, jsonLdStringify } from '@/lib/seo'
@@ -66,7 +67,7 @@ export default function ToolsHubPage() {
       {/* 分类分组展示全量工具(卡片/标题由客户端组件本地化)。
           不设 id 锚点:分类名含空格不是合法 id,且分类跳转已统一走首页 ?category= 深链。 */}
       {categories.map(([category, categoryTools]) => (
-        <section key={category} className="mb-16 md:mb-24">
+        <section key={category} id={categoryAnchor(category)} className="mb-16 md:mb-24">
           <ToolDirectoryHeading category={category} count={categoryTools.length} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categoryTools.map((tool) => (

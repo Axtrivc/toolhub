@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { useApp } from '@/components/providers/AppProviders'
@@ -54,6 +55,7 @@ const en: ReactNode = (
         always negotiate the vehicle price, not the monthly payment.
       </p>
     </div>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 or 60 Months on the Same Car Loan</Link></p>
   </section>
 )
 
@@ -101,6 +103,7 @@ const es: ReactNode = (
         negocia siempre el precio del vehículo, no el pago mensual.
       </p>
     </div>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 o 60 meses para el mismo coche</Link></p>
   </section>
 )
 
@@ -147,6 +150,7 @@ const de: ReactNode = (
         verhandle immer den Fahrzeugpreis, nicht die Monatsrate.
       </p>
     </div>
+    <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 oder 60 Monate für denselben Autokredit</Link></p>
   </section>
 )
 

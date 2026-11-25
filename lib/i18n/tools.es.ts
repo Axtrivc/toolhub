@@ -178,8 +178,8 @@ export const esTools: Record<string, { name: string; shortIntro: string }> = {
     shortIntro: 'Decodifica JWT localmente: inspecciona header, payload y firma.',
   },
   'base64-encoder': {
-    name: 'Codificador Base64',
-    shortIntro: 'Codifica texto a Base64 al instante con soporte UTF-8.',
+    name: 'Base64 — Codificar y decodificar',
+    shortIntro: 'Codifica o decodifica Base64.',
   },
   'base64-decoder': {
     name: 'Decodificador Base64',
@@ -242,16 +242,16 @@ export const esTools: Record<string, { name: string; shortIntro: string }> = {
     shortIntro: 'Genera números aleatorios en cualquier rango, con opción única.',
   },
   'html-escape': {
-    name: 'Escapar HTML',
-    shortIntro: 'Escapa caracteres especiales HTML para prevenir XSS.',
+    name: 'HTML Entity — Codificar y decodificar',
+    shortIntro: 'Codifica o decodifica HTML Entity.',
   },
   'html-unescape': {
     name: 'Des-escapar HTML',
     shortIntro: 'Convierte entidades HTML de vuelta a caracteres legibles.',
   },
   'url-encoder': {
-    name: 'Codificador de URL',
-    shortIntro: 'Codifica texto para uso seguro en URLs.',
+    name: 'URL — Codificar y decodificar',
+    shortIntro: 'Codifica o decodifica URL.',
   },
   'url-decoder': {
     name: 'Decodificador de URL',

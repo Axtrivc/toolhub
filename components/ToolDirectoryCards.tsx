@@ -1,5 +1,6 @@
 'use client'
 
+import { categoryAnchor } from '@/lib/category-anchor'
 import Link from 'next/link'
 import type { ToolMeta } from '@/lib/tool-types'
 import { getToolIcon } from '@/lib/tool-icons'
@@ -115,7 +116,7 @@ export function ToolCategoryPills({ categories }: { categories: Array<[string, n
       {categories.map(([category, count]) => (
         <Link
           key={category}
-          href={`/?category=${encodeURIComponent(category)}#all-tools`}
+          href={`/tools/#${categoryAnchor(category)}`}
           className="rounded-lg px-3 py-2 text-sm font-medium text-body hover:bg-surface-card hover:text-ink"
         >
           {tc(locale, category)} ({count})

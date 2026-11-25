@@ -44,6 +44,7 @@ export const urlEncoderL10n: ToolL10n = {
     ],
     faqs: [
       { q: '¿Debo codificar la URL completa o solo los parámetros?', a: 'Codifica solo los valores individuales de los parámetros, no la URL completa. Codificar toda la URL rompería los /, ? y & que definen su estructura.' },
+      { q: '¿Qué pasa con + para los espacios?', a: 'En las cadenas de consulta, + suele representar un espacio (codificación de formulario). Esta herramienta usa decodificación porcentual estándar, pero el interruptor «Tratar + como espacio al decodificar» convierte + en espacios automáticamente.' },
     ],
   },
   de: {
@@ -84,6 +85,7 @@ export const urlEncoderL10n: ToolL10n = {
     ],
     faqs: [
       { q: 'Soll ich die gesamte URL oder nur die Parameter kodieren?', a: 'Kodiere einzelne Parameterwerte, nicht die gesamte URL. Die Kodierung der ganzen URL würde die /, ? und & zerstören, die ihre Struktur definieren.' },
+      { q: 'Was ist mit + für Leerzeichen?', a: 'In Query-Strings steht + oft für ein Leerzeichen (Form-Kodierung). Dieses Werkzeug nutzt Standard-Prozentdekodierung, aber der Schalter „+ beim Dekodieren als Leerzeichen behandeln“ wandelt + automatisch in Leerzeichen um.' },
     ],
   },
 }

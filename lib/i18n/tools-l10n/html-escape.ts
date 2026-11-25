@@ -41,6 +41,10 @@ export const htmlEscapeL10n: ToolL10n = {
       { q: '¿Qué caracteres se escapan exactamente?', a: 'Cinco: & por &amp;, < por &lt;, > por &gt;, " por &quot; y \' por &#39; (o &#x27;). Es el conjunto de entidades HTML que recomienda OWASP y cubre tanto la inyección de etiquetas como la fuga de atributos.' },
       { q: '¿Diferencia entre escapar y sanitizar?', a: 'Escapar convierte los caracteres especiales en entidades para que el navegador muestre texto sin interpretar etiquetas; sanitizar filtra o elimina etiquetas y atributos peligrosos conservando parte del HTML. Escapa toda entrada de usuario; sanitiza solo si realmente permites HTML enriquecido (p. ej. negritas en comentarios).' },
       { q: 'El texto escapado se alarga, ¿importa?', a: 'Sí crece: &amp; ocupa 5 veces el tamaño del carácter original y un texto largo puede engordar un 10-20 %, con riesgo de topar con límites de campos de base de datos o textareas. Al mostrarse, el navegador lo revierte: el lector ve exactamente el texto original.' },
+      { q: '¿Es seguro desescapar?', a: 'Esta herramienta usa un elemento textarea separado, que decodifica entidades sin ejecutar ningún HTML. La salida es texto plano, por lo que no puede activar scripts.' },
+      { q: '¿Qué diferencia hay entre &amp; y &amp;amp;?', a: '&amp; es el carácter «&» escapado una vez; &amp;amp; está doblemente escapado. Tras una pasada, el primero da «&» y el segundo deja &amp;: hace falta decodificar de nuevo. Es el fallo clásico de las plantillas anidadas.' },
+      { q: '¿Cuándo uso el modo codificar?', a: 'Para escapar & < > " y \' antes de insertar entrada de usuario en HTML y prevenir XSS. Desescapar es el camino inverso: convertir entidades de vuelta a caracteres legibles en texto extraído o campos de base de datos.' },
+      { q: '¿Decodifica entidades numéricas como &#169;?', a: 'Sí. Tanto las decimales (&#169;) como las hexadecimales (&#xA9;) se resuelven con el mecanismo del textarea: ©, ™ y las referencias numéricas de caracteres se restauran correctamente.' },
     ],
   },
   de: {
@@ -78,6 +82,10 @@ export const htmlEscapeL10n: ToolL10n = {
       { q: 'Welche Zeichen werden genau escapet?', a: 'Fünf: & zu &amp;, < zu &lt;, > zu &gt;, " zu &quot; und \' zu &#39; (oder &#x27;). Genau dieses Entity-Set empfiehlt OWASP; es deckt Tag-Injection ebenso ab wie das Ausbrechen aus Attributen.' },
       { q: 'Escapen vs. Sanitisieren — was ist der Unterschied?', a: 'Escapen verwandelt Sonderzeichen in Entities, damit der Browser Text anzeigt statt Tags zu parsen; Sanitisieren entfernt oder entschärft gefährliche Tags und Attribute und behält etwas HTML bei. Escapen für jede Nutzereingabe; Sanitisieren nur, wenn du wirklich Rich-Text erlaubst (z. B. Fett in Kommentaren).' },
       { q: 'Escapter Text wird länger — stört das?', a: 'Ja, er wächst: &amp; ist fünf Zeichen statt einem, langer Text kann 10-20 % zunehmen und Feldgrenzen in Datenbank oder Textarea sprengen. Beim Anzeigen macht der Browser alles rückgängig — Leser sehen exakt den Originaltext.' },
+      { q: 'Ist das Unescapen sicher?', a: 'Dieses Werkzeug nutzt ein separates Textarea-Element, das Entities dekodiert, ohne HTML auszuführen. Die Ausgabe ist Klartext und kann daher keine Skripte auslösen.' },
+      { q: 'Was ist der Unterschied zwischen &amp; und &amp;amp;?', a: '&amp; ist das einmal escapte «&», &amp;amp; doppelt escapet. Nach einem Durchlauf wird aus &amp; ein «&», aus &amp;amp; bleibt &amp; — dann ist ein zweiter nötig. Der klassische Fehler bei verschachtelten Templates.' },
+      { q: 'Wofür ist der Kodieren-Modus da?', a: 'Um & < > " und \' zu escapen, bevor Nutzereingaben in HTML landen — so wird XSS verhindert. Unescapen ist der umgekehrte Weg: Entities aus kopierten Inhalten oder Datenbankfeldern zurück in lesbare Zeichen.' },
+      { q: 'Werden numerische Entities wie &#169; dekodiert?', a: 'Ja. Dezimale (&#169;) und hexadezimale (&#xA9;) Entities löst der Textarea-Mechanismus korrekt auf: ©, ™ und numerische Zeichenreferenzen kommen sauber zurück.' },
     ],
   },
 }

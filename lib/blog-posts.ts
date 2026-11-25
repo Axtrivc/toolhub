@@ -6,6 +6,96 @@
 import type { BlogPostMeta } from '@/components/BlogIndex'
 
 export const posts: BlogPostMeta[] = [
+{
+  "slug": "reading-the-36-month-payoff-box",
+  "title": "Reading the 36-Month Payoff Box",
+  "description": "Find the minimum due, then compare the declining minimum with a fixed three-year payment on the same $5,000 balance.",
+  "date": "2026-11-25",
+  "readTime": "2 min",
+  "tags": [
+    "personal-finance",
+    "repayment"
+  ],
+  "published": true,
+  "relatedSlugs": [
+    "36-48-or-60-months-on-the-same-car-loan",
+    "what-one-rate-point-does-to-a-loan"
+  ],
+  "featuredToolSlugs": [
+    "credit-card-minimum-payment-calculator",
+    "loan-calculator"
+  ],
+  "i18n": {
+    "es": {
+      "title": "Cómo leer la estimación de pago a 36 meses",
+      "description": "Localiza el mínimo exigido y compara el mínimo decreciente con una cuota fija a tres años para un saldo de 5.000 dólares."
+    },
+    "de": {
+      "title": "Die 36-Monats-Angabe auf der Kartenabrechnung",
+      "description": "Vergleiche den sinkenden Mindestbetrag mit einer festen Dreijahresrate für denselben Saldo von 5.000 Dollar."
+    }
+  }
+},
+{
+  "slug": "36-48-or-60-months-on-the-same-car-loan",
+  "title": "36, 48 or 60 Months on the Same Car Loan",
+  "description": "Compare three repayment terms on a $20,000 car loan at 6%. The longest term frees up monthly cash and adds interest.",
+  "date": "2026-11-25",
+  "readTime": "2 min",
+  "tags": [
+    "personal-finance",
+    "repayment"
+  ],
+  "published": true,
+  "relatedSlugs": [
+    "reading-the-36-month-payoff-box",
+    "what-one-rate-point-does-to-a-loan"
+  ],
+  "featuredToolSlugs": [
+    "auto-loan-calculator",
+    "loan-calculator"
+  ],
+  "i18n": {
+    "es": {
+      "title": "36, 48 o 60 meses para el mismo coche",
+      "description": "Compara tres plazos para financiar $20.000 al 6% y observa el coste de reducir la cuota."
+    },
+    "de": {
+      "title": "36, 48 oder 60 Monate für denselben Autokredit",
+      "description": "Vergleiche drei Laufzeiten für 20.000 Dollar bei 6 % und die Zinskosten einer kleineren Rate."
+    }
+  }
+},
+{
+  "slug": "what-one-rate-point-does-to-a-loan",
+  "title": "What One Rate Point Does to a Loan",
+  "description": "Compare a 6% offer with a 7% offer on $20,000 over five years, holding fees and principal fixed.",
+  "date": "2026-11-25",
+  "readTime": "2 min",
+  "tags": [
+    "personal-finance",
+    "repayment"
+  ],
+  "published": true,
+  "relatedSlugs": [
+    "reading-the-36-month-payoff-box",
+    "36-48-or-60-months-on-the-same-car-loan"
+  ],
+  "featuredToolSlugs": [
+    "loan-calculator",
+    "percentage-calculator"
+  ],
+  "i18n": {
+    "es": {
+      "title": "Qué cambia un punto de interés en un préstamo",
+      "description": "Compara ofertas al 6% y al 7% para $20.000 a cinco años con las mismas comisiones y el mismo capital."
+    },
+    "de": {
+      "title": "Was ein Prozentpunkt beim Kredit verändert",
+      "description": "Vergleiche 6 % und 7 % bei 20.000 Dollar über fünf Jahre mit gleichem Kapital und gleichen Gebühren."
+    }
+  }
+},
   {
     slug: 'mortgage-piti-and-amortization-guide',
     title: 'The Complete Guide to Mortgage Amortization, PITI Breakdown, and Prepayment Strategies',

@@ -178,8 +178,8 @@ export const deTools: Record<string, { name: string; shortIntro: string }> = {
     shortIntro: 'Decodiere JWT lokal: Header, Payload und Signatur ansehen.',
   },
   'base64-encoder': {
-    name: 'Base64-Codierer',
-    shortIntro: 'Codiere Text sofort in Base64, mit korrektem UTF-8.',
+    name: 'Base64 — kodieren und dekodieren',
+    shortIntro: 'Kodieren oder dekodieren Base64.',
   },
   'base64-decoder': {
     name: 'Base64-Decodierer',
@@ -242,16 +242,16 @@ export const deTools: Record<string, { name: string; shortIntro: string }> = {
     shortIntro: 'Zufallszahlen in beliebigem Bereich, optional eindeutig.',
   },
   'html-escape': {
-    name: 'HTML-Escape',
-    shortIntro: 'Maskiere HTML-Sonderzeichen, um XSS zu verhindern.',
+    name: 'HTML Entity — kodieren und dekodieren',
+    shortIntro: 'Kodieren oder dekodieren HTML Entity.',
   },
   'html-unescape': {
     name: 'HTML-Unescape',
     shortIntro: 'Wandelt HTML-Entities zurück in lesbare Zeichen.',
   },
   'url-encoder': {
-    name: 'URL-Codierer',
-    shortIntro: 'Codiere Text für sichere Verwendung in URLs.',
+    name: 'URL — kodieren und dekodieren',
+    shortIntro: 'Kodieren oder dekodieren URL.',
   },
   'url-decoder': {
     name: 'URL-Decodierer',

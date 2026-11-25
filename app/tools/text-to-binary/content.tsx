@@ -27,6 +27,8 @@ const en: ReactNode = (
         <li>Creating binary-themed art or messages</li>
       </ul>
     </div>
+    <h2>Read the output one byte at a time</h2>
+    <p>{"Enter A to get 01000001. Enter é as a single precomposed character and UTF-8 produces two groups, 11000011 10101001. The space between groups separates displayed bytes and is not part of the input. A literal space in the input instead contributes its own 00100000 group. Copy all eight bits of each group when checking a round trip with the binary decoder."}</p>
   </section>
 )
 

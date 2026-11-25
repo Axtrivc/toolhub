@@ -22,6 +22,8 @@ const en: ReactNode = (
         <li>Verifying what emails exist in old files</li>
       </ul>
     </div>
+    <h2>Extract a deduplicated contact list</h2>
+    <p>{"Paste “Send to team@example.com, copy desk@example.org, then remind team@example.com.” The newline output contains two addresses in first-seen order. A period after an address is trimmed. Switching to comma-separated output changes the separator while preserving the addresses. The domain counts group matching addresses for review. Extraction identifies strings that resemble addresses. It cannot establish that a mailbox exists or accepts messages."}</p>
   </section>
 )
 

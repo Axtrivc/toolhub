@@ -70,7 +70,20 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
   // mounted 标记:部分 transform 依赖 document(SSR 期抛错被吞 → hydration mismatch)。
   // 挂载前输出固定空串,挂载后再 transform,保证 SSR/CSR 首帧一致。
   const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  useEffect(() => {
+    const restoreMode = () => setMode(window.location.hash === '#decode' ? 'decode' : initialMode)
+    restoreMode()
+    setMounted(true)
+    window.addEventListener('hashchange', restoreMode)
+    return () => window.removeEventListener('hashchange', restoreMode)
+  }, [initialMode])
+
+  function selectMode(next: 'encode' | 'decode') {
+    setMode(next)
+    const url = new URL(window.location.href)
+    url.hash = next === 'decode' ? 'decode' : ''
+    window.history.replaceState(window.history.state, '', url)
+  }
 
   // D5 默认示例本地化:按方向取 defaultInputEncode/defaultInputDecode,
   // pristine 门控(用户首次 onChange 编辑即永久失效)。替换发生在 useEffect,
@@ -125,14 +138,14 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
     if (!output.value || output.isError) return
     pristineRef.current = false // 对调填入的是真实数据,默认示例的 pristine 替换机制永久失效
     setInput(output.value)
-    setMode(mode === 'encode' ? 'decode' : 'encode')
+    selectMode(mode === 'encode' ? 'decode' : 'encode')
   }, [output, mode])
 
   const switchMode = useCallback(
     (next: 'encode' | 'decode') => {
       if (next === mode) return
       const nextSpec = next === 'encode' ? encode : decode
-      setMode(next)
+      selectMode(next)
       // 切换方向时保留用户已粘贴/编辑的输入,避免输入丢失;仅当输入仍是
       // 当前方向的默认示例(未被改动)或恰为另一方向的默认示例时,才重置为
       // 目标方向的默认示例。本地化后默认示例 ≠ config 英文原值,两种口径都要比对
@@ -237,7 +250,8 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
           <label className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>
             {L(mode === 'encode' ? 'encodeOutputLabel' : 'decodeOutputLabel', spec.outputLabel)}
           </label>
-          <CopyButton value={output.value} disabled={!output.value || output.isError} />
+          <CopyButton label={locale === 'de' ? 'Modus-Link kopieren' : locale === 'es' ? 'Copiar enlace del modo' : 'Copy mode link'} value={mounted ? window.location.origin + window.location.pathname + (mode === 'decode' ? '#decode' : '') : ''} />
+            <CopyButton value={output.value} disabled={!output.value || output.isError} />
         </div>
         <textarea
           readOnly

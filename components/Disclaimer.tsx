@@ -25,7 +25,7 @@ function getDisclaimerType(category: string): DisclaimerType | null {
   return null
 }
 
-export function Disclaimer({ tool }: { tool: ToolMeta }) {
+export function Disclaimer({ tool }: { tool: Pick<ToolMeta, 'category'> }) {
   const { locale } = useApp()
   const type = getDisclaimerType(tool.category)
   if (!type) return null

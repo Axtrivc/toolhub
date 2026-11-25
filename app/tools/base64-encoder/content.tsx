@@ -38,6 +38,29 @@ const en: ReactNode = (
         the trade-off for text-safe transport.
       </p>
     </div>
+
+    <div>
+      <h2>Common Decode Scenarios</h2>
+      <ul>
+        <li>Decode JWT tokens to inspect their payload</li>
+        <li>Read data URIs from HTML or CSS</li>
+        <li>Debug API responses that contain Base64</li>
+        <li>Recover text from email attachments</li>
+        <li>Inspect HTTP Basic Auth headers</li>
+      </ul>
+    </div>
+    <div>
+      <h2>When Decoding Fails</h2>
+      <p>
+        If you see an error, the input is likely not valid Base64. Common causes: characters outside the Base64
+        alphabet (A-Z, a-z, 0-9, +, / &mdash; the URL-safe <code>-</code> and <code>_</code>{' '}
+        variants are also
+        accepted), or a string truncated when copying so its length no longer fits Base64&apos;s 4-character groups.
+        Missing <code>=</code> padding and stray whitespace are handled automatically.
+      </p>
+    </div>
+    <h2>Check a UTF-8 round trip</h2>
+    <p>{"Encoding café produces Y2Fmw6k=. Paste it into decode mode to recover the original four letters. The accented letter occupies two bytes in UTF-8. If you paste a data URI, remove the media type, the base64 marker and the comma first. For a binary image the decoded bytes may not form readable text."}</p>
   </section>
 )
 
@@ -76,6 +99,26 @@ const es: ReactNode = (
         convierte en 4 caracteres. Este es el equilibrio a cambio de un transporte seguro en texto.
       </p>
     </div>
+
+    <div>
+      <h2>Escenarios comunes de descodificación</h2>
+      <ul>
+        <li>Descodificar tokens JWT para inspeccionar su payload</li>
+        <li>Leer data URIs de HTML o CSS</li>
+        <li>Depurar respuestas de API que contienen Base64</li>
+        <li>Recuperar texto de adjuntos de correo</li>
+        <li>Inspeccionar cabeceras HTTP Basic Auth</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Cuando la descodificación falla</h2>
+      <p>
+        Si ves un error, la entrada probablemente no es Base64 válido. Causas comunes: caracteres fuera del alfabeto
+        Base64 (A-Z, a-z, 0-9, +, / — también se aceptan las variantes seguras para URL <code>-</code> y{' '}
+        <code>_</code>) o una cadena truncada al copiar cuya longitud ya no encaja en los grupos de 4 caracteres del
+        Base64. El relleno <code>=</code> ausente y los espacios sobrantes se gestionan automáticamente.
+      </p>
+    </div>
   </section>
 )
 
@@ -111,6 +154,27 @@ const de: ReactNode = (
       <p>
         Base64-Output ist etwa <strong>33 % größer</strong> als die Eingabe. Aus jeweils 3 Bytes werden 4 Zeichen.
         Das ist der Kompromiss für textsicheren Transport.
+      </p>
+    </div>
+
+    <div>
+      <h2>Häufige Dekodierungsszenarien</h2>
+      <ul>
+        <li>JWT-Tokens dekodieren, um den Payload zu inspizieren</li>
+        <li>Data URIs aus HTML oder CSS lesen</li>
+        <li>API-Antworten debuggen, die Base64 enthalten</li>
+        <li>Text aus E-Mail-Anhängen wiederherstellen</li>
+        <li>HTTP-Basic-Auth-Header inspizieren</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Wenn die Dekodierung fehlschlägt</h2>
+      <p>
+        Wenn ein Fehler auftritt, ist die Eingabe wahrscheinlich kein gültiges Base64. Häufige Ursachen: Zeichen
+        außerhalb des Base64-Alphabets (A-Z, a-z, 0-9, +, / — die URL-sicheren Varianten <code>-</code> und{' '}
+        <code>_</code> sind ebenfalls erlaubt) oder ein beim Kopieren abgeschnittener String, dessen Länge nicht mehr
+        in Base64-4er-Gruppen passt. Fehlendes <code>=</code>-Padding und überflüssige Leerzeichen werden automatisch
+        behandelt.
       </p>
     </div>
   </section>

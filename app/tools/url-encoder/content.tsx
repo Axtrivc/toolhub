@@ -41,6 +41,26 @@ const en: ReactNode = (
         what you usually want.
       </p>
     </div>
+
+    <div>
+      <h2>When You'll Need This</h2>
+      <ul>
+        <li>Reading encoded URLs from server logs</li>
+        <li>Decoding query parameters in analytics data</li>
+        <li>Cleaning up scraped or exported URLs</li>
+        <li>Debugging URL handling in code</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Double Encoding</h2>
+      <p>
+        Sometimes URLs get encoded twice by accident — a space becomes <code>%2520</code>{' '}
+        instead of <code>%20</code>. If decoded text still contains <code>%</code> sequences,
+        run it through this tool again to fully decode.
+      </p>
+    </div>
+    <h2>Decode a query value</h2>
+    <p>{"In component mode, blue%2Bgreen decodes to blue+green. A literal plus in blue+green remains a plus unless you select the form-data option to treat it as a space. For a value such as a%2Fb, component mode recovers the slash. Full URI mode preserves reserved delimiters so decoding an entire URL does not silently change its path structure."}</p>
   </section>
 )
 
@@ -75,6 +95,22 @@ const es: ReactNode = (
         JavaScript tiene dos funciones. <code>encodeURI</code> preserva los caracteres estructurales de la URL (<code>/ ? &amp; =</code>) para URLs completas. <code>encodeURIComponent</code> codifica todo, para valores de parámetros de consulta. Esta herramienta usa la segunda, que es lo que normalmente necesitas.
       </p>
     </div>
+
+    <div>
+      <h2>Cuándo lo necesitarás</h2>
+      <ul>
+        <li>Leer URLs codificadas de los registros del servidor</li>
+        <li>Descodificar parámetros de consulta en datos de analítica</li>
+        <li>Limpiar URLs extraídas o exportadas</li>
+        <li>Depurar el manejo de URLs en código</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Doble codificación</h2>
+      <p>
+        A veces las URLs se codifican dos veces por accidente — un espacio se convierte en <code>%2520</code> en lugar de <code>%20</code>. Si el texto descodificado aún contiene secuencias de <code>%</code>, pásalo por esta herramienta otra vez para descodificarlo por completo.
+      </p>
+    </div>
   </section>
 )
 
@@ -106,6 +142,22 @@ const de: ReactNode = (
       <h2>encodeURI vs. encodeURIComponent</h2>
       <p>
         JavaScript hat zwei Funktionen. <code>encodeURI</code> behält URL-Strukturzeichen (<code>/ ? &amp; =</code>) für komplette URLs bei. <code>encodeURIComponent</code> kodiert alles, für Query-Parameter-Werte. Dieses Werkzeug verwendet letzteres, was meist das Gewünschte ist.
+      </p>
+    </div>
+
+    <div>
+      <h2>Wann du das brauchst</h2>
+      <ul>
+        <li>Kodierte URLs aus Server-Logs lesen</li>
+        <li>Query-Parameter in Analytics-Daten dekodieren</li>
+        <li>Externe oder exportierte URLs bereinigen</li>
+        <li>URL-Verarbeitung im Code debuggen</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Doppelte Kodierung</h2>
+      <p>
+        Manchmal werden URLs versehentlich doppelt kodiert — ein Leerzeichen wird zu <code>%2520</code> statt <code>%20</code>. Wenn der dekodierte Text noch <code>%</code>-Sequenzen enthält, leite ihn erneut durch dieses Werkzeug, um ihn vollständig zu dekodieren.
       </p>
     </div>
   </section>

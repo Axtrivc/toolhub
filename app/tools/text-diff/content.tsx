@@ -28,6 +28,8 @@ const en: ReactNode = (
         <li>Tracking what changed between drafts</li>
       </ul>
     </div>
+    <h2>Find an inserted word</h2>
+    <p>{"Enter “red bike ||| red city bike”. Red and bike are retained and city appears as an insertion. The first triple bar divides the two versions. The comparison works on whitespace-separated words, so adding an extra space between red and bike does not create a separate changed word. Punctuation attached to a word does affect the comparison. For long manuscripts, compare one section at a time."}</p>
   </section>
 )
 

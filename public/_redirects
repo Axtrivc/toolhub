@@ -1,2 +1,7 @@
 # Exact retired routes only. Add both source spellings and point directly to the final canonical.
-# The current export and published route history have no confirmed retired paths.
+/tools/base64-decoder /tools/base64-encoder/#decode 301
+/tools/base64-decoder/ /tools/base64-encoder/#decode 301
+/tools/url-decoder /tools/url-encoder/#decode 301
+/tools/url-decoder/ /tools/url-encoder/#decode 301
+/tools/html-unescape /tools/html-escape/#decode 301
+/tools/html-unescape/ /tools/html-escape/#decode 301
