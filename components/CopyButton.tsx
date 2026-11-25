@@ -3,7 +3,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
-import { motion, AnimatePresence, useReducedMotion } from './motion/MotionPrimitives'
 
 interface CopyButtonProps {
   value: string
@@ -23,7 +22,6 @@ interface CopyButtonProps {
 export function CopyButton({ value, label, disabled }: CopyButtonProps) {
   const { locale } = useApp()
   const [copied, setCopied] = useState(false)
-  const reduceMotion = useReducedMotion()
   // "✓ Copied" 回退计时器:重复复制时重置;卸载时清理,避免对已卸载组件 setState
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -64,19 +62,16 @@ export function CopyButton({ value, label, disabled }: CopyButtonProps) {
   }, [value, armCopiedReset])
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={handleCopy}
       disabled={disabled || !value}
-      whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-      transition={reduceMotion ? undefined : { type: 'spring', stiffness: 500, damping: 30 }}
-      className={`btn ${copied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
+      className={`btn motion-safe:active:scale-95 ${copied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
       aria-live="polite"
     >
       {/* 成功反馈:✓ 图标弹簧放大入场;非成功态不渲染(AnimatePresence 处理卸载退场)。 */}
-      <AnimatePresence mode="wait" initial={false}>
         {copied ? (
-          <motion.svg
+          <svg
             key="check"
             className="h-4 w-4"
             viewBox="0 0 24 24"
@@ -85,20 +80,12 @@ export function CopyButton({ value, label, disabled }: CopyButtonProps) {
             strokeWidth={3}
             aria-hidden="true"
             // 弹簧放大入场:scale 0 → 1.3 → 1(overshoot 弹性手感)
-            initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={reduceMotion ? undefined : { scale: 0, opacity: 0 }}
-            transition={
-              reduceMotion
-                ? undefined
-                : { type: 'spring', stiffness: 600, damping: 15, mass: 0.6 }
-            }
+
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </motion.svg>
+          </svg>
         ) : null}
-      </AnimatePresence>
       {copied ? t(locale, 'toolCopied') : label || t(locale, 'toolCopy')}
-    </motion.button>
+    </button>
   )
 }

@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { HttpStatusCodeLookupClient } from '@/components/tools/batch32Tools'
+import { HttpStatusCodeLookupClient } from '@/components/tools/HttpStatusCodeLookupClient'
 import { HttpStatusCodeLookupContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('http-status-code-lookup')

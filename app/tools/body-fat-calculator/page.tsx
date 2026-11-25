@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { BodyFatCalculatorClient } from '@/components/calculators/batch6Calculators'
+import { BodyFatCalculatorClient } from '@/components/calculators/BodyFatCalculatorClient'
 import { BodyFatCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('body-fat-calculator')

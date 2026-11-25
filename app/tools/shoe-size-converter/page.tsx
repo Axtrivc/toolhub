@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ShoeSizeConverterClient } from '@/components/tools/batch27Tools'
+import { ShoeSizeConverterClient } from '@/components/tools/ShoeSizeConverterClient'
 import { ShoeSizeConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('shoe-size-converter')

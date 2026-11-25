@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import QRCode from 'qrcode'
 import { useApp } from '@/components/providers/AppProviders'
 import { tui } from '@/lib/i18n/tool-l10n-accessors/tools/QRCodeGeneratorClient'
 
@@ -117,25 +116,18 @@ export function QRCodeGeneratorClient() {
       color: { dark: fgColor, light: bgColor },
       errorCorrectionLevel: ecl,
     }
-    QRCode.toDataURL(content, opts)
-      .then((url) => {
-        if (!cancelled) {
-          setDataUrl(url)
-          setError('')
-        }
-      })
-      .catch(() => {
-        // 不透传库的原始异常文本,统一映射为可读的本地化提示
-        if (!cancelled) setError(L('errGenerate', 'Could not generate the QR code. Please check your input and try again.'))
-      })
-    // canvas 用更高分辨率(用于 PNG 下载)
-    if (canvasRef.current) {
-      QRCode.toCanvas(canvasRef.current, content, { ...opts, width: Math.max(size, 512) }).catch(
-        () => {
-          if (!cancelled) setError(L('errGenerate', 'Could not generate the QR code. Please check your input and try again.'))
-        },
-      )
+    const generate = async () => {
+      const { default: QRCode } = await import('qrcode')
+      if (cancelled) return
+      const url = await QRCode.toDataURL(content, opts)
+      if (cancelled) return
+      setDataUrl(url)
+      setError('')
+      if (canvasRef.current) await QRCode.toCanvas(canvasRef.current, content, { ...opts, width: Math.max(size, 512) })
     }
+    generate().catch(() => {
+      if (!cancelled) setError(L('errGenerate', 'Could not generate the QR code. Please check your input and try again.'))
+    })
     return () => {
       cancelled = true
     }
@@ -152,13 +144,13 @@ export function QRCodeGeneratorClient() {
   // SVG 下载:QRCode.toString(type:'svg') 输出矢量,与 PNG 下载并列
   const handleDownloadSvg = () => {
     if (!content) return
-    QRCode.toString(content, {
+    import('qrcode').then(({ default: QRCode }) => QRCode.toString(content, {
       type: 'svg',
       margin: 2,
       width: Math.max(size, 512),
       color: { dark: fgColor, light: bgColor },
       errorCorrectionLevel: ecl,
-    })
+    }))
       .then((svg) => {
         const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
         const url = URL.createObjectURL(blob)

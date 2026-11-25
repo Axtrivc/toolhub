@@ -6,8 +6,8 @@ import dynamic from 'next/dynamic'
 import { Boxes, Search, ShieldCheck, Terminal, TrendingUp, Zap } from 'lucide-react'
 // 工具清单走轻量投影(lib/related-tools.ts,与注册表同序、展示/搜索字段齐全):
 // 首页直接 import lib/tools 会把全量 SEO 注册表拖进首屏 bundle。
-import { toolLiteMeta } from '@/lib/related-tools'
 import { searchTools } from '@/lib/tool-search'
+import type { ToolLink } from '@/components/NextToolsContext'
 import { AdSlot } from '@/components/AdSlot'
 import { ToolHubExplorer } from '@/components/workspace/ToolHubExplorer'
 import { HomeSitemapHubs, HomeSitemapPopular } from '@/components/HomeSitemap'
@@ -27,9 +27,8 @@ const WorkspaceDashboard = dynamic(
 /**
  * 首页客户端交互层。服务端 app/page.tsx 负责 metadata、JSON-LD 与 Sitemap 注入。
  */
-export function HomeClient() {
+export function HomeClient({ tools }: { tools: ToolLink[] }) {
   // 与 getPublishedTools() 同源同序(生成脚本保证),length/卡片/搜索结果完全一致
-  const tools = Object.values(toolLiteMeta)
   const { locale } = useApp()
 
   // Hero 搜索词:下传给 ToolHubExplorer,非空时切到搜索扁平网格(100% 客户端响应)
@@ -149,7 +148,7 @@ export function HomeClient() {
 
           <HeroCodeWindow status={t(locale, 'workspaceEyebrow')} />
         </div>
-        <div className="mt-14"><WorkspaceDashboard /></div>
+        <div className="mt-14"><WorkspaceDashboard tools={tools} /></div>
       </section>
 
       <div className="bg-surface-soft">

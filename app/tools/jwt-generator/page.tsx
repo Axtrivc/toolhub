@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { JwtGeneratorClient } from '@/components/tools/batch13Tools'
+import { JwtGeneratorClient } from '@/components/tools/JwtGeneratorClient'
 import { JwtGeneratorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('jwt-generator')

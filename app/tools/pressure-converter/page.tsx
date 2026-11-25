@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PressureConverterClient } from '@/components/converters/batchConverters'
+import { PressureConverterClient } from '@/components/converters/PressureConverterClient'
 import { PressureConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('pressure-converter')

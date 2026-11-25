@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { QuadraticEquationSolverClient } from '@/components/calculators/batch31Calculators'
+import { QuadraticEquationSolverClient } from '@/components/calculators/QuadraticEquationSolverClient'
 import { QuadraticEquationSolverContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('quadratic-equation-solver')

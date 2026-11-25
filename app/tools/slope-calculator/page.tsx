@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SlopeCalculatorClient } from '@/components/calculators/batch31Calculators'
+import { SlopeCalculatorClient } from '@/components/calculators/SlopeCalculatorClient'
 import { SlopeCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('slope-calculator')

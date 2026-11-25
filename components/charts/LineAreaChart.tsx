@@ -15,7 +15,6 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useReducedMotion } from '../motion/MotionPrimitives'
 import { ChartCard, LegendDot, fmtCompact, niceScale } from './chartKit'
 
 export interface SeriesLine {
@@ -56,7 +55,6 @@ const W_MIN = 240
 const W_MAX = 640
 
 export function LineAreaChart({ title, xLabels, lines, highlightBetween, formatY = fmtCompact, emptyLabel = 'Enter your values to see the chart.' }: LineAreaChartProps) {
-  const reduceMotion = useReducedMotion()
   const [hover, setHover] = useState<number | null>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -260,33 +258,27 @@ export function LineAreaChart({ title, xLabels, lines, highlightBetween, formatY
 
           {/* 曲线间高亮带(省息区) */}
           {geom.bandPath && (
-            <motion.path
+            <path className="chart-reveal"
               d={geom.bandPath}
               fill="var(--chart-teal)"
               fillOpacity={0.14}
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.5 }}
             />
           )}
 
           {/* 面积 + 折线 */}
           {valid.map((l) =>
             l.area ? (
-              <motion.path
+              <path className="chart-reveal"
                 key={`${l.key}-area`}
                 d={geom.areaPath(l.points)}
                 fill={l.color}
                 fillOpacity={0.12}
                 stroke="none"
-                initial={reduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
               />
             ) : null,
           )}
           {valid.map((l) => (
-            <motion.path
+            <path className="chart-reveal"
               key={`${l.key}-line`}
               d={geom.linePath(l.points)}
               fill="none"
@@ -297,9 +289,6 @@ export function LineAreaChart({ title, xLabels, lines, highlightBetween, formatY
               // 虚线不走 pathLength 描线动画:framer-motion 的 pathLength
               // 会用 dasharray 实现描线,覆写我们自己的虚线样式
               strokeDasharray={l.dashed ? '6 5' : undefined}
-              initial={reduceMotion || l.dashed ? false : { pathLength: 0 }}
-              animate={l.dashed ? undefined : { pathLength: 1 }}
-              transition={{ duration: 0.9, ease: 'easeOut' }}
             />
           ))}
 

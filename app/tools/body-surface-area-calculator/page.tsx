@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { BodySurfaceAreaCalculatorClient } from '@/components/calculators/batch26Calculators'
+import { BodySurfaceAreaCalculatorClient } from '@/components/calculators/BodySurfaceAreaCalculatorClient'
 import { BodySurfaceAreaCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('body-surface-area-calculator')

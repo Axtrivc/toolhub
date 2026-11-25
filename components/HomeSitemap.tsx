@@ -5,7 +5,7 @@
 import { categoryAnchor } from '@/lib/category-anchor'
 import Link from 'next/link'
 import { Flame } from 'lucide-react'
-import type { ToolLiteMeta } from '@/lib/related-tools'
+import type { ToolLink } from '@/components/NextToolsContext'
 import { useApp } from './providers/AppProviders'
 import { t, tc, getToolName } from '@/lib/i18n'
 import { HUB_THEMES } from './workspace/hubThemes'
@@ -36,7 +36,7 @@ const UNDERLINE_CLASS =
   'absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-all duration-200 group-hover:w-full'
 
 /** 真实分类 → 工具数(主题小节链接的 mono 计数后缀) */
-function useCategoryCounts(tools: ToolLiteMeta[]) {
+function useCategoryCounts(tools: ToolLink[]) {
   const counts = new Map<string, number>()
   for (const tool of tools) counts.set(tool.category, (counts.get(tool.category) ?? 0) + 1)
   return counts
@@ -47,7 +47,7 @@ function useCategoryCounts(tools: ToolLiteMeta[]) {
  * 与说明段之后(旧版把整张 sitemap 堆在两个标题段落之后,两板块看上去
  * 只有标题没有内容)。
  */
-export function HomeSitemapHubs({ tools }: { tools: ToolLiteMeta[] }) {
+export function HomeSitemapHubs({ tools }: { tools: ToolLink[] }) {
   const { locale } = useApp()
   const counts = useCategoryCounts(tools)
 
@@ -94,7 +94,7 @@ export function HomeSitemapHubs({ tools }: { tools: ToolLiteMeta[] }) {
  * 热门工具 + 全站目录:直接跟在首页 "Popular Tools" 标题与说明段之后,
  * 与分类导航分开,各板块标题下都有实际列表。
  */
-export function HomeSitemapPopular({ tools }: { tools: ToolLiteMeta[] }) {
+export function HomeSitemapPopular({ tools }: { tools: ToolLink[] }) {
   const { locale } = useApp()
   const bySlug = new Map(tools.map((tool) => [tool.slug, tool]))
 

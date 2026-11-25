@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { RentVsBuyCalculatorClient } from '@/components/calculators/batch6Calculators'
+import { RentVsBuyCalculatorClient } from '@/components/calculators/RentVsBuyCalculatorClient'
 import { RentVsBuyCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('rent-vs-buy-calculator')

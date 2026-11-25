@@ -5,7 +5,6 @@ import { Printer, History as HistoryIcon } from 'lucide-react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 import { CopyButton } from './CopyButton'
-import { motion, useReducedMotion } from './motion/MotionPrimitives'
 
 interface ResultActionsProps {
   /** 复制用的纯文本摘要(通常含输入 + 结果) */
@@ -114,7 +113,6 @@ export function ResultActions({
   const { locale } = useApp()
   const [downloaded, setDownloaded] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
-  const reduceMotion = useReducedMotion()
   // "Link copied!" 回退计时器:重复复制时重置;卸载时清理
   const linkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -183,39 +181,33 @@ export function ResultActions({
       {enablePrint && <PrintReportHeader />}
       <div className="tool-actions no-print flex flex-wrap items-center gap-2">
       <CopyButton value={summary} label={copyLabel || t(locale, 'toolCopySummary')} disabled={disabled} />
-      <motion.button
+      <button
         type="button"
         onClick={handleDownload}
         disabled={disabled || !downloadContent}
-        whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-        transition={reduceMotion ? undefined : { type: 'spring', stiffness: 500, damping: 30 }}
         className={`btn ${downloaded ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
         aria-live="polite"
       >
         {downloaded ? t(locale, 'toolDownloaded') : t(locale, 'toolDownload')}
-      </motion.button>
+      </button>
       {shareParams && (
-        <motion.button
+        <button
           type="button"
           onClick={handleShareLink}
           disabled={disabled}
-          whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-          transition={reduceMotion ? undefined : { type: 'spring', stiffness: 500, damping: 30 }}
           className={`btn ${linkCopied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
           aria-live="polite"
         >
           {linkCopied
             ? `✓ ${shareCopiedLabel ?? t(locale, 'linkCopied')}`
             : (shareLabel ?? t(locale, 'shareLink'))}
-        </motion.button>
+        </button>
       )}
       {history && (
-        <motion.button
+        <button
           type="button"
           onClick={history.onOpen}
           disabled={disabled}
-          whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-          transition={reduceMotion ? undefined : { type: 'spring', stiffness: 500, damping: 30 }}
           className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
           aria-label={`${t(locale, 'historyButton')} (${history.count})`}
         >
@@ -225,21 +217,19 @@ export function ResultActions({
           {history.count > 0 && (
             <span className="tabular-nums opacity-80">({history.count})</span>
           )}
-        </motion.button>
+        </button>
       )}
       {enablePrint && (
-        <motion.button
+        <button
           type="button"
           onClick={() => window.print()}
           disabled={disabled}
-          whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-          transition={reduceMotion ? undefined : { type: 'spring', stiffness: 500, damping: 30 }}
           className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
           title={t(locale, 'toolPrintReport')}
         >
           <Printer className="h-4 w-4" aria-hidden="true" />
           {t(locale, 'toolPrintReport')}
-        </motion.button>
+        </button>
       )}
       </div>
     </>

@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { RothIraCalculatorClient } from '@/components/calculators/batch19Calculators'
+import { RothIraCalculatorClient } from '@/components/calculators/RothIraCalculatorClient'
 import { RothIraCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('roth-ira-calculator')

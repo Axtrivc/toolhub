@@ -15,7 +15,7 @@
 import Link from 'next/link'
 import { useMemo } from 'react'
 import { Clock, Pin } from 'lucide-react'
-import { toolLiteMeta, type ToolLiteMeta } from '@/lib/related-tools'
+import type { ToolLink } from '@/components/NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
 import { useWorkspace } from '@/hooks/useWorkspace'
@@ -37,29 +37,29 @@ function formatRecentTime(at: number): string {
     : `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-export function QuickAccessPanel() {
+export function QuickAccessPanel({ tools }: { tools: ToolLink[] }) {
   const { locale } = useApp()
   const { pinned, recent, pinnedReady, recentReady, clearRecent } = useWorkspace()
 
   const bySlug = useMemo(() => {
-    const map = new Map<string, ToolLiteMeta>()
-    for (const tool of Object.values(toolLiteMeta)) map.set(tool.slug, tool)
+    const map = new Map<string, ToolLink>()
+    for (const tool of tools) map.set(tool.slug, tool)
     return map
-  }, [])
+  }, [tools])
 
-  // slug → ToolLiteMeta,防御历史脏数据(已下线工具的 slug 自动丢弃)
+  // slug → ToolLink,防御历史脏数据(已下线工具的 slug 自动丢弃)
   const pinnedTools = useMemo(
     () =>
       pinned
         .map((slug) => bySlug.get(slug))
-        .filter((tool): tool is ToolLiteMeta => Boolean(tool)),
+        .filter((tool): tool is ToolLink => Boolean(tool)),
     [pinned, bySlug],
   )
   const recentEntries = useMemo(
     () =>
       recent
         .map((entry) => ({ entry, tool: bySlug.get(entry.slug) }))
-        .filter((x): x is { entry: (typeof recent)[number]; tool: ToolLiteMeta } => Boolean(x.tool)),
+        .filter((x): x is { entry: (typeof recent)[number]; tool: ToolLink } => Boolean(x.tool)),
     [recent, bySlug],
   )
 

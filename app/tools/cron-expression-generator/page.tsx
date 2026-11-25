@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { CronGeneratorClient } from '@/components/tools/batch13Tools'
+import { CronGeneratorClient } from '@/components/tools/CronGeneratorClient'
 import { CronExpressionGeneratorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('cron-expression-generator')

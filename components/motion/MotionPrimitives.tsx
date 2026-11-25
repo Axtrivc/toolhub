@@ -31,5 +31,3 @@ export function AnimatedToolCard({ href, title, ariaLabel, variant, badge, child
 export function StaggerGroup({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={className}>{children}</div>
 }
-
-export { motion, AnimatePresence, useReducedMotion } from 'framer-motion'

@@ -3,27 +3,11 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { useApp } from './providers/AppProviders'
-import {
-  howIBuiltToolHubArticle,
-  type ArticleContent,
-  type ArticleSection,
-  type ArticleBlock,
-} from '@/lib/i18n/blog-articles'
-import { mortgageLoanCalculatorsArticle } from '@/lib/i18n/blog-article-finance'
-import { mortgagePitiGuideArticle } from '@/lib/i18n/blog-article-mortgage-piti'
-import { cashAllocationGuideArticle } from '@/lib/i18n/blog-article-cash-allocation'
-import { firePlaybookArticle } from '@/lib/i18n/blog-article-fire-playbook'
-import { saasEconomicsArticle } from '@/lib/i18n/blog-article-saas-economics'
-import { webCryptoGuideArticle } from '@/lib/i18n/blog-article-web-crypto'
-import { metabolismGuideArticle } from '@/lib/i18n/blog-article-metabolism'
-import { llmPricingGuideArticle } from '@/lib/i18n/blog-article-llm-pricing'
-import { pricingMathArticle } from '@/lib/i18n/blog-article-pricing-math'
-import { canineNutritionArticle } from '@/lib/i18n/blog-article-canine-nutrition'
-import { renovationMathArticle } from '@/lib/i18n/blog-article-renovation-math'
-import { payoffBox, carTerms, ratePoint } from '@/lib/i18n/blog-article-loan-examples'
+import { createContext, useContext } from 'react'
+import type { ArticleContent, ArticleSection, ArticleBlock, LocalizedArticle } from '@/lib/i18n/blog-articles'
 import type { Locale } from '@/lib/i18n'
 import { t } from '@/lib/i18n'
-import { SITE_NAME } from '@/lib/seo'
+import { SITE_NAME } from '@/lib/constants'
 
 /**
  * 博客长文正文渲染器(客户端组件)。
@@ -41,23 +25,10 @@ import { SITE_NAME } from '@/lib/seo'
  * 渲染目标:.prose-content 容器(与原 server component 一致,主题感知排版)。
  */
 
-const ARTICLES: Record<string, Record<Locale, ArticleContent>> = {
-  'reading-the-36-month-payoff-box': payoffBox,
-  '36-48-or-60-months-on-the-same-car-loan': carTerms,
-  'what-one-rate-point-does-to-a-loan': ratePoint,
-  'how-i-built-toolhub': howIBuiltToolHubArticle,
-  'mortgage-loan-calculators': mortgageLoanCalculatorsArticle,
-  // ── Pillar 集群(2026-09-05 批次)──
-  'mortgage-piti-and-amortization-guide': mortgagePitiGuideArticle,
-  'hysa-vs-cd-wealth-building-guide': cashAllocationGuideArticle,
-  'fire-movement-retire-early-playbook': firePlaybookArticle,
-  'saas-unit-economics-cac-ltv-churn': saasEconomicsArticle,
-  'client-side-cryptography-web-crypto-guide': webCryptoGuideArticle,
-  'metabolism-fasting-and-calorie-deficit': metabolismGuideArticle,
-  'llm-api-pricing-and-tokenomics': llmPricingGuideArticle,
-  'pricing-strategies-margin-vs-markup': pricingMathArticle,
-  'canine-nutrition-and-calorie-guide': canineNutritionArticle,
-  'home-flooring-and-renovation-math': renovationMathArticle,
+const ArticleContext = createContext<LocalizedArticle | null>(null)
+
+export function ArticleProvider({ article, children }: { article: LocalizedArticle; children: ReactNode }) {
+  return <ArticleContext.Provider value={article}>{children}</ArticleContext.Provider>
 }
 
 /**
@@ -164,17 +135,9 @@ function renderSection(section: ArticleSection, idx: number): ReactNode {
   )
 }
 
-/** 文章 key,对应 ARTICLES 表的键 */
-type ArticleKey = keyof typeof ARTICLES
-
-interface BlogArticleBodyProps {
-  /** 文章 key,对应 ARTICLES 表的键 */
-  articleKey: ArticleKey
-}
-
-export function BlogArticleBody({ articleKey }: BlogArticleBodyProps) {
+export function BlogArticleBody() {
   const { locale } = useApp()
-  const articleData = ARTICLES[articleKey]
+  const articleData = useContext(ArticleContext)
   // 缺失整篇 → 回退 en
   const content: ArticleContent | undefined = articleData?.[locale] ?? articleData?.en
 
@@ -205,9 +168,9 @@ export function BlogArticleBody({ articleKey }: BlogArticleBodyProps) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** 取当前 locale 下某篇文章的标题类元数据(整篇缺当前 locale → 回退 en) */
-function useArticleMeta(articleKey: ArticleKey) {
+function useArticleMeta() {
   const { locale } = useApp()
-  const articleData = ARTICLES[articleKey]
+  const articleData = useContext(ArticleContext)
   const content: ArticleContent | undefined = articleData?.[locale] ?? articleData?.en
   return {
     title: content?.articleTitle[locale] ?? content?.articleTitle.en ?? '',
@@ -235,14 +198,14 @@ export function BlogCrumbBlog() {
 }
 
 /** 面包屑当前页短标题(数据层 breadcrumbTitle) */
-export function BlogCrumbTitle({ articleKey }: { articleKey: ArticleKey }) {
-  const { crumbTitle } = useArticleMeta(articleKey)
+export function BlogCrumbTitle() {
+  const { crumbTitle } = useArticleMeta()
   return <>{crumbTitle}</>
 }
 
 /** 文章 H1 标题(数据层 articleTitle;SEO 的 metadata/JSON-LD 标题仍由 page.tsx 英文提供) */
-export function BlogArticleTitle({ articleKey }: { articleKey: ArticleKey }) {
-  const { title } = useArticleMeta(articleKey)
+export function BlogArticleTitle() {
+  const { title } = useArticleMeta()
   return <>{title}</>
 }
 
@@ -265,9 +228,9 @@ export function BlogArticleByline({ updated }: { updated?: string }) {
 }
 
 /** 阅读时长(数据层 readMinutes 按 locale 格式化:"9 min read" / "9 分钟阅读" / …) */
-export function BlogReadTime({ articleKey }: { articleKey: ArticleKey }) {
+export function BlogReadTime() {
   const { locale } = useApp()
-  const { readMinutes } = useArticleMeta(articleKey)
+  const { readMinutes } = useArticleMeta()
   return (
     <span>
       {readMinutes === undefined ? '—' : t(locale, 'blogArticleReadTime', { count: readMinutes })}

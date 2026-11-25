@@ -1,3 +1,5 @@
+import { getArticleContent } from '@/lib/blog-article-content'
+import { ArticleProvider } from '@/components/BlogArticleBody'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_NAME, jsonLdStringify } from '@/lib/seo'
@@ -82,6 +84,7 @@ const articleJsonLd = {
 
 export default function LlmPricingGuidePost() {
   return (
+    <ArticleProvider article={getArticleContent('llm-api-pricing-and-tokenomics')}>
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-8 sm:pb-24 sm:pt-14">
       <script
         type="application/ld+json"
@@ -109,7 +112,7 @@ export default function LlmPricingGuidePost() {
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" style={{ color: 'rgb(var(--text-muted))' }}>
-            <BlogCrumbTitle articleKey="llm-api-pricing-and-tokenomics" />
+            <BlogCrumbTitle />
           </li>
         </ol>
       </nav>
@@ -118,20 +121,21 @@ export default function LlmPricingGuidePost() {
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" style={{ color: 'rgb(var(--text-subtle))' }}>
           <time dateTime={PUBLISH_DATE}>{PUBLISH_DATE}</time>
           <span aria-hidden="true">·</span>
-          <BlogReadTime articleKey="llm-api-pricing-and-tokenomics" />
+          <BlogReadTime />
           <span aria-hidden="true">·</span>
           <BlogArticleByline />
         </div>
         <h1 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-.5px] sm:text-5xl sm:tracking-[-1px]" style={{ color: 'rgb(var(--text))' }}>
-          <BlogArticleTitle articleKey="llm-api-pricing-and-tokenomics" />
+          <BlogArticleTitle />
         </h1>
       </header>
 
       <article className="mx-auto max-w-3xl">
-        <BlogArticleBody articleKey="llm-api-pricing-and-tokenomics" />
+        <BlogArticleBody />
       </article>
 
       <BlogArticleFooter articleKey="llm-api-pricing-and-tokenomics" />
     </div>
+    </ArticleProvider>
   )
 }

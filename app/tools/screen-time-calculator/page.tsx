@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ScreenTimeCalculatorClient } from '@/components/tools/batch12bTools'
+import { ScreenTimeCalculatorClient } from '@/components/tools/ScreenTimeCalculatorClient'
 import { ScreenTimeCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('screen-time-calculator')

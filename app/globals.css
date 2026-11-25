@@ -421,3 +421,54 @@ input.calc-slider:focus-visible {
     fill: #141413;
   }
 }
+
+/* Extend the hit area without moving the surrounding type. */
+nav[aria-label="Breadcrumb"] a,
+footer a[href^="/tools/#category-"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-block: -2px;
+}
+@media (max-width: 639px) {
+  .cookie-consent {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    padding: 6px 12px max(6px, env(safe-area-inset-bottom));
+    border-radius: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+  .cookie-consent > div { margin: 0; gap: 6px; }
+  .cookie-consent .btn { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-reveal { animation: chart-reveal .7s ease-out both; }
+  .chart-needle { transition: transform .35s ease-out; }
+  @keyframes chart-reveal { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Put the mobile consent row outside the scrollport, so controls remain
+   reachable even with a translated message or a larger system font. */
+@media screen and (max-width: 639px) {
+  html:not(.embed) body:has(.cookie-consent) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  html:not(.embed) body:has(.cookie-consent) #site-scrollport {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+  }
+  #site-scrollport > * { flex-shrink: 0; }
+  .cookie-consent { position: relative; flex: none; }
+}

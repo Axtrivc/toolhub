@@ -11,7 +11,7 @@ import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
 import type { Locale } from '@/lib/i18n'
 import { t, tc, getToolName } from '@/lib/i18n'
-import { motion, AnimatePresence, useReducedMotion } from './motion/MotionPrimitives'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 
 interface SearchPaletteProps {
   locale: Locale

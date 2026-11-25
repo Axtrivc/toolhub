@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PowerConverterClient } from '@/components/converters/batch2Converters'
+import { PowerConverterClient } from '@/components/converters/PowerConverterClient'
 import { PowerConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('power-converter')

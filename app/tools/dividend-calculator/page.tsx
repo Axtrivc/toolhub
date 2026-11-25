@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { DividendCalculatorClient } from '@/components/calculators/batch22Calculators'
+import { DividendCalculatorClient } from '@/components/calculators/DividendCalculatorClient'
 import { DividendCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('dividend-calculator')

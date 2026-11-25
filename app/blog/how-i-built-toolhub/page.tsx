@@ -1,3 +1,5 @@
+import { getArticleContent } from '@/lib/blog-article-content'
+import { ArticleProvider } from '@/components/BlogArticleBody'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_NAME, jsonLdStringify } from '@/lib/seo'
@@ -96,6 +98,7 @@ const articleJsonLd = {
 
 export default function HowIBuiltToolHubPost() {
   return (
+    <ArticleProvider article={getArticleContent('how-i-built-toolhub')}>
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-8 sm:pb-24 sm:pt-14">
       {/* JSON-LD:与站点其它页面一致,通过 raw script 注入 */}
       <script
@@ -130,7 +133,7 @@ export default function HowIBuiltToolHubPost() {
           </li>
           <li aria-hidden="true">/</li>
           <li style={{ color: 'rgb(var(--text-muted))' }}>
-            <BlogCrumbTitle articleKey="how-i-built-toolhub" />
+            <BlogCrumbTitle />
           </li>
         </ol>
       </nav>
@@ -152,7 +155,7 @@ export default function HowIBuiltToolHubPost() {
           </span>
         </div>
         <h1 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-.5px] sm:text-5xl sm:tracking-[-1px]" style={{ color: 'rgb(var(--text))' }}>
-          <BlogArticleTitle articleKey="how-i-built-toolhub" />
+          <BlogArticleTitle />
         </h1>
         <div
           className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
@@ -160,7 +163,7 @@ export default function HowIBuiltToolHubPost() {
         >
           <time dateTime={PUBLISH_DATE}>{PUBLISH_DATE}</time>
           <span aria-hidden="true">·</span>
-          <BlogReadTime articleKey="how-i-built-toolhub" />
+          <BlogReadTime />
           <span aria-hidden="true">·</span>
           <BlogArticleByline updated={DATE_MODIFIED} />
         </div>
@@ -172,9 +175,10 @@ export default function HowIBuiltToolHubPost() {
         本页保留 server component 身份以导出 metadata + JSON-LD(SEO 字段英文稳定);
         日期 / 标签 / byline 保持英文(server 端拿不到 locale)。
       */}
-      <BlogArticleBody articleKey="how-i-built-toolhub" />
+      <BlogArticleBody />
 
       <BlogArticleFooter articleKey="how-i-built-toolhub" />
     </div>
+    </ArticleProvider>
   )
 }

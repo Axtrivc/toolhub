@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useReducedMotion } from '../motion/MotionPrimitives'
+import { useReducedMotion } from '@/components/motion/useReducedMotion'
 
 /**
  * 结果数字 tween:值变化时旧值→新值平滑滚动(约 400ms easeOut)。

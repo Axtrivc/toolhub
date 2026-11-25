@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { JsonToZodClient } from '@/components/tools/batch15Tools'
+import { JsonToZodClient } from '@/components/tools/JsonToZodClient'
 import { JsonToZodContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('json-to-zod')

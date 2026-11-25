@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { Rot13ConverterClient } from '@/components/tools/batch32Tools'
+import { Rot13ConverterClient } from '@/components/tools/Rot13ConverterClient'
 import { Rot13ConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('rot13-converter')

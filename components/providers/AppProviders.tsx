@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
-import { isLocale, detectBrowserLocale, getUrlLocale, writeLocaleToUrl } from '@/lib/i18n'
+import { loadLocale, isLocale, detectBrowserLocale, getUrlLocale, writeLocaleToUrl } from '@/lib/i18n'
 import { FavoritesProvider } from '@/lib/useFavorites'
 import { RecentlyUsedProvider } from '@/lib/useRecentlyUsed'
 
@@ -42,23 +42,34 @@ export function AppProviders({ children }: { children: ReactNode }) {
   // 仅用户点击切换后才把 theme 写回 localStorage,避免首访即覆盖系统偏好推断。
   const userTouchedThemeRef = useRef(false)
 
+  const requestedLocale = useRef<Locale>('en')
+  const activateLocale = useCallback(async (next: Locale) => {
+    requestedLocale.current = next
+    try {
+      await loadLocale(next)
+      if (requestedLocale.current === next) setLocaleState(next)
+    } catch {
+      // A transient chunk error leaves the active language usable and retryable.
+    }
+  }, [])
+
   // 初始化:URL ?lang= > localStorage > 浏览器语言;主题读取本地/系统偏好
   useEffect(() => {
     const urlLocale = getUrlLocale()
     const savedLocale = typeof localStorage !== 'undefined' && localStorage.getItem(LOCALE_KEY)
     if (urlLocale) {
-      setLocaleState(urlLocale)
+      void activateLocale(urlLocale)
       try { localStorage.setItem(LOCALE_KEY, urlLocale) } catch { /* 无痕模式/禁用存储 */ }
     } else if (isLocale(savedLocale)) {
-      setLocaleState(savedLocale)
+      void activateLocale(savedLocale)
     } else if (savedLocale) {
       // Legacy or corrupted persisted values must not trigger browser-language detection.
-      setLocaleState('en')
+      void activateLocale('en')
       try { localStorage.setItem(LOCALE_KEY, 'en') } catch { /* Storage may be unavailable. */ }
     } else {
       const detected = detectBrowserLocale()
       if (detected !== 'en') {
-        setLocaleState(detected)
+        void activateLocale(detected)
         try { localStorage.setItem(LOCALE_KEY, detected) } catch { /* 无痕模式/禁用存储 */ }
       }
     }
@@ -72,7 +83,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     }
 
     setMounted(true)
-  }, [])
+  }, [activateLocale])
 
   // 主题变化时:切 html 的 class;localStorage 仅在用户显式操作后写入
   useEffect(() => {
@@ -92,22 +103,16 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, [locale, mounted])
 
   const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l)
+    void activateLocale(l)
     writeLocaleToUrl(l)
     try { localStorage.setItem(LOCALE_KEY, l) } catch { /* 无痕模式/禁用存储 */ }
-  }, [])
+  }, [activateLocale])
 
   // 兼容旧调用点(多语下拉直接用 setLocale;此处保留一个有意义的轮换行为)
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => {
-      const order: Locale[] = ['en', 'es', 'de']
-      const idx = order.indexOf(prev)
-      const next = order[(idx + 1) % order.length]
-      writeLocaleToUrl(next)
-      try { localStorage.setItem(LOCALE_KEY, next) } catch { /* 无痕模式/禁用存储 */ }
-      return next
-    })
-  }, [])
+    const order: Locale[] = ['en', 'es', 'de']
+    setLocale(order[(order.indexOf(requestedLocale.current) + 1) % order.length])
+  }, [setLocale])
 
   const setTheme = useCallback((t: Theme) => {
     userTouchedThemeRef.current = true

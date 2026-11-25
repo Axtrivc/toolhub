@@ -16,7 +16,8 @@ import { PresetChips } from '../calculator/PresetChips'
 import { HistoryDrawer, useCalcHistory } from './HistoryDrawer'
 import type { CalculatorConfig } from '@/lib/calculator-types'
 import { getCalculatorSample } from '@/lib/tool-samples'
-import { getNextToolsLite } from '@/lib/related-tools'
+import { useContext } from 'react'
+import { NextToolsContext } from '../NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
 import { useApp } from '@/components/providers/AppProviders'
@@ -109,9 +110,9 @@ function thinSeriesIndices(n: number, allPoints: number[][]): number[] | null {
  * 数据来自 lib/related-tools.ts 轻量索引(显式 nextTools 优先,
  * 否则同分类前 2 款),与 RelatedTools 同源、零注册表开销。
  */
-function NextStepsBar({ slug }: { slug: string }) {
+function NextStepsBar() {
   const { locale } = useApp()
-  const next = getNextToolsLite(slug)
+  const next = useContext(NextToolsContext)
   if (next.length === 0) return null
   return (
     <div
@@ -962,7 +963,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
         </div>
 
         {/* 下一步工作流推荐 - 出结果后引导连续使用(单会话 PV),见 NextStepsBar */}
-        {hasResult && slug && <NextStepsBar slug={slug} />}
+        {hasResult && slug && <NextStepsBar />}
 
         {/* 结果可视化(可选)- chart 支持单图或数组(多图并存),
             按 kind 分发:环形(默认)/仪表盘/曲线;key 用于多图列表项 */}

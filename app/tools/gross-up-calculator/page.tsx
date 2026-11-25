@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { GrossUpCalculatorClient } from '@/components/calculators/batch23Calculators'
+import { GrossUpCalculatorClient } from '@/components/calculators/GrossUpCalculatorClient'
 import { GrossUpCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('gross-up-calculator')

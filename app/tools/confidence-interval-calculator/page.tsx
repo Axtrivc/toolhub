@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ConfidenceIntervalCalculatorClient } from '@/components/calculators/batch31Calculators'
+import { ConfidenceIntervalCalculatorClient } from '@/components/calculators/ConfidenceIntervalCalculatorClient'
 import { ConfidenceIntervalCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('confidence-interval-calculator')

@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import { ChartCard } from './chartKit'
 import { fmtNum } from '@/lib/format'
 

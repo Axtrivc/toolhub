@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { FenceExtractorClient } from '@/components/tools/batch16AITools'
+import { FenceExtractorClient } from '@/components/tools/FenceExtractorClient'
 import { MarkdownFenceExtractorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('markdown-fence-extractor')

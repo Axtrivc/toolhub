@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SentenceCaseConverterClient } from '@/components/texttools/batchTextTools'
+import { SentenceCaseConverterClient } from '@/components/texttools/SentenceCaseConverterClient'
 import { SentenceCaseConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('sentence-case-converter')

@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ImageCompressorClient } from '@/components/tools/batch34Tools'
+import { ImageCompressorClient } from '@/components/tools/ImageCompressorClient'
 import { ImageCompressorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('image-compressor')

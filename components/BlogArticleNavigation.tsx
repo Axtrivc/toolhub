@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useApp } from './providers/AppProviders'
-import { getBlogPost, publishedBlogPosts } from '@/lib/blog-posts'
+import type { BlogPostMeta } from './BlogIndex'
 import { getPostDescription, getPostTitle } from './BlogIndex'
 import type { Locale } from '@/lib/i18n'
 
@@ -14,19 +14,9 @@ const COPY: Record<Locale, { related: string; previous: string; next: string; na
 }
 
 /** 注册表顺序从新到旧;首尾只显示实际存在的一侧。 */
-export function BlogArticleNavigation({ currentSlug }: { currentSlug: string }) {
+export function BlogArticleNavigation({ previous, next, related }: { previous?: BlogPostMeta; next?: BlogPostMeta; related: BlogPostMeta[] }) {
   const { locale } = useApp()
   const copy = COPY[locale]
-  const currentIndex = publishedBlogPosts.findIndex((post) => post.slug === currentSlug)
-  const current = getBlogPost(currentSlug)
-  if (!current || currentIndex < 0) return null
-
-  const previous = currentIndex > 0 ? publishedBlogPosts[currentIndex - 1] : undefined
-  const next = currentIndex < publishedBlogPosts.length - 1 ? publishedBlogPosts[currentIndex + 1] : undefined
-  const related = (current.relatedSlugs ?? []).flatMap((slug) => {
-    const post = getBlogPost(slug)
-    return post ? [post] : []
-  })
 
   return (
     <>

@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { CoffeeRatioCalculatorClient } from '@/components/calculators/batch29Calculators'
+import { CoffeeRatioCalculatorClient } from '@/components/calculators/CoffeeRatioCalculatorClient'
 import { CoffeeRatioCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('coffee-ratio-calculator')

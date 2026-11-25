@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PropertyTaxCalculatorClient } from '@/components/calculators/batch21Calculators'
+import { PropertyTaxCalculatorClient } from '@/components/calculators/PropertyTaxCalculatorClient'
 import { PropertyTaxCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('property-tax-calculator')

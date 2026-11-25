@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { StockAverageCalculatorClient } from '@/components/calculators/batch22Calculators'
+import { StockAverageCalculatorClient } from '@/components/calculators/StockAverageCalculatorClient'
 import { StockAverageCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('stock-average-calculator')

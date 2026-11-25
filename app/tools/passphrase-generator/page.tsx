@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PassphraseGeneratorClient } from '@/components/tools/batch34Tools'
+import { PassphraseGeneratorClient } from '@/components/tools/PassphraseGeneratorClient'
 import { PassphraseGeneratorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('passphrase-generator')

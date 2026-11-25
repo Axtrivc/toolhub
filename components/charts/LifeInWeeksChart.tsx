@@ -9,7 +9,7 @@
  */
 
 import { useMemo } from 'react'
-import { motion, useReducedMotion } from '../motion/MotionPrimitives'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ChartCard } from './chartKit'
 
 const YEARS = 90

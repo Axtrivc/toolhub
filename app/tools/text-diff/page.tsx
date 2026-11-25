@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { TextDiffClient } from '@/components/texttools/batch4TextTools'
+import { TextDiffClient } from '@/components/texttools/TextDiffClient'
 import { TextDiffContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('text-diff')

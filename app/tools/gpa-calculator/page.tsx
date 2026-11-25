@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { GPACalculatorClient } from '@/components/calculators/batch2Clients'
+import { GPACalculatorClient } from '@/components/calculators/GPACalculatorClient'
 import { GpaCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('gpa-calculator')

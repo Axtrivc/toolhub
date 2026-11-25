@@ -24,7 +24,7 @@
  */
 
 // ===== 版本号:每次更新本文件递增此值,触发新 SW 接管 + 旧缓存清理 =====
-const VERSION = 'toolhub-sw-v1.0.3'
+const VERSION = 'toolhub-sw-v1.0.4'
 const STATIC_CACHE = `static-${VERSION}`
 const RUNTIME_CACHE = `runtime-${VERSION}`
 
@@ -56,7 +56,7 @@ self.addEventListener('activate', (event) => {
       // 保留当前 VERSION 的缓存,删除所有其它(旧版本)
       await Promise.all(
         keys
-          .filter((key) => !key.endsWith(VERSION))
+          .filter((key) => /^(static|runtime)-toolhub-sw-/.test(key) && !key.endsWith(VERSION))
           .map((key) => caches.delete(key)),
       )
       // 立即控制所有已打开的页面(否则需刷新才接管)
@@ -113,7 +113,7 @@ self.addEventListener('fetch', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(RUNTIME_CACHE)
   try {
-    const fresh = await fetch(request)
+    const fresh = await fetch(request, { cache: 'no-cache' })
     // 成功则更新缓存(仅缓存有效响应)
     if (fresh && fresh.ok && !fresh.redirected && fresh.type === 'basic') {
       cache.put(request, fresh.clone()).then(() => trimRuntimeCache(cache)).catch(() => {})
@@ -124,8 +124,10 @@ async function networkFirst(request) {
     const cached = await cache.match(request)
     if (cached) return cached
     // 缓存也没有:回退到首页(离线兜底)
-    const fallback = await cache.match(OFFLINE_FALLBACK)
-    if (fallback) return fallback
+    if (request.mode === 'navigate') {
+      const fallback = await caches.match(OFFLINE_FALLBACK)
+      if (fallback) return fallback
+    }
     throw err
   }
 }

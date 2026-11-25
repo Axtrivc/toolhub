@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PtoAccrualCalculatorClient } from '@/components/calculators/batch30Calculators'
+import { PtoAccrualCalculatorClient } from '@/components/calculators/PtoAccrualCalculatorClient'
 import { PtoAccrualCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('pto-accrual-calculator')

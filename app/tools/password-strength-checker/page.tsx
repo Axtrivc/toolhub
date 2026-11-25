@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PasswordStrengthCheckerClient } from '@/components/devtools/batchDevTools'
+import { PasswordStrengthCheckerClient } from '@/components/devtools/PasswordStrengthCheckerClient'
 import { PasswordStrengthCheckerContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('password-strength-checker')

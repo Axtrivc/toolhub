@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SelfEmploymentTaxCalculatorClient } from '@/components/calculators/batch23Calculators'
+import { SelfEmploymentTaxCalculatorClient } from '@/components/calculators/SelfEmploymentTaxCalculatorClient'
 import { SelfEmploymentTaxCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('self-employment-tax-calculator')

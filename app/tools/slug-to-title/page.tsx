@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SlugToTitleClient } from '@/components/texttools/batch5TextTools'
+import { SlugToTitleClient } from '@/components/texttools/SlugToTitleClient'
 import { SlugToTitleContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('slug-to-title')

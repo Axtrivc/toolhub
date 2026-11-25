@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { TomlToJsonClient } from '@/components/tools/batch13bTools'
+import { TomlToJsonClient } from '@/components/tools/TomlToJsonClient'
 import { TomlToJsonContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('toml-to-json')

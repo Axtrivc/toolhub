@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PermutationCalculatorClient } from '@/components/calculators/batch7Calculators'
+import { PermutationCalculatorClient } from '@/components/calculators/PermutationCalculatorClient'
 import { PermutationCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('permutation-calculator')

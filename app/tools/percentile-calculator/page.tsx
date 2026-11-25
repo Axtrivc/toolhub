@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PercentileCalculatorClient } from '@/components/generators/batchGenerators'
+import { PercentileCalculatorClient } from '@/components/generators/PercentileCalculatorClient'
 import { PercentileCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('percentile-calculator')

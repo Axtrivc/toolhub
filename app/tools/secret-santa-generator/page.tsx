@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SecretSantaGeneratorClient } from '@/components/tools/batch34Tools'
+import { SecretSantaGeneratorClient } from '@/components/tools/SecretSantaGeneratorClient'
 import { SecretSantaGeneratorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('secret-santa-generator')

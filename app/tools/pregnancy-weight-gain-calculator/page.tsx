@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PregnancyWeightGainCalculatorClient } from '@/components/calculators/batch27Calculators'
+import { PregnancyWeightGainCalculatorClient } from '@/components/calculators/PregnancyWeightGainCalculatorClient'
 import { PregnancyWeightGainCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('pregnancy-weight-gain-calculator')

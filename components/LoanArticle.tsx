@@ -1,3 +1,5 @@
+import { getArticleContent } from '@/lib/blog-article-content'
+import { ArticleProvider } from '@/components/BlogArticleBody'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_NAME, jsonLdStringify } from '@/lib/seo'
@@ -30,6 +32,7 @@ export function LoanArticle({ slug, sources }: { slug: string; sources: { title:
     description: post.description, datePublished: post.date, dateModified: post.date,
     author: { '@type': 'Organization', name: SITE_NAME }, mainEntityOfPage: SITE_URL + '/blog/' + slug + '/' }
   return (
+    <ArticleProvider article={getArticleContent(slug)}>
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-8 sm:pb-24 sm:pt-14">
       <script
         type="application/ld+json"
@@ -57,7 +60,7 @@ export function LoanArticle({ slug, sources }: { slug: string; sources: { title:
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" style={{ color: 'rgb(var(--text-muted))' }}>
-            <BlogCrumbTitle articleKey={slug} />
+            <BlogCrumbTitle />
           </li>
         </ol>
       </nav>
@@ -66,22 +69,23 @@ export function LoanArticle({ slug, sources }: { slug: string; sources: { title:
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" style={{ color: 'rgb(var(--text-subtle))' }}>
           <time dateTime={post.date}>{post.date}</time>
           <span aria-hidden="true">·</span>
-          <BlogReadTime articleKey={slug} />
+          <BlogReadTime />
           <span aria-hidden="true">·</span>
           <BlogArticleByline />
         </div>
         <h1 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-.5px] sm:text-5xl sm:tracking-[-1px]" style={{ color: 'rgb(var(--text))' }}>
-          <BlogArticleTitle articleKey={slug} />
+          <BlogArticleTitle />
         </h1>
       </header>
 
       <article className="mx-auto max-w-3xl">
-        <BlogArticleBody articleKey={slug} />
+        <BlogArticleBody />
         <ul className="prose-content">{sources.map((source) => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul>
         <Disclaimer tool={{ category: "Finance Calculators" }} />
       </article>
 
       <BlogArticleFooter articleKey={slug} />
     </div>
+    </ArticleProvider>
   )
 }

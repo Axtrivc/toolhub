@@ -92,7 +92,7 @@ function paletteHarness() {
     '@/lib/tool-icons': { getToolIcon: () => 'test' },
     '@/components/SmartIcon': { SmartIcon: 'span' },
     '@/lib/i18n': translations,
-    './motion/MotionPrimitives': { motion: { div: 'div', button: 'button' }, AnimatePresence: 'div', useReducedMotion: () => true },
+    'framer-motion': { motion: { div: 'div', button: 'button' }, AnimatePresence: 'div', useReducedMotion: () => true },
   }, {
     HTMLElement,
     document: doc,

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { CopyButton } from '@/components/CopyButton'
-import { compareSync, genSaltSync, hashSync } from '@/lib/bcrypt'
 import { useApp } from '@/components/providers/AppProviders'
 import { tui } from '@/lib/i18n/tool-l10n-accessors/securitytools/BcryptHashGeneratorClient'
 
@@ -105,6 +104,7 @@ export function BcryptHashGeneratorClient() {
       await nextTick()
       let out: string
       if (algorithm === 'bcrypt') {
+        const { hashSync, genSaltSync } = await import('@/lib/bcrypt')
         out = hashSync(password, genSaltSync(cost))
       } else {
         if (!isValidSaltHex(saltHex)) {
@@ -137,6 +137,7 @@ export function BcryptHashGeneratorClient() {
       }
       await nextTick()
       if (h.startsWith('$2a$') || h.startsWith('$2b$') || h.startsWith('$2y$')) {
+        const { compareSync } = await import('@/lib/bcrypt')
         setVerifyResult(compareSync(verifyPassword, h))
       } else if (h.startsWith('sha256$') || h.startsWith('sha512$')) {
         const [tag, salt] = h.split('$')

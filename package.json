@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/gen-tool-lastmod.mjs",
     "build": "next build",
+    "postbuild": "node scripts/fix-export-segments.mjs",
     "start": "next start",
     "lint": "tsc --noEmit",
     "lastmod": "node scripts/gen-tool-lastmod.mjs",

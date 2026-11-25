@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import type { ToolLiteMeta } from '@/lib/related-tools'
+import type { ToolLink } from '@/components/NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { searchTools } from '@/lib/tool-search'
 import { SmartIcon } from '@/components/SmartIcon'
@@ -21,7 +21,7 @@ import {
 } from './hubThemes'
 
 interface ToolHubExplorerProps {
-  tools: ToolLiteMeta[]
+  tools: ToolLink[]
   /** Hero 搜索框的实时搜索词(父组件持有 state,保证跨区块联动) */
   query: string
   /** 清空搜索词(无结果态的 reset 按钮用) */
@@ -106,15 +106,18 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
   // 搜索附带 locale:中文等语言下用本地化名称/简介/分类匹配(CJK 子串直接命中)。
   // 主题桶复用 hubTools 同一谓词(含兜底主题归属),保证与 hubCounts 计数徽章一致。
   const q = query.trim()
+  const [index, setIndex] = useState<typeof import('@/lib/related-tools').toolLiteMeta | null>(null)
+  const searching = Boolean(q)
+  useEffect(() => {
+    if (searching && !index) import('@/lib/related-tools').then((m) => setIndex(m.toolLiteMeta))
+  }, [searching, index])
   const filtered = useMemo(() => {
-    if (!q) return activeHub ? hubTools(tools, activeHub) : tools
     const base = activeHub ? hubTools(tools, activeHub) : tools
-    return searchTools(base, q, base.length, locale) ?? []
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tools, q, activeHub, locale])
+    if (!q || !index) return q ? [] : base
+    return searchTools(base.map((tool) => index[tool.slug]), q, base.length, locale) ?? []
+  }, [tools, q, activeHub, locale, index])
 
-
-  const renderToolCard = (tool: ToolLiteMeta) => {
+  const renderToolCard = (tool: ToolLink) => {
     const name = getToolName(locale, tool.slug, tool.name)
     const intro = getToolShortIntro(locale, tool.slug, tool.shortIntro)
     const title = `${name} — ${intro}`

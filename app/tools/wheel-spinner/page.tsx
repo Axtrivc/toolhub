@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { WheelSpinnerClient } from '@/components/tools/batch14FunTools'
+import { WheelSpinnerClient } from '@/components/tools/WheelSpinnerClient'
 import { WheelSpinnerContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('wheel-spinner')

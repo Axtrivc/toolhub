@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ProfitMarginCalculatorClient } from '@/components/calculators/batch18Calculators'
+import { ProfitMarginCalculatorClient } from '@/components/calculators/ProfitMarginCalculatorClient'
 import { ProfitMarginCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('profit-margin-calculator')

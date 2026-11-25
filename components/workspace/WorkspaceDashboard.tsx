@@ -1,5 +1,7 @@
 'use client'
 
+import type { ToolLink } from '@/components/NextToolsContext'
+
 /**
  * WorkspaceDashboard —— 首页工作台折叠抽屉(Quick Access + Scratchpad)
  *
@@ -20,7 +22,7 @@ import { t } from '@/lib/i18n'
 import { QuickAccessPanel } from './QuickAccessPanel'
 import { ScratchpadWidget } from './ScratchpadWidget'
 
-export function WorkspaceDashboard() {
+export function WorkspaceDashboard({ tools }: { tools: ToolLink[] }) {
   const { locale } = useApp()
   const { pinned, recent, pinnedReady, recentReady } = useWorkspace()
   // 展开态持久化(localStorage,读写失败静默降级):刷新/回访保持用户偏好;
@@ -95,7 +97,7 @@ export function WorkspaceDashboard() {
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {showQuickAccess && (
               <div className="lg:col-span-5">
-                <QuickAccessPanel />
+                <QuickAccessPanel tools={tools} />
               </div>
             )}
             <div className={showQuickAccess ? 'lg:col-span-7' : 'lg:col-span-12'}>

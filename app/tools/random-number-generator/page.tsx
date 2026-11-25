@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { RandomNumberGeneratorClient } from '@/components/devtools/batchDevTools'
+import { RandomNumberGeneratorClient } from '@/components/devtools/RandomNumberGeneratorClient'
 import { RandomNumberGeneratorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('random-number-generator')

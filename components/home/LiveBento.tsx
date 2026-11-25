@@ -18,7 +18,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useApp } from '@/components/providers/AppProviders'
-import { useReducedMotion } from '@/components/motion/MotionPrimitives'
+import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import { t } from '@/lib/i18n'
 import { fmtUSD } from '@/lib/format'
 import { statsCache } from '@/components/SiteStats'

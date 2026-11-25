@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { UnitPriceCalculatorClient } from '@/components/generators/batchGenerators'
+import { UnitPriceCalculatorClient } from '@/components/generators/UnitPriceCalculatorClient'
 import { UnitPriceCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('unit-price-calculator')

@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { FlowRateConverterClient } from '@/components/converters/batch2Converters'
+import { FlowRateConverterClient } from '@/components/converters/FlowRateConverterClient'
 import { FlowRateConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('flow-rate-converter')

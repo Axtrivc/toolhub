@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { LowercaseConverterClient } from '@/components/texttools/batchTextTools'
+import { LowercaseConverterClient } from '@/components/texttools/LowercaseConverterClient'
 import { LowercaseConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('lowercase-converter')

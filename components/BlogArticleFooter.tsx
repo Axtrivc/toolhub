@@ -1,4 +1,4 @@
-import { getBlogPost } from '@/lib/blog-posts'
+import { getBlogPost, publishedBlogPosts } from '@/lib/blog-posts'
 import { getFeaturedTools, getPublishedTools } from '@/lib/tools'
 import { BlogArticleNavigation } from './BlogArticleNavigation'
 import { BlogToolsBanner, type BannerTool } from './BlogToolsBanner'
@@ -19,9 +19,11 @@ export function BlogArticleFooter({ articleKey }: { articleKey: string }) {
   })
   const bannerCount = Math.floor(publishedTools.length / 10) * 10
 
+  const index = publishedBlogPosts.findIndex((entry) => entry.slug === articleKey)
+  const related = (post.relatedSlugs ?? []).flatMap((slug) => getBlogPost(slug) ?? [])
   return (
     <div className="mx-auto mt-12 max-w-3xl">
-      <BlogArticleNavigation currentSlug={articleKey} />
+      <BlogArticleNavigation previous={publishedBlogPosts[index - 1]} next={publishedBlogPosts[index + 1]} related={related} />
       <BlogToolsBanner tools={bannerTools} publishedCount={bannerCount} />
     </div>
   )

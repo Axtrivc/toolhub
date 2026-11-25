@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
@@ -32,17 +32,31 @@ export function CookieConsent() {
   const { locale } = useApp()
   const [visible, setVisible] = useState(false)
 
+  const savedScroll = useRef(0)
   useEffect(() => {
     // 延迟到首屏后判断,避免影响 LCP
     const timer = setTimeout(() => {
       try {
-        if (!localStorage.getItem(CONSENT_STORAGE_KEY)) setVisible(true)
+        if (!localStorage.getItem(CONSENT_STORAGE_KEY)) {
+          savedScroll.current = window.scrollY
+          setVisible(true)
+        }
       } catch {
         // 隐私模式 localStorage 不可用时,默认不显示,避免阻塞
       }
     }, 800)
     return () => clearTimeout(timer)
   }, [])
+
+  useLayoutEffect(() => {
+    const pane = document.getElementById('site-scrollport')
+    if (visible && pane && getComputedStyle(pane).overflowY === 'auto') {
+      pane.scrollTop = savedScroll.current
+    } else if (!visible && savedScroll.current) {
+      window.scrollTo(0, savedScroll.current)
+      savedScroll.current = 0
+    }
+  }, [visible])
 
   const decide = (choice: 'all' | 'necessary') => {
     try {
@@ -51,6 +65,7 @@ export function CookieConsent() {
       // ignore
     }
     window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT))
+    savedScroll.current = document.getElementById('site-scrollport')?.scrollTop ?? 0
     setVisible(false)
   }
 
@@ -67,23 +82,27 @@ export function CookieConsent() {
       data-embed-hide
       role="dialog"
       aria-label={t(locale, 'cookieAriaLabel')}
-      className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-50 w-[calc(100%-2rem)] max-w-[360px] rounded-xl border border-on-dark/15 bg-surface-dark p-6 text-on-dark sm:right-5"
+      className="cookie-consent fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-50 w-[calc(100%-2rem)] max-w-[360px] rounded-xl border border-on-dark/15 bg-surface-dark p-6 text-on-dark sm:right-5"
     >
       {/* 关闭 ×:与"仅必要"同义(只存 necessary,不再弹出),让横幅一键让出右下角内容 */}
       <button
         type="button"
         onClick={() => decide('necessary')}
         aria-label={t(locale, 'cookieDismiss')}
-        className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none text-on-dark-soft transition hover:bg-dark-elevated hover:text-on-dark"
+        className="absolute right-2 top-1 sm:right-3 sm:top-3 flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none text-on-dark-soft transition hover:bg-dark-elevated hover:text-on-dark"
       >
         ×
       </button>
-      <p className="pr-6 text-sm leading-relaxed">
+      <p className="hidden pr-6 text-sm leading-relaxed sm:block">
         {bodyBefore}
         <Link href="/privacy/" className="text-primary underline decoration-primary/60 underline-offset-2">
           {privacyLabel}
         </Link>
         {bodyAfter}
+      </p>
+      <p className="pr-8 text-xs leading-tight sm:hidden">
+        {locale === 'de' ? 'Optionale Cookies zulassen?' : locale === 'es' ? '¿Permitir cookies opcionales?' : 'Allow optional cookies?'}{' '}
+        <Link href="/privacy/" className="text-primary underline">{privacyLabel}</Link>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button

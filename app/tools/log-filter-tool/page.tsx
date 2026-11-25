@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { LogFilterClient } from '@/components/tools/batch12bTools'
+import { LogFilterClient } from '@/components/tools/LogFilterClient'
 import { LogFilterToolContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('log-filter-tool')

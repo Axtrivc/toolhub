@@ -109,14 +109,14 @@ export function Header() {
       }}
     >
       <div className="container-page flex min-h-16 items-center gap-2 md:gap-8 py-2.5">
-        <Link href="/" className="mr-auto inline-flex items-center text-ink md:mr-0">
+        <Link prefetch={false} href="/" className="mr-auto inline-flex items-center text-ink md:mr-0">
           <BrandWordmark />
         </Link>
 
         {/* 桌面端:水平导航 + 切换按钮(<md 隐藏) */}
         <div className="hidden min-w-0 flex-1 items-center justify-between gap-2 text-sm font-medium md:flex">
           <nav className="flex items-center gap-1" style={{ color: 'rgb(var(--text-muted))' }}>
-            <Link
+            <Link prefetch={false}
               href="/"
               aria-current={pathname === '/' ? 'page' : undefined}
               className="rounded-lg px-3 py-2 aria-[current=page]:bg-surface-card transition-colors hover:bg-surface-card"
@@ -124,7 +124,7 @@ export function Header() {
             >
               {t(locale, 'navAllTools')}
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/blog/"
               aria-current={pathname === '/blog/' ? 'page' : undefined}
               className="rounded-lg px-3 py-2 aria-[current=page]:bg-surface-card transition-colors hover:bg-surface-card"
@@ -132,7 +132,7 @@ export function Header() {
             >
               {t(locale, 'navBlog')}
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/about/"
               aria-current={pathname === '/about/' ? 'page' : undefined}
               className="rounded-lg px-3 py-2 aria-[current=page]:bg-surface-card transition-colors hover:bg-surface-card"
@@ -140,7 +140,7 @@ export function Header() {
             >
               {t(locale, 'navAbout')}
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/contact/"
               aria-current={pathname === '/contact/' ? 'page' : undefined}
               className="rounded-lg px-3 py-2 aria-[current=page]:bg-surface-card transition-colors hover:bg-surface-card"
@@ -246,7 +246,7 @@ export function Header() {
             }}
           >
             <nav className="flex w-full flex-col px-6 py-2 sm:px-8 lg:px-10" style={{ color: 'rgb(var(--text))' }}>
-              <Link
+              <Link prefetch={false}
                 href="/"
                 aria-current={pathname === '/' ? 'page' : undefined}
                 onClick={close}
@@ -254,7 +254,7 @@ export function Header() {
               >
                 {t(locale, 'navAllTools')}
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/blog/"
                 aria-current={pathname === '/blog/' ? 'page' : undefined}
                 onClick={close}
@@ -262,7 +262,7 @@ export function Header() {
               >
                 {t(locale, 'navBlog')}
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/about/"
                 aria-current={pathname === '/about/' ? 'page' : undefined}
                 onClick={close}
@@ -270,7 +270,7 @@ export function Header() {
               >
                 {t(locale, 'navAbout')}
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/contact/"
                 aria-current={pathname === '/contact/' ? 'page' : undefined}
                 onClick={close}

@@ -1,6 +1,6 @@
 'use client'
 
-import { getToolFormula } from '@/lib/tool-formulas'
+import type { ToolFormula } from '@/lib/tool-formulas'
 import type { ToolMeta } from '@/lib/tool-types'
 import { useApp } from './providers/AppProviders'
 import { t, getToolName } from '@/lib/i18n'
@@ -15,9 +15,8 @@ import { l10nEntryFor, type ToolL10n } from '@/lib/i18n/tool-l10n-core'
  * 本地化:标题/引导走 dict;formula/explain 优先取 lib/i18n/tools-l10n/<slug>.ts
  * 的本地化,缺失回退 lib/tool-formulas.ts 英文(SSR 恒英文)。
  */
-export function FormulaSection({ slug, tool, l10n }: { slug: string; tool: ToolMeta; l10n?: ToolL10n }) {
+export function FormulaSection({ slug, tool, l10n, enFormula }: { enFormula: ToolFormula | null; slug: string; tool: ToolMeta; l10n?: ToolL10n }) {
   const { locale } = useApp()
-  const enFormula = getToolFormula(slug)
   if (!enFormula) return null
 
   // 本地化覆盖(逐字段合并:缺译字段回退英文原值,variables/example 不因局部覆盖而丢失)

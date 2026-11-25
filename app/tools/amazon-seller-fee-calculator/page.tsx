@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { AmazonSellerFeeCalculatorClient } from '@/components/calculators/batch25Calculators'
+import { AmazonSellerFeeCalculatorClient } from '@/components/calculators/AmazonSellerFeeCalculatorClient'
 import { AmazonSellerFeeCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('amazon-seller-fee-calculator')

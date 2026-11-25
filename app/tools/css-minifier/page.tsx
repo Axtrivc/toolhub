@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { CssMinifierClient } from '@/components/tools/batch32Tools'
+import { CssMinifierClient } from '@/components/tools/CssMinifierClient'
 import { CssMinifierContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('css-minifier')

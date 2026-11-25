@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { DogFoodCalculatorClient } from '@/components/calculators/batch19Calculators'
+import { DogFoodCalculatorClient } from '@/components/calculators/DogFoodCalculatorClient'
 import { DogFoodCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('dog-food-calculator')

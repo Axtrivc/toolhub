@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { AddLineNumbersClient } from '@/components/texttools/batch3TextTools'
+import { AddLineNumbersClient } from '@/components/texttools/AddLineNumbersClient'
 import { AddLineNumbersContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('add-line-numbers')

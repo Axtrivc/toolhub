@@ -14,16 +14,11 @@
  * 无注册 FAQ 的工具返回 null(不渲染空区块,也不产生 schema)。
  */
 
-import { getToolFaqs } from '@/lib/tool-faqs'
-import { l10nEntryFor, type ToolL10n } from '@/lib/i18n/tool-l10n-core'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 
-export function VisibleFaqs({ slug, l10n }: { slug: string; l10n?: ToolL10n }) {
+export function VisibleFaqs({ faqs }: { faqs: { q: string; a: string }[] }) {
   const { locale } = useApp()
-  // 本地化 Q&A 优先;无本地化 → 回退英文 getToolFaqs(SSR 恒英文)。
-  // l10nEntryFor(record, locale) 与原 getToolFaqsL10n 内部取值同表达式(en → null)。
-  const faqs = l10nEntryFor(l10n, locale)?.faqs ?? getToolFaqs(slug)
   if (faqs.length === 0) return null
 
   return (

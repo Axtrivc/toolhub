@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { SleepCalculatorClient } from '@/components/tools/batch10Tools'
+import { SleepCalculatorClient } from '@/components/tools/SleepCalculatorClient'
 import { SleepCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('sleep-calculator')

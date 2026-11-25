@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { PrimeNumberCheckerClient } from '@/components/calculators/batch7Calculators'
+import { PrimeNumberCheckerClient } from '@/components/calculators/PrimeNumberCheckerClient'
 import { PrimeNumberCheckerContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('prime-number-checker')

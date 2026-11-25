@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { URLExtractorClient } from '@/components/texttools/batch4TextTools'
+import { URLExtractorClient } from '@/components/texttools/URLExtractorClient'
 import { URLExtractorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('url-extractor')

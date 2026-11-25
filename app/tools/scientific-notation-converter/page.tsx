@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { ScientificNotationCalculatorClient } from '@/components/calculators/batch7Calculators'
+import { ScientificNotationCalculatorClient } from '@/components/calculators/ScientificNotationCalculatorClient'
 import { ScientificNotationConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('scientific-notation-converter')

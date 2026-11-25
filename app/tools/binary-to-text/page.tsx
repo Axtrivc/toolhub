@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { BinaryToTextClient } from '@/components/texttools/batch5TextTools'
+import { BinaryToTextClient } from '@/components/texttools/BinaryToTextClient'
 import { BinaryToTextContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('binary-to-text')

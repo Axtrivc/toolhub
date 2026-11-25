@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { StudentLoanCalculatorClient } from '@/components/calculators/batch24Calculators'
+import { StudentLoanCalculatorClient } from '@/components/calculators/StudentLoanCalculatorClient'
 import { StudentLoanCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('student-loan-payment-calculator')

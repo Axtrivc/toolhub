@@ -1,18 +1,12 @@
 'use client'
 
-import { getRelatedToolsLite, type ToolLiteMeta } from '@/lib/related-tools'
+import type { ToolLink } from './NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
 import { useApp } from './providers/AppProviders'
 import { t, tc, getToolName, getToolShortIntro } from '@/lib/i18n'
 import { AnimatedToolCard, StaggerGroup } from './motion/MotionPrimitives'
 
-interface RelatedToolsProps {
-  /** 当前工具的 slug,用于排除自身并查找相关工具 */
-  slug: string
-  /** 展示数量,默认 4(与 4 列响应式网格对齐) */
-  limit?: number
-}
 
 /**
  * 工具详情页底部「Related Tools」关联工具推荐矩阵
@@ -35,9 +29,8 @@ interface RelatedToolsProps {
  *
  * SEO 锚文本:卡片标题带 `title` 属性,语义化 <a>(next/link)生成强内链。
  */
-export function RelatedTools({ slug, limit = 4 }: RelatedToolsProps) {
+export function RelatedTools({ related }: { related: ToolLink[] }) {
   const { locale } = useApp()
-  const related: ToolLiteMeta[] = getRelatedToolsLite(slug, limit)
 
   if (related.length === 0) return null
 

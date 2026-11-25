@@ -1,3 +1,4 @@
+import { faqSchema } from './faq-schema'
 /**
  * FAQ 结构化数据构建器(客户端安全的拆分模块)。
  *
@@ -22,18 +23,5 @@ export function buildFaqJsonLd(slug: string, locale: Locale = 'en', l10n?: ToolL
   // l10nEntryFor(record, locale) 与原 getToolFaqsL10n 的内部取值同表达式:
   // en → null;未注册/缺 faqs → 英文 getToolFaqs(slug)。l10n 未传(旧签名调用)恒英文。
   const faqs = l10nEntryFor(l10n, locale)?.faqs ?? getToolFaqs(slug)
-  if (faqs.length === 0) return null
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.a,
-      },
-    })),
-  }
+  return faqSchema(faqs)
 }

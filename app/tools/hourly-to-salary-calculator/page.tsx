@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { HourlyToSalaryCalculatorClient } from '@/components/calculators/batch3Calculators'
+import { HourlyToSalaryCalculatorClient } from '@/components/calculators/HourlyToSalaryCalculatorClient'
 import { HourlyToSalaryCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('hourly-to-salary-calculator')

@@ -8,7 +8,6 @@
  * reduced-motion 时指针直接就位;SSR 首帧渲染终态(值是确定性派生)。
  */
 
-import { motion, useReducedMotion } from '../motion/MotionPrimitives'
 import { ChartCard } from './chartKit'
 
 export interface GaugeZone {
@@ -52,7 +51,6 @@ function arcPath(fracFrom: number, fracTo: number, radius: number): string {
 }
 
 export function GaugeChart({ title, value, min, max, zones, formatValue, caption }: GaugeChartProps) {
-  const reduceMotion = useReducedMotion()
   const range = max - min || 1
   const clamped = Math.max(min, Math.min(max, Number.isFinite(value) ? value : min))
   const frac = (clamped - min) / range
@@ -112,17 +110,14 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
               {Math.round(max)}
             </text>
             {/* 指针(挂载后 spring 转动;reduced-motion 直接就位) */}
-            <motion.g
-              initial={reduceMotion ? false : { rotate: -90 }}
-              animate={{ rotate: angleDeg }}
-              transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 16 }}
-              style={{ transformOrigin: `${CX}px ${CY}px` }}
+            <g className="chart-needle"
+              style={{ transform: `rotate(${angleDeg}deg)`, transformOrigin: `${CX}px ${CY}px` }}
             >
               <polygon
                 points={`${CX},${CY - R + 20} ${CX - 3.2},${CY - 10} ${CX + 3.2},${CY - 10}`}
                 fill="rgb(var(--text))"
               />
-            </motion.g>
+            </g>
             <circle cx={CX} cy={CY} r={5} fill="rgb(var(--text))" />
             <circle cx={CX} cy={CY} r={2} fill="rgb(var(--bg-card))" />
             {/* 当前值:置于轴心圆点上方(与圆点顶部 y=99 留出间距),

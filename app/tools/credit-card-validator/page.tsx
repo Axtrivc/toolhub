@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { CreditCardValidatorClient } from '@/components/tools/batch32Tools'
+import { CreditCardValidatorClient } from '@/components/tools/CreditCardValidatorClient'
 import { CreditCardValidatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('credit-card-validator')

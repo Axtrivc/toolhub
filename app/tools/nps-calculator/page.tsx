@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { NpsCalculatorClient } from '@/components/calculators/batch25Calculators'
+import { NpsCalculatorClient } from '@/components/calculators/NpsCalculatorClient'
 import { NpsCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('nps-calculator')

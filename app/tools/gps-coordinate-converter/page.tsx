@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { GpsCoordinateConverterClient } from '@/components/tools/batch30Tools'
+import { GpsCoordinateConverterClient } from '@/components/tools/GpsCoordinateConverterClient'
 import { GpsCoordinateConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('gps-coordinate-converter')
