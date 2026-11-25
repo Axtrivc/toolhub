@@ -1,80 +1,57 @@
-# dependencies
+# Dependencies and local builds
 /node_modules
 /.pnp
 .pnp.*
-
-# next.js
 /.next/
 /out/
+/build/
+*.tsbuildinfo
+next-env.d.ts
 
-# production
-/build
-
-# misc
-.DS_Store
+# Environment, credentials and package manager logs
+.env*
+!.env.example
+*.local
 *.pem
-
-# debug
+.DS_Store
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Editor, AI tools, and deployment caches
+/.kimi-code/
+.mimosa/
+/.serena/
+/.workbuddy/
+/.zcode/
+/.vscode/
+/.playwright-mcp/
 .wrangler/
 
-# env files
-.env*
-!.env.example
+# Local working data, raw GSC exports and benchmark artifacts
+/.backups/
+/.redesign-*
+/.audit/*
+!/.audit/report/
+/.perf/
+/.tmp-*
+/.tmp.*
+__pycache__/
+nul
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# 本地工作文件(非工具站代码)—— 不进 public 仓库
-/.zcode/
-/.workbuddy/
-# 临时修复任务书(用完即删,不进仓库)
-/GLM-FIX-TASKS*.md
-# 内容补全任务书(过程文件,用完即删,不进仓库)
-/GLM-CONTENT-TASKS*.md
-# 代码审查报告与临时过程文件(本地)
+# Local reviews, business documents and scratch files
+GLM-*.md
+ToolHub-*.html
+AdSense-*.html
+project-overview.html
+tool-audit-report.html
+/project-review-report.html
 /code-review-report*.html
 /code-review-tasks.txt
 /tmp_all_components.txt
 /tool-names-copy.html
 /ipchecker-fixed-snapshot.yml
-# 首页工具热度重排计划(过程文档,本地保留)
 /tool-reorder-plan.md
-# 编辑器/工具生成的本地目录
-/.kimi-code/
-/.serena/
-/.vscode/
-# 一次性调试脚本
 /scripts/gen-toolnames-html.mjs
-# 内部财务/营收/广告分析文档,含个人敏感信息,不进 public 仓库
-ToolHub-*.html
-AdSense-*.html
-project-overview.html
-*.local
-
-# 测试/备份产物(Playwright 截图、CSV 导出、本地备份)
-/.playwright-mcp/
-/.backups/
-# 临时提取文件(脚本调试用)
-/.tmp-*
-# Windows 误重定向产生的空文件(`> nul` 会创建名为 nul 的文件)
-nul
-
-# 根目录的诊断/预览截图(只匹配项目根的 png,不影响 public/ 子目录里的资源)
-/*.png
-
-# 会话临时产物(驱动上传缓存、Python 缓存、报告快照)
-/.tmp.driveupload/
-/__pycache__/
-/project-review-report.html
 /submit-urls.txt
-
-# 移动端审计临时产物(scripts/mobile-audit.mjs 的输出)
-/.tmp.mobile-audit/
-# Local audit reports & AI task scratchpads
-tool-audit-report.html
-GLM-*.md
+/*.png
