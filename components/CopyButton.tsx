@@ -5,7 +5,7 @@ import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 
 interface CopyButtonProps {
-  value: string
+  value: string | (() => string)
   label?: string
   disabled?: boolean
 }
@@ -38,14 +38,15 @@ export function CopyButton({ value, label, disabled }: CopyButtonProps) {
   )
 
   const handleCopy = useCallback(async () => {
-    if (!value) return
+    const text = typeof value === 'function' ? value() : value
+    if (!text) return
     try {
-      await navigator.clipboard.writeText(value)
+      await navigator.clipboard.writeText(text)
       setCopied(true)
       armCopiedReset()
     } catch {
       const textarea = document.createElement('textarea')
-      textarea.value = value
+      textarea.value = text
       textarea.style.position = 'fixed'
       textarea.style.opacity = '0'
       document.body.appendChild(textarea)

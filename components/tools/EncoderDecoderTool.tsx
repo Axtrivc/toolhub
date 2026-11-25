@@ -33,6 +33,8 @@ interface EncoderDecoderToolProps {
   slug?: string
   /** 与 slug 同源的本地化词典(lib/i18n/tools-l10n/<slug>.ts 导出值;未传 → 回退英文) */
   l10n?: ToolL10n
+  shareOptions?: Record<string, string>
+  restoreOptions?: (params: URLSearchParams) => void
 }
 
 /**
@@ -60,7 +62,7 @@ const MAX_INPUT_CHARS = 100_000
  *
  * 用法见 components/devtools/encoderTools.tsx 的 Base64CodecTool / URLCodecTool / HTMLEscapeTool。
  */
-export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slug = '', l10n }: EncoderDecoderToolProps) {
+export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slug = '', l10n, shareOptions, restoreOptions }: EncoderDecoderToolProps) {
   const { locale } = useApp()
   // l10n 未传 → tuiFromEntry 返回 fallback(英文原值),行为与改造前一致。
   const L = (key: string, fb: string) => tuiFromEntry(l10n, locale, key, fb)
@@ -70,13 +72,23 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
   // mounted 标记:部分 transform 依赖 document(SSR 期抛错被吞 → hydration mismatch)。
   // 挂载前输出固定空串,挂载后再 transform,保证 SSR/CSR 首帧一致。
   const [mounted, setMounted] = useState(false)
+  const pristineRef = useRef(true)
   useEffect(() => {
-    const restoreMode = () => setMode(window.location.hash === '#decode' ? 'decode' : initialMode)
+    const restoreMode = () => {
+      const [direction, query = ''] = window.location.hash.slice(1).split('?')
+      const params = new URLSearchParams(query)
+      setMode(direction === 'decode' ? 'decode' : initialMode)
+      if (params.has('text')) {
+        pristineRef.current = false
+        setInput(params.get('text') ?? '')
+      }
+      restoreOptions?.(params)
+    }
     restoreMode()
     setMounted(true)
     window.addEventListener('hashchange', restoreMode)
     return () => window.removeEventListener('hashchange', restoreMode)
-  }, [initialMode])
+  }, [initialMode, restoreOptions])
 
   function selectMode(next: 'encode' | 'decode') {
     setMode(next)
@@ -89,7 +101,6 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
   // pristine 门控(用户首次 onChange 编辑即永久失效)。替换发生在 useEffect,
   // SSR/hydration 首帧恒英文 config 默认示例;tui 缺译回退英文原值,同值
   // setInput 不触发渲染。
-  const pristineRef = useRef(true)
   useEffect(() => {
     if (!mounted || !pristineRef.current) return
     const fallback = mode === 'encode' ? encode.defaultInput : decode.defaultInput
@@ -250,6 +261,14 @@ export function EncoderDecoderTool({ encode, decode, initialMode = 'encode', slu
           <label className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>
             {L(mode === 'encode' ? 'encodeOutputLabel' : 'decodeOutputLabel', spec.outputLabel)}
           </label>
+          <CopyButton
+            label={locale === 'de' ? 'Eingabe als Link teilen' : locale === 'es' ? 'Compartir entrada por enlace' : 'Share input link'}
+            disabled={input.length > MAX_INPUT_CHARS}
+            value={() => {
+              const params = new URLSearchParams({ text: input, ...shareOptions })
+              return window.location.origin + window.location.pathname + '#' + mode + '?' + params.toString()
+            }}
+          />
           <CopyButton label={locale === 'de' ? 'Modus-Link kopieren' : locale === 'es' ? 'Copiar enlace del modo' : 'Copy mode link'} value={mounted ? window.location.origin + window.location.pathname + (mode === 'decode' ? '#decode' : '') : ''} />
             <CopyButton value={output.value} disabled={!output.value || output.isError} />
         </div>

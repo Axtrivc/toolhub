@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useApp } from '@/components/providers/AppProviders'
 import { tuiFromEntry, type ToolL10n } from '@/lib/i18n/tool-l10n-core'
 import { EncoderDecoderTool } from '../tools/EncoderDecoderTool'
@@ -90,6 +90,11 @@ export function URLCodecTool({ initialMode = 'encode', slug = 'url-encoder', l10
   const [fullUri, setFullUri] = useState(false)
   const [plusToSpace, setPlusToSpace] = useState(false)
 
+  const restoreOptions = useCallback((params: URLSearchParams) => {
+    setFullUri(params.get('target') === 'uri')
+    setPlusToSpace(params.get('plus') === '1')
+  }, [])
+
   return (
     <div className="space-y-5">
       {/* 编码口径切换(Component ↔ Full URI) */}
@@ -136,6 +141,8 @@ export function URLCodecTool({ initialMode = 'encode', slug = 'url-encoder', l10
       </div>
 
       <EncoderDecoderTool
+        shareOptions={{ target: fullUri ? 'uri' : 'component', plus: plusToSpace ? '1' : '0' }}
+        restoreOptions={restoreOptions}
         initialMode={initialMode}
         slug={slug}
         l10n={l10n}

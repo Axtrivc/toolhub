@@ -33,7 +33,7 @@ export const esTools: Record<string, { name: string; shortIntro: string }> = {
   },
   'credit-card-minimum-payment-calculator': {
     name: 'Calculadora de pago mínimo de tarjeta',
-    shortIntro: 'Ve cómo tu pago mínimo se reparte entre intereses y principal.',
+    shortIntro: 'El contrato de tu tarjeta fija el mínimo exigido. Este modelo compara un porcentaje del saldo con un mínimo de $25 y separa los intereses del principal.',
   },
   'cash-back-calculator': {
     name: 'Calculadora de reembolsos (cash back)',

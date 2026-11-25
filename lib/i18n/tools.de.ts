@@ -33,7 +33,7 @@ export const deTools: Record<string, { name: string; shortIntro: string }> = {
   },
   'credit-card-minimum-payment-calculator': {
     name: 'Mindestzahlungsrechner (Kreditkarte)',
-    shortIntro: 'Sieh, wie die Mindestzahlung in Zins und Tilgung zerfällt.',
+    shortIntro: 'Dein Kartenvertrag bestimmt den Mindestbetrag. Dieser Rechner vergleicht einen Prozentsatz des Saldos mit 25 Dollar und zeigt den Zinsanteil.',
   },
   'cash-back-calculator': {
     name: 'Cashback-Rechner',
