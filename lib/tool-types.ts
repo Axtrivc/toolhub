@@ -23,6 +23,8 @@ export interface ToolMeta {
   shortIntro: string
   /** 是否已上线(用于首页过滤未完成工具) */
   published: boolean
+  /** Published tools are indexable unless an editorial decision excludes them. */
+  indexable?: boolean
   /** 长尾关键词(可选,蓝海词,低竞争高意图) */
   longTailKeywords?: string[]
   /** 差异化 SEO 标题(可选) */

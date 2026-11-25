@@ -1,0 +1,6 @@
+# One full Git commit ID per line. Only reviewed site-wide presentation/maintenance changes.
+59000553e34686636156d07f335df09d3cc6c5e3 # local archive and cache cleanup
+3d9f55ad31efdfe8422f993fcd9b4f7d17bd2b2a # warm editorial redesign already on main
+1d7563173c56d666d3e45d0aa7fba867f795acee # lazy loading locale dictionaries
+# Future redesign commits after integration:
+# Phase 6 performance commit (add its actual ID in a follow-up commit):

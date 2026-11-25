@@ -54,8 +54,9 @@ if (indexed.size !== locations.length) errors.push('Sitemap contains duplicate c
 
 for (const slug of slugs) {
   const expected = `${domain}/tools/${slug}/`
-  if (!indexed.has(expected)) errors.push(`Sitemap is missing ${slug}`)
   const html = fs.readFileSync(path.join(toolsDir, slug, 'index.html'), 'utf8')
+  const noindex = /<meta\b[^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*\bnoindex\b/i.test(html)
+  if (indexed.has(expected) === noindex) errors.push(`Sitemap and robots disagree for ${slug}`)
   const canonicalTag = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/i)?.[0] ?? ''
   const canonical = canonicalTag.match(/\bhref="([^"]+)"/i)?.[1]
   if (canonical !== expected) errors.push(`Wrong canonical for ${slug}: ${canonical ?? 'missing'}`)

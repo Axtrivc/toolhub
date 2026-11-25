@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/blog/${post.slug}/`,
       lastModified: post.modifiedAt ?? post.date,
     })),
-    ...getPublishedTools().map((tool) => {
+    ...getPublishedTools().filter((tool) => tool.indexable !== false).map((tool) => {
       const lastModified = (toolLastModified as Record<string, string>)[tool.slug]
       return lastModified
         ? { url: `${SITE_URL}/tools/${tool.slug}/`, lastModified }

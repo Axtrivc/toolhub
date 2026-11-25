@@ -24,7 +24,7 @@
  */
 
 // ===== 版本号:每次更新本文件递增此值,触发新 SW 接管 + 旧缓存清理 =====
-const VERSION = 'toolhub-sw-v1.0.2'
+const VERSION = 'toolhub-sw-v1.0.3'
 const STATIC_CACHE = `static-${VERSION}`
 const RUNTIME_CACHE = `runtime-${VERSION}`
 
@@ -115,7 +115,7 @@ async function networkFirst(request) {
   try {
     const fresh = await fetch(request)
     // 成功则更新缓存(仅缓存有效响应)
-    if (fresh && fresh.ok && fresh.type === 'basic') {
+    if (fresh && fresh.ok && !fresh.redirected && fresh.type === 'basic') {
       cache.put(request, fresh.clone()).then(() => trimRuntimeCache(cache)).catch(() => {})
     }
     return fresh
@@ -140,7 +140,7 @@ async function staleWhileRevalidate(request) {
 
   const networkPromise = fetch(request)
     .then((fresh) => {
-      if (fresh && fresh.ok && fresh.type === 'basic') {
+      if (fresh && fresh.ok && !fresh.redirected && fresh.type === 'basic') {
         cache.put(request, fresh.clone()).then(() => trimRuntimeCache(cache)).catch(() => {})
       }
       return fresh

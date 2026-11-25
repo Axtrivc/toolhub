@@ -154,6 +154,7 @@ export function buildToolMetadata(slug: string): Metadata {
   return {
     title,
     description,
+    ...(tool.indexable === false && { robots: { index: false, follow: true } }),
     alternates: {
       canonical: `/tools/${tool.slug}/`,
     },
