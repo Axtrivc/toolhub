@@ -167,7 +167,7 @@ export function PxToRemClient() {
             <div className="flex items-center justify-between">
               <span className="text-muted-ink">px:</span>
               <code className="rounded bg-blue-50 px-2 py-0.5 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">
-                {fromRem || '—'}
+                {fromRem ? `${fromRem} px` : '—'}
               </code>
             </div>
           </div>
