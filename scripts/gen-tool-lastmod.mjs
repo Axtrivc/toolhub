@@ -120,7 +120,7 @@ const dates = new Map()
 function mark(slug, date) {
   if (date > (dates.get(slug) ?? '')) dates.set(slug, date)
 }
-const history = git(['log', '--no-merges', '--raw', '--no-renames', '--no-abbrev', '--format=@@%H %ct', '--',
+const history = git(['log', '--no-merges', '--raw', '--no-renames', '--no-abbrev', '--format=@@%H %at', '--',
   'app/tools', 'components', ...registryNames.keys()])
 // Batch object reads per revision. On Windows, spawning Git per article is considerably slower.
 for (const revision of history.split('@@').filter(Boolean)) {

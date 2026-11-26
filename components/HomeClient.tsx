@@ -34,14 +34,15 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
   // Hero 搜索词:下传给 ToolHubExplorer,非空时切到搜索扁平网格(100% 客户端响应)
   const [query, setQuery] = useState('')
 
-  // Hero 搜索实时匹配数(与下方 ToolHubExplorer 同一搜索引擎,无主题桶过滤):
-  // 输入即显示,避免"输了关键词却看不到任何反馈";点"查看结果"或按 Enter 滚到结果区。
-  const resultCount = useMemo(() => {
-    const q = query.trim()
-    if (!q) return 0
-    return searchTools(tools, q, tools.length, locale)?.length ?? 0
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, locale])
+  const [index, setIndex] = useState<typeof import('@/lib/related-tools').toolLiteMeta | null>(null)
+  const searching = Boolean(query.trim())
+  useEffect(() => {
+    if (searching && !index) import('@/lib/related-tools').then(m => setIndex(m.toolLiteMeta))
+  }, [searching, index])
+  const matches = useMemo(() => index && searching
+    ? searchTools(Object.values(index), query, tools.length, locale) ?? []
+    : [], [index, searching, query, tools.length, locale])
+  const resultCount = matches.length
 
   const scrollToResults = () => {
     document.getElementById('all-tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -159,7 +160,7 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
 
       <section id="all-tools" className="container-page scroll-mt-16 py-16 md:py-24">
         <h2 className="mb-8 font-serif text-4xl font-normal tracking-[-.02em] md:text-5xl">{t(locale, 'hubBackToThemes')}</h2>
-        <ToolHubExplorer tools={tools} query={query} onQueryChange={setQuery} />
+        <ToolHubExplorer tools={tools} matches={matches} query={query} onQueryChange={setQuery} />
       </section>
 
       <section className="bg-surface-dark text-on-dark">

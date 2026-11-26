@@ -7,7 +7,6 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { ToolLink } from '@/components/NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
-import { searchTools } from '@/lib/tool-search'
 import { SmartIcon } from '@/components/SmartIcon'
 import { useApp } from '@/components/providers/AppProviders'
 import { t, tc, getToolName, getToolShortIntro } from '@/lib/i18n'
@@ -21,6 +20,7 @@ import {
 } from './hubThemes'
 
 interface ToolHubExplorerProps {
+  matches: ToolLink[]
   tools: ToolLink[]
   /** Hero 搜索框的实时搜索词(父组件持有 state,保证跨区块联动) */
   query: string
@@ -28,7 +28,7 @@ interface ToolHubExplorerProps {
   onQueryChange: (query: string) => void
 }
 
-export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorerProps) {
+export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHubExplorerProps) {
   const { locale } = useApp()
   const [activeHubId, setActiveHubId] = useState<string | null>(null)
 
@@ -106,16 +106,8 @@ export function ToolHubExplorer({ tools, query, onQueryChange }: ToolHubExplorer
   // 搜索附带 locale:中文等语言下用本地化名称/简介/分类匹配(CJK 子串直接命中)。
   // 主题桶复用 hubTools 同一谓词(含兜底主题归属),保证与 hubCounts 计数徽章一致。
   const q = query.trim()
-  const [index, setIndex] = useState<typeof import('@/lib/related-tools').toolLiteMeta | null>(null)
-  const searching = Boolean(q)
-  useEffect(() => {
-    if (searching && !index) import('@/lib/related-tools').then((m) => setIndex(m.toolLiteMeta))
-  }, [searching, index])
-  const filtered = useMemo(() => {
-    const base = activeHub ? hubTools(tools, activeHub) : tools
-    if (!q || !index) return q ? [] : base
-    return searchTools(base.map((tool) => index[tool.slug]), q, base.length, locale) ?? []
-  }, [tools, q, activeHub, locale, index])
+  const base = q ? matches : tools
+  const filtered = activeHub ? hubTools(base, activeHub) : base
 
   const renderToolCard = (tool: ToolLink) => {
     const name = getToolName(locale, tool.slug, tool.name)
