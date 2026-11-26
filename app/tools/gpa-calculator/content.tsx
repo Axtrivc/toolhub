@@ -71,6 +71,18 @@ const en: ReactNode = (
       <li><strong>Take easier electives strategically</strong> to offset tougher required courses.</li>
       <li><strong>Use office hours.</strong> A small grade bump (B+ to A-) compounds across classes.</li>
     </ol>
+    <h2>Rebuild the sample transcript</h2>
+    <p>On this 4.0 scale, 36.7 grade points divided by 10 credits gives 3.67. History carries more weight because it has an extra credit. For an official transcript, use the institution’s conversion scale and repeat-course policy.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Course</th><th>Credits</th><th>Grade</th><th>Weighted points</th></tr></thead>
+        <tbody>
+            <tr><td>Mathematics</td><td>3</td><td>A · 4.0</td><td>12.0</td></tr>
+            <tr><td>English</td><td>3</td><td>B+ · 3.3</td><td>9.9</td></tr>
+            <tr><td>History</td><td>4</td><td>A− · 3.7</td><td>14.8</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -136,6 +148,18 @@ const es: ReactNode = (
       <li><strong>Elige optativas más ligeras con estrategia</strong> para compensar los cursos obligatorios más duros.</li>
       <li><strong>Aprovecha las tutorías.</strong> Una pequeña mejora (de B+ a A-) se acumula entre asignaturas.</li>
     </ol>
+    <h2>Reproduce el expediente de ejemplo</h2>
+    <p>En esta escala de 4,0, los 36,7 puntos divididos entre 10 créditos dan 3,67. Historia pesa más por su crédito adicional. Para un expediente oficial consulta la escala del centro y su regla para asignaturas repetidas.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Asignatura</th><th>Créditos</th><th>Nota</th><th>Puntos ponderados</th></tr></thead>
+        <tbody>
+            <tr><td>Matemáticas</td><td>3</td><td>A · 4.0</td><td>12.0</td></tr>
+            <tr><td>Inglés</td><td>3</td><td>B+ · 3.3</td><td>9.9</td></tr>
+            <tr><td>Historia</td><td>4</td><td>A− · 3.7</td><td>14.8</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -200,6 +224,18 @@ const de: ReactNode = (
       <li><strong>Wähle strategisch leichtere Wahlfächer</strong>, um schwerere Pflichtkurse auszugleichen.</li>
       <li><strong>Nutze die Sprechstunden.</strong> Eine kleine Verbesserung (B+ auf A-) summiert sich über Kurse hinweg.</li>
     </ol>
+    <h2>Die Beispielnoten nachrechnen</h2>
+    <p>Auf dieser 4,0-Skala ergeben 36,7 gewichtete Punkte geteilt durch 10 Credits einen GPA von 3,67. Geschichte zählt wegen des zusätzlichen Credits stärker. Für das offizielle Zeugnis gelten die Skala und die Wiederholungsregeln der Hochschule.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Fach</th><th>Credits</th><th>Note</th><th>Gewichtete Punkte</th></tr></thead>
+        <tbody>
+            <tr><td>Mathematik</td><td>3</td><td>A · 4.0</td><td>12.0</td></tr>
+            <tr><td>Englisch</td><td>3</td><td>B+ · 3.3</td><td>9.9</td></tr>
+            <tr><td>Geschichte</td><td>4</td><td>A− · 3.7</td><td>14.8</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 

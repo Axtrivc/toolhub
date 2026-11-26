@@ -57,6 +57,17 @@ const en: ReactNode = (
         image; pick cover when the box must stay full (e.g. hero backgrounds).
       </p>
     </div>
+    <h2>Place one photograph in two canvases</h2>
+    <p>Start with a 1600 × 900 photo. For the first canvas, enter 16:9 and width 800 to find the contained height. A centered image leaves 75 px above and below. For cover, set height 600. Each side loses about 133⅓ rendered pixels. The second canvas already matches 16:9, so there is no crop or padding. The calculator rounds the cover width to 1,067 px.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Canvas (px)</th><th>Contain: rendered size</th><th>Cover: rendered size</th></tr></thead>
+        <tbody>
+            <tr><td>800 × 600</td><td>800 × 450</td><td>1066⅔ × 600</td></tr>
+            <tr><td>640 × 360</td><td>640 × 360</td><td>640 × 360</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -104,6 +115,17 @@ const es: ReactNode = (
         <code>background-size</code> usan estos mismos términos. Elige contain cuando debas mostrar la imagen entera; elige cover cuando el recuadro deba quedar lleno (p. ej. fondos hero).
       </p>
     </div>
+    <h2>Una foto en dos lienzos</h2>
+    <p>Usa una foto de 1600 × 900. Con 16:9 y ancho 800 quedan 75 px libres arriba y abajo al centrar. Para rellenar, fija la altura en 600 y se recortan unos 133⅓ píxeles renderizados por lado. El segundo lienzo ya es 16:9 y no requiere recorte ni márgenes. La calculadora muestra el ancho redondeado de 1.067 px.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Lienzo (px)</th><th>Ajustar: tamaño</th><th>Rellenar: tamaño</th></tr></thead>
+        <tbody>
+            <tr><td>800 × 600</td><td>800 × 450</td><td>1066⅔ × 600</td></tr>
+            <tr><td>640 × 360</td><td>640 × 360</td><td>640 × 360</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -149,6 +171,17 @@ const de: ReactNode = (
         Beim Einpassen eines Verhältnisses in einen festen Rahmen skaliert <strong>contain</strong> das Bild so, dass es vollständig sichtbar ist, wobei eventuell Letterbox-Balken entstehen. <strong>Cover</strong> skaliert so, dass der Rahmen komplett gefüllt ist und das Überstehende abgeschnitten wird. Die CSS-Eigenschaften <code>object-fit</code> und{' '}
         <code>background-size</code> verwenden dieselben Begriffe. Wähle contain, wenn das gesamte Bild sichtbar sein muss; wähle cover, wenn der Rahmen voll bleiben muss (z. B. Hero-Hintergründe).
       </p>
+    </div>
+    <h2>Ein Foto in zwei Rahmen</h2>
+    <p>Ausgangsbild ist ein Foto mit 1600 × 900 px. Bei 16:9 und Breite 800 bleiben zentriert oben und unten je 75 px frei. Zum Füllen die Höhe 600 einsetzen. Links und rechts entfallen je rund 133⅓ gerenderte Pixel. Der zweite Rahmen hat bereits 16:9. Der Rechner rundet die Breite auf 1.067 px.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Rahmen (px)</th><th>Einpassen: Größe</th><th>Füllen: Größe</th></tr></thead>
+        <tbody>
+            <tr><td>800 × 600</td><td>800 × 450</td><td>1066⅔ × 600</td></tr>
+            <tr><td>640 × 360</td><td>640 × 360</td><td>640 × 360</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

@@ -76,6 +76,9 @@ const owners = new Map([
 for (const [slug, files] of componentImports) {
   for (const file of files) if (importers.get(file) === 1) owners.set(file, slug)
 }
+// The mass converter's English unit labels lived inside a shared batch before
+// the split. Track just its declaration so edits to neighboring tools stay local.
+const legacyWeight = 'components/calculators/batch2Clients.tsx'
 const registryNames = new Map([
   ['lib/tools.ts', 'tools'],
   ['lib/tool-faqs.ts', 'toolFaqs'],
@@ -95,7 +98,10 @@ function readSnapshot(file, hash, blobs) {
   const render = node => printer.printNode(ts.EmitHint.Unspecified, node, source)
   const result = new Map()
   const registry = registryNames.get(file)
-  if (!registry) {
+  if (file === legacyWeight) {
+    const entry = declarations.find(d => d.name.getText(source) === 'WeightConverterClient')
+    if (entry?.initializer) result.set('weight-converter', render(entry.initializer))
+  } else if (!registry) {
     const slug = owners.get(file) ?? file.split('/')[2]
     const english = file.endsWith('/content.tsx') && declarations.find(d => d.name.getText(source) === 'en')?.initializer
     result.set(slug, english ? render(english) : render(source))
@@ -134,7 +140,7 @@ for (const revision of history.split('@@').filter(Boolean)) {
     if (!line.startsWith(':')) continue
     const [change, file] = line.split('\t')
     const slug = file.match(/^app\/tools\/([^/]+)\//)?.[1] ?? owners.get(file)
-    if (!slug && !registryNames.has(file)) continue
+    if (!slug && file !== legacyWeight && !registryNames.has(file)) continue
     if (slug && dates.get(slug) >= date) continue
     if (!/\.[jt]sx?$/.test(file)) continue
     const [, , oldHash, newHash] = change.split(' ')

@@ -56,6 +56,17 @@ const en: ReactNode = (
       </p>
     </div>
     <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 or 60 Months on the Same Car Loan</Link></p>
+    <h2>Separate trade-in, down payment and financed tax</h2>
+    <p>Enter a $25,000 price, $2,000 trade-in, $3,000 down, 6% sales tax and 6% loan rate. The model taxes price less trade-in, so tax on $23,000 is $1,380. It finances that tax after subtracting cash down. Compare the displayed loan amount with the contract when local tax treatment or negative equity differs.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Months</th><th>Principal</th><th>Payment</th><th>Interest</th></tr></thead>
+        <tbody>
+            <tr><td>36</td><td>$21,380</td><td>$650.42</td><td>$2,035.16</td></tr>
+            <tr><td>60</td><td>$21,380</td><td>$413.34</td><td>$3,420.12</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -104,6 +115,17 @@ const es: ReactNode = (
       </p>
     </div>
     <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 o 60 meses para el mismo coche</Link></p>
+    <h2>Separa vehículo entregado, entrada e impuesto</h2>
+    <p>Introduce precio $25.000, entrega $2.000, entrada $3.000, impuesto 6% y tipo 6%. La base es precio menos entrega, $23.000, y el impuesto $1.380. Se financia el impuesto después de descontar la entrada. Contrasta el capital con el contrato si cambia la regla fiscal o hay deuda pendiente.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Meses</th><th>Capital</th><th>Cuota</th><th>Interés</th></tr></thead>
+        <tbody>
+            <tr><td>36</td><td>$21,380</td><td>$650.42</td><td>$2,035.16</td></tr>
+            <tr><td>60</td><td>$21,380</td><td>$413.34</td><td>$3,420.12</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -151,6 +173,17 @@ const de: ReactNode = (
       </p>
     </div>
     <p><Link href="/blog/36-48-or-60-months-on-the-same-car-loan/">36, 48 oder 60 Monate für denselben Autokredit</Link></p>
+    <h2>Inzahlungnahme, Anzahlung und Steuer trennen</h2>
+    <p>Gib 25.000 Dollar Kaufpreis, 2.000 Inzahlungnahme, 3.000 Anzahlung, 6 % Steuer und 6 % Kreditzins ein. Besteuert werden 23.000 Dollar. Die 1.380 Dollar Steuer werden mitfinanziert. Bei anderer Steuerregel oder Restschuld des Altwagens den Kreditbetrag mit dem Vertrag abgleichen.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Monate</th><th>Kreditbetrag</th><th>Rate</th><th>Zinsen</th></tr></thead>
+        <tbody>
+            <tr><td>36</td><td>$21,380</td><td>$650.42</td><td>$2,035.16</td></tr>
+            <tr><td>60</td><td>$21,380</td><td>$413.34</td><td>$3,420.12</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 

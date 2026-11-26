@@ -7,3 +7,4 @@ a8064965a08e03676b5581b54b870b36f9f4c396 # warm-paper tokens
 46f386f83eafea46c22a1a39e5e4bb2b0dfc1211 # card surfaces
 d52d4165733f014cde6f024c20844d848ab0aafd # result card sizing
 6063bcccbb9a136d67c1e303793e20905ecddb58 # chart formatting and input state
+97d2c93f550b64e7031a76934cadcbc34327fcdb # static route rendering, prefetch and deferred panels

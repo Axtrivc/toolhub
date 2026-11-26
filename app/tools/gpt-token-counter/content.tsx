@@ -56,6 +56,18 @@ const en: ReactNode = (
         rate.
       </p>
     </div>
+    <h2>Three short prompts, counted two ways</h2>
+    <p>Paste each line without quotation marks or a trailing newline. The reference uses the o200k_base encoding in js-tiktoken 1.0.21. Difference is the site estimate minus the reference. Changing the pricing model updates the cost calculation. The same local heuristic counts the input in every model setting. For a billable request, model-specific tokenization and message framing can change the count.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Prompt</th><th>Estimate</th><th>Reference</th><th>Difference</th></tr></thead>
+        <tbody>
+            <tr><td>The cat sits on the mat.</td><td>7</td><td>7</td><td>0</td></tr>
+            <tr><td>const n = items.length + 1;</td><td>8</td><td>9</td><td>−1</td></tr>
+            <tr><td>Hello 世界, café!</td><td>6</td><td>5</td><td>+1</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -106,6 +118,18 @@ const es: ReactNode = (
         <strong>tokens de salida se facturan aparte</strong>, normalmente a varias veces la tarifa de entrada.
       </p>
     </div>
+    <h2>Tres textos, dos recuentos</h2>
+    <p>Pega cada línea sin comillas ni salto final. La referencia usa o200k_base de js-tiktoken 1.0.21. La diferencia es la estimación menos la referencia. Elegir otro modelo cambia el precio. El recuento usa la misma heurística. La tokenización del modelo y el formato del mensaje pueden cambiar los tokens facturados.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Texto</th><th>Estimación</th><th>Referencia</th><th>Diferencia</th></tr></thead>
+        <tbody>
+            <tr><td>The cat sits on the mat.</td><td>7</td><td>7</td><td>0</td></tr>
+            <tr><td>const n = items.length + 1;</td><td>8</td><td>9</td><td>−1</td></tr>
+            <tr><td>Hello 世界, café!</td><td>6</td><td>5</td><td>+1</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -154,6 +178,18 @@ const de: ReactNode = (
         multipliziere sie mit deinem tatsächlichen Anfragevolumen — und denk daran, dass{' '}
         <strong>Ausgabe-Tokens separat abgerechnet werden</strong>, meist zum Mehrfachen des Eingabepreises.
       </p>
+    </div>
+    <h2>Drei Texte, zwei Zählweisen</h2>
+    <p>Jede Zeile ohne Anführungszeichen und abschließenden Zeilenumbruch einfügen. Als Referenz dient o200k_base aus js-tiktoken 1.0.21. Die Differenz ist Schätzung minus Referenz. Die Modellwahl ändert den Preis, während dieselbe Heuristik den Text zählt. Modell und Nachrichtenformat können die tatsächlich abgerechnete Zahl verändern.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Text</th><th>Schätzung</th><th>Referenz</th><th>Differenz</th></tr></thead>
+        <tbody>
+            <tr><td>The cat sits on the mat.</td><td>7</td><td>7</td><td>0</td></tr>
+            <tr><td>const n = items.length + 1;</td><td>8</td><td>9</td><td>−1</td></tr>
+            <tr><td>Hello 世界, café!</td><td>6</td><td>5</td><td>+1</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

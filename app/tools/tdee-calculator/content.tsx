@@ -45,6 +45,18 @@ const en: ReactNode = (
         meal-planning view.
       </p>
     </div>
+    <h2>One adult, two activity assumptions</h2>
+    <p>Choose male, age 30, 70 kg and 175 cm. Switch from sedentary to moderately active while keeping the measurements fixed. The resulting 1,979–2,556 kcal/day span describes these two assumptions. It is not a statistical confidence interval. Daily movement and body composition vary. NIDDK limits its adult weight-planning model to ages 18 and older and excludes pregnancy and breastfeeding. Seek individualized assessment for these groups or a condition affecting metabolism.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Activity factor</th><th>Estimated kcal per day</th></tr></thead>
+        <tbody>
+            <tr><td>1.20</td><td>1,979</td></tr>
+            <tr><td>1.55</td><td>2,556</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.niddk.nih.gov/bwp">NIDDK · Body Weight Planner (2026)</a></p>
   </section>
 )
 
@@ -78,6 +90,18 @@ const es: ReactNode = (
         <a href="/tools/calorie-calculator/" className="text-brand-600 underline">«Calculadora de calorías»</a> para planificar tus comidas.
       </p>
     </div>
+    <h2>Un adulto y dos niveles de actividad</h2>
+    <p>Elige hombre de 30 años, 70 kg y 175 cm. Cambia de sedentario a moderadamente activo sin cambiar las medidas. El intervalo 1.979–2.556 kcal/día resume estos dos escenarios y no expresa confianza estadística. Movimiento y composición corporal varían. NIDDK limita su planificador a adultos desde 18 años y excluye embarazo y lactancia. Estas situaciones o una alteración metabólica requieren valoración individual.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Factor de actividad</th><th>kcal estimadas al día</th></tr></thead>
+        <tbody>
+            <tr><td>1.20</td><td>1,979</td></tr>
+            <tr><td>1.55</td><td>2,556</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.niddk.nih.gov/bwp">NIDDK · Body Weight Planner (2026)</a></p>
   </section>
 )
 
@@ -110,6 +134,18 @@ const de: ReactNode = (
         <a href="/tools/calorie-calculator/" className="text-brand-600 underline">„Kalorienrechner“</a> für die Mahlzeitenplanung.
       </p>
     </div>
+    <h2>Eine Person, zwei Aktivitätsannahmen</h2>
+    <p>Wähle männlich, 30 Jahre, 70 kg und 175 cm. Wechsle bei gleichen Körperdaten zwischen sitzend und mäßig aktiv. Die Spanne von 1.979–2.556 kcal pro Tag beschreibt diese beiden Annahmen. Sie ist kein statistisches Konfidenzintervall. Bewegung und Körperzusammensetzung variieren. Der NIDDK-Planer gilt für Erwachsene ab 18 und schließt Schwangerschaft und Stillzeit aus. Diese Gruppen und Menschen mit Stoffwechselerkrankungen benötigen eine individuelle Beurteilung.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Aktivitätsfaktor</th><th>Geschätzte kcal pro Tag</th></tr></thead>
+        <tbody>
+            <tr><td>1.20</td><td>1,979</td></tr>
+            <tr><td>1.55</td><td>2,556</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.niddk.nih.gov/bwp">NIDDK · Body Weight Planner (2026)</a></p>
   </section>
 )
 

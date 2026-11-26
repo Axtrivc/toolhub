@@ -54,6 +54,17 @@ const en: ReactNode = (
         convention.
       </p>
     </div>
+    <h2>Compare the hourly equivalent at the same salary</h2>
+    <p>Select Annually and enter $60,000. The tool divides the salary by 52 paid weeks and the weekly hours. Both examples show $5,000 per month. If a contract has unpaid weeks, divide actual annual gross pay by the hours actually paid. Overtime premiums and deductions require payroll records.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Hours per week</th><th>Paid weeks</th><th>Gross hourly</th></tr></thead>
+        <tbody>
+            <tr><td>30</td><td>52</td><td>$38.46</td></tr>
+            <tr><td>40</td><td>52</td><td>$28.85</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -98,6 +109,17 @@ const es: ReactNode = (
         convención quincenal estándar (26 periodos).
       </p>
     </div>
+    <h2>Compara la tarifa horaria con el mismo sueldo</h2>
+    <p>Elige Anualmente e introduce $60.000. La herramienta divide por 52 semanas pagadas y las horas semanales. Ambos casos dan $5.000 mensuales. Con semanas sin sueldo, divide el bruto real entre las horas pagadas. Para extras y deducciones consulta la nómina.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Horas semanales</th><th>Semanas pagadas</th><th>Bruto por hora</th></tr></thead>
+        <tbody>
+            <tr><td>30</td><td>52</td><td>$38.46</td></tr>
+            <tr><td>40</td><td>52</td><td>$28.85</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -141,6 +163,17 @@ const de: ReactNode = (
         Gehalt von $60,000 einem vierzehntägigen Scheck von $2,308, aber einem halbmonatlichen Scheck
         von $2,500. Dieses Werkzeug verwendet die übliche vierzehntägige Konvention (26 Perioden).
       </p>
+    </div>
+    <h2>Stundenlohn bei gleichem Jahresgehalt</h2>
+    <p>Wähle jährlich und gib 60.000 Dollar ein. Der Rechner teilt durch 52 bezahlte Wochen und die Wochenstunden. Beide Fälle ergeben 5.000 Dollar monatlich. Bei unbezahlten Wochen den tatsächlichen Bruttoverdienst durch die bezahlten Stunden teilen. Zuschläge und Abzüge ergeben sich aus der Abrechnung.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Wochenstunden</th><th>Bezahlte Wochen</th><th>Brutto je Stunde</th></tr></thead>
+        <tbody>
+            <tr><td>30</td><td>52</td><td>$38.46</td></tr>
+            <tr><td>40</td><td>52</td><td>$28.85</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

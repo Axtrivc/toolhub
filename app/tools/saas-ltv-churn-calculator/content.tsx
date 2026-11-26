@@ -53,6 +53,18 @@ const en: ReactNode = (
         pitch-deck math, not as a substitute for cohort analysis on real billing data.
       </p>
     </div>
+    <h2>How monthly churn changes gross-profit LTV</h2>
+    <p>Set monthly revenue per customer to $50 and gross margin to 80%. Each retained month contributes $40 before acquisition costs. Change only monthly customer churn. This lifetime model assumes a constant probability of cancellation in each month. Use cohort retention if early customers leave at a different rate from mature accounts.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Monthly churn</th><th>Expected months</th><th>LTV</th></tr></thead>
+        <tbody>
+            <tr><td>2%</td><td>50</td><td>$2,000</td></tr>
+            <tr><td>5%</td><td>20</td><td>$800</td></tr>
+            <tr><td>10%</td><td>10</td><td>$400</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -100,6 +112,18 @@ const es: ReactNode = (
         para las cuentas de una presentación a inversores, no como sustituto del análisis de cohortes sobre datos de facturación reales.
       </p>
     </div>
+    <h2>Cómo cambia el LTV con la baja mensual</h2>
+    <p>Fija $50 de ingreso mensual por cliente y 80% de margen bruto. Cada mes retenido aporta $40 antes de captación. Cambia solo la tasa mensual de baja. El modelo supone probabilidad constante de cancelación. Usa cohortes cuando la retención varíe con la antigüedad.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Baja mensual</th><th>Meses esperados</th><th>LTV</th></tr></thead>
+        <tbody>
+            <tr><td>2%</td><td>50</td><td>$2,000</td></tr>
+            <tr><td>5%</td><td>20</td><td>$800</td></tr>
+            <tr><td>10%</td><td>10</td><td>$400</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -145,6 +169,18 @@ const de: ReactNode = (
         Downgrades und Reaktivierungen innerhalb der bestehenden Basis. Nutze diese Zahlen für schnelle Plausibilitätsprüfungen und
         Pitch-Deck-Rechnungen, nicht als Ersatz für eine Kohortenanalyse echter Abrechnungsdaten.
       </p>
+    </div>
+    <h2>Wie monatliche Abwanderung den LTV verändert</h2>
+    <p>Setze den Monatsumsatz je Kunde auf 50 Dollar und die Bruttomarge auf 80 %. Jeder gehaltene Monat bringt 40 Dollar vor Akquisekosten. Ändere nur die monatliche Abwanderung. Die Rechnung setzt eine konstante Kündigungswahrscheinlichkeit voraus. Bei wechselnder Bindung nach Kundenalter sind Kohorten aussagekräftiger.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Monatliche Abwanderung</th><th>Erwartete Monate</th><th>LTV</th></tr></thead>
+        <tbody>
+            <tr><td>2%</td><td>50</td><td>$2,000</td></tr>
+            <tr><td>5%</td><td>20</td><td>$800</td></tr>
+            <tr><td>10%</td><td>10</td><td>$400</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

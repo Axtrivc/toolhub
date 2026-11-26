@@ -11,7 +11,8 @@ export const posts: BlogPostMeta[] = [
   "title": "Reading the 36-Month Payoff Box",
   "description": "Find the minimum due, then compare the declining minimum with a fixed three-year payment on the same $5,000 balance.",
   "date": "2026-11-25",
-  "readTime": "2 min",
+  "modifiedAt": "2026-11-26",
+  "readTime": "3 min",
   "tags": [
     "personal-finance",
     "repayment"
@@ -41,6 +42,7 @@ export const posts: BlogPostMeta[] = [
   "title": "36, 48 or 60 Months on the Same Car Loan",
   "description": "Compare three repayment terms on a $20,000 car loan at 6%. The longest term frees up monthly cash and adds interest.",
   "date": "2026-11-25",
+  "modifiedAt": "2026-11-26",
   "readTime": "2 min",
   "tags": [
     "personal-finance",
@@ -71,6 +73,7 @@ export const posts: BlogPostMeta[] = [
   "title": "What One Rate Point Does to a Loan",
   "description": "Compare a 6% offer with a 7% offer on $20,000 over five years, holding fees and principal fixed.",
   "date": "2026-11-25",
+  "modifiedAt": "2026-11-26",
   "readTime": "2 min",
   "tags": [
     "personal-finance",

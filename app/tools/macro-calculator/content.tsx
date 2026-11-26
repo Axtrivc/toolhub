@@ -45,6 +45,19 @@ const en: ReactNode = (
       <h2>Protein Is the Most Important Macro</h2>
       <p>For most people, hitting your protein target matters more than the exact carb/fat split. Adequate protein preserves muscle during weight loss, supports muscle gain, and increases satiety. Aim for 1.6-2.2g per kg of body weight.</p>
     </div>
+    <h2>Read the gram totals at 2,000 kcal</h2>
+    <p>Select Maintain and enter 2,000 kcal. At 4, 4 and 9 kcal/g respectively, the rounded grams sum to 2,003 kcal. The 3 kcal difference comes from rounding fat to whole grams. This example illustrates the preset. Health Canada gives healthy adults a carbohydrate reference range of 45–65% of energy, so this preset falls below that range. Children, pregnancy and medical nutrition therapy require a separate assessment.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Nutrient</th><th>Energy share</th><th>Displayed grams</th></tr></thead>
+        <tbody>
+            <tr><td>Protein</td><td>30%</td><td>150</td></tr>
+            <tr><td>Carbohydrate</td><td>40%</td><td>200</td></tr>
+            <tr><td>Fat</td><td>30%</td><td>67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html">Health Canada · Dietary Reference Intakes, AMDR · 2026-11-03</a></p>
   </section>
 )
 
@@ -90,6 +103,19 @@ const es: ReactNode = (
       <h2>La proteína es el macro más importante</h2>
       <p>Para la mayoría de las personas, alcanzar tu objetivo de proteína importa más que la distribución exacta de carbohidratos y grasa. Una proteína adecuada conserva el músculo durante la pérdida de peso, favorece la ganancia muscular y aumenta la saciedad. Apunta a 1,6-2,2g por kg de peso corporal.</p>
     </div>
+    <h2>Interpreta los gramos para 2.000 kcal</h2>
+    <p>Elige mantenimiento y 2.000 kcal. A 4, 4 y 9 kcal/g, los gramos redondeados suman 2.003 kcal. Los 3 kcal surgen del redondeo de la grasa. Para adultos sanos, Health Canada sitúa los carbohidratos en 45–65% de la energía. Este ejemplo queda por debajo. Infancia, embarazo y dietoterapia requieren una valoración individual.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Nutriente</th><th>Energía</th><th>Gramos mostrados</th></tr></thead>
+        <tbody>
+            <tr><td>Proteína</td><td>30%</td><td>150</td></tr>
+            <tr><td>Carbohidratos</td><td>40%</td><td>200</td></tr>
+            <tr><td>Grasa</td><td>30%</td><td>67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html">Health Canada · Dietary Reference Intakes, AMDR · 2026-11-03</a></p>
   </section>
 )
 
@@ -134,6 +160,19 @@ const de: ReactNode = (
       <h2>Protein ist das wichtigste Makro</h2>
       <p>Für die meisten Menschen ist es wichtiger, dein Proteinziel zu erreichen, als die genaue Kohlenhydrat-/Fettaufteilung. Ausreichend Protein erhält beim Abnehmen die Muskeln, unterstützt den Muskelaufbau und erhöht die Sättigung. Strebe 1,6-2,2g pro kg Körpergewicht an.</p>
     </div>
+    <h2>Grammangaben bei 2.000 kcal</h2>
+    <p>Bei Erhaltung und 2.000 kcal ergeben die gerundeten Gramm bei 4, 4 und 9 kcal/g zusammen 2.003 kcal. Die 3 kcal entstehen beim Runden des Fetts. Health Canada nennt für gesunde Erwachsene 45–65 % Energie aus Kohlenhydraten. Der Beispielwert liegt darunter. Für Kinder, Schwangere und Ernährungstherapie ist eine eigene Beurteilung nötig.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Nährstoff</th><th>Energieanteil</th><th>Angezeigte Gramm</th></tr></thead>
+        <tbody>
+            <tr><td>Protein</td><td>30%</td><td>150</td></tr>
+            <tr><td>Kohlenhydrate</td><td>40%</td><td>200</td></tr>
+            <tr><td>Fett</td><td>30%</td><td>67</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html">Health Canada · Dietary Reference Intakes, AMDR · 2026-11-03</a></p>
   </section>
 )
 

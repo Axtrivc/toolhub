@@ -12,7 +12,7 @@ export const payoffBox: LocalizedArticle = {
       "es": "Cómo leer la estimación de pago a 36 meses",
       "de": "Die 36-Monats-Angabe auf der Kartenabrechnung"
     },
-    "readMinutes": 2,
+    "readMinutes": 3,
     "lead": "Find the minimum due, then compare the declining minimum with a fixed three-year payment on the same $5,000 balance.",
     "sections": [
       {
@@ -56,6 +56,46 @@ export const payoffBox: LocalizedArticle = {
         "blocks": [
           "Different balance categories, issuer rules and rounding can change a statement estimate. Regulation Z allows exceptions, including when the rounded minimum-only estimate is already three years or less. Appendix M1 specifies the disclosure assumptions. The site stops its minimum simulation after 600 months. Neither figure is a payoff quote for a particular date."
         ]
+      },
+      {
+        "heading": "Change the rule before comparing the dates",
+        "blocks": [
+          "Keep the $5,000 balance, 19.99% APR and $25 floor. Change only the minimum percentage. Both rows accrue the same first month of interest. The larger payment immediately sends more money to principal, so future interest accrues on a smaller balance.",
+          {
+            "table": {
+              "headers": [
+                "Minimum",
+                "First payment",
+                "First principal",
+                "Months",
+                "Total interest"
+              ],
+              "rows": [
+                [
+                  "2%",
+                  "$100.00",
+                  "$16.71",
+                  "523",
+                  "$20,151.45"
+                ],
+                [
+                  "3%",
+                  "$150.00",
+                  "$66.71",
+                  "183",
+                  "$5,595.31"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Reconcile the result with your statement",
+        "blocks": [
+          "Start with the closing balance from the same billing cycle as the payoff box. Find the issuer’s minimum-payment rule in the agreement. If it adds interest and fees to a percentage of principal, this percentage-of-balance simulation cannot reproduce it. A promotional balance expiring mid-plan also needs a schedule with the rate change.",
+          "Enter the balance and annual rate in the minimum-payment tool, then compare its first payment with the amount due. In the loan tool, use the same balance and rate with a three-year term for the level-payment illustration. If the first payment already differs, record the rule that differs before interpreting the payoff date. For an actual final payment on a particular day, ask the issuer for a dated payoff amount."
+        ]
       }
     ]
   },
@@ -70,7 +110,7 @@ export const payoffBox: LocalizedArticle = {
       "es": "Cómo leer la estimación de pago a 36 meses",
       "de": "Die 36-Monats-Angabe auf der Kartenabrechnung"
     },
-    "readMinutes": 2,
+    "readMinutes": 3,
     "lead": "Localiza el mínimo exigido y compara el mínimo decreciente con una cuota fija a tres años para un saldo de 5.000 dólares.",
     "sections": [
       {
@@ -113,6 +153,46 @@ export const payoffBox: LocalizedArticle = {
         "heading": "Por qué cambia la estimación",
         "blocks": [
           "Las categorías de saldo y el redondeo pueden cambiar la estimación. Regulation Z prevé excepciones, por ejemplo si el plazo redondeado pagando el mínimo ya es de tres años o menos. El apéndice M1 define los supuestos de la divulgación. La simulación del sitio se detiene a los 600 meses."
+        ]
+      },
+      {
+        "heading": "Cambia la regla antes de comparar fechas",
+        "blocks": [
+          "Mantén el saldo de $5.000, la tasa del 19,99% y el mínimo de $25. Cambia solo el porcentaje. El interés del primer mes coincide en ambas filas. Con el pago mayor amortizas más capital y los intereses siguientes se calculan sobre un saldo menor.",
+          {
+            "table": {
+              "headers": [
+                "Mínimo",
+                "Primer pago",
+                "Capital amortizado",
+                "Meses",
+                "Intereses"
+              ],
+              "rows": [
+                [
+                  "2%",
+                  "$100.00",
+                  "$16.71",
+                  "523",
+                  "$20,151.45"
+                ],
+                [
+                  "3%",
+                  "$150.00",
+                  "$66.71",
+                  "183",
+                  "$5,595.31"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Comprueba la estimación con tu extracto",
+        "blocks": [
+          "Usa el saldo al cierre del mismo ciclo que la estimación. Busca en el contrato cómo calcula el emisor el mínimo. Si suma intereses y comisiones a un porcentaje del capital, este simulador de porcentaje sobre saldo no reproduce esa regla. Una promoción que vence durante el plan exige incorporar el cambio de tasa.",
+          "Introduce saldo y tasa en la herramienta de pago mínimo y contrasta el primer pago con el importe exigido. En la calculadora de préstamos usa los mismos datos a tres años para simular la cuota fija. Si el primer pago ya difiere, identifica la regla antes de interpretar la fecha final. Para liquidar en un día concreto pide al emisor el saldo de cancelación para esa fecha."
         ]
       }
     ]
@@ -171,6 +251,46 @@ export const payoffBox: LocalizedArticle = {
         "heading": "Warum die Abrechnung abweichen kann",
         "blocks": [
           "Saldoarten, Vertragsregeln und Rundung können das Ergebnis verändern. Regulation Z sieht Ausnahmen vor, etwa bei einer gerundeten Laufzeit von höchstens drei Jahren mit Mindestzahlungen. Anhang M1 regelt die Annahmen. Die Simulation der Mindestzahlung endet hier spätestens nach 600 Monaten."
+        ]
+      },
+      {
+        "heading": "Zuerst die Mindestzahlungsregel prüfen",
+        "blocks": [
+          "Saldo von 5.000 Dollar, Jahreszins von 19,99 % und Untergrenze von 25 Dollar bleiben gleich. Ändere nur den Prozentsatz. Der Zins im ersten Monat bleibt gleich. Eine höhere Tilgung senkt den Saldo, auf den künftig Zinsen anfallen.",
+          {
+            "table": {
+              "headers": [
+                "Mindestsatz",
+                "Erste Rate",
+                "Erste Tilgung",
+                "Monate",
+                "Gesamtzins"
+              ],
+              "rows": [
+                [
+                  "2%",
+                  "$100.00",
+                  "$16.71",
+                  "523",
+                  "$20,151.45"
+                ],
+                [
+                  "3%",
+                  "$150.00",
+                  "$66.71",
+                  "183",
+                  "$5,595.31"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Das Ergebnis mit der Abrechnung abgleichen",
+        "blocks": [
+          "Verwende den Abschlusssaldo der Abrechnung mit dem Rückzahlungsfeld. Prüfe im Vertrag die Formel für den Mindestbetrag. Addiert die Bank Zinsen und Gebühren zu einem Anteil der Tilgung, lässt sich die Rechnung mit einem festen Prozentsatz des Saldos nicht nachbilden. Bei einem auslaufenden Aktionszins muss auch der Zinswechsel modelliert werden.",
+          "Gib Saldo und Jahreszins im Mindestzahlungsrechner ein und vergleiche die erste Rate mit dem fälligen Betrag. Im Kreditrechner verwendest du denselben Saldo und Zins mit drei Jahren Laufzeit für die feste Rate. Weicht schon die erste Rate ab, kläre zuerst die Vertragsregel. Für eine tatsächliche Ablösung frage den Herausgeber nach dem Betrag zum gewünschten Stichtag."
         ]
       }
     ]
@@ -235,6 +355,43 @@ export const carTerms: LocalizedArticle = {
         "blocks": [
           "For principal P, monthly rate r and n payments, payment = P × r / (1 − (1 + r)⁻ⁿ). Total interest is n times the unrounded payment minus P. The table rounds dollars to cents only for display. If a dealer rolls taxes, an add-on or existing debt into the loan, replace P with the actual amount financed before comparing terms."
         ]
+      },
+      {
+        "heading": "Separate the tax base from the cash down",
+        "blocks": [
+          "Keep the $25,000 vehicle price and 6% interest rate. This time use $3,000 cash down and a $2,000 trade-in. Select 6% sales tax. The tool subtracts the trade-in from the tax base, then finances the resulting $1,380 tax. Cash down reduces borrowing after tax. Fees are zero in these examples.",
+          {
+            "table": {
+              "headers": [
+                "Months",
+                "Financed",
+                "Monthly",
+                "Total interest"
+              ],
+              "rows": [
+                [
+                  "36",
+                  "$21,380.00",
+                  "$650.42",
+                  "$2,035.16"
+                ],
+                [
+                  "60",
+                  "$21,380.00",
+                  "$413.34",
+                  "$3,420.12"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Read an offer in the order it is priced",
+        "blocks": [
+          "Copy the cash price before looking at the monthly payment. List optional products, outstanding debt on the trade-in, taxes and dealer fees separately. Check the lender’s amount financed against the tool before switching the term selector. If local rules tax the full price or a fee is paid up front, use the actual financed amount in the loan calculator to compare terms.",
+          "Check the amortization table at the month when you expect to sell. An affordable monthly figure can still leave an outstanding balance above the resale price. A lease, a balloon payment or a contract with a different last payment needs its own cash-flow schedule."
+        ]
       }
     ]
   },
@@ -295,6 +452,43 @@ export const carTerms: LocalizedArticle = {
         "blocks": [
           "Con capital P, tipo mensual r y n pagos, cuota = P × r / (1 − (1 + r)⁻ⁿ). El interés total es n por la cuota sin redondear menos P. La tabla muestra centavos. Si se financian impuestos, extras o deuda anterior, usa el capital real de la oferta."
         ]
+      },
+      {
+        "heading": "Separa la base imponible de la entrada",
+        "blocks": [
+          "Mantén el precio de $25.000 y el interés del 6%. Usa $3.000 de entrada y $2.000 por el vehículo entregado. Introduce un impuesto del 6%. La herramienta descuenta el vehículo entregado de la base y financia los $1.380 de impuesto. La entrada reduce el préstamo después del impuesto. Los ejemplos no incluyen comisiones.",
+          {
+            "table": {
+              "headers": [
+                "Meses",
+                "Capital",
+                "Cuota",
+                "Intereses"
+              ],
+              "rows": [
+                [
+                  "36",
+                  "$21,380.00",
+                  "$650.42",
+                  "$2,035.16"
+                ],
+                [
+                  "60",
+                  "$21,380.00",
+                  "$413.34",
+                  "$3,420.12"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Lee la oferta en el orden del cálculo",
+        "blocks": [
+          "Copia el precio al contado antes de mirar la cuota. Anota por separado extras, deuda pendiente del vehículo entregado, impuestos y comisiones. Contrasta el capital con el de la oferta antes de cambiar el plazo. Si tu jurisdicción grava el precio completo o pagas un cargo al inicio, compara los plazos en la calculadora de préstamos con el capital real.",
+          "Consulta la tabla de amortización en el mes en que esperas vender. Una cuota asumible puede dejar un saldo pendiente superior al valor de reventa. Un arrendamiento, una cuota final elevada o un último pago distinto requieren su propio calendario."
+        ]
       }
     ]
   },
@@ -354,6 +548,43 @@ export const carTerms: LocalizedArticle = {
         "heading": "Ein Angebot nachrechnen",
         "blocks": [
           "Bei Kapital P, Monatszins r und n Raten gilt Rate = P × r / (1 − (1 + r)⁻ⁿ). Die Gesamtzinsen sind n mal die ungerundete Rate minus P. Die Tabelle zeigt Cent. Werden Steuern, Zubehör oder Altschulden mitfinanziert, setze den tatsächlichen Kreditbetrag ein."
+        ]
+      },
+      {
+        "heading": "Steuerbasis und Anzahlung getrennt erfassen",
+        "blocks": [
+          "Fahrzeugpreis von 25.000 Dollar und Kreditzins von 6 % bleiben gleich. Gib 3.000 Dollar Anzahlung, 2.000 Dollar Inzahlungnahme und 6 % Verkaufssteuer ein. Der Rechner zieht die Inzahlungnahme von der Steuerbasis ab und finanziert die Steuer von 1.380 Dollar mit. Die Baranzahlung reduziert danach den Kreditbetrag. Gebühren sind hier null.",
+          {
+            "table": {
+              "headers": [
+                "Monate",
+                "Kreditbetrag",
+                "Rate",
+                "Gesamtzins"
+              ],
+              "rows": [
+                [
+                  "36",
+                  "$21,380.00",
+                  "$650.42",
+                  "$2,035.16"
+                ],
+                [
+                  "60",
+                  "$21,380.00",
+                  "$413.34",
+                  "$3,420.12"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Ein Angebot Schritt für Schritt prüfen",
+        "blocks": [
+          "Übernimm zuerst den Barpreis. Trenne Extras, Restschuld des Altwagens, Steuern und Händlergebühren. Gleiche den Kreditbetrag mit dem Angebot ab, bevor du die Laufzeit änderst. Wird vor Ort der volle Kaufpreis besteuert oder eine Gebühr sofort bezahlt, verwende zum Laufzeitvergleich den tatsächlichen Kreditbetrag im Kreditrechner.",
+          "Lies die Restschuld im geplanten Verkaufsmonat in der Tilgungstabelle ab. Auch bei tragbarer Rate kann sie über dem Wiederverkaufswert liegen. Leasing, Ballonfinanzierung und abweichende Schlussraten erfordern einen eigenen Zahlungsplan."
         ]
       }
     ]
@@ -416,6 +647,43 @@ export const ratePoint: LocalizedArticle = {
         "blocks": [
           "Subtracting 6% from 7% gives one percentage point. Dividing that difference by the starting rate of 6% gives a 16.67% relative increase in rate. For the payment change, use $386.66 as the denominator instead. The payment rose about 2.42%. These percentages answer different questions about the same pair of offers."
         ]
+      },
+      {
+        "heading": "What if the lower rate finances a fee?",
+        "blocks": [
+          "Keep the same purchase and five-year term. Add a $1,000 financed charge to the 6% offer and leave the 7% offer fee-free. Use the resulting principal as the loan amount. The lower-rate loan has less interest but requires more money in total to pay for the same purchase.",
+          {
+            "table": {
+              "headers": [
+                "Rate / principal",
+                "Monthly",
+                "Interest",
+                "Total payments"
+              ],
+              "rows": [
+                [
+                  "6% / $21,000",
+                  "$405.99",
+                  "$3,359.33",
+                  "$24,359.33"
+                ],
+                [
+                  "7% / $20,000",
+                  "$396.02",
+                  "$3,761.44",
+                  "$23,761.44"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Compare two real offers",
+        "blocks": [
+          "Enter the contract interest rate, amount borrowed and repayment term for the first offer. Save the monthly payment, total interest and total paid. Repeat for the second. Add any fees paid in cash to the corresponding total payments separately. A financed fee is already in the principal. Counting it again would overstate the cost.",
+          "The full-term totals assume you make every scheduled payment. For a planned early payoff, compare cash already paid plus the remaining balance on the same date and any contractual payoff fee. An adjustable rate, an interest-only period or different payment dates require a schedule that represents those terms."
+        ]
       }
     ]
   },
@@ -474,6 +742,43 @@ export const ratePoint: LocalizedArticle = {
         "blocks": [
           "Restar 6% de 7% da un punto porcentual. Dividir el aumento por el tipo inicial del 6% da un aumento relativo del 16,67%. Para la cuota usa $386,66 como denominador. La cuota sube aproximadamente un 2,42%."
         ]
+      },
+      {
+        "heading": "¿Y si el tipo menor financia una comisión?",
+        "blocks": [
+          "Mantén la misma compra y el plazo de cinco años. Añade una comisión financiada de $1.000 a la oferta al 6% y deja sin comisión la del 7%. Introduce el capital resultante. La primera genera menos intereses, pero exige más dinero en total por la misma compra.",
+          {
+            "table": {
+              "headers": [
+                "Tasa / capital",
+                "Cuota",
+                "Intereses",
+                "Total pagado"
+              ],
+              "rows": [
+                [
+                  "6% / $21,000",
+                  "$405.99",
+                  "$3,359.33",
+                  "$24,359.33"
+                ],
+                [
+                  "7% / $20,000",
+                  "$396.02",
+                  "$3,761.44",
+                  "$23,761.44"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Compara dos ofertas reales",
+        "blocks": [
+          "Introduce el tipo contractual, capital y plazo de la primera oferta. Guarda la cuota, los intereses y el total pagado. Repite con la segunda. Suma a cada total los cargos pagados al contado. Una comisión financiada ya forma parte del capital. Sumarla otra vez exageraría el coste.",
+          "Los totales suponen que pagas todas las cuotas. Si prevés liquidar antes, compara lo pagado más el saldo pendiente en la misma fecha y cualquier cargo de cancelación. Una tasa variable, carencia de capital o fechas de pago distintas requieren un calendario que recoja esas condiciones."
+        ]
       }
     ]
   },
@@ -531,6 +836,43 @@ export const ratePoint: LocalizedArticle = {
         "heading": "Den Bezugswert wählen",
         "blocks": [
           "7 % minus 6 % ergibt einen Prozentpunkt. Bezogen auf den Ausgangszins von 6 % entspricht das einem Anstieg um 16,67 %. Bei der Rate ist der Ausgangswert 386,66 Dollar. Sie steigt um rund 2,42 %."
+        ]
+      },
+      {
+        "heading": "Wenn der niedrigere Zins eine Gebühr mitfinanziert",
+        "blocks": [
+          "Kauf und fünfjährige Laufzeit bleiben gleich. Finanziere beim Angebot mit 6 % zusätzlich eine Gebühr von 1.000 Dollar. Beim Angebot mit 7 % fällt keine Gebühr an. Gib jeweils den resultierenden Kreditbetrag ein. Der niedrigere Zins ergibt weniger Zinsen, aber höhere Gesamtzahlungen für denselben Kauf.",
+          {
+            "table": {
+              "headers": [
+                "Zins / Kreditbetrag",
+                "Rate",
+                "Zinsen",
+                "Gesamtzahlungen"
+              ],
+              "rows": [
+                [
+                  "6% / $21,000",
+                  "$405.99",
+                  "$3,359.33",
+                  "$24,359.33"
+                ],
+                [
+                  "7% / $20,000",
+                  "$396.02",
+                  "$3,761.44",
+                  "$23,761.44"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Zwei echte Angebote vergleichen",
+        "blocks": [
+          "Gib Vertragszins, Kreditbetrag und Laufzeit des ersten Angebots ein. Halte Rate, Gesamtzins und Summe der Zahlungen fest. Wiederhole dies für das zweite Angebot. Addiere sofort bezahlte Gebühren separat zur jeweiligen Zahlungssumme. Mitfinanzierte Gebühren sind bereits im Kreditbetrag enthalten.",
+          "Die Summen gelten bei Zahlung aller vereinbarten Raten. Bei vorzeitiger Ablösung vergleiche die bis dahin geleisteten Zahlungen zuzüglich Restschuld am selben Stichtag und etwaiger Ablösegebühr. Variable Zinsen, tilgungsfreie Zeiten oder andere Fälligkeiten brauchen einen entsprechenden Zahlungsplan."
         ]
       }
     ]

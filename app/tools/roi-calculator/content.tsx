@@ -47,6 +47,18 @@ const en: ReactNode = (
         <li><strong>Inflation (US):</strong> ~3% historical average</li>
       </ul>
     </div>
+    <h2>The same gain over different holding periods</h2>
+    <p>Enter $10,000 initial cost and $13,500 final value. Keep both amounts fixed and change years held. The ending multiple stays 1.35, while its annual compound rate falls as time increases. If you deposited additional cash halfway through, the ending value includes that contribution. Use a dated cash-flow return for that case.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Years</th><th>Total ROI</th><th>Annualized</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>35%</td><td>35%</td></tr>
+            <tr><td>3</td><td>35%</td><td>10.52%</td></tr>
+            <tr><td>5</td><td>35%</td><td>6.19%</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -89,6 +101,18 @@ const es: ReactNode = (
         <li><strong>Inflación (EE. UU.):</strong> promedio histórico ~3 %</li>
       </ul>
     </div>
+    <h2>La misma ganancia en distintos plazos</h2>
+    <p>Introduce $10.000 iniciales y $13.500 finales. Cambia solo los años. El múltiplo sigue en 1,35 y la tasa anual compuesta cae al aumentar el plazo. Si aportaste dinero a mitad del periodo, el valor final incluye esa aportación. Usa una rentabilidad con flujos fechados.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Años</th><th>ROI total</th><th>Anualizado</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>35%</td><td>35%</td></tr>
+            <tr><td>3</td><td>35%</td><td>10.52%</td></tr>
+            <tr><td>5</td><td>35%</td><td>6.19%</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -130,6 +154,18 @@ const de: ReactNode = (
         <li><strong>Sparkonto:</strong> ~2–5 % (schwankt mit dem Zinsniveau)</li>
         <li><strong>Inflation (USA):</strong> historischer Durchschnitt ~3 %</li>
       </ul>
+    </div>
+    <h2>Derselbe Gewinn bei anderer Haltedauer</h2>
+    <p>Gib 10.000 Dollar als Anfangswert und 13.500 als Endwert ein und ändere nur die Jahre. Der Faktor bleibt 1,35, der jährliche Zinseszinssatz fällt mit der Dauer. Bei einer weiteren Einzahlung während der Laufzeit enthält der Endwert diese Einlage. Dafür ist eine Rendite mit datierten Zahlungsströmen geeignet.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Jahre</th><th>Gesamtrendite</th><th>Annualisiert</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>35%</td><td>35%</td></tr>
+            <tr><td>3</td><td>35%</td><td>10.52%</td></tr>
+            <tr><td>5</td><td>35%</td><td>6.19%</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

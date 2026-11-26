@@ -23,13 +23,13 @@ export function loanArticleMetadata(slug: string): Metadata {
   const post = getBlogPost(slug)!
   const url = '/blog/' + slug + '/'
   return { title: post.title, description: post.description, alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: post.title, description: post.description, publishedTime: post.date } }
+    openGraph: { type: 'article', url, title: post.title, description: post.description, publishedTime: post.date, modifiedTime: post.modifiedAt ?? post.date } }
 }
 
 export function LoanArticle({ slug, sources }: { slug: string; sources: { title: string; url: string }[] }) {
   const post = getBlogPost(slug)!
   const articleJsonLd = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title,
-    description: post.description, datePublished: post.date, dateModified: post.date,
+    description: post.description, datePublished: post.date, dateModified: post.modifiedAt ?? post.date,
     author: { '@type': 'Organization', name: SITE_NAME }, mainEntityOfPage: SITE_URL + '/blog/' + slug + '/' }
   return (
     <ArticleProvider article={getArticleContent(slug)}>

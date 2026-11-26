@@ -55,6 +55,17 @@ const en: ReactNode = (
         ready, and keep the downloaded files as your record; each one opens offline in any browser.
       </p>
     </div>
+    <h2>Build a two-line invoice</h2>
+    <p>Enter each service on its own line, select USD and leave tax at zero. The preview totals $340. Quantity can represent hours or units. Keep the descriptions explicit so the recipient can check the multiplication. Export the HTML or print to PDF before refreshing. The current form lives in browser memory and a reload discards the draft.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Service</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr></thead>
+        <tbody>
+            <tr><td>Design</td><td>3</td><td>$80</td><td>$240</td></tr>
+            <tr><td>Review</td><td>2</td><td>$50</td><td>$100</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -103,6 +114,17 @@ const es: ReactNode = (
         esté lista, y conserva los archivos descargados como tu registro; cada uno se abre sin conexión en cualquier navegador.
       </p>
     </div>
+    <h2>Crea una factura de dos partidas</h2>
+    <p>Introduce cada servicio por separado, selecciona USD y deja el impuesto en cero. El total es $340. La cantidad puede representar horas o unidades. Indica cuál usas en cada descripción. Exporta el HTML o imprime en PDF antes de recargar. El borrador reside en memoria y se pierde al recargar.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Servicio</th><th>Cantidad</th><th>Tarifa</th><th>Importe</th></tr></thead>
+        <tbody>
+            <tr><td>Diseño</td><td>3</td><td>$80</td><td>$240</td></tr>
+            <tr><td>Revisión</td><td>2</td><td>$50</td><td>$100</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -147,6 +169,17 @@ const de: ReactNode = (
         <em>ein Seitenreload verwirft deine Arbeit</em>. Drucke oder lade das HTML herunter, sobald eine Rechnung
         fertig ist, und bewahre die heruntergeladenen Dateien als deine Unterlagen auf; jede davon lässt sich offline in jedem Browser öffnen.
       </p>
+    </div>
+    <h2>Eine Rechnung mit zwei Positionen</h2>
+    <p>Erfasse jede Leistung einzeln, wähle USD und setze die Steuer auf null. Die Vorschau ergibt 340 Dollar. Gib in der Beschreibung an, ob die Menge Stunden oder Stück bedeutet. Vor dem Neuladen HTML exportieren oder als PDF drucken. Der Entwurf liegt im Arbeitsspeicher des Browsers und geht beim Neuladen verloren.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Leistung</th><th>Menge</th><th>Satz</th><th>Betrag</th></tr></thead>
+        <tbody>
+            <tr><td>Gestaltung</td><td>3</td><td>$80</td><td>$240</td></tr>
+            <tr><td>Prüfung</td><td>2</td><td>$50</td><td>$100</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 )

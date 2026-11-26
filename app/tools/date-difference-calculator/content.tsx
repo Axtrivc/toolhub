@@ -66,6 +66,17 @@ const en: ReactNode = (
       you both views: the precise year/month/day breakdown for legal accuracy, and the total-day
       count for technical calculations.
     </p>
+    <h2>Count across leap day</h2>
+    <p>Enter February 28 and March 1, 2024. Total days measures the two midnight boundaries crossed. A list that includes both endpoint dates contains February 28, February 29 and March 1. Add one only when your task counts both calendar labels. The weekday field separately excludes the start and includes the end.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Convention</th><th>Result</th></tr></thead>
+        <tbody>
+            <tr><td>[2024-02-28, 2024-03-01)</td><td>2</td></tr>
+            <tr><td>[2024-02-28, 2024-03-01]</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -112,6 +123,17 @@ const es: ReactNode = (
     <p>
       Al planificar, a menudo es más útil pensar en <em>meses</em> que en días, porque las actividades humanas (alquiler, salarios, reuniones) siguen ciclos mensuales. Esta calculadora te ofrece ambas vistas: el desglose preciso de años/meses/días para exactitud legal, y el recuento total de días para cálculos técnicos.
     </p>
+    <h2>Cuenta el día bisiesto</h2>
+    <p>Introduce el 28 de febrero y el 1 de marzo de 2024. El total cuenta dos cambios de fecha. Una lista con ambos extremos incluye el 28, el 29 y el 1. Suma uno solo si cuentas ambas fechas. Los días laborables excluyen el inicio e incluyen el final.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Convención</th><th>Resultado</th></tr></thead>
+        <tbody>
+            <tr><td>[2024-02-28, 2024-03-01)</td><td>2</td></tr>
+            <tr><td>[2024-02-28, 2024-03-01]</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
@@ -157,6 +179,17 @@ const de: ReactNode = (
     <p>
       Bei der Planung ist es oft nützlicher, in <em>Monaten</em> als in Tagen zu denken, weil menschliche Aktivitäten (Miete, Gehälter, Meetings) in monatlichen Zyklen ablaufen. Dieser Rechner bietet dir beide Ansichten: die genaue Jahres-/Monats-/Tages-Aufschlüsselung für rechtliche Genauigkeit und die Gesamtzahl der Tage für technische Berechnungen.
     </p>
+    <h2>Über den Schalttag zählen</h2>
+    <p>Vom 28. Februar bis 1. März 2024 werden zwei Datumsgrenzen überschritten. Eine Liste mit beiden Endpunkten umfasst den 28., den 29. und den 1. Addiere nur für diese inklusive Liste einen Tag. Das Werktagsfeld schließt den Start aus und das Ende ein.</p>
+    <div className="overflow-x-auto">
+      <table>
+        <thead><tr><th>Zählweise</th><th>Ergebnis</th></tr></thead>
+        <tbody>
+            <tr><td>[2024-02-28, 2024-03-01)</td><td>2</td></tr>
+            <tr><td>[2024-02-28, 2024-03-01]</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 )
 
