@@ -13,11 +13,11 @@ import {
 
 export const metadata: Metadata = {
   title: 'All Tools',
-  description: `Browse all ${getPublishedTools().length}+ free online tools on ${SITE_NAME}. Calculators, converters, text and developer utilities — organized by category.`,
+  description: `Browse all ${getPublishedTools().length} free online tools on ${SITE_NAME}. Calculators, converters, text and developer utilities — organized by category.`,
   alternates: { canonical: '/tools/' },
   openGraph: {
     title: `All Tools | ${SITE_NAME}`,
-    description: `Browse all ${getPublishedTools().length}+ free online tools, organized by category.`,
+    description: `Browse all ${getPublishedTools().length} free online tools, organized by category.`,
     url: '/tools/',
     images: [
       {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `All Tools | ${SITE_NAME}`,
-    description: `Browse all ${getPublishedTools().length}+ free online tools, organized by category.`,
+    description: `Browse all ${getPublishedTools().length} free online tools, organized by category.`,
     images: ['/og.png'],
   },
 }

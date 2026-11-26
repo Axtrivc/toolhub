@@ -40,7 +40,7 @@ export function BlogToolsBanner({
 }: {
   /** featured 工具(已 slice 到展示上限,默认前 6 个) */
   tools: BannerTool[]
-  /** 已上线工具总数(向下取整到十位 —— 与首页 heroBadge 同一口径) */
+  /** Number of published tools in the directory. */
   publishedCount: number
 }) {
   const { locale } = useApp()

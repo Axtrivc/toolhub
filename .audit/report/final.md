@@ -158,3 +158,176 @@
 3. 从外部网络运行 `curl -sS -D - -o /dev/null URL` 看首跳，再运行 `curl -sSL -o /dev/null -w "%{http_code} %{num_redirects} %{url_effective}\n" URL` 跟踪终点。Windows 用 curl.exe 并把 /dev/null 换为 NUL。对 http/https、www/无 www、带/不带斜杠逐项测；六个获批源都应首跳 301、无链直达保留页，Location 带 #decode，目标返回 200。浏览器验证默认解码及分享回放。可在另一网络或 [HTTP Status](https://httpstatus.io/) 复核。[Pages 跳转规则](https://developers.cloudflare.com/pages/configuration/redirects/)
 4. 部署日志应能看到日期生成器写出 351 个工具日期。若出现 `shallow git history`，脚本会回退到已提交的清单，应获取完整 Git 历史后重建。发布并确认正式站的 sitemap、canonical、导航和 301 后，在 Search Console 重新提交 sitemap，对重点页面请求编入索引。有逐 URL 示例后再核对 404 / 重定向错误，只对已验证修复的原因点击“验证修复”。若获取 coverage-urls 导出，更新 tool-audit.csv 的收录状态和保护级别。
 5. 之后 4–6 周按相同口径观察已编入、已发现未编入、重点查询及 URL 检查结果。观察期间暂停新增工具。旧 `nul` 没有被 Git 跟踪；如主目录仍存在该文件，站点所有者可在 cmd 使用 `del "\\?\D:\ToolHub\nul"` 清理。
+
+
+## v2 发布前验收
+
+本地发布分支为 release/site-optimization-v2，基础为 6063bccc。以下数据来自端口 3102 的生产静态导出。线上部署与 Cloudflare 边缘行为需在收到发布确认后验证。
+
+### 远端增量与整合
+
+3d9f55ad..6063bccc 共 10 个 Git 提交、37 个改动文件。#6 至 #9 各有实施与合并两条记录，#10、#11 各以一条提交进入 main。
+
+| 提交 | 变更 |
+|---|---|
+| a806496 | fix(theme): finish Claude warm-paper tokens |
+| ff73dc0 | fix(theme): finish Claude warm-paper tokens (#6) |
+| 46f386f | fix(theme): lift remaining card surfaces off the canvas |
+| fa54157 | fix(theme): lift remaining card surfaces off the canvas (#7) |
+| bef5176 | fix(tools): repair 5 full-site audit findings |
+| bc1d177 | fix(tools): repair 5 full-site audit findings (#8) |
+| d52d416 | fix(calculators): shrink long ResultCard values instead of wrapping |
+| 3d85ea5 | fix(calculators): shrink long ResultCard values instead of wrapping (#9) |
+| 5dbf761 | fix(toolhub): audit batch 2 — cookie banner, home sections, counts, search, sliders, 6 tools (#10) |
+| 6063bcc | fix(toolhub): audit batch 2 follow-up — embedding cheapest/money, GPT negative hint, PX-REM rem default (#11) |
+
+完整路径如下。逐提交文件见[远端变更记录](../../.perf/qa/remote-changes.json)。
+
+~~~text
+app/globals.css
+app/page.tsx
+components/BlogArticleBody.tsx
+components/BlogArticleNavigation.tsx
+components/CookieConsent.tsx
+components/HomeClient.tsx
+components/HomeSitemap.tsx
+components/ToolDirectoryCards.tsx
+components/ToolLayout.tsx
+components/calculator/CalculatorField.tsx
+components/calculators/AutoLoanCalculatorClient.tsx
+components/calculators/batch18Calculators.tsx
+components/calculators/batch2Clients.tsx
+components/calculators/batch8Calculators.tsx
+components/calculators/makeUnitConverter.tsx
+components/charts/StackedCompareChart.tsx
+components/devtools/GptTokenCounterClient.tsx
+components/home/HeroCodeWindow.tsx
+components/home/LiveBento.tsx
+components/motion/MotionPrimitives.tsx
+components/texttools/batch3TextTools.tsx
+components/texttools/batch4TextTools.tsx
+components/tool-page.css
+components/tools/batch17AITools.tsx
+components/tools/batch34Tools.tsx
+components/tools/makeTextTool.tsx
+components/webtools/CssGradientGeneratorClient.tsx
+components/webtools/ImageResizerClient.tsx
+components/webtools/PxToRemClient.tsx
+components/workspace/QuickAccessPanel.tsx
+components/workspace/ScratchpadWidget.tsx
+components/workspace/ToolHubExplorer.tsx
+components/workspace/hubThemes.ts
+lib/i18n.ts
+lib/i18n/tools-l10n/grade-calculator.ts
+lib/tool-formulas.ts
+tailwind.config.ts
+~~~
+
+13 个冲突文件均发生在重放性能拆分提交时。
+
+| 冲突位置 | 合并结果 |
+|---|---|
+| app/page.tsx、components/HomeClient.tsx、HomeSitemap.tsx | 服务端传入轻量字段，分类和热门列表分别紧跟对应标题。目录锚点为静态链接，搜索输入后按需加载完整索引，计数和卡片读取同一组匹配。 |
+| components/CookieConsent.tsx | 保留 ×，复用 necessary 决策、事件和存储键。手机同意栏位于滚动区外。 |
+| components/ToolLayout.tsx | 推荐和下一步由服务端传入，Muse 卡片底色迁移到 ToolPageClient.tsx。 |
+| components/calculators/batch2Clients.tsx、batch8Calculators.tsx、batch18Calculators.tsx | 保留分拆入口。质量单位单数移到 WeightConverterClient；APY 和间歇性禁食修复移到 APYCalculatorClient、IntermittentFastingClient。 |
+| components/texttools/batch3TextTools.tsx、batch4TextTools.tsx | JSONFormatterClient、JSONMinifierClient 配合 makeTextTool；双栏、字数和增删高亮在 TextDiffClient。 |
+| components/tools/batch17AITools.tsx、batch34Tools.tsx | EmbeddingPriceClient 搭配 StackedCompareChart 保留免费模型、最便宜标志和两位小数；图像压缩滑块改动移到 ImageCompressorClient。 |
+| lib/i18n.ts | 英文 Why 文案、新增搜索与关闭键保留；西语与德语变更移到 interface.es.ts、interface.de.ts。 |
+
+GPT 默认模型和负数提示保留在 GptTokenCounterClient，PX/REM 双向默认值保留在 PxToRemClient，反向输出加上 px 单位。共享滑块颜色来自 globals.css，使用者还包括 CalculatorField、CssGradientGeneratorClient 和 ImageResizerClient。
+
+### 功能与同意状态
+
+Muse 原 PDF 将多项检查合在同一段。这里按可复测动作列成 17 组和 3 组补修，Cookie 另计。原始结果见 [Muse 浏览器记录](../../.perf/qa/muse-v2.json)。
+
+| 检查 | 结果 |
+|---|---|
+| Why copy | 通过 |
+| Browse and Popular lists | 通过 |
+| Category totals | 通过 |
+| Live loan match count, View results and Enter | 通过 |
+| Directory navigation | 通过 |
+| Single click tool card | 通过 |
+| Keyboard and button palette | 通过 |
+| Header surface and border | 通过 |
+| JSON characters, lines and neutral empty | 通过 |
+| Forward PX default and preview | 通过 |
+| Text Diff columns, words and highlights | 通过 |
+| Mass singular | 通过 |
+| Loan Total paid hit test | 通过 |
+| Trapezoid calculation | 通过 |
+| Embedding includes free model | 通过 |
+| GPT model and clamp | 通过 |
+| Four slider implementations | 通过 |
+| Follow-up cheapest label and currency precision | 通过 |
+| Follow-up negative hint persists until edited | 通过 |
+| Follow-up reverse REM default | 通过 |
+
+每次使用空上下文。390 和 1440 宽度合计 6 组选择完成初访、点击与刷新。× 与仅必要均保存 necessary，接受全部保存 all。使用本地测试广告 ID 并拦截第三方网络，接受后可创建广告单元与脚本，必要模式刷新后两者均未创建。实际投放由正式站环境决定。[同意记录与截图](../../.perf/qa/cookie/consent.json)
+
+| 手机页面 | 栏高 px | 遮挡控件数 |
+|---|---:|---:|
+| length-converter | 63 | 0 |
+| credit-card-minimum-payment-calculator | 63 | 0 |
+| volume-converter | 63 | 0 |
+| percentage-calculator | 63 | 0 |
+| gpt-token-counter | 63 | 0 |
+
+### 三方性能对比
+
+390 × 844，CPU 4 倍减速，每次全新 Edge 上下文，禁用 Service Worker、拦截第三方。每页每版轮换顺序各测 5 次，共 75 次。TBT 为 FCP 至 load 后 2.2 秒观测窗口内长任务超过 50ms 的部分。表内是中位数，末列是候选版本五次中的最大 CLS。[全部样本](../../.perf/performance-v2.json)
+
+| 页面 | 基线 TBT / LCP ms | A TBT / LCP ms | C TBT / LCP ms | C 最大 CLS |
+|---|---:|---:|---:|---:|
+| / | 1068 / 1036 | 283 / 1012 | 550 / 752 | 0 |
+| /tools/loan-calculator/ | 1282 / 3388 | 1873 / 588 | 732 / 1372 | 0 |
+| /tools/length-converter/ | 1133 / 4344 | 514 / 884 | 500 / 1096 | 0 |
+| /tools/word-counter/ | 547 / 3516 | 761 / 520 | 282 / 756 | 0 |
+| /tools/json-formatter/ | 511 / 2092 | 1707 / 1556 | 185 / 2096 | 0 |
+
+阶段 A 逐帧记录显示，首页和两个工具页首先绘制高度约半屏的全局 Loading 占位，页脚顶边在 y=487。显示正文后，首页页脚移到 y=9811，长度换算页移到 y=7343，贷款页移到 y=8694。三处切换时同意栏均未出现。首页捕获了 Layout、脚本执行和微任务中的长任务。删除静态路由的全局 loading 边界以直接输出正文，关闭重复列表的自动预取，工作台展开后再加载子面板。贷款页也经历相同的占位替换。现有证据无法将其延迟单独归因于词典或计算器拆分。[首页跟踪](../../.perf/qa/trace-home.json) · [长度页](../../.perf/qa/trace-length-converter.json) · [贷款页](../../.perf/qa/trace-loan-calculator.json)
+
+按原方法禁用外部脚本、允许导出 HTML 的内联恢复脚本，并展开 details 比较 373 页正文。差异路径为 /tools/px-to-rem/。已知功能修改为反向换算的 px 单位。[逐页差异](../../.perf/qa/static-text-v2.json)
+
+### 文章、工具正文与日期
+
+三篇文章的英、西、德版本均已扩充。账单文章新增 2% 与 3% 最低还款率对照，车贷文章分开置换、首付与税基，利率文章加入低利率同时融资手续费的反例。[站内工具算例](../../.perf/qa/calculator-examples.json) · [分词器核对](../../.perf/qa/tokenizer.json)
+
+| 页面 | 新内容 | 静态 lastmod |
+|---|---|---|
+| gpt-token-counter | Three short prompts, counted two ways | 2026-11-26 |
+| gpa-calculator | Rebuild the sample transcript | 2026-11-26 |
+| aspect-ratio-calculator | Place one photograph in two canvases | 2026-11-26 |
+| date-difference-calculator | Count across leap day | 2026-11-26 |
+| saas-ltv-churn-calculator | How monthly churn changes gross-profit LTV | 2026-11-26 |
+| macro-calculator | Read the gram totals at 2,000 kcal | 2026-11-26 |
+| freelance-invoice-generator | Build a two-line invoice | 2026-11-26 |
+| roi-calculator | The same gain over different holding periods | 2026-11-26 |
+| salary-converter | Compare the hourly equivalent at the same salary | 2026-11-26 |
+| auto-loan-calculator | Separate trade-in, down payment and financed tax | 2026-11-26 |
+| rent-vs-buy-calculator | Change holding period and mortgage rate | 2026-11-26 |
+| tdee-calculator | One adult, two activity assumptions | 2026-11-26 |
+| /blog/reading-the-36-month-payoff-box/ | 两张比较表、适用限制与操作步骤 | 2026-11-26 |
+| /blog/36-48-or-60-months-on-the-same-car-loan/ | 两张比较表、适用限制与操作步骤 | 2026-11-26 |
+| /blog/what-one-rate-point-does-to-a-loan/ | 两张比较表、适用限制与操作步骤 | 2026-11-26 |
+
+日期脚本使用 Git 作者时间，避免 rebase 重写提交时间使旧文章集体变新。清理、整体样式与性能提交采用新的完整哈希。#10 有可见文案而保留，#11 为格式和输入状态修复而忽略。Weight Converter 的历史单位说明按旧批量文件中的单个声明归属。阶段 A 对比原优化分支有 6 个工具日期变化。[最终日期明细](../../.perf/qa/lastmod-final.json)
+
+### 最终验收与发布边界
+
+lint、build、smoke、搜索和 scratchpad 检查通过。373 个 sitemap 地址均有 HTML、自指 canonical 且可收录。死链、参数化内链、指向已合并地址的链接和失效分类锚点均为 0。六条旧路径的本地规则与目标均核对。351 个工具最多两次点击可达。分类主题计数为 AI 13、开发 73、设计 17、文本 31、金融 90、换算 22、实用 105。历史审计指标沿用原快照，分类和在用工具清单已更新。
+
+15 个工具完成输入、复制、分享恢复、历史、打印调用、收藏、深色和西语/德语切换。浏览器控制台错误和未捕获异常均为 0。18 个页面各有两种宽度和两种配色的截图。[流程记录](../../.perf/qa/release/flows6.json) · [72 张截图索引](../../.perf/qa/release/screens.json)
+
+合并前需核对 origin/main 是否前进。线上 301 首跳、真实广告配置、部署日志与 GSC 抓取需在确认发布后验证。npm ci 审计提示 7 项依赖告警（1 低、1 中、4 高、1 严重），本轮沿用锁文件，未评估可达性或升级依赖。
+
+#### 发布候选的差异与风险
+
+首页 TBT 比本次 3d9f55ad 基线下降，但较 A 的 283ms 升到 550ms；首页五次中 LCP 单次最高为 4084ms。贷款页 LCP 比基线 3388ms 低，较 A 的 588ms 升到 1372ms。阶段 C 五页全部 25 次的最大 CLS 为 0。三种构建在同一服务后端轮换，数值仅代表这台机器的本地实验。可在浏览器 Performance 面板载入[首页原始跟踪](../../.perf/qa/trace-home.json.gz)。
+
+最终相较原优化分支的导出共有 21 个 lastmod 变化（17 个工具、3 篇文章和博客目录），均为 2026-11-26 UTC。实测完整 Git 历史生成 351 个日期；浅克隆会沿用仓库中的旧清单，须在部署日志核实。两种模式下本地均验证了同意栏的门控，正式广告填充和真实用户性能仍需上线观察。
+
+去脚本文本逐页核对排除阶段 B 的 px 单位后，性能改动引入的可见正文差异为 0。三篇文章均核对三语的新增标题、表格及条目，[三语复测](../../.perf/qa/article-locales-v2.json)。[构建与测试](../../.perf/qa/release-gates.json) · [本地跳转](../../.perf/qa/redirects-v2.json) · [表格数值与计算器一致性](../../.perf/qa/article-table-verification.json)。
+
+最终截图复核发现首页仍有营销取整数 350+。首页主标题、价值标签、Why 段落、首页及目录元数据、目录导语和文章目录入口均改为使用发布注册表的精确数量。英语、西语、德语均核对首页、目录及页脚的 351，目录 17 个分类之和也是 351。修正后重新运行最终检查并重拍 72 张截图。[三语总数验收](../../.perf/qa/visible-counts.json)

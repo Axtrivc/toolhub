@@ -75,7 +75,7 @@ export interface Dict {
   navBlog: string
   navContact: string
   // 首页 Hero
-  heroBadge: string // "{count}+ Free Online Tools" 中的 "{count}+"
+  heroBadge: string // "{count} Free Online Tools" 中的 "{count}"
   heroTitle1: string // "Free Online Tools" 部分(被 {count} 替换)
   heroTitle2: string // "That Just Work"
   heroSubtitle: string
@@ -154,7 +154,7 @@ export interface Dict {
   // 首页 Workspace 仪表盘(Hero 状态行 / 价值徽章)
   workspaceEyebrow: string // "Workspace / Developer & Creator Toolhub" 眉头等宽行
   workspaceStatus: string // 状态指示 "LOCAL COMPUTE ENGINE · NO ACCOUNT REQUIRED"
-  workspaceBadgeEngines: string // "{count}+ Utility Engines"
+  workspaceBadgeEngines: string // "{count} Utility Engines"
   workspaceBadgeInstant: string // "Instant Local Compute"
   workspaceBadgeZeroLogs: string // 历史 key 名(调用方多处引用);文案只描述浏览器本地处理
   // 首页 Quick Access 面板(Pinned + Recent)
@@ -272,7 +272,7 @@ export interface Dict {
   blogBannerEyebrow: string // "Try the toolbox"
   blogBannerTitle: string // "Featured tools, free and in-browser"
   blogBannerBody: string
-  blogBannerBrowse: string // "Browse all {count}+ tools"
+  blogBannerBrowse: string // "Browse all {count} tools"
   // 博客文章页页框文案(标题数据在 lib/i18n/blog-articles.ts 的 ArticleContent)
   blogBackToSite: string // "Back to {site}"(文章页返回首页按钮)
   blogArticleReadTime: string // "{count} min read"(文章页阅读时长,按 locale 格式化)
@@ -362,7 +362,7 @@ export interface Dict {
 
 const en: Dict = {
   navAllTools: 'All Tools',
-  toolsDirHeroBody: "{count}+ free online tools across finance, math, health, unit conversion, text, and developer utilities. Pick a category below or search from the home page.",
+  toolsDirHeroBody: "{count} free online tools across finance, math, health, unit conversion, text, and developer utilities. Pick a category below or search from the home page.",
   toolsDirCta: "search from the home page",
   toolsDirCategoriesAria: "Tool categories",
   toolsDirSeoTitle: "One Toolbox for Everyday Tasks",
@@ -371,7 +371,7 @@ const en: Dict = {
   navAbout: 'About',
   navBlog: 'Blog',
   navContact: 'Contact',
-  heroBadge: '{count}+',
+  heroBadge: '{count}',
   heroTitle1: 'Free Online Tools',
   heroTitle2: 'That Just Work',
   heroSubtitle:
@@ -437,7 +437,7 @@ const en: Dict = {
   // Workspace 仪表盘
   workspaceEyebrow: 'Workspace / Developer & Creator Toolhub',
   workspaceStatus: 'LOCAL COMPUTE ENGINE · NO ACCOUNT REQUIRED',
-  workspaceBadgeEngines: '{count}+ Utility Engines',
+  workspaceBadgeEngines: '{count} Utility Engines',
   workspaceBadgeInstant: 'Instant Local Compute',
   workspaceBadgeZeroLogs: 'Browser-Based Processing',
   workspaceQuickAccess: 'Quick Access',
@@ -544,7 +544,7 @@ const en: Dict = {
   blogBannerTitle: 'Featured tools, free and in-browser',
   blogBannerBody:
     'No signup — every tool below runs entirely in your tab and processes your input locally. Exactly the architecture this post describes.',
-  blogBannerBrowse: 'Browse all {count}+ tools',
+  blogBannerBrowse: 'Browse all {count} tools',
   blogBackToSite: 'Back to {site}',
   blogArticleReadTime: '{count} min read',
   // 首页底部 SEO 文案区
@@ -556,7 +556,7 @@ const en: Dict = {
   seoWhyInstantBody: ' No round-trip to a server means no waiting. Tools respond as fast as you can type.',
   seoWhyNoFriction: 'No friction.',
   seoWhyNoFrictionBody: ' No account, no paywall, no "upgrade to continue." Open the page and start using it.',
-  seoWhyBody2: 'We focus on utilities that solve a single problem well — from calculating loan payments and converting units, to formatting JSON and generating QR codes. With {count}+ tools across finance, math, health, unit conversion, and developer utilities, there\'s a good chance we have what you need. New tools are added regularly, so bookmark this page.',
+  seoWhyBody2: 'We focus on utilities that solve a single problem well — from calculating loan payments and converting units, to formatting JSON and generating QR codes. With {count} tools across finance, math, health, unit conversion, and developer utilities, there\'s a good chance we have what you need. New tools are added regularly, so bookmark this page.',
   seoBrowseTitle: 'Browse Tools by Category',
   seoBrowseBody: 'Looking for something specific? Jump straight to a category, or open the {fullDir} to search all {count} tools.',
   seoBrowseFullDir: 'full tools directory',

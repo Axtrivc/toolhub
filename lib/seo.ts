@@ -95,9 +95,9 @@ export const siteMetadata: Metadata = {
 
 /** 首页 metadata:由服务端 app/page.tsx 显式导出,数量与发布注册表一致。 */
 export function buildHomeMetadata(): Metadata {
-  const roundedCount = Math.floor(getPublishedTools().length / 10) * 10
-  const title = `${roundedCount}+ Free Online Tools That Just Work`
-  const description = `${roundedCount}+ free, privacy-friendly online calculators, converters, and developer utilities. No signup; computation runs in your browser.`
+  const count = getPublishedTools().length
+  const title = `${count} Free Online Tools That Just Work`
+  const description = `${count} free, privacy-friendly online calculators, converters, and developer utilities. No signup; computation runs in your browser.`
 
   return {
     title,

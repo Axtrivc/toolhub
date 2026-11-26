@@ -5,7 +5,7 @@ export const es: Dict = {
   heroSearchViewResults: 'Ver resultados',
   cookieDismiss: 'Descartar',
   navAllTools: 'Todas las herramientas',
-  toolsDirHeroBody: "{count}+ herramientas online gratuitas de finanzas, matemáticas, salud, conversión de unidades, texto y utilidades para desarrolladores. Elige una categoría abajo o busca desde la página principal.",
+  toolsDirHeroBody: "{count} herramientas online gratuitas de finanzas, matemáticas, salud, conversión de unidades, texto y utilidades para desarrolladores. Elige una categoría abajo o busca desde la página principal.",
   toolsDirCta: "busca desde la página principal",
   toolsDirCategoriesAria: "Categorías de herramientas",
   toolsDirSeoTitle: "Una caja de herramientas para el día a día",
@@ -14,7 +14,7 @@ export const es: Dict = {
   navAbout: 'Acerca de',
   navBlog: 'Blog',
   navContact: 'Contacto',
-  heroBadge: '{count}+',
+  heroBadge: '{count}',
   heroTitle1: 'Herramientas online gratis',
   heroTitle2: 'Que simplemente funcionan',
   heroSubtitle:
@@ -78,7 +78,7 @@ export const es: Dict = {
   // Workspace 仪表盘
   workspaceEyebrow: 'Workspace / Centro de herramientas para desarrolladores y creadores',
   workspaceStatus: 'CÓMPUTO LOCAL · SIN CUENTA',
-  workspaceBadgeEngines: '{count}+ motores de utilidad',
+  workspaceBadgeEngines: '{count} motores de utilidad',
   workspaceBadgeInstant: 'Cómputo local instantáneo',
   workspaceBadgeZeroLogs: 'Procesamiento en el navegador',
   workspaceQuickAccess: 'Acceso rápido',
@@ -184,7 +184,7 @@ export const es: Dict = {
   blogBannerTitle: 'Herramientas destacadas, gratis y en el navegador',
   blogBannerBody:
     'Sin registro — cada herramienta de abajo se ejecuta por completo en tu pestaña y procesa tu entrada en local. Exactamente la arquitectura que describe este artículo.',
-  blogBannerBrowse: 'Ver las {count}+ herramientas',
+  blogBannerBrowse: 'Ver las {count} herramientas',
   blogBackToSite: 'Volver a {site}',
   blogArticleReadTime: '{count} min de lectura',
   // 首页底部 SEO 文案区
@@ -196,7 +196,7 @@ export const es: Dict = {
   seoWhyInstantBody: ' Sin ida y vuelta a un servidor, no hay esperas. Las herramientas responden tan rápido como escribes.',
   seoWhyNoFriction: 'Sin fricción.',
   seoWhyNoFrictionBody: ' Sin cuenta, sin muro de pago, sin "mejora para continuar". Abre la página y empieza a usarla.',
-  seoWhyBody2: 'Nos centramos en utilidades que resuelven un único problema bien — desde calcular préstamos y convertir unidades, hasta formatear JSON y generar códigos QR. Con {count}+ herramientas de finanzas, matemáticas, salud, conversión de unidades y desarrollo, es muy probable que tengamos lo que buscas. Añadimos herramientas nuevas con regularidad, así que guarda esta página.',
+  seoWhyBody2: 'Nos centramos en utilidades que resuelven un único problema bien — desde calcular préstamos y convertir unidades, hasta formatear JSON y generar códigos QR. Con {count} herramientas de finanzas, matemáticas, salud, conversión de unidades y desarrollo, es muy probable que tengamos lo que buscas. Añadimos herramientas nuevas con regularidad, así que guarda esta página.',
   seoBrowseTitle: 'Explorar herramientas por categoría',
   seoBrowseBody: '¿Buscas algo concreto? Salta directo a una categoría o abre el {fullDir} para buscar entre las {count} herramientas.',
   seoBrowseFullDir: 'directorio completo de herramientas',

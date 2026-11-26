@@ -5,7 +5,7 @@ export const de: Dict = {
   heroSearchViewResults: 'Ergebnisse ansehen',
   cookieDismiss: 'Schließen',
   navAllTools: 'Alle Werkzeuge',
-  toolsDirHeroBody: "{count}+ kostenlose Online-Tools aus Finanzen, Mathematik, Gesundheit, Einheitenumrechnung, Text und Entwicklerwerkzeugen. Wähle unten eine Kategorie oder suche von der Startseite.",
+  toolsDirHeroBody: "{count} kostenlose Online-Tools aus Finanzen, Mathematik, Gesundheit, Einheitenumrechnung, Text und Entwicklerwerkzeugen. Wähle unten eine Kategorie oder suche von der Startseite.",
   toolsDirCta: "suche von der Startseite",
   toolsDirCategoriesAria: "Werkzeug-Kategorien",
   toolsDirSeoTitle: "Ein Werkzeugkasten für alltägliche Aufgaben",
@@ -14,7 +14,7 @@ export const de: Dict = {
   navAbout: 'Über',
   navBlog: 'Blog',
   navContact: 'Kontakt',
-  heroBadge: '{count}+',
+  heroBadge: '{count}',
   heroTitle1: 'Kostenlose Online-Werkzeuge',
   heroTitle2: 'Die einfach funktionieren',
   heroSubtitle:
@@ -78,7 +78,7 @@ export const de: Dict = {
   // Workspace 仪表盘
   workspaceEyebrow: 'Workspace / Toolhub für Entwickler & Creator',
   workspaceStatus: 'LOKALE COMPUTE-ENGINE · OHNE KONTO',
-  workspaceBadgeEngines: '{count}+ Utility-Engines',
+  workspaceBadgeEngines: '{count} Utility-Engines',
   workspaceBadgeInstant: 'Sofortige lokale Berechnung',
   workspaceBadgeZeroLogs: 'Verarbeitung im Browser',
   workspaceQuickAccess: 'Schnellzugriff',
@@ -184,7 +184,7 @@ export const de: Dict = {
   blogBannerTitle: 'Empfohlene Tools, kostenlos und im Browser',
   blogBannerBody:
     'Keine Anmeldung — jedes Tool darunter läuft komplett in deinem Tab und verarbeitet deine Eingabe lokal. Genau die Architektur, die dieser Beitrag beschreibt.',
-  blogBannerBrowse: 'Alle {count}+ Werkzeuge ansehen',
+  blogBannerBrowse: 'Alle {count} Werkzeuge ansehen',
   blogBackToSite: 'Zurück zu {site}',
   blogArticleReadTime: '{count} Min. Lesezeit',
   // 首页底部 SEO 文案区
@@ -196,7 +196,7 @@ export const de: Dict = {
   seoWhyInstantBody: ' Kein Roundtrip zum Server bedeutet kein Warten. Werkzeuge reagieren so schnell wie du tippst.',
   seoWhyNoFriction: 'Keine Hürden.',
   seoWhyNoFrictionBody: ' Kein Konto, keine Paywall, kein „Upgrade, um fortzufahren“. Seite öffnen und loslegen.',
-  seoWhyBody2: 'Wir konzentrieren uns auf Helfer, die ein einziges Problem gut lösen — von Kreditberechnung und Einheitenumrechnung bis hin zu JSON-Formatierung und QR-Codes. Mit {count}+ Werkzeugen für Finanzen, Mathe, Gesundheit, Umrechnung und Entwicklung ist die Chance groß, dass wir haben, was du brauchst. Neue Werkzeuge kommen regelmäßig dazu — also merke dir diese Seite.',
+  seoWhyBody2: 'Wir konzentrieren uns auf Helfer, die ein einziges Problem gut lösen — von Kreditberechnung und Einheitenumrechnung bis hin zu JSON-Formatierung und QR-Codes. Mit {count} Werkzeugen für Finanzen, Mathe, Gesundheit, Umrechnung und Entwicklung ist die Chance groß, dass wir haben, was du brauchst. Neue Werkzeuge kommen regelmäßig dazu — also merke dir diese Seite.',
   seoBrowseTitle: 'Werkzeuge nach Kategorie',
   seoBrowseBody: 'Du suchst etwas Bestimmtes? Springe direkt zu einer Kategorie oder öffne das {fullDir}, um alle {count} Werkzeuge zu durchsuchen.',
   seoBrowseFullDir: 'vollständige Werkzeugübersicht',

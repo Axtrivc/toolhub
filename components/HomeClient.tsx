@@ -66,14 +66,9 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, cancelable: true }))
   }
 
-  // 营销展示用的取整数(向下取整到十位):225 → 220,显示为 "220+"。
-  // 规则:不精确到个位;200+ / 210+ 等按实际数量进位。当前 225 落在 220–229,故 220+。
-  // 仅用于 Hero badge / SEO 文案等营销位置;搜索框、列表计数仍用精确的 tools.length。
-  const roundedCount = Math.floor(tools.length / 10) * 10
-
   // 价值徽章组(Linear 式 mono 微标签):引擎数 / 即时本地计算 / 零服务器存储
   const valueBadges = [
-    { icon: Boxes, text: t(locale, 'workspaceBadgeEngines', { count: String(roundedCount) }) },
+    { icon: Boxes, text: t(locale, 'workspaceBadgeEngines', { count: tools.length }) },
     { icon: Zap, text: t(locale, 'workspaceBadgeInstant') },
     { icon: ShieldCheck, text: t(locale, 'workspaceBadgeZeroLogs') },
   ]
@@ -88,7 +83,7 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
               {t(locale, 'workspaceStatus')}
             </p>
             <h1 className={`font-serif text-[clamp(2.375rem,5vw,4rem)] font-normal leading-[1.05] tracking-[-.024em] ${locale === 'en' ? 'lowercase' : ''}`}>
-              {t(locale, 'heroBadge', { count: String(roundedCount) })}{' '}{t(locale, 'heroTitle1')}
+              {t(locale, 'heroBadge', { count: tools.length })}{' '}{t(locale, 'heroTitle1')}
               {' '}<em className="font-normal">{t(locale, 'heroTitle2')}</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">{t(locale, 'heroSubtitle')}</p>
@@ -214,7 +209,7 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
       <section className="bg-surface-soft">
         <div className="container-page py-16 md:py-24">
           <div className="prose-content mx-auto mb-8 max-w-3xl">
-            <p>{t(locale, 'seoWhyBody2', { count: String(roundedCount) })}</p>
+            <p>{t(locale, 'seoWhyBody2', { count: tools.length })}</p>
             <h2>{t(locale, 'seoBrowseTitle')}</h2>
             <p>
               {(() => {
