@@ -19,8 +19,10 @@ import { ChevronDown, LayoutGrid } from 'lucide-react'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import { useApp } from '@/components/providers/AppProviders'
 import { t } from '@/lib/i18n'
-import { QuickAccessPanel } from './QuickAccessPanel'
-import { ScratchpadWidget } from './ScratchpadWidget'
+import dynamic from 'next/dynamic'
+
+const QuickAccessPanel = dynamic(() => import('./QuickAccessPanel').then(m => m.QuickAccessPanel))
+const ScratchpadWidget = dynamic(() => import('./ScratchpadWidget').then(m => m.ScratchpadWidget))
 
 export function WorkspaceDashboard({ tools }: { tools: ToolLink[] }) {
   const { locale } = useApp()

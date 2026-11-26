@@ -115,7 +115,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
     const title = `${name} — ${intro}`
     return (
       <div key={tool.slug} className="group relative h-full">
-        <Link href={`/tools/${tool.slug}/`} title={title} aria-label={title}
+        <Link prefetch={false} href={`/tools/${tool.slug}/`} title={title} aria-label={title}
           className="flex h-full flex-col gap-2 rounded-xl border border-hairline bg-card p-5">
           <span className="flex items-center gap-2.5 pr-6">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-card text-ink">
@@ -141,7 +141,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
         {t(locale, 'hubBackToThemes')}
       </button>
       {HUB_THEMES.map(hub => (
-        <Link key={hub.id} href={`/#hub-${hub.id}`}
+        <Link prefetch={false} key={hub.id} href={`/#hub-${hub.id}`}
           id={activeHub?.id === hub.id ? `hub-${hub.id}` : undefined}
           aria-current={activeHub?.id === hub.id ? 'page' : undefined}
           onClick={(e) => { e.preventDefault(); selectHub(hub.id) }}
@@ -240,7 +240,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
                   const name = getToolName(locale, tool.slug, tool.name)
                   return (
                     <li key={tool.slug} className={`border-t ${featured ? 'border-on-dark/10' : 'border-hairline'}`}>
-                      <Link href={`/tools/${tool.slug}/`} title={name} className="flex items-center justify-between gap-2 py-2.5 text-sm leading-snug">
+                      <Link prefetch={false} href={`/tools/${tool.slug}/`} title={name} className="flex items-center justify-between gap-2 py-2.5 text-sm leading-snug">
                         <span>{name}</span>
                         <span className={`text-right text-xs ${featured ? 'text-on-dark-soft' : 'text-muted-ink'}`}>{tc(locale, tool.category)}</span>
                       </Link>
@@ -250,7 +250,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
               </ul>
               <div className="mt-auto flex items-center justify-between gap-3">
                 <span className={`rounded-full px-2.5 py-1 font-mono text-xs ${featured ? 'bg-dark-elevated text-on-dark' : 'bg-canvas text-body'}`}>{count}</span>
-                <Link href={`/#hub-${hub.id}`}
+                <Link prefetch={false} href={`/#hub-${hub.id}`}
                   onClick={(e) => { e.preventDefault(); selectHub(hub.id) }}
                   className={`inline-flex items-center gap-1.5 text-sm font-medium ${featured ? 'text-primary' : 'text-brand-700 dark:text-primary'}`}>
                   {t(locale, 'hubExploreAll', { count })}<ArrowRight className="h-4 w-4" aria-hidden="true" />

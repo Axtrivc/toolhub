@@ -66,14 +66,14 @@ export function HomeSitemapHubs({ tools }: { tools: ToolLink[] }) {
             <ul className="space-y-2.5">
               {/* 首行:主题聚合入口(?hub= 直接选中该主题视图) */}
               <li>
-                <Link href={`/#hub-${hub.id}`} className={`${LINK_CLASS} font-medium`}>
+                <Link prefetch={false} href={`/#hub-${hub.id}`} className={`${LINK_CLASS} font-medium`}>
                   {t(locale, 'hubExploreAll', { count: hub.categories.reduce((n, c) => n + (counts.get(c) ?? 0), 0) })}
                   <span aria-hidden="true" className={UNDERLINE_CLASS} />
                 </Link>
               </li>
               {hub.categories.map((cat) => (
                 <li key={cat}>
-                  <Link href={`/tools/#${categoryAnchor(cat)}`} className={LINK_CLASS}>
+                  <Link prefetch={false} href={`/tools/#${categoryAnchor(cat)}`} className={LINK_CLASS}>
                     {tc(locale, cat)}
                     <span aria-hidden="true" className={UNDERLINE_CLASS} />
                   </Link>
@@ -116,7 +116,7 @@ export function HomeSitemapPopular({ tools }: { tools: ToolLink[] }) {
               if (!tool) return null
               return (
                 <li key={slug}>
-                  <Link href={`/tools/${slug}/`} className={LINK_CLASS}>
+                  <Link prefetch={false} href={`/tools/${slug}/`} className={LINK_CLASS}>
                     {getToolName(locale, slug, tool.name)}
                     <span aria-hidden="true" className={UNDERLINE_CLASS} />
                   </Link>
@@ -131,7 +131,7 @@ export function HomeSitemapPopular({ tools }: { tools: ToolLink[] }) {
           <p className={HEADING_CLASS}>{t(locale, 'sitemapDirectory')}</p>
           <ul className="space-y-2.5">
             <li>
-              <Link href="/tools/" className={LINK_CLASS}>
+              <Link prefetch={false} href="/tools/" className={LINK_CLASS}>
                 {t(locale, 'navAllTools')}
                 <span aria-hidden="true" className={UNDERLINE_CLASS} />
               </Link>
@@ -140,19 +140,19 @@ export function HomeSitemapPopular({ tools }: { tools: ToolLink[] }) {
               </span>
             </li>
             <li>
-              <Link href="/blog/" className={LINK_CLASS}>
+              <Link prefetch={false} href="/blog/" className={LINK_CLASS}>
                 {t(locale, 'navBlog')}
                 <span aria-hidden="true" className={UNDERLINE_CLASS} />
               </Link>
             </li>
             <li>
-              <Link href="/about/" className={LINK_CLASS}>
+              <Link prefetch={false} href="/about/" className={LINK_CLASS}>
                 {t(locale, 'navAbout')}
                 <span aria-hidden="true" className={UNDERLINE_CLASS} />
               </Link>
             </li>
             <li>
-              <Link href="/contact/" className={LINK_CLASS}>
+              <Link prefetch={false} href="/contact/" className={LINK_CLASS}>
                 {t(locale, 'navContact')}
                 <span aria-hidden="true" className={UNDERLINE_CLASS} />
               </Link>
