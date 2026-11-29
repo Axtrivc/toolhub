@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 import { BrandWordmark } from './BrandWordmark'

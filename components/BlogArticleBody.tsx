@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import type { ReactNode } from 'react'
 import { useApp } from './providers/AppProviders'
 import { createContext, useContext } from 'react'

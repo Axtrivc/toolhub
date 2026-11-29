@@ -37,7 +37,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
   "loan-calculator": {
     formula: "M = P × [ r(1 + r)^n ] / [ (1 + r)^n − 1 ]",
     variables: "M = Fixed monthly payment ($)\nP = Loan principal ($)\nr = Monthly interest rate (annual rate ÷ 12, as a decimal)\nn = Total number of monthly payments",
-    explain: "Equal monthly payment (amortization). P = principal, r = monthly rate (annual rate ÷ 12), n = total number of months. M is the fixed monthly payment.",
+    explain: "Amortization keeps each monthly payment equal while shifting the split between interest and principal over time: early payments are mostly interest, and later payments are mostly principal.",
     example: "Step 1: P = $20,000, annual rate 7% → r = 0.07 / 12 = 0.0058333, n = 5 × 12 = 60 months.\nStep 2: (1 + r)^n = 1.0058333^60 ≈ 1.4176.\nStep 3: numerator = 0.0058333 × 1.4176 ≈ 0.0082695; denominator = 1.4176 − 1 = 0.4176.\nStep 4: M = 20,000 × 0.0082695 / 0.4176 ≈ $396.\nResult: the fixed monthly payment is about $396 — roughly $23,760 across the 60 payments, of which about $3,760 is interest.",
   },
   "mortgage-calculator": {

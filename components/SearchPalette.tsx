@@ -10,8 +10,9 @@ import { toolLiteMeta } from '@/lib/related-tools'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
 import type { Locale } from '@/lib/i18n'
-import { t, tc, getToolName } from '@/lib/i18n'
+import { t, tc, getToolName, withLocaleHref } from '@/lib/i18n'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { lockSiteScroll } from '@/lib/site-scroll'
 
 interface SearchPaletteProps {
   locale: Locale
@@ -82,12 +83,11 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
     setQuery('')
     setActiveIndex(0)
     const id = window.requestAnimationFrame(() => inputRef.current?.focus())
-    // 锁定背景滚动,避免穿透
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    // Lock the real scrolling element (window or consent scrollport), not just body.
+    const unlockScroll = lockSiteScroll()
     return () => {
       window.cancelAnimationFrame(id)
-      document.body.style.overflow = prev
+      unlockScroll()
       // 关闭(open 翻 false / 组件卸载)时归还焦点,覆盖 ESC/Enter/遮罩点击全部路径
       restoreFocusRef.current?.focus()
     }
@@ -160,7 +160,7 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
       if (inline && activeIndex === 0) {
         e.preventDefault()
         onClose()
-        router.push(`/tools/${inline.toolSlug}/`)
+        router.push(withLocaleHref(`/tools/${inline.toolSlug}/`, locale))
         return
       }
       const toolIdx = inline ? activeIndex - 1 : activeIndex
@@ -168,7 +168,7 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
         e.preventDefault()
         // 用编程式导航;Link 的 onClick 在 Enter 路径上不会触发
         onClose()
-        router.push(`/tools/${results[toolIdx].slug}/`)
+        router.push(withLocaleHref(`/tools/${results[toolIdx].slug}/`, locale))
       }
     }
   }
@@ -331,7 +331,7 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
                   type="button"
                   onClick={() => {
                     onClose()
-                    router.push('/tools/')
+                    router.push(withLocaleHref('/tools/', locale))
                   }}
                   className="rounded-lg px-3 py-2 text-xs font-medium text-brand-700 transition hover:underline dark:text-brand-400"
                 >
@@ -350,7 +350,7 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
                     type="button"
                     onClick={() => {
                       onClose()
-                      router.push(`/tools/${inline.toolSlug}/`)
+                      router.push(withLocaleHref(`/tools/${inline.toolSlug}/`, locale))
                     }}
                     onMouseEnter={() => setActiveIndex(0)}
                     className={
@@ -403,7 +403,7 @@ export function SearchPalette({ locale, open, onClose }: SearchPaletteProps) {
                     aria-selected={isActive}
                   >
                     <Link
-                      href={`/tools/${tool.slug}/`}
+                      href={withLocaleHref(`/tools/${tool.slug}/`, locale)}
                       onClick={onClose}
                       onMouseEnter={() => setActiveIndex(viewIdx)}
                       className={

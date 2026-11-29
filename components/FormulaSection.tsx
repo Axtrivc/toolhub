@@ -50,9 +50,16 @@ export function FormulaSection({ slug, tool, l10n, enFormula }: { enFormula: Too
         )}
       </pre>
       {formula.variables && (
-        <p>
-          <strong>{t(locale, 'formulaVariables')}:</strong> {formula.variables}
-        </p>
+        <>
+          <p className="mb-0">
+            <strong>{t(locale, 'formulaVariables')}:</strong>
+          </p>
+          <ul className="text-on-dark-soft">
+            {formula.variables.split('\n').filter(Boolean).map((variable, i) => (
+              <li key={i}>{variable}</li>
+            ))}
+          </ul>
+        </>
       )}
       {formula.explain && <p>{formula.explain}</p>}
       {formula.example && (

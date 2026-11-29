@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react'
 import { CalculatorNote } from '../calculator/CalculatorField'
 import { ResultActions } from '../ResultActions'
-import { CopyButton } from '@/components/CopyButton'
 import { useApp } from '@/components/providers/AppProviders'
 import { getCalculatorSample } from '@/lib/tool-samples'
 import { closeTruncated, selVars } from './batch16AITools.shared'
@@ -164,7 +163,6 @@ export function JsonRepairClient() {
           <div>
             <div className="mb-2 flex items-center justify-between">
               <span className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>{L('validJson', 'Valid JSON')}</span>
-              <CopyButton value={result.output} />
             </div>
             <pre data-code-output className="overflow-x-auto rounded-lg border p-4 font-mono text-xs whitespace-pre-wrap" style={{ borderColor: 'rgb(var(--border))', backgroundColor: 'rgb(var(--bg-subtle))', color: 'rgb(var(--text))' }}>{result.output}</pre>
           </div>

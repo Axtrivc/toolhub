@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import { useApp } from '@/components/providers/AppProviders'
 import { t } from '@/lib/i18n'
 

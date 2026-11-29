@@ -41,7 +41,7 @@ export const loanCalculatorL10n: ToolL10n = {
       variables:
         'M = Pago mensual fijo ($)\nP = Capital del préstamo ($)\nr = Tasa de interés mensual (tasa anual ÷ 12, en decimal)\nn = Número total de pagos mensuales',
       explain:
-        'Pago mensual de amortización constante. P = capital, r = tasa mensual (anual ÷ 12), n = número total de meses. El resultado M es el pago mensual fijo.',
+        'La amortización mantiene constante el pago mensual, pero cambia su reparto con el tiempo: al principio predominan los intereses y, hacia el final, la devolución del capital.',
       example:
         'Paso 1: P = 20 000 $, tasa anual del 7 % → r = 0,07 / 12 = 0,0058333, n = 5 × 12 = 60 meses.\nPaso 2: (1 + r)^n = 1,0058333^60 ≈ 1,4176.\nPaso 3: numerador = 0,0058333 × 1,4176 ≈ 0,0082695; denominador = 1,4176 − 1 = 0,4176.\nPaso 4: M = 20 000 × 0,0082695 / 0,4176 ≈ 396 $.\nResultado: el pago mensual fijo ronda los 396 $ — unos 23 760 $ en total por los 60 pagos, de los que unos 3 760 $ son intereses.',
     },
@@ -123,7 +123,7 @@ export const loanCalculatorL10n: ToolL10n = {
       variables:
         'M = feste monatliche Rate ($)\nP = Kreditbetrag ($)\nr = monatlicher Zinssatz (Jahreszins ÷ 12, als Dezimalzahl)\nn = Gesamtzahl der Monatsraten',
       explain:
-        'Annuitätentilgung (gleiche Monatsrate). P = Kreditbetrag, r = monatlicher Zins (Jahreszins ÷ 12), n = Gesamtmonate. Das Ergebnis M ist die feste monatliche Rate.',
+        'Die Annuitätentilgung hält die Monatsrate konstant, verändert aber ihre Aufteilung im Laufe der Zeit: Anfangs überwiegen die Zinsen, später die Rückzahlung des Kreditbetrags.',
       example:
         'Schritt 1: P = 20.000 $, Jahreszins 7 % → r = 0,07 / 12 = 0,0058333, n = 5 × 12 = 60 Monate.\nSchritt 2: (1 + r)^n = 1,0058333^60 ≈ 1,4176.\nSchritt 3: Zähler = 0,0058333 × 1,4176 ≈ 0,0082695; Nenner = 1,4176 − 1 = 0,4176.\nSchritt 4: M = 20.000 × 0,0082695 / 0,4176 ≈ 396 $.\nErgebnis: die feste monatliche Rate liegt bei etwa 396 $ — rund 23.760 $ über die 60 Raten, davon etwa 3.760 $ Zinsen.',
     },

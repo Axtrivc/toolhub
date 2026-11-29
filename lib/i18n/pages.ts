@@ -352,6 +352,146 @@ export const contactPage: LocalizedPage = {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Contact 表单
+// ─────────────────────────────────────────────────────────────────────────────
+export const CONTACT_TOPICS = ['bug', 'tool-request', 'feedback', 'business', 'other'] as const
+export type ContactTopic = (typeof CONTACT_TOPICS)[number]
+
+export interface ContactFormCopy {
+  heading: string
+  intro: string
+  name: string
+  optional: string
+  namePlaceholder: string
+  email: string
+  emailPlaceholder: string
+  topic: string
+  topicPlaceholder: string
+  topics: Record<ContactTopic, string>
+  toolUrl: string
+  toolUrlPlaceholder: string
+  message: string
+  messagePlaceholder: string
+  website: string
+  submit: string
+  sending: string
+  success: string
+  error: string
+  rateLimited: string
+  verificationRequired: string
+  verificationUnavailable: string
+  mailto: string
+  mailtoSubject: string
+  privacyPrefix: string
+  privacyLink: string
+}
+
+export const contactFormCopy: Record<Locale, ContactFormCopy> = {
+  en: {
+    heading: 'Send a Message',
+    intro: 'Share the details below. Your email is used only as the reply address for this message.',
+    name: 'Name',
+    optional: 'optional',
+    namePlaceholder: 'How should we address you?',
+    email: 'Email',
+    emailPlaceholder: 'you@example.com',
+    topic: 'Topic',
+    topicPlaceholder: 'Choose a topic',
+    topics: {
+      bug: 'Bug report',
+      'tool-request': 'New tool request',
+      feedback: 'General feedback',
+      business: 'Business or partnership',
+      other: 'Other',
+    },
+    toolUrl: 'Tool URL',
+    toolUrlPlaceholder: 'https://toolhub.axtrivc.com/tools/…',
+    message: 'Message',
+    messagePlaceholder: 'What happened, what did you expect, or what would you like us to build?',
+    website: 'Leave this field empty',
+    submit: 'Send feedback',
+    sending: 'Sending…',
+    success: 'Thanks — your message has been sent.',
+    error: 'Your message could not be sent. Your entries are still here; please try again or use email instead.',
+    rateLimited: 'Too many messages were sent from this network. Please try again in the next hour or use email instead.',
+    verificationRequired: 'Please complete the security verification before sending.',
+    verificationUnavailable: 'Security verification is unavailable. Please use email instead.',
+    mailto: 'Use your email app instead',
+    mailtoSubject: 'ToolHub feedback',
+    privacyPrefix: 'This form uses Cloudflare Turnstile for abuse prevention. Read how contact data is handled in our',
+    privacyLink: 'Privacy Policy',
+  },
+  es: {
+    heading: 'Envíanos un mensaje',
+    intro: 'Comparte los detalles a continuación. Tu correo solo se usa como dirección de respuesta para este mensaje.',
+    name: 'Nombre',
+    optional: 'opcional',
+    namePlaceholder: '¿Cómo podemos llamarte?',
+    email: 'Correo electrónico',
+    emailPlaceholder: 'tu@ejemplo.com',
+    topic: 'Tema',
+    topicPlaceholder: 'Elige un tema',
+    topics: {
+      bug: 'Informe de un fallo',
+      'tool-request': 'Petición de herramienta',
+      feedback: 'Comentarios generales',
+      business: 'Negocios o colaboración',
+      other: 'Otro',
+    },
+    toolUrl: 'URL de la herramienta',
+    toolUrlPlaceholder: 'https://toolhub.axtrivc.com/tools/…',
+    message: 'Mensaje',
+    messagePlaceholder: '¿Qué ocurrió, qué esperabas o qué te gustaría que creáramos?',
+    website: 'Deja este campo vacío',
+    submit: 'Enviar comentarios',
+    sending: 'Enviando…',
+    success: 'Gracias. Tu mensaje se ha enviado.',
+    error: 'No se pudo enviar el mensaje. Tus datos siguen aquí; inténtalo de nuevo o usa el correo.',
+    rateLimited: 'Se han enviado demasiados mensajes desde esta red. Inténtalo en la próxima hora o usa el correo.',
+    verificationRequired: 'Completa la verificación de seguridad antes de enviar.',
+    verificationUnavailable: 'La verificación de seguridad no está disponible. Usa el correo, por favor.',
+    mailto: 'Usar tu aplicación de correo',
+    mailtoSubject: 'Comentarios sobre ToolHub',
+    privacyPrefix: 'Este formulario usa Cloudflare Turnstile para evitar abusos. Consulta cómo se tratan los datos de contacto en nuestra',
+    privacyLink: 'Política de Privacidad',
+  },
+  de: {
+    heading: 'Nachricht senden',
+    intro: 'Teile uns die Details unten mit. Deine E-Mail-Adresse dient nur als Antwortadresse für diese Nachricht.',
+    name: 'Name',
+    optional: 'optional',
+    namePlaceholder: 'Wie dürfen wir dich ansprechen?',
+    email: 'E-Mail-Adresse',
+    emailPlaceholder: 'du@beispiel.de',
+    topic: 'Thema',
+    topicPlaceholder: 'Wähle ein Thema',
+    topics: {
+      bug: 'Fehlerbericht',
+      'tool-request': 'Neues Werkzeug vorschlagen',
+      feedback: 'Allgemeines Feedback',
+      business: 'Business oder Partnerschaft',
+      other: 'Sonstiges',
+    },
+    toolUrl: 'Werkzeug-URL',
+    toolUrlPlaceholder: 'https://toolhub.axtrivc.com/tools/…',
+    message: 'Nachricht',
+    messagePlaceholder: 'Was ist passiert, was hättest du erwartet oder was sollen wir entwickeln?',
+    website: 'Dieses Feld bitte leer lassen',
+    submit: 'Feedback senden',
+    sending: 'Wird gesendet…',
+    success: 'Danke — deine Nachricht wurde gesendet.',
+    error: 'Die Nachricht konnte nicht gesendet werden. Deine Eingaben bleiben erhalten; versuche es erneut oder nutze E-Mail.',
+    rateLimited: 'Aus diesem Netzwerk wurden zu viele Nachrichten gesendet. Versuche es in der nächsten Stunde erneut oder nutze E-Mail.',
+    verificationRequired: 'Bitte schließe vor dem Senden die Sicherheitsprüfung ab.',
+    verificationUnavailable: 'Die Sicherheitsprüfung ist nicht verfügbar. Bitte nutze stattdessen E-Mail.',
+    mailto: 'Stattdessen E-Mail-Programm verwenden',
+    mailtoSubject: 'ToolHub-Feedback',
+    privacyPrefix: 'Dieses Formular nutzt Cloudflare Turnstile zum Schutz vor Missbrauch. Wie Kontaktdaten verarbeitet werden, steht in unserer',
+    privacyLink: 'Datenschutzerklärung',
+  },
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Privacy 页
 // ─────────────────────────────────────────────────────────────────────────────
 export { privacyPage } from './privacy-page'

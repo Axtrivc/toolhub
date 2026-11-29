@@ -2,7 +2,7 @@
 
 import { categoryAnchor } from '@/lib/category-anchor'
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import { useApp } from './providers/AppProviders'
 import { t, tc } from '@/lib/i18n'
 import { SITE_NAME } from '@/lib/constants'
@@ -46,7 +46,7 @@ export function Footer({ nav, totalCount }: { nav: FooterNavCategory[]; totalCou
               {t(locale, 'footerTagline')}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
             {nav.map(({ category }) => (
               <h3 key={category} className="font-sans text-sm font-normal leading-relaxed">
                 <Link
@@ -57,6 +57,11 @@ export function Footer({ nav, totalCount }: { nav: FooterNavCategory[]; totalCou
                 </Link>
               </h3>
             ))}
+            <h3 className="font-sans text-sm font-normal leading-relaxed">
+              <Link href="/tools/" className="text-on-dark underline-offset-4 hover:underline">
+                {t(locale, 'navAllTools')}
+              </Link>
+            </h3>
           </div>
         </div>
 

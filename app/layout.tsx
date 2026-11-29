@@ -12,6 +12,7 @@ import { AnalyticsScript, PageViewTracker } from '@/components/Analytics'
 import { CookieConsent } from '@/components/CookieConsent'
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister'
 import { SkipToContent } from '@/components/SkipToContent'
+import { RouteScrollManager } from '@/components/RouteScrollManager'
 import { getPublishedTools } from '@/lib/tools'
 import { ADSENSE_CLIENT } from '@/lib/adsense'
 import { siteMetadata } from '@/lib/seo'
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-screen flex-col">
         <AppProviders>
           <div id="site-scrollport" className="contents">
+            <RouteScrollManager />
             <SkipToContent />
             <Header />
             <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import dynamic from 'next/dynamic'
+import { useRouter } from 'next/navigation'
 import { Boxes, Search, ShieldCheck, Terminal, TrendingUp, Zap } from 'lucide-react'
 // 工具清单走轻量投影(lib/related-tools.ts,与注册表同序、展示/搜索字段齐全):
 // 首页直接 import lib/tools 会把全量 SEO 注册表拖进首屏 bundle。
@@ -14,7 +15,10 @@ import { HomeSitemapHubs, HomeSitemapPopular } from '@/components/HomeSitemap'
 import { HeroCodeWindow } from '@/components/home/HeroCodeWindow'
 import { LiveBento } from '@/components/home/LiveBento'
 import { useApp } from '@/components/providers/AppProviders'
-import { t } from '@/lib/i18n'
+import { t, tc, getToolName, withLocaleHref } from '@/lib/i18n'
+import { getToolIcon } from '@/lib/tool-icons'
+import { SmartIcon } from '@/components/SmartIcon'
+import { scrollToSiteElement } from '@/lib/site-scroll'
 
 // ─── 个性化工作台组件(零 SEO 价值、纯本地数据)→ 动态加载,首屏 bundle 最小化 ───
 // ssr:false:内容来自 localStorage,静态导出的 HTML 无需占位;
@@ -33,9 +37,16 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
 
   // Hero 搜索词:下传给 ToolHubExplorer,非空时切到搜索扁平网格(100% 客户端响应)
   const [query, setQuery] = useState('')
+  const router = useRouter()
+  const searchContainerRef = useRef<HTMLDivElement>(null)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+  const searchListId = useId()
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [activeResult, setActiveResult] = useState(-1)
 
   const [index, setIndex] = useState<typeof import('@/lib/related-tools').toolLiteMeta | null>(null)
   const searching = Boolean(query.trim())
+  const indexLoading = searching && !index
   useEffect(() => {
     if (searching && !index) import('@/lib/related-tools').then(m => setIndex(m.toolLiteMeta))
   }, [searching, index])
@@ -43,9 +54,31 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
     ? searchTools(Object.values(index), query, tools.length, locale) ?? []
     : [], [index, searching, query, tools.length, locale])
   const resultCount = matches.length
+  const previewMatches = matches.slice(0, 6)
+
+  useEffect(() => {
+    if (!dropdownOpen) return
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (!searchContainerRef.current?.contains(event.target as Node)) setDropdownOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutsidePress)
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePress)
+  }, [dropdownOpen])
+
+  useEffect(() => {
+    if (activeResult >= previewMatches.length) setActiveResult(previewMatches.length - 1)
+  }, [activeResult, previewMatches.length])
 
   const scrollToResults = () => {
-    document.getElementById('all-tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setDropdownOpen(false)
+    if (window.matchMedia('(pointer: coarse)').matches) searchInputRef.current?.blur()
+    const target = document.getElementById('all-tools')
+    if (target) scrollToSiteElement(target)
+  }
+
+  const openTool = (slug: string) => {
+    setDropdownOpen(false)
+    router.push(withLocaleHref(`/tools/${slug}/`, locale))
   }
 
   // 平台检测:搜索框 kbd 提示显示 ⌘K(Mac)还是 Ctrl K(Win/Linux)。
@@ -87,20 +120,50 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
               {' '}<em className="font-normal">{t(locale, 'heroTitle2')}</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">{t(locale, 'heroSubtitle')}</p>
-            <div className="relative mt-8 max-w-xl">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-body" aria-hidden="true" />
+            <div ref={searchContainerRef} className="relative mt-8 max-w-xl">
+              <Search className="pointer-events-none absolute left-3 top-[26px] h-4 w-4 -translate-y-1/2 text-body" aria-hidden="true" />
               <input
+                ref={searchInputRef}
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setDropdownOpen(Boolean(e.target.value.trim()))
+                  setActiveResult(-1)
+                }}
+                onFocus={() => {
+                  if (searching) setDropdownOpen(true)
+                }}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && query.trim()) {
+                  if (e.key === 'Escape' && dropdownOpen) {
                     e.preventDefault()
-                    scrollToResults()
+                    setDropdownOpen(false)
+                    setActiveResult(-1)
+                    return
+                  }
+                  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && resultCount > 0) {
+                    e.preventDefault()
+                    setDropdownOpen(true)
+                    setActiveResult((current) => {
+                      if (e.key === 'ArrowDown') return (current + 1) % previewMatches.length
+                      return current <= 0 ? previewMatches.length - 1 : current - 1
+                    })
+                    return
+                  }
+                  if (e.key === 'Enter' && query.trim() && !indexLoading) {
+                    e.preventDefault()
+                    const selected = dropdownOpen && activeResult >= 0 ? previewMatches[activeResult] : null
+                    if (selected) openTool(selected.slug)
+                    else if (resultCount > 0) scrollToResults()
                   }
                 }}
                 placeholder={t(locale, 'searchPlaceholder', { count: tools.length })}
+                role="combobox"
                 aria-label={t(locale, 'heroSearchLabel')}
+                aria-autocomplete="list"
+                aria-expanded={dropdownOpen && searching}
+                aria-controls={searchListId}
+                aria-activedescendant={dropdownOpen && activeResult >= 0 ? `${searchListId}-${activeResult}` : undefined}
                 enterKeyHint="search"
                 className="h-[52px] w-full rounded-xl border border-hairline bg-canvas pl-10 pr-3 text-base text-ink placeholder:text-muted-ink focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/15 sm:pr-20"
               />
@@ -109,19 +172,58 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
                 onClick={openSearchPalette}
                 aria-label={t(locale, 'searchOpen')}
                 title={t(locale, 'searchOpen')}
-                className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center rounded border border-hairline bg-surface-soft px-2 py-0.5 font-mono text-xs text-body sm:inline-flex"
+                className="absolute right-2 top-[26px] hidden -translate-y-1/2 items-center rounded border border-hairline bg-surface-soft px-2 py-0.5 font-mono text-xs text-body sm:inline-flex"
               >
                 {isMac ? '⌘K' : 'Ctrl K'}
               </button>
+              {dropdownOpen && searching && (
+                <div
+                  id={searchListId}
+                  role="listbox"
+                  aria-label={t(locale, 'heroSearchLabel')}
+                  className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-[22rem] overflow-y-auto rounded-xl border border-hairline bg-card p-2 shadow-xl"
+                >
+                  {indexLoading ? (
+                    <div className="px-3 py-4 text-sm text-body" role="status">{t(locale, 'heroSearchLoading')}</div>
+                  ) : previewMatches.length === 0 ? (
+                    <div className="px-3 py-4 text-sm text-body">{t(locale, 'noResults', { query: query.trim() })}</div>
+                  ) : previewMatches.map((tool, resultIndex) => {
+                    const name = getToolName(locale, tool.slug, tool.name)
+                    return (
+                      <Link
+                        key={tool.slug}
+                        id={`${searchListId}-${resultIndex}`}
+                        role="option"
+                        aria-selected={activeResult === resultIndex}
+                        href={`/tools/${tool.slug}/`}
+                        onClick={() => setDropdownOpen(false)}
+                        onMouseEnter={() => setActiveResult(resultIndex)}
+                        onFocus={() => setActiveResult(resultIndex)}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${activeResult === resultIndex ? 'bg-surface-card' : ''}`}
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-ink" aria-hidden="true">
+                          <SmartIcon icon={getToolIcon(tool)} className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-medium text-ink">{name}</span>
+                          <span className="block truncate text-xs text-muted-ink">{tc(locale, tool.category)}</span>
+                        </span>
+                      </Link>
+                    )
+                  })}
+                </div>
+              )}
             </div>
             {/* 搜索实时反馈:匹配数 + 查看结果(滚到下方结果区)。
                 旧版输入后无任何反馈,结果只在页面下方远处静默过滤。 */}
             {query.trim() !== '' && (
               <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
                 <span className="text-body" role="status">
-                  {t(locale, 'heroSearchResults', { count: resultCount })}
+                  {indexLoading
+                    ? t(locale, 'heroSearchLoading')
+                    : t(locale, 'heroSearchResults', { count: resultCount })}
                 </span>
-                {resultCount > 0 && (
+                {!indexLoading && resultCount > 0 && (
                   <button
                     type="button"
                     onClick={scrollToResults}

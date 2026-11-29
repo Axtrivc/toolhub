@@ -17,7 +17,7 @@ function loadModule(relativePath, imports = {}, globals = {}) {
   }
   const exports = {}
   vm.runInNewContext(cache.get(relativePath), {
-    exports, ...globals,
+    exports, URL, ...globals,
     require(name) { return name in imports ? imports[name] : require(name) },
   })
   return exports
@@ -30,6 +30,8 @@ const translations = {
   getToolShortIntro: (_locale, _slug, intro) => intro,
 }
 const search = loadModule('../lib/tool-search.ts', { './i18n': translations })
+const { withLocaleHref } = loadModule('../lib/i18n/locale-href.ts')
+const i18n = { ...translations, withLocaleHref }
 const inline = loadModule('../lib/inline-answer.ts')
 const tools = Object.fromEntries(['alpha', 'beta'].map((slug) => [slug, {
   slug, name: slug, h1: slug, keywords: [], shortIntro: '', category: 'test',
@@ -48,7 +50,7 @@ function findNode(node, predicate) {
   return findNode(node.props?.children, predicate)
 }
 
-function paletteHarness() {
+function paletteHarness(locale = 'en') {
   const state = []
   const effects = []
   const listeners = new Map()
@@ -91,7 +93,8 @@ function paletteHarness() {
     '@/lib/related-tools': { toolLiteMeta: tools },
     '@/lib/tool-icons': { getToolIcon: () => 'test' },
     '@/components/SmartIcon': { SmartIcon: 'span' },
-    '@/lib/i18n': translations,
+    '@/lib/i18n': i18n,
+    '@/lib/site-scroll': { lockSiteScroll: () => () => {} },
     'framer-motion': { motion: { div: 'div', button: 'button' }, AnimatePresence: 'div', useReducedMotion: () => true },
   }, {
     HTMLElement,
@@ -105,7 +108,7 @@ function paletteHarness() {
   })
   function render() {
     cursor = 0
-    tree = SearchPalette({ locale: 'en', open: true, onClose: () => { closed++ } })
+    tree = SearchPalette({ locale, open: true, onClose: () => { closed++ } })
   }
   render()
   const opener = Object.create(HTMLElement.prototype)
@@ -296,4 +299,21 @@ test('Escape closes the palette and hands focus back to the opener', () => {
   assert.equal(palette.focusLog.length, 0)
   palette.cleanups().forEach((cleanup) => cleanup())
   assert.ok(palette.focusLog.includes('opener'))
+})
+
+test('Spanish links and keyboard navigation preserve locale', () => {
+  const palette = paletteHarness('es')
+  palette.query('alpha')
+  palette.key('Enter')
+  assert.deepEqual(palette.routes, ['/tools/alpha/?lang=es'])
+  const link = findNode(palette.tree(), (node) => node.type === 'a' && node.props.href?.includes('/tools/alpha/'))
+  assert.equal(link?.props.href, '/tools/alpha/?lang=es')
+})
+
+test('locale href helper preserves query/hash and leaves external URLs unchanged', () => {
+  assert.equal(withLocaleHref('/tools/#finance', 'es'), '/tools/?lang=es#finance')
+  assert.equal(withLocaleHref('/?q=loan#all-tools', 'de'), '/?q=loan&lang=de#all-tools')
+  assert.equal(withLocaleHref('/tools/bmi-calculator/?lang=es', 'en'), '/tools/bmi-calculator/')
+  assert.equal(withLocaleHref('https://example.com/tools/?lang=es', 'de'), 'https://example.com/tools/?lang=es')
+  assert.equal(withLocaleHref('mailto:contact@example.com', 'es'), 'mailto:contact@example.com')
 })

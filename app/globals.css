@@ -454,9 +454,9 @@ footer a[href^="/tools/#category-"] {
   @keyframes chart-reveal { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* Put the mobile consent row outside the scrollport, so controls remain
-   reachable even with a translated message or a larger system font. */
-@media screen and (max-width: 639px) {
+/* Keep the consent row outside the scrollport at every viewport, so it never
+   covers cards or category links. The page keeps its own independent scroll area. */
+@media screen {
   html:not(.embed) body:has(.cookie-consent) {
     height: 100dvh;
     min-height: 0;
@@ -470,5 +470,23 @@ footer a[href^="/tools/#category-"] {
     overflow-y: auto;
   }
   #site-scrollport > * { flex-shrink: 0; }
-  .cookie-consent { position: relative; flex: none; }
+  .cookie-consent {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+  }
+}
+@media screen and (min-width: 640px) {
+  .cookie-consent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px max(20px, calc((100vw - 1280px) / 2));
+  }
+  .cookie-consent > p { margin: 0; max-width: 76ch; }
+  .cookie-consent > div { margin: 0; flex: none; flex-wrap: nowrap; }
 }

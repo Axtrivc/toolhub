@@ -3,8 +3,8 @@
 /** Theme navigation, category deep links and localized search results. */
 
 import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { LocaleLink as Link } from '@/components/LocaleLink'
+import { ArrowRight, LayoutGrid } from 'lucide-react'
 import type { ToolLink } from '@/components/NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
@@ -84,12 +84,17 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
 
   const selectHub = (id: string) => {
     setActiveHubId(id)
-    // 同步 URL(不触发导航/滚动),刷新或分享链接仍落在同一主题视图
-    window.history.replaceState(null, '', `/#hub-${id}`)
+    // Change only the hub hash; locale and search parameters belong to the shared URL.
+    const url = new URL(window.location.href)
+    url.pathname = '/'
+    url.hash = `hub-${id}`
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
   }
   const clearHub = () => {
     setActiveHubId(null)
-    window.history.replaceState(null, '', `${window.location.pathname}#all-tools`)
+    const url = new URL(window.location.href)
+    url.hash = 'all-tools'
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
   }
 
   const activeHub = activeHubId ? findHubById(activeHubId) : undefined
@@ -222,7 +227,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
   return (
     <>
       {hubTabs}
-      <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
         {HUB_THEMES.map((hub) => {
           const Icon = hub.icon
           const count = hubCounts.get(hub.id) ?? 0
@@ -239,11 +244,12 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
                 {hubTopPicks(tools, hub, 4).map(tool => {
                   const name = getToolName(locale, tool.slug, tool.name)
                   return (
-                    <li key={tool.slug} className={`border-t ${featured ? 'border-on-dark/10' : 'border-hairline'}`}>
-                      <Link prefetch={false} href={`/tools/${tool.slug}/`} title={name} className="flex items-center justify-between gap-2 py-2.5 text-sm leading-snug">
+                    <li key={tool.slug} className={`group flex items-center gap-1 border-t ${featured ? 'border-on-dark/10' : 'border-hairline'}`}>
+                      <Link prefetch={false} href={`/tools/${tool.slug}/`} title={name} className="flex min-w-0 flex-1 items-center justify-between gap-2 py-2.5 text-sm leading-snug">
                         <span>{name}</span>
                         <span className={`text-right text-xs ${featured ? 'text-on-dark-soft' : 'text-muted-ink'}`}>{tc(locale, tool.category)}</span>
                       </Link>
+                      <PinButton slug={tool.slug} name={name} className="shrink-0" />
                     </li>
                   )
                 })}
@@ -259,6 +265,33 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
             </div>
           )
         })}
+        <div className="flex flex-col rounded-xl bg-surface-card p-6 text-ink md:p-8">
+          <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-canvas" aria-hidden="true">
+            <LayoutGrid className="h-[18px] w-[18px]" />
+          </span>
+          <h3 className="font-serif text-[1.75rem] font-normal leading-tight tracking-[-.3px]">{t(locale, 'sitemapDirectory')}</h3>
+          <p className="mt-2 text-sm leading-6 text-body">{t(locale, 'toolsDirSeoTitle')}</p>
+          <ul className="my-4 flex-1">
+            {([
+              ['navAllTools', '/tools/'],
+              ['navBlog', '/blog/'],
+              ['navAbout', '/about/'],
+              ['navContact', '/contact/'],
+            ] as const).map(([labelKey, href]) => (
+              <li key={href} className="border-t border-hairline">
+                <Link prefetch={false} href={href} className="flex items-center justify-between gap-2 py-2.5 text-sm leading-snug">
+                  {t(locale, labelKey)}<ArrowRight className="h-3.5 w-3.5 text-muted-ink" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex items-center justify-between gap-3">
+            <span className="rounded-full bg-canvas px-2.5 py-1 font-mono text-xs text-body">{tools.length}</span>
+            <Link prefetch={false} href="/tools/" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 dark:text-primary">
+              {t(locale, 'hubExploreAll', { count: tools.length })}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
     </>
   )

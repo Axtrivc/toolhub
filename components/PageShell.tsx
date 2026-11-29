@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import type { ReactNode } from 'react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
@@ -35,7 +35,7 @@ export function PageShell({ title, description, crumb, prose = true, children }:
               <li aria-hidden="true">/</li>
             </>
           )}
-          <li style={{ color: 'rgb(var(--text-muted))' }}>{title}</li>
+          <li aria-current="page" style={{ color: 'rgb(var(--text-muted))' }}>{title}</li>
         </ol>
       </nav>
 

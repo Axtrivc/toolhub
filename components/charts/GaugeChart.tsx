@@ -28,6 +28,8 @@ export interface GaugeChartProps {
   formatValue?: (n: number) => string
   /** 指针下方说明(如当前区间名;由调用方给出已本地化文本) */
   caption?: string
+  /** 数值位置:默认保留在 SVG 指针区;below 移到图表下方 */
+  valueLayout?: 'inside' | 'below'
 }
 
 const CX = 100
@@ -50,7 +52,7 @@ function arcPath(fracFrom: number, fracTo: number, radius: number): string {
   return `M${p1.x.toFixed(2)},${p1.y.toFixed(2)} A${radius},${radius} 0 ${large} 1 ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`
 }
 
-export function GaugeChart({ title, value, min, max, zones, formatValue, caption }: GaugeChartProps) {
+export function GaugeChart({ title, value, min, max, zones, formatValue, caption, valueLayout = 'inside' }: GaugeChartProps) {
   const range = max - min || 1
   const clamped = Math.max(min, Math.min(max, Number.isFinite(value) ? value : min))
   const frac = (clamped - min) / range
@@ -120,24 +122,34 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
             </g>
             <circle cx={CX} cy={CY} r={5} fill="rgb(var(--text))" />
             <circle cx={CX} cy={CY} r={2} fill="rgb(var(--bg-card))" />
-            {/* 当前值:置于轴心圆点上方(与圆点顶部 y=99 留出间距),
+            {/* 默认当前值:置于轴心圆点上方(与圆点顶部 y=99 留出间距),
                 画在指针之后并带卡片底色描边光晕,指针划过时数字与小数点仍完整可读 */}
-            <text
-              x={CX}
-              y={CY - 17}
-              textAnchor="middle"
-              fontSize={valueFontSize}
-              className="chart-number"
-              fill="rgb(var(--text))"
-              stroke="rgb(var(--bg-card))"
-              strokeWidth={4}
-              strokeLinejoin="round"
-              paintOrder="stroke"
-            >
-              {valueText}
-            </text>
+            {valueLayout === 'inside' && (
+              <text
+                x={CX}
+                y={CY - 17}
+                textAnchor="middle"
+                fontSize={valueFontSize}
+                className="chart-number"
+                fill="rgb(var(--text))"
+                stroke="rgb(var(--bg-card))"
+                strokeWidth={4}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {valueText}
+              </text>
+            )}
           </svg>
         </div>
+        {valueLayout === 'below' && (
+          <div
+            className="chart-number mt-1 text-center text-2xl leading-none tabular-nums"
+            style={{ color: 'rgb(var(--text))' }}
+          >
+            {valueText}
+          </div>
+        )}
         {caption && (
           <p className="mt-2 text-center text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
             {caption}

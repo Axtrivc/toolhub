@@ -112,7 +112,7 @@ export function ScratchpadWidget() {
   ]
 
   const toolButtonClass =
-    'inline-flex items-center rounded-lg border border-hairline bg-canvas px-2 py-1 font-mono text-xs uppercase tracking-wide text-muted-ink transition-colors duration-150 hover:border-hairline hover:text-ink disabled:cursor-not-allowed disabled:opacity-40'
+    'inline-flex items-center rounded-lg border border-hairline bg-canvas px-2 py-1 font-mono text-xs uppercase tracking-wide text-muted-ink transition-colors duration-150 hover:border-hairline hover:text-ink disabled:cursor-not-allowed disabled:text-muted-ink disabled:hover:text-muted-ink'
 
   return (
     <section

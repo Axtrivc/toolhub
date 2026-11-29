@@ -4,7 +4,7 @@ import type { LocalizedPage } from './pages'
 export const privacyPage: LocalizedPage = {
   en: {
     title: 'Privacy Policy',
-    description: 'Last updated: October 29, 2026',
+    description: 'Last updated: November 29, 2026',
     sections: [
       {
         heading: 'The Short Version',
@@ -46,6 +46,14 @@ export const privacyPage: LocalizedPage = {
         },
       },
       {
+        heading: 'Contact Form and Email Delivery',
+        blocks: [
+          'When you submit the contact form, your optional name, email address, topic, optional tool URL, and message are sent to our Cloudflare Pages Function. The Function validates those fields and uses Resend to deliver a plain-text message to the maintainer’s mailbox. Your email address is supplied to Resend only as the reply address; the sender and recipient are fixed in server configuration. A tool URL is included as text and is never fetched by the Function.',
+          'The contact page loads Cloudflare Turnstile to limit automated abuse. Your browser connects to Cloudflare for that widget, and the Function verifies its token with Cloudflare, including the expected hostname and action.',
+          'To enforce the limit of five messages per IP address in a fixed UTC hour, the Function writes the hour, a count, and a salted SHA-256 hash of the Cloudflare-provided IP address to D1. The hash uses a server-side secret. The contact rate-limit table does not contain the raw IP address, email address, or message. Standard Cloudflare request logs are separate, as described above.',
+        ],
+      },
+      {
         heading: 'Advertising, Cookies, and Similar Technologies',
         blocks: [
           'Language, theme, consent, local history, and visitor random ID preferences may be stored in your browser. Cloudflare Web Analytics is used without cookies; GA4 is opt-in through Accept all.',
@@ -63,6 +71,7 @@ export const privacyPage: LocalizedPage = {
         blocks: [
           'Visitor-counter visit rows are retained for up to 180 days and then removed by rolling cleanup. The separate all-time aggregate visit counter is retained without per-visit rows. Local drafts and browser history remain under your control.',
           'Cloudflare and Google retain logs and analytics according to their own configured retention settings and policies. We do not invent a single retention period for those independent services.',
+          'Contact messages are delivered to the maintainer’s mailbox through Resend; the Contact Function does not write their contents to D1. Expired contact rate-limit windows are deleted opportunistically during later contact requests. Mailbox, Cloudflare, and Resend retention are governed by their applicable settings and policies, so this policy does not claim a fixed retention period for them.',
         ],
       },
       {
@@ -92,7 +101,7 @@ export const privacyPage: LocalizedPage = {
 
   es: {
     title: 'Política de Privacidad',
-    description: 'Última actualización: 29 de octubre de 2026',
+    description: 'Última actualización: 29 de noviembre de 2026',
     sections: [
       {
         heading: 'La versión corta',
@@ -132,6 +141,14 @@ export const privacyPage: LocalizedPage = {
         links: { 'información de privacidad de Cloudflare': 'https://www.cloudflare.com/privacypolicy/' },
       },
       {
+        heading: 'Formulario de contacto y entrega por correo',
+        blocks: [
+          'Al enviar el formulario, tu nombre opcional, correo, tema, URL opcional de la herramienta y mensaje se envían a nuestra Cloudflare Pages Function. La función valida esos campos y usa Resend para entregar un mensaje de texto sin formato al buzón del responsable. Tu correo se facilita a Resend solo como dirección de respuesta; el remitente y el destinatario están fijados en la configuración del servidor. La URL de la herramienta se incluye como texto y la función nunca la solicita.',
+          'La página de contacto carga Cloudflare Turnstile para limitar el abuso automatizado. Tu navegador se conecta con Cloudflare para ese widget, y la función verifica su token con Cloudflare, incluidos el hostname y la acción esperados.',
+          'Para aplicar el límite de cinco mensajes por IP en una hora UTC fija, la función guarda en D1 la hora, un contador y un hash SHA-256 con sal de la IP proporcionada por Cloudflare. La sal es un secreto del servidor. La tabla de límites no contiene la IP original, el correo ni el mensaje. Los registros de solicitud estándar de Cloudflare son independientes, como se describe arriba.',
+        ],
+      },
+      {
         heading: 'Publicidad, cookies y tecnologías similares',
         blocks: [
           'El idioma, el tema, el consentimiento, el historial local y el ID aleatorio pueden guardarse en tu navegador. Cloudflare Web Analytics no usa cookies; GA4 solo se carga con Aceptar todas.',
@@ -149,6 +166,7 @@ export const privacyPage: LocalizedPage = {
         blocks: [
           'Las filas del contador se conservan hasta 180 días y después se eliminan mediante limpieza periódica. El contador agregado histórico se conserva por separado de las visitas individuales. Los borradores y el historial local dependen de ti.',
           'Cloudflare y Google conservan registros y analítica según sus propias configuraciones y políticas. No inventamos un plazo único para servicios independientes.',
+          'Los mensajes de contacto llegan al buzón del responsable mediante Resend; la función de contacto no escribe su contenido en D1. Las ventanas de límite caducadas se eliminan de forma oportunista en solicitudes posteriores. La conservación del buzón, Cloudflare y Resend depende de sus ajustes y políticas aplicables, por lo que no afirmamos un plazo fijo para ellos.',
         ],
       },
       {
@@ -177,7 +195,7 @@ export const privacyPage: LocalizedPage = {
   },
   de: {
     title: 'Datenschutzerklärung',
-    description: 'Zuletzt aktualisiert: 29. Oktober 2026',
+    description: 'Zuletzt aktualisiert: 29. November 2026',
     sections: [
       {
         heading: 'Die Kurzfassung',
@@ -217,6 +235,14 @@ export const privacyPage: LocalizedPage = {
         links: { 'Cloudflare-Datenschutzinformationen': 'https://www.cloudflare.com/privacypolicy/' },
       },
       {
+        heading: 'Kontaktformular und E-Mail-Zustellung',
+        blocks: [
+          'Beim Absenden des Kontaktformulars werden dein optionaler Name, deine E-Mail-Adresse, das Thema, die optionale Werkzeug-URL und deine Nachricht an unsere Cloudflare Pages Function gesendet. Die Function prüft diese Felder und nutzt Resend, um eine Nur-Text-Nachricht an das Postfach des Betreuers zuzustellen. Deine E-Mail-Adresse wird Resend nur als Antwortadresse übergeben; Absender und Empfänger sind fest auf dem Server konfiguriert. Die Werkzeug-URL wird als Text übernommen und von der Function niemals abgerufen.',
+          'Die Kontaktseite lädt Cloudflare Turnstile, um automatisierten Missbrauch einzuschränken. Dein Browser verbindet sich dafür mit Cloudflare; die Function prüft das Token bei Cloudflare einschließlich des erwarteten Hostnamens und der erwarteten Aktion.',
+          'Für das Limit von fünf Nachrichten pro IP-Adresse in einer festen UTC-Stunde speichert die Function die Stunde, einen Zähler und einen gesalzenen SHA-256-Hash der von Cloudflare übermittelten IP-Adresse in D1. Das Salt ist ein serverseitiges Geheimnis. Die Rate-Limit-Tabelle enthält weder die ursprüngliche IP-Adresse noch E-Mail-Adresse oder Nachricht. Die oben beschriebenen Standard-Request-Logs von Cloudflare sind davon getrennt.',
+        ],
+      },
+      {
         heading: 'Werbung, Cookies und ähnliche Technologien',
         blocks: [
           'Sprache, Theme, Einwilligung, lokaler Verlauf und die Zufalls-ID können im Browser gespeichert werden. Cloudflare Web Analytics arbeitet ohne Cookies; GA4 wird nur nach Alle akzeptieren geladen.',
@@ -234,6 +260,7 @@ export const privacyPage: LocalizedPage = {
         blocks: [
           'Besuchsdetails des Zählers werden bis zu 180 Tage aufbewahrt und anschließend rollierend gelöscht. Der separate aggregierte Gesamtzähler wird ohne die einzelnen Besuchszeilen gespeichert. Lokale Entwürfe und Verlauf stehen unter deiner Kontrolle.',
           'Cloudflare und Google bewahren Logs und Analysen nach ihren eigenen Einstellungen und Richtlinien auf. Wir erfinden dafür keine gemeinsame Aufbewahrungsfrist.',
+          'Kontaktnachrichten werden über Resend an das Postfach des Betreuers zugestellt; die Contact Function schreibt ihren Inhalt nicht in D1. Abgelaufene Rate-Limit-Fenster werden bei späteren Kontaktanfragen gelegentlich gelöscht. Für Postfach, Cloudflare und Resend gelten deren jeweilige Einstellungen und Richtlinien; wir nennen dafür keine erfundene feste Aufbewahrungsfrist.',
         ],
       },
       {

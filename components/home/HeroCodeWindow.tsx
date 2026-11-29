@@ -30,7 +30,7 @@ export function HeroCodeWindow({ status }: { status: string }) {
         <span aria-hidden="true" className="flex gap-2">
           {[1, 2, 3].map(dot => <i key={dot} className="h-2.5 w-2.5 rounded-full bg-[#d8d0c2] dark:bg-[#3a3732]" />)}
         </span>
-        <span className="ml-2 rounded-md bg-surface-card px-2.5 py-1 font-mono text-xs dark:bg-dark-elevated">json-formatter</span>
+        <span className="ml-2 rounded-md bg-surface-card px-2.5 py-1 font-mono text-xs dark:bg-dark-elevated">{loanSample.tool}</span>
       </div>
       <pre className="overflow-x-auto bg-canvas py-[18px] font-mono text-[13.5px] leading-[1.7] dark:bg-dark-soft" dir="ltr">
         <code>

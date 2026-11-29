@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback, useEffect, useRef, type ComponentType } from 'react'
-import Link from 'next/link'
+import { LocaleLink as Link } from '../LocaleLink'
 import { CalculatorField, CalculatorSliderField, ResultCard, CalculatorNote } from './CalculatorField'
 import { SegmentedControl } from './SegmentedControl'
 import { BreakdownChart } from './BreakdownChart'

@@ -9,6 +9,7 @@
 
 
 export type Locale = 'en' | 'es' | 'de'
+export { withLocaleHref } from './i18n/locale-href'
 
 /** Supported locales, used by the switcher and locale iterators. */
 export const SUPPORTED_LOCALES: Locale[] = ['en', 'es', 'de']
@@ -86,6 +87,7 @@ export interface Dict {
   searchPlaceholder: string
   heroSearchLabel: string // 首页 Hero 主搜索框 aria-label "Search tools"
   heroSearchResults: string // Hero 搜索实时匹配数 "{count} tools found"
+  heroSearchLoading: string // Hero 搜索索引按需加载状态
   heroSearchViewResults: string // Hero 搜索"查看结果"按钮 "View results"
   categoryAll: string
   showingAll: string // "Showing all {count} tools"
@@ -381,6 +383,7 @@ const en: Dict = {
   searchPlaceholder: 'Search {count} tools...',
   heroSearchLabel: 'Search tools',
   heroSearchResults: '{count} tools found',
+  heroSearchLoading: 'Searching tools…',
   heroSearchViewResults: 'View results',
   categoryAll: 'All',
   showingAll: 'Showing all {count} tools',
@@ -402,7 +405,7 @@ const en: Dict = {
   footerRights: 'tools and counting. All rights reserved.',
   footerMore: '+{count} more',
   statsTotalVisits: 'Total visits',
-  statsTodayVisits: 'Today',
+  statsTodayVisits: 'Pageviews today',
   statsTodayVisitors: 'Visitors today',
   statsAriaLabel: 'Site visitor statistics',
   toolHome: 'Home',
@@ -441,8 +444,8 @@ const en: Dict = {
   workspaceBadgeInstant: 'Instant Local Compute',
   workspaceBadgeZeroLogs: 'Browser-Based Processing',
   workspaceQuickAccess: 'Quick Access',
-  workspacePinnedTitle: 'Pinned Tools',
-  workspacePinnedEmpty: 'Nothing pinned yet — hit the pin on any tool card to dock it here.',
+  workspacePinnedTitle: 'Saved Tools',
+  workspacePinnedEmpty: 'Nothing saved yet — use the heart on any tool card to keep it here.',
   workspaceRecentTitle: 'Recent Tools',
   workspaceRecentClear: 'Clear',
   workspacePin: 'Pin to workspace',
@@ -487,7 +490,7 @@ const en: Dict = {
   hubExploreAll: 'Explore all {count} tools',
   toolsCount: '{count} tools',
   hubBackToThemes: 'All themes',
-  workspaceDrawerSubtitle: 'Pinned tools, recents & scratchpad',
+  workspaceDrawerSubtitle: 'Saved tools, recents & scratchpad',
   sitemapDirectory: 'Directory',
   adLabel: 'Advertisement',
   themeToggle: 'Toggle theme',

@@ -158,20 +158,20 @@ export function BMICalculatorClient() {
         ))}
       </div>
 
-      {/* 真实世界场景预设:典型成人身高体重,按当前单位制取对应数值 */}
+      {/* 真实世界场景预设:典型成人身高体重,按当前单位制取对应数值与标签 */}
       <PresetChips
         presets={
           unit === 'imperial'
             ? [
-                { label: "Adult Male (5'10, 170lb)", values: { heightFt: '5', heightIn: '10', weight: '170' } },
-                { label: "Adult Female (5'5, 135lb)", values: { heightFt: '5', heightIn: '5', weight: '135' } },
+                { label: "Adult Male (5'10, 170 lb)", values: { heightFt: '5', heightIn: '10', weight: '170' } },
+                { label: "Adult Female (5'5, 135 lb)", values: { heightFt: '5', heightIn: '5', weight: '135' } },
               ]
             : [
-                { label: "Adult Male (5'10, 170lb)", values: { height: '178', weight: '77' } },
-                { label: "Adult Female (5'5, 135lb)", values: { height: '165', weight: '61' } },
+                { label: 'Adult Male (178 cm, 77 kg)', values: { height: '178', weight: '77' } },
+                { label: 'Adult Female (165 cm, 61 kg)', values: { height: '165', weight: '61' } },
               ]
         }
-        labelOf={(fb, i) => L(`preset.${i}`, fb)}
+        labelOf={(fb, i) => L(`preset.${unit}.${i}`, fb)}
         onApply={(vals) => {
           if (vals.height !== undefined) setHeight(vals.height)
           if (vals.heightFt !== undefined) setHeightFt(vals.heightFt)
@@ -261,7 +261,7 @@ export function BMICalculatorClient() {
           min={12}
           max={45}
           zones={[
-            { upTo: 18.5, color: 'var(--chart-coral)', label: L('catLabel_underweight', 'Underweight') },
+            { upTo: 18.5, color: 'var(--chart-muted)', label: L('catLabel_underweight', 'Underweight') },
             { upTo: 25, color: 'var(--chart-teal)', label: L('catLabel_healthyWeight', 'Healthy weight') },
             { upTo: 30, color: 'var(--chart-amber)', label: L('catLabel_overweight', 'Overweight') },
             { upTo: 35, color: 'var(--chart-coral)', label: L('catLabel_obeseI', 'Obese (Class I)') },
@@ -269,6 +269,7 @@ export function BMICalculatorClient() {
             { upTo: 45, color: '#dc2626', label: L('catLabel_obeseIII', 'Obese (Class III)') },
           ]}
           formatValue={(n) => n.toFixed(1)}
+          valueLayout="below"
           caption={category ? L('catLabel_' + category.key, category.label) : undefined}
         />
       )}

@@ -1,7 +1,7 @@
 'use client'
 
 import { categoryAnchor } from '@/lib/category-anchor'
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import type { ToolMeta } from '@/lib/tool-types'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'

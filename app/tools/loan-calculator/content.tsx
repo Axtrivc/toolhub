@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { useApp } from '@/components/providers/AppProviders'
@@ -8,8 +8,8 @@ import { useApp } from '@/components/providers/AppProviders'
 /**
  * Loan Calculator 长文正文 —— 三语 dispatcher
  *
- * SEO 安全:SSR/预渲染时 locale 恒为 'en' → 渲染 en 分支(与改造前字节一致,
- * Google 索引不变)。es/de 仅在客户端 hydration 后按 locale 切换。
+ * SEO 安全:SSR/预渲染时 locale 恒为 'en' → 渲染 en 分支;
+ * es/de 仅在客户端 hydration 后按 locale 切换。
  * 缺失 locale → 回退 en。
  */
 
@@ -23,16 +23,6 @@ const en: ReactNode = (
       both the interest accrued and a portion of the principal. Early in the loan, most of your
       payment goes to interest; by the end, most goes to principal.
     </p>
-    <p>The monthly payment formula is:</p>
-    <p>
-      <code>M = P × [r(1+r)<sup>n</sup>] / [(1+r)<sup>n</sup> − 1]</code>
-    </p>
-    <ul>
-      <li><strong>M</strong> = monthly payment</li>
-      <li><strong>P</strong> = principal (the amount borrowed)</li>
-      <li><strong>r</strong> = monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
-      <li><strong>n</strong> = total number of monthly payments</li>
-    </ul>
 
     <h2>What Affects Your Monthly Payment?</h2>
     <p>Three variables determine your payment, and understanding them helps you save money:</p>
@@ -133,16 +123,6 @@ const es: ReactNode = (
       principio del préstamo, la mayor parte del pago son intereses; al final, la mayor parte es
       capital.
     </p>
-    <p>La fórmula del pago mensual es:</p>
-    <p>
-      <code>M = P × [r(1+r)<sup>n</sup>] / [(1+r)<sup>n</sup> − 1]</code>
-    </p>
-    <ul>
-      <li><strong>M</strong> = pago mensual</li>
-      <li><strong>P</strong> = capital (el importe prestado)</li>
-      <li><strong>r</strong> = tasa de interés mensual (tasa anual ÷ 12 ÷ 100)</li>
-      <li><strong>n</strong> = número total de pagos mensuales</li>
-    </ul>
 
     <h2>¿Qué afecta a tu pago mensual?</h2>
     <p>Tres variables determinan el pago, y entenderlas te ayuda a ahorrar:</p>
@@ -236,16 +216,6 @@ const de: ReactNode = (
       sowohl die aufgelaufenen Zinsen als auch einen Teil des Kredits abdeckt. Zu Beginn des
       Kredits geht der Großteil der Rate in Zinsen; am Ende überwiegt die Tilgung.
     </p>
-    <p>Die Formel für die Monatsrate lautet:</p>
-    <p>
-      <code>M = P × [r(1+r)<sup>n</sup>] / [(1+r)<sup>n</sup> − 1]</code>
-    </p>
-    <ul>
-      <li><strong>M</strong> = monatliche Rate</li>
-      <li><strong>P</strong> = Kreditbetrag (der aufgenommene Betrag)</li>
-      <li><strong>r</strong> = monatlicher Zinssatz (Jahreszins ÷ 12 ÷ 100)</li>
-      <li><strong>n</strong> = Gesamtzahl der Monatsraten</li>
-    </ul>
 
     <h2>Was beeinflusst deine Monatsrate?</h2>
     <p>Drei Variablen bestimmen die Rate —wenn du sie verstehst, sparst du Geld:</p>

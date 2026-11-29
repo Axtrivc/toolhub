@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 // featured 轻量投影(lib/related-tools.ts 生成物):根 not-found 边界会打进
 // 全站每个路由的客户端 chunk,从这里取数避免把全量 SEO 注册表拖进首屏。
 import type { ToolLink } from './NextToolsContext'

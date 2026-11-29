@@ -14,7 +14,10 @@
     "submit-urls": "node scripts/submit-urls.mjs",
     "smoke": "node scripts/tool-smoke.mjs",
     "test:scratchpad": "node scripts/scratchpad-check.mjs",
-    "test:search": "node scripts/search-palette-check.mjs"
+    "test:search": "node scripts/search-palette-check.mjs",
+    "test:contact": "node scripts/contact-api-check.mjs",
+    "test:ui": "node scripts/site-ui-check.mjs",
+    "test:contact-form": "node scripts/contact-form-check.mjs"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

@@ -29,6 +29,9 @@ jobs:
       - name: Verify tool samples
         run: node scripts/check-samples.mjs
 
+      - name: Verify interaction logic
+        run: npm run test:search && npm run test:scratchpad && npm run test:contact
+
       - name: Build static export
         run: npm run build
         env:

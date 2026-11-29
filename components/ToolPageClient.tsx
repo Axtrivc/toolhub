@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import type { ReactNode } from 'react'
 import { RelatedTools } from './RelatedTools'
 import { NextToolsContext, type ToolLink } from './NextToolsContext'
@@ -133,7 +133,7 @@ export function ToolPageClient({ tool, l10n, children, related, next, formula, e
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li style={{ color: 'rgb(var(--text-muted))' }}>{visibleName}</li>
+          <li aria-current="page" style={{ color: 'rgb(var(--text-muted))' }}>{visibleName}</li>
         </ol>
       </nav>
 

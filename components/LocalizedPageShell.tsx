@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import { PageShell } from './PageShell'
 import { useApp } from './providers/AppProviders'
 import type { Locale } from '@/lib/i18n'

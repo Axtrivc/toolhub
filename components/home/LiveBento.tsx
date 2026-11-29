@@ -16,7 +16,7 @@
  */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import { useApp } from '@/components/providers/AppProviders'
 import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import { t } from '@/lib/i18n'

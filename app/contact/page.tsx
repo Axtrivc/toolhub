@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ContactForm } from '@/components/ContactForm'
 import { LocalizedPageShell } from '@/components/LocalizedPageShell'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 
@@ -27,5 +28,9 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  return <LocalizedPageShell pageKey="contact" />
+  return (
+    <LocalizedPageShell pageKey="contact">
+      <ContactForm />
+    </LocalizedPageShell>
+  )
 }

@@ -1,7 +1,7 @@
 import { getArticleContent } from '@/lib/blog-article-content'
 import { ArticleProvider } from '@/components/BlogArticleBody'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import { SITE_NAME, jsonLdStringify } from '@/lib/seo'
 import { SITE_URL } from '@/lib/constants'
 import { BlogArticleFooter } from '@/components/BlogArticleFooter'

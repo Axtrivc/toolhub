@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import { useApp } from './providers/AppProviders'
 import { t, type Locale } from '@/lib/i18n'
 import { SITE_NAME } from '@/lib/constants'

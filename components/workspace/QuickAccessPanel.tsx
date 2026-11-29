@@ -12,9 +12,9 @@
  * 数据:useWorkspace(pinned = favorites store,recent = recently_used_tools v2 带时间戳)。
  */
 
-import Link from 'next/link'
+import { LocaleLink as Link } from '@/components/LocaleLink'
 import { useMemo } from 'react'
-import { Clock, Pin } from 'lucide-react'
+import { Clock, Heart } from 'lucide-react'
 import type { ToolLink } from '@/components/NextToolsContext'
 import { getToolIcon } from '@/lib/tool-icons'
 import { SmartIcon } from '@/components/SmartIcon'
@@ -76,7 +76,7 @@ export function QuickAccessPanel({ tools }: { tools: ToolLink[] }) {
       {/* ── ① PINNED TOOLS ── */}
       <div>
         <h3 className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-ink">
-          <Pin className="h-3 w-3" aria-hidden="true" />
+          <Heart className="h-3 w-3" aria-hidden="true" />
           {t(locale, 'workspacePinnedTitle')}
           <span className="tabular-nums">{pinnedTools.length > 0 ? pinnedTools.length : ''}</span>
         </h3>

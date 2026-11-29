@@ -3,7 +3,7 @@
 /** Localized links to hubs, categories and popular tools. */
 
 import { categoryAnchor } from '@/lib/category-anchor'
-import Link from 'next/link'
+import { LocaleLink as Link } from './LocaleLink'
 import { Flame } from 'lucide-react'
 import type { ToolLink } from '@/components/NextToolsContext'
 import { useApp } from './providers/AppProviders'
@@ -57,8 +57,8 @@ export function HomeSitemapHubs({ tools }: { tools: ToolLink[] }) {
       className="mt-10"
     >
       <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {HUB_THEMES.map((hub) => (
-          <div key={hub.id}>
+        {HUB_THEMES.map((hub, hubIndex) => (
+          <div key={hub.id} className={hubIndex === HUB_THEMES.length - 1 ? 'sm:col-span-2 lg:col-span-2' : undefined}>
             <p className={HEADING_CLASS}>
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
               {t(locale, hub.titleKey)}
@@ -103,7 +103,7 @@ export function HomeSitemapPopular({ tools }: { tools: ToolLink[] }) {
       aria-label={t(locale, 'featuredTitle')}
       className="mt-10 border-t border-hairline pt-10"
     >
-      <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
         {/* ── Popular:高搜索量工具深度内链 ── */}
         <div>
           <p className={HEADING_CLASS}>
