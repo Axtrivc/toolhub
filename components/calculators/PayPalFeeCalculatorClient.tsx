@@ -76,5 +76,5 @@ export const PayPalFeeCalculatorClient = makeCalculatorClient({
       formatY: (n) => fmtUSD(n, 0),
     }
   },
-  note: '💳 US commercial rate: 3.49% + $0.49. Cross-border buyers add +1.50%, and currency conversion adds a ~3-4% spread on top — often the biggest hidden cost. Friends & Family has no fee but offers no seller protection.',
+  note: '💳 US commercial rate: 3.49% + $0.49. Cross-border buyers add +1.50%, and currency conversion adds a ~3-4% spread on top — often the biggest hidden cost. Friends & Family has no fee but offers no seller protection. Rates checked 2026-12 against PayPal\'s US merchant fee page (last updated Nov 4, 2026).',
 })

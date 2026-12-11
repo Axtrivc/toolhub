@@ -52,7 +52,7 @@ export const CommuteCostCalculatorL10n: ToolL10n = {
       'cmp.0': 'Coste del coche',
       'cmp.1': 'Valor del tiempo',
       'cmpseg.0': 'Importe anual',
-      'note': '🚙 La tarifa por milla (76¢, cifra IRS del 2º semestre de 2026) paga el coche completo: combustible, neumáticos, depreciación y seguros. El método MPG solo cubre la gasolina y subestima el coste real en torno a la mitad. En cualquier caso, 30 minutos de trayecto consumen unas seis semanas de trabajo al año solo en tiempo.',
+      'note': '🚙 La tarifa por milla (76¢, cifra IRS del 2º semestre de 2026) paga el coche completo: combustible, neumáticos, depreciación y seguros. El método MPG solo cubre la gasolina y subestima el coste real en torno a la mitad. En cualquier caso, 30 minutos de trayecto consumen unas seis semanas de trabajo al año solo en tiempo. Gasolina por defecto 3,50 $ ≈ media minorista de EE. UU. de la EIA (3,464 $/gal, semana del 7 dic 2026; revisado 2026-12).',
     },
   },
   de: {
@@ -102,7 +102,7 @@ export const CommuteCostCalculatorL10n: ToolL10n = {
       'cmp.0': 'Autokosten',
       'cmp.1': 'Zeitwert',
       'cmpseg.0': 'Jahresbetrag',
-      'note': '🚙 Der Meilensatz (76 ¢, IRS-Referenz für das 2. Halbjahr 2026) bezahlt das ganze Auto: Kraftstoff, Reifen, Wertverlust, Versicherung. Die MPG-Methode deckt nur den Sprit und unterschätzt die echten Kosten um rund die Hälfte. So oder so: 30 Minuten einfach pro Weg kosten etwa sechs 40-Stunden-Wochen pro Jahr allein an Zeit.',
+      'note': '🚙 Der Meilensatz (76 ¢, IRS-Referenz für das 2. Halbjahr 2026) bezahlt das ganze Auto: Kraftstoff, Reifen, Wertverlust, Versicherung. Die MPG-Methode deckt nur den Sprit und unterschätzt die echten Kosten um rund die Hälfte. So oder so: 30 Minuten einfach pro Weg kosten etwa sechs 40-Stunden-Wochen pro Jahr allein an Zeit. Benzin-Standard 3,50 $ ≈ EIA-US-Durchschnitt Normalbenzin (3,464 $/Gal., Woche vom 7. Dez. 2026; geprüft 2026-12).',
     },
   },
 }

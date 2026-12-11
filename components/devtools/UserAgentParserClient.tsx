@@ -164,7 +164,7 @@ export function UserAgentParserClient() {
           onChange={(e) => setText(e.target.value)}
           rows={4}
           spellCheck={false}
-          placeholder="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+          placeholder="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36"
           className="w-full rounded-lg border p-4 font-mono text-sm shadow-sm outline-none transition focus:ring-2"
           style={{
             borderColor: 'rgb(var(--border-strong))',

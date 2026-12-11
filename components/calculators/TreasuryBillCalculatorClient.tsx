@@ -16,7 +16,7 @@ export const TreasuryBillCalculatorClient = makeCalculatorClient({
   urlState: true,
   inputs: [
     { key: 'face', label: 'Face value at maturity', suffix: '$', default: '1000', slider: { min: 100, max: 100000, step: 100 } },
-    { key: 'rate', label: 'Discount rate (annual)', suffix: '%', default: '4.5', slider: { min: 0, max: 15, step: 0.05 } },
+    { key: 'rate', label: 'Discount rate (annual)', suffix: '%', default: '4.25', slider: { min: 0, max: 15, step: 0.05 } },
     { key: 'days', label: 'Days to maturity', default: '91', slider: { min: 7, max: 364, step: 7 } },
   ],
   outputs: [
@@ -52,10 +52,10 @@ export const TreasuryBillCalculatorClient = makeCalculatorClient({
     }
   },
   presets: [
-    { label: '4-week bill', values: { face: '1000', rate: '5.0', days: '28' } },
-    { label: '13-week bill', values: { face: '1000', rate: '4.5', days: '91' } },
-    { label: '26-week bill', values: { face: '5000', rate: '4.2', days: '182' } },
-    { label: '52-week bill', values: { face: '10000', rate: '4.0', days: '364' } },
+    { label: '4-week bill', values: { face: '1000', rate: '4.1', days: '28' } },
+    { label: '13-week bill', values: { face: '1000', rate: '4.25', days: '91' } },
+    { label: '26-week bill', values: { face: '5000', rate: '4.4', days: '182' } },
+    { label: '52-week bill', values: { face: '10000', rate: '4.35', days: '364' } },
   ],
   chart: {
     title: 'Where the face value goes',
@@ -65,5 +65,5 @@ export const TreasuryBillCalculatorClient = makeCalculatorClient({
     ],
     centerLabel: 'Face value',
   },
-  note: '🏦 T-bills pay no coupons — you buy at a discount and receive face value at maturity. The rate quoted at auction is the bank discount yield (360-day year, on face value); the investment yield (365-day, on what you actually paid) is the honest comparable to other yields, and is always slightly higher.',
+  note: '🏦 T-bills pay no coupons — you buy at a discount and receive face value at maturity. The rate quoted at auction is the bank discount yield (360-day year, on face value); the investment yield (365-day, on what you actually paid) is the honest comparable to other yields, and is always slightly higher. Default and presets track recent auction high discount rates (13-week 4.255% on Dec 7, 2026, TreasuryDirect; checked 2026-12).',
 })

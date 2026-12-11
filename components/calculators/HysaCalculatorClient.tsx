@@ -15,14 +15,14 @@ export const HysaCalculatorClient = makeCalculatorClient({
   l10n: hysaCalculatorL10n,
   urlState: true,
   presets: [
-    { label: 'Emergency Fund (4.5% APY)', values: { initial: '5000', monthly: '200', apy: '4.5', years: '2' } },
-    { label: 'Aggressive Saver (5% APY)', values: { initial: '10000', monthly: '1000', apy: '5', years: '5' } },
+    { label: 'Emergency Fund (4.2% APY)', values: { initial: '5000', monthly: '200', apy: '4.2', years: '2' } },
+    { label: 'Aggressive Saver (4.4% APY)', values: { initial: '10000', monthly: '1000', apy: '4.4', years: '5' } },
     { label: 'Parking Cash (3.5% APY)', values: { initial: '25000', monthly: '0', apy: '3.5', years: '1' } },
   ],
   inputs: [
     { key: 'initial', label: 'Initial deposit', suffix: '$', default: '10000' },
     { key: 'monthly', label: 'Monthly deposit', suffix: '$', default: '500', slider: { min: 0, max: 5000, step: 50 } },
-    { key: 'apy', label: 'APY (annual yield)', suffix: '%', default: '4.5', slider: { min: 0, max: 8, step: 0.05 } },
+    { key: 'apy', label: 'APY (annual yield)', suffix: '%', default: '4.2', slider: { min: 0, max: 8, step: 0.05 } },
     { key: 'years', label: 'Time horizon', suffix: 'years', default: '5', slider: { min: 1, max: 30, step: 1 } },
     {
       key: 'compound',
@@ -107,5 +107,5 @@ export const HysaCalculatorClient = makeCalculatorClient({
       formatY: (nn) => fmtUSD(nn, 0),
     }
   },
-  note: '🏦 Most US high-yield savings accounts compound daily and credit interest monthly. Rates are variable — this projection assumes your APY stays constant, so treat it as a planning estimate, not a guarantee.',
+  note: '🏦 Most US high-yield savings accounts compound daily and credit interest monthly. Rates are variable — this projection assumes your APY stays constant, so treat it as a planning estimate, not a guarantee. The 4.2% default is a typical top online-bank APY (Bankrate\'s best accounts ranged 3.95%-4.40% as of Dec 11, 2026; checked 2026-12).',
 })

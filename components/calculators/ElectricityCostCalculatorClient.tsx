@@ -53,5 +53,5 @@ export const ElectricityCostCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '⚡ Find the wattage on the appliance label or its spec sheet. Heaters and dryers (1500-5000 W) dwarf laptops (≈50 W); the yearly line is where surprises live.',
+  note: '⚡ Find the wattage on the appliance label or its spec sheet. Heaters and dryers (1500-5000 W) dwarf laptops (≈50 W); the yearly line is where surprises live. US residential average: 18.17¢/kWh (EIA, September 2026; checked 2026-12).',
 })

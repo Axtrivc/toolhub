@@ -20,7 +20,7 @@ const en: ReactNode = (
     <h2>How current savings shrink the monthly target</h2>
     <p>Money already in a 529 keeps compounding tax-free until enrollment — $10,000 today becomes about $17,900 in ten years at a 6% return. The calculator nets that future value against the cost, then converts the gap into a level monthly contribution. Early dollars do disproportionate work.</p>
     <h2>Realistic numbers to start from</h2>
-    <p>For 2024-25, total cost of attendance averaged about $30,000 at public in-state universities, $49,000 out-of-state, and $68,000 at private nonprofits — tuition plus housing, food, and fees. Many families fund a third to a half from current income rather than savings; saving for the full amount is ideal but rarely required.</p>
+    <p>For 2026-27, the College Board&apos;s average on-campus budget is about $32,000 at public in-state universities, $52,500 out-of-state, and $67,600 at private nonprofits — tuition plus housing, food, books, transportation, and other expenses. Many families fund a third to a half from current income rather than savings; saving for the full amount is ideal but rarely required.</p>
   </section>
 )
 
@@ -35,7 +35,7 @@ const es: ReactNode = (
     <h2>Cómo los ahorros actuales reducen la meta mensual</h2>
     <p>El dinero ya invertido en un 529 sigue capitalizando libre de impuestos hasta el ingreso: 10 000 $ de hoy se convierten en unos 17 900 $ en diez años al 6%. La calculadora descuenta ese valor futuro del coste y traduce la diferencia en una cuota mensual constante. Los primeros dólares trabajan mucho más.</p>
     <h2>Cifras realistas para empezar</h2>
-    <p>En 2024-25, el coste total de asistencia promedió unos 30 000 $ en universidades públicas estatales, 49 000 $ fuera del estado y 68 000 $ en privadas sin ánimo de lucro — matrícula más alojamiento, comida y tasas. Muchas familias cubren entre un tercio y la mitad con ingresos corrientes: ahorrarlo todo es ideal, pero rara vez obligatorio.</p>
+    <p>En 2026-27, el presupuesto medio en campus según el College Board ronda los 32 000 $ en universidades públicas estatales, 52 500 $ fuera del estado y 67 600 $ en privadas sin ánimo de lucro — matrícula más alojamiento, comida, libros, transporte y otros gastos. Muchas familias cubren entre un tercio y la mitad con ingresos corrientes: ahorrarlo todo es ideal, pero rara vez obligatorio.</p>
   </section>
 )
 
@@ -49,7 +49,7 @@ const de: ReactNode = (
     <h2>Wie vorhandenes Erspartes das Monatsziel senkt</h2>
     <p>Geld im 529 verzinst sich bis zur Einschulung steuerfrei weiter: Aus 10.000 $ werden bei 6% in zehn Jahren etwa 17.900 $. Der Rechner zieht diesen Endwert von den Kosten ab und übersetzt die Lücke in eine konstante Monatsrate. Frühe Dollar leisten unverhältnismäßig viel.</p>
     <h2>Realistische Startwerte</h2>
-    <p>2024-25 lag der volle Kostenbeitrag im Schnitt bei etwa 30.000 $ an staatlichen Universitäten im eigenen Bundesstaat, 49.000 $ out-of-state und 68.000 $ an privaten Non-Profit-Hochschulen — Studiengebühren plus Unterkunft, Verpflegung und Gebühren. Viele Familien decken ein Drittel bis die Hälfte aus laufendem Einkommen: Alles vorab zu sparen ist ideal, aber selten Pflicht.</p>
+    <p>2026-27 liegt das durchschnittliche On-Campus-Budget laut College Board bei etwa 32.000 $ an staatlichen Universitäten im eigenen Bundesstaat, 52.500 $ out-of-state und 67.600 $ an privaten Non-Profit-Hochschulen — Studiengebühren plus Unterkunft, Verpflegung, Bücher, Fahrtkosten und Sonstiges. Viele Familien decken ein Drittel bis die Hälfte aus laufendem Einkommen: Alles vorab zu sparen ist ideal, aber selten Pflicht.</p>
   </section>
 )
 

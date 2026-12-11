@@ -7,6 +7,24 @@ import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 
 const tui = makeRegistryTui({ 'amazon-seller-fee-calculator': AmazonSellerFeeCalculatorL10n })
 
+/**
+ * 按类目计算佣金(官方 sell.amazon.com/pricing 与 Seller Central 费用表,2026-12 核对):
+ *  - '17' Clothing & Accessories:按总售价整单分档(cliff)—— ≤$15 收 5%,$15-20 收 10%,>$20 收 17%
+ *  - '20' Jewelry:按区间分段(portion)—— $250 以内部分 20%,超出部分 5%
+ *  - 其余选项为单一费率(15% / 8% / 45%)
+ * 选项 value 保持 '17' / '20' 不变,兼容旧的 URL 分享链接。
+ */
+function referralFeeFor(cat: number, price: number): number {
+  if (cat === 17) {
+    const pct = price <= 15 ? 5 : price <= 20 ? 10 : 17
+    return price * (pct / 100)
+  }
+  if (cat === 20) {
+    return Math.min(price, 250) * 0.2 + Math.max(0, price - 250) * 0.05
+  }
+  return price * (cat / 100)
+}
+
 // ───────────────────────────────────────────
 // Amazon Seller Fee Calculator(佣金 + FBA → 净利与利润率)
 // profit = price − referral − FBA − COGS − prep;ROI 以落地成本为分母。
@@ -22,8 +40,8 @@ export const AmazonSellerFeeCalculatorClient = makeCalculatorClient({
     { key: 'referral', label: 'Referral fee category', default: '15', options: [
       { label: 'Most categories (15%)', value: '15' },
       { label: 'Consumer electronics (8%)', value: '8' },
-      { label: 'Clothing & accessories (17%)', value: '17' },
-      { label: 'Jewelry (20%)', value: '20' },
+      { label: 'Clothing & accessories (5% ≤$15, 10% ≤$20, 17% above)', value: '17' },
+      { label: 'Jewelry (20% up to $250, 5% above)', value: '20' },
       { label: 'Amazon device accessories (45%)', value: '45' },
     ]},
     { key: 'fbaFee', label: 'FBA fulfillment fee', suffix: '$', default: '5.00', slider: { min: 1.5, max: 15, step: 0.05 } },
@@ -49,7 +67,7 @@ export const AmazonSellerFeeCalculatorClient = makeCalculatorClient({
     if (cogs < 0 || other < 0 || ref < 0 || ref >= 100 || fba < 0 || isNaN(cogs) || isNaN(ref) || isNaN(fba)) {
       return { referralFee: '—', fbaFeeOut: '—', totalFees: '—', landedCost: '—', netProfit: `⚠️ ${tui('amazon-seller-fee-calculator', locale, 'errCosts', 'Costs must be non-negative and referral rate under 100%')}`, margin: '—', roi: '—' }
     }
-    const referralFee = price * (ref / 100)
+    const referralFee = referralFeeFor(ref, price)
     const fees = referralFee + fba
     const landed = cogs + other
     const profit = price - fees - landed
@@ -79,7 +97,7 @@ export const AmazonSellerFeeCalculatorClient = makeCalculatorClient({
     const ref = toNum(v.referral)
     const fba = toNum(v.fbaFee)
     if (!(price > 0) || cogs < 0 || other < 0 || !(ref >= 0) || ref >= 100 || !(fba >= 0)) return null
-    const referralFee = price * (ref / 100)
+    const referralFee = referralFeeFor(ref, price)
     const landed = cogs + other
     const profit = price - referralFee - fba - landed
     if (profit >= 0) {
@@ -114,5 +132,5 @@ export const AmazonSellerFeeCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '📦 FBA fulfillment runs roughly $2-$7 per unit for standard-size tiers as of 2026 — look up your exact size tier in Seller Central. Storage fees, ad spend, and the $0.30-per-item referral minimum (it matters on sub-$2 items) are not included.',
+  note: '📦 FBA fulfillment runs roughly $2-$7 per unit for standard-size tiers as of 2026 — look up your exact size tier in Seller Central. Storage fees, ad spend, and the $0.30-per-item referral minimum (it matters on sub-$2 items) are not included. Referral rates checked 2026-12 against Amazon\'s US fee schedule; clothing is tiered by total price and jewelry drops to 5% above $250.',
 })

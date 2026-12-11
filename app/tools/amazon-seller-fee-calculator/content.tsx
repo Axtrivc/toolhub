@@ -12,7 +12,7 @@ import { useApp } from '@/components/providers/AppProviders'
 const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Referral fee: the category tax</h2>
-    <p>Amazon keeps 15% of the sale price in most categories, but the spread is wide: 8% for consumer electronics, 17% for clothing, 20% for jewelry, and up to 45% for Amazon device accessories. There is a $0.30 minimum per item, which bites on sub-$2 products. Two identical margins can live or die on category choice alone.</p>
+    <p>Amazon keeps 15% of the sale price in most categories, but the spread is wide: 8% for consumer electronics, 5-17% for clothing (5% at $15 or less, 10% up to $20, 17% above), 20% for jewelry (5% on the portion above $250), and up to 45% for Amazon device accessories. There is a $0.30 minimum per item, which bites on sub-$2 products. Two identical margins can live or die on category choice alone.</p>
     <h2>FBA fulfillment: small size tiers win</h2>
     <p>Fulfillment by Amazon runs roughly $2-$7 per unit for standard-size tiers as of 2026, set by size and weight. Products that fit a small envelope get the best economics on the platform; anything bulky can see the fee swallow the entire referral-adjusted margin before you notice.</p>
     <h2>The 30% rule of thumb</h2>
@@ -27,7 +27,7 @@ const en: ReactNode = (
 const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Comisión de referencia: la categoría es el impuesto</h2>
-    <p>Amazon se queda el 15% del precio en la mayoría de categorías, pero la horquilla es amplia: 8% en electrónica de consumo, 17% en ropa, 20% en joyería y hasta 45% en accesorios para dispositivos Amazon. Hay un mínimo de 0,30 $ por artículo, que castiga a los productos de menos de 2 $. Dos selecciones idénticas pueden vivir o morir solo por la categoría.</p>
+    <p>Amazon se queda el 15% del precio en la mayoría de categorías, pero la horquilla es amplia: 8% en electrónica de consumo, 5-17% en ropa (5% hasta 15 $, 10% hasta 20 $, 17% por encima), 20% en joyería (5% en la parte que supera 250 $) y hasta 45% en accesorios para dispositivos Amazon. Hay un mínimo de 0,30 $ por artículo, que castiga a los productos de menos de 2 $. Dos selecciones idénticas pueden vivir o morir solo por la categoría.</p>
     <h2>FBA: ganan los tamaños pequeños</h2>
     <p>El cumplimiento de Amazon cuesta unos 2-7 $ por unidad estándar en 2026, según tamaño y peso. Lo que cabe en un sobre pequeño obtiene la mejor economía de la plataforma; cualquier artículo voluminoso puede ver cómo la tarifa se come el margen antes de que lo notes.</p>
     <h2>La regla del 30%</h2>
@@ -41,7 +41,7 @@ const es: ReactNode = (
 const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Verkaufsprovision: die Kategorie ist die Steuer</h2>
-    <p>Amazon behält in den meisten Kategorien 15 % des Verkaufspreises — die Spanne ist groß: 8 % Unterhaltungselektronik, 17 % Bekleidung, 20 % Schmuck, bis 45 % Amazon-Gerätezubehör. Dazu ein Minimum von 0,30 $ pro Artikel, das Produkte unter 2 $ trifft. Zwei identische Auswahlkandidaten können allein am Kategoriewahl überleben oder sterben.</p>
+    <p>Amazon behält in den meisten Kategorien 15 % des Verkaufspreises — die Spanne ist groß: 8 % Unterhaltungselektronik, 5-17 % Bekleidung (5 % bis 15 $, 10 % bis 20 $, darüber 17 %), 20 % Schmuck (5 % auf den Anteil über 250 $), bis 45 % Amazon-Gerätezubehör. Dazu ein Minimum von 0,30 $ pro Artikel, das Produkte unter 2 $ trifft. Zwei identische Auswahlkandidaten können allein am Kategoriewahl überleben oder sterben.</p>
     <h2>FBA: kleine Größenstufen gewinnen</h2>
     <p>Fulfillment by Amazon kostet 2026 grob 2-7 $ pro Standard-Einheit, nach Größe und Gewicht. Was in einen kleinen Umschlag passt, bekommt die beste Ökonomie der Plattform; sperrige Artikel sehen zuweilen, wie die Gebühr die provisionierte Marge komplett auffrisst, bevor du es merkst.</p>
     <h2>Die 30-%-Faustregel</h2>

@@ -10,12 +10,13 @@ import { tui } from '@/lib/i18n/tool-l10n-accessors/calculators/EbayFeeCalculato
 
 type Platform = 'ebay' | 'etsy'
 
-const EBAY_PRESETS: { label: string; pct: number }[] = [
+const EBAY_PRESETS: { label: string; pct: number; noFixed?: boolean }[] = [
   { label: 'Most categories (13.6%)', pct: 13.6 },
   { label: 'Books (15.3%)', pct: 15.3 },
-  { label: 'Sneakers (8%)', pct: 8 },
+  // eBay 官方:运动鞋售价 ≥ $150 时 8% 且免每单固定费(<$150 按普通 13.6% + 固定费)
+  { label: 'Sneakers $150+ (8%, no per-order fee)', pct: 8, noFixed: true },
   { label: 'Jewelry (15%)', pct: 15 },
-  { label: 'Guitars (6.35%)', pct: 6.35 },
+  { label: 'Guitars & basses (6.7%)', pct: 6.7 },
 ]
 
 /**
@@ -75,11 +76,12 @@ export function EbayFeeCalculatorClient() {
 
     if (platform === 'ebay') {
       const preset = EBAY_PRESETS[Number(ebayPreset)] ?? EBAY_PRESETS[0]
-      const fixed = numInput(ebayFixed)
+      const fixedIn = numInput(ebayFixed)
+      const fixed = preset.noFixed ? 0 : fixedIn
       const ad = numInput(adRate)
       const ov = overridePct.trim() === '' ? NaN : toNumStrict(overridePct)
       // 高级覆盖非空时必须是合法非负数;空串 = 保持预设费率(与提示文案一致)
-      if (!isFinite(fixed) || fixed < 0 || !isFinite(ad) || ad < 0 || (advanced && overridePct.trim() !== '' && (!isFinite(ov) || ov < 0))) {
+      if (!isFinite(fixedIn) || fixedIn < 0 || !isFinite(ad) || ad < 0 || (advanced && overridePct.trim() !== '' && (!isFinite(ov) || ov < 0))) {
         return { error: L('errInvalidFeeValues', 'Please enter valid fee values.') }
       }
       const pct = advanced && isFinite(ov) ? ov : preset.pct
@@ -285,7 +287,7 @@ export function EbayFeeCalculatorClient() {
       )}
 
       <CalculatorNote>
-        {L('notePrefix', '⚠️ Fees are approximations as of 2026 (eBay per-order fee: $0.40, or $0.30 for orders $10 and under). Both platforms adjust rates by category, seller tier, store subscription, and region — always verify against the current ')}{platform === 'ebay' ? 'eBay' : 'Etsy'}{L('noteSuffix', ' fee schedule before pricing an item.')}
+        {L('notePrefix', '⚠️ Fees are approximations, checked 2026-12 against the official eBay and Etsy fee pages (eBay per-order fee: $0.40, or $0.30 for orders $10 and under). Both platforms adjust rates by category, seller tier, store subscription, and region — always verify against the current ')}{platform === 'ebay' ? 'eBay' : 'Etsy'}{L('noteSuffix', ' fee schedule before pricing an item.')}
       </CalculatorNote>
     </div>
   )

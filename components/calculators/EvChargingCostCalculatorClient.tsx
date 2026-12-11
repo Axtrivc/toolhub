@@ -89,5 +89,5 @@ export const EvChargingCostCalculatorClient = makeCalculatorClient({
       formatTotal: (n2) => fmtUSD(n2, 0),
     }
   },
-  note: '⚡ Cost per mile = blended rate ÷ efficiency, blending home and public by share. $0.17 home vs $0.45+ DC fast charging is normal — every +10 points of public share visibly lifts the year. Off-peak home plans can push the mile cost down to $0.03-0.04.',
+  note: '⚡ Cost per mile = blended rate ÷ efficiency, blending home and public by share. $0.17 home vs $0.45+ DC fast charging is normal — every +10 points of public share visibly lifts the year. Off-peak home plans can push the mile cost down to $0.03-0.04. Gas default $3.50 ≈ EIA US regular retail average ($3.464/gal, week of Dec 7, 2026; checked 2026-12).',
 })

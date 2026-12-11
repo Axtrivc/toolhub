@@ -91,5 +91,5 @@ export const CommuteCostCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '🚙 The per-mile method (76¢ is the IRS figure for Jul–Dec 2026) prices the whole car: fuel, tires, depreciation, insurance. The MPG method prices fuel only and understates the real cost by roughly half. Either way, a 30-minute commute costs about six 40-hour weeks per year in time alone.',
+  note: '🚙 The per-mile method (76¢ is the IRS figure for Jul–Dec 2026) prices the whole car: fuel, tires, depreciation, insurance. The MPG method prices fuel only and understates the real cost by roughly half. Either way, a 30-minute commute costs about six 40-hour weeks per year in time alone. Gas default $3.50 ≈ EIA US regular retail average ($3.464/gal, week of Dec 7, 2026; checked 2026-12).',
 })

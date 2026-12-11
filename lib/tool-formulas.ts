@@ -1028,7 +1028,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
   },
   "etsy-fee-calculator": {
     formula: "T = (price + shipping) × quantity\nFees = 0.20 × Q + 6.5% × T + (p × T + c) + a × T",
-    variables: "T = order total, item price plus shipping ($)\nQ = quantity of items in the order\np = payment processing rate as a decimal (US 0.03)\nc = processing fixed fee ($0.25 US)\na = Offsite Ads rate as a decimal (0, 0.125, or 0.15)",
+    variables: "T = order total, item price plus shipping ($)\nQ = quantity of items in the order\np = payment processing rate as a decimal (US 0.03)\nc = processing fixed fee ($0.25 US)\na = Offsite Ads rate as a decimal (0, 0.12, or 0.15; fee capped at $100 per order)",
     explain: "Four fees stack on every Etsy order: the listing fee scales with item count, while transaction, processing, and Offsite Ads all scale with the order total — shipping included.",
     example: "Step 1: $25 item + $4 shipping, quantity 1 → T = $29.\nStep 2: listing = 0.20 × 1 = $0.20; transaction = 0.065 × 29 = $1.89; processing = 0.03 × 29 + 0.25 = $1.12; Offsite Ads 15% = 0.15 × 29 = $4.35.\nStep 3: total fees = 0.20 + 1.89 + 1.12 + 4.35 = $7.56; effective rate = 7.56 ÷ 29 ≈ 26.05%.\nStep 4: net payout = 29 − 7.56 = $21.44 (unrounded 21.445 displays as $21.45).",
   },
@@ -1150,7 +1150,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
     formula: "Purchase price = Face × (1 − discount rate × days ÷ 360)\nDiscount interest = Face − Purchase price\nBank discount yield = discount rate (as quoted, 360-day, on face)\nInvestment yield = (Discount interest ÷ Purchase price) × (365 ÷ days) × 100",
     variables: "Face = Amount paid at maturity ($)\nDiscount rate = Annualized bank discount rate from the auction (%)\nDays = Days to maturity (4-week ≈ 28, 13-week ≈ 91, 26-week ≈ 182, 52-week ≈ 364)\nInvestment yield = Coupon-equivalent annual return on the price actually paid (%)",
     explain: "Bills pay no coupons: the entire return is the gap between the discounted purchase price and face value. The auction convention annualizes that gap on a 360-day year over face value, which understates your return; recomputing over the purchase price on a 365-day year gives the comparable investment yield.",
-    example: "Step 1: $1,000 face, 4.5% discount rate, 91 days → price = 1,000 × (1 − 0.045 × 91/360) = 1,000 × 0.988625 = $988.63.\nStep 2: discount interest = 1,000 − 988.63 = $11.38 (about $98.863 per $100 face).\nStep 3: investment yield = (11.375 ÷ 988.625) × (365 ÷ 91) = 0.011505 × 4.01099 = 4.615%.\nResult: pay $988.63, collect $1,000 in 13 weeks — a 4.615% annualized investment yield versus the 4.5% quoted discount rate.",
+    example: "Step 1: $1,000 face, 4.25% discount rate, 91 days → price = 1,000 × (1 − 0.0425 × 91/360) = 1,000 × 0.989257 = $989.26.\nStep 2: discount interest = 1,000 − 989.26 = $10.74 (about $98.926 per $100 face).\nStep 3: investment yield = (10.743 ÷ 989.257) × (365 ÷ 91) = 0.010860 × 4.01099 = 4.356%.\nResult: pay $989.26, collect $1,000 in 13 weeks — a 4.356% annualized investment yield versus the 4.25% quoted discount rate.",
   },
   "bond-yield-calculator": {
     formula: "Annual coupon = Face × coupon rate\nCurrent yield = Annual coupon ÷ Market price × 100\nYTM (approximate) = [ Annual coupon + (Face − Price) ÷ Years ] ÷ [ (Face + Price) ÷ 2 ] × 100",

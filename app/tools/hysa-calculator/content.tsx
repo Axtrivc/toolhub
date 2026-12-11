@@ -15,8 +15,8 @@ const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>What is a high-yield savings account?</h2>
     <p>
-      A <strong>high-yield savings account (HYSA)</strong> pays 10-20× the national average savings rate — online banks
-      offer 4-5% APY with no monthly fees. Interest compounds daily at most banks and is credited monthly, so your
+      A <strong>high-yield savings account (HYSA)</strong> pays several times the national average savings rate (0.58% APY) — top online banks
+      offer roughly 4-4.4% APY (December 2026) with no monthly fees. Interest compounds daily at most banks and is credited monthly, so your
       money grows even while you sleep. This calculator projects your balance with daily compounding and regular
       monthly deposits.
     </p>
@@ -52,7 +52,7 @@ const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>¿Qué es una cuenta de ahorro de alto rendimiento?</h2>
     <p>
-      Una <strong>cuenta de ahorro de alto rendimiento (HYSA)</strong> paga 10-20 veces el tipo medio nacional de las cuentas de ahorro — los bancos en línea ofrecen una TAE del 4-5 % sin comisiones mensuales. En la mayoría de bancos los intereses capitalizan a diario y se abonan cada mes: tu dinero crece incluso mientras duermes. Esta calculadora proyecta tu saldo con capitalización diaria y aportaciones mensuales regulares.
+      Una <strong>cuenta de ahorro de alto rendimiento (HYSA)</strong> paga varias veces el tipo medio nacional de las cuentas de ahorro (0,58 % TAE) — los mejores bancos en línea ofrecen una TAE de aprox. 4-4,4 % (diciembre de 2026) sin comisiones mensuales. En la mayoría de bancos los intereses capitalizan a diario y se abonan cada mes: tu dinero crece incluso mientras duermes. Esta calculadora proyecta tu saldo con capitalización diaria y aportaciones mensuales regulares.
     </p>
 
     <h2>Cómo funciona la matemática</h2>
@@ -78,7 +78,7 @@ const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Was ist ein Tagesgeldkonto mit hohen Zinsen?</h2>
     <p>
-      Ein <strong>High-Yield-Sparkonto (HYSA)</strong> — in Deutschland etwa das Tagesgeldkonto — zahlt das 10-20-Fache des landesweiten Durchschnittszinses: Online-Banken bieten 4-5 % APY ohne monatliche Gebühren. Bei den meisten Banken verzinst sich das Guthaben täglich und die Zinsen werden monatlich gutgeschrieben — dein Geld wächst sogar im Schlaf. Dieser Rechner projiziert deinen Saldo mit täglicher Verzinsung und regelmäßigen monatlichen Sparraten.
+      Ein <strong>High-Yield-Sparkonto (HYSA)</strong> — in Deutschland etwa das Tagesgeldkonto — zahlt ein Vielfaches des landesweiten Durchschnittszinses (0,58 % APY): Die besten Online-Banken bieten rund 4-4,4 % APY (Dezember 2026) ohne monatliche Gebühren. Bei den meisten Banken verzinst sich das Guthaben täglich und die Zinsen werden monatlich gutgeschrieben — dein Geld wächst sogar im Schlaf. Dieser Rechner projiziert deinen Saldo mit täglicher Verzinsung und regelmäßigen monatlichen Sparraten.
     </p>
 
     <h2>Wie die Rechnung funktioniert</h2>

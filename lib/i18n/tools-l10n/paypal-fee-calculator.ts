@@ -36,7 +36,7 @@ export const PayPalFeeCalculatorL10n: ToolL10n = {
       'line.net': 'Tú recibes',
       'errAmount': 'Introduce un importe válido',
       'errRate': 'La tasa debe estar entre 0% y 100%, sin comisión fija negativa',
-      'note': '💳 Tarifa comercial estándar en EE. UU.: 3,49% + 0,49 $. Los compradores internacionales añaden +1,50% y el cambio de divisa un margen del ~3-4%, a menudo el mayor coste oculto. Amigos y familiares no tiene comisión, pero tampoco protección del vendedor.',
+      'note': '💳 Tarifa comercial estándar en EE. UU.: 3,49% + 0,49 $. Los compradores internacionales añaden +1,50% y el cambio de divisa un margen del ~3-4%, a menudo el mayor coste oculto. Amigos y familiares no tiene comisión, pero tampoco protección del vendedor. Tarifas revisadas en 2026-12 con la página oficial de tarifas para comercios de PayPal EE. UU. (actualizada el 4 nov 2026).',
     },
   },
   de: {
@@ -69,7 +69,7 @@ export const PayPalFeeCalculatorL10n: ToolL10n = {
       'line.net': 'Du erhältst',
       'errAmount': 'Gib einen gültigen Betrag ein',
       'errRate': 'Der Satz muss 0-100% sein, die Fixgebühr nicht negativ',
-      'note': '💳 US-Commerce-Standardsatz: 3,49 % + 0,49 $. Internationale Käufer addieren +1,50 %, die Währungsumrechnung weitere ~3-4 % Spread — oft der größte versteckte Kostenpunkt. Friends & Family ist gebührenfrei, bietet aber keinen Verkäuferschutz.',
+      'note': '💳 US-Commerce-Standardsatz: 3,49 % + 0,49 $. Internationale Käufer addieren +1,50 %, die Währungsumrechnung weitere ~3-4 % Spread — oft der größte versteckte Kostenpunkt. Friends & Family ist gebührenfrei, bietet aber keinen Verkäuferschutz. Sätze geprüft 2026-12 anhand der offiziellen US-Händlergebührenseite von PayPal (Stand 4. Nov. 2026).',
     },
   },
 }

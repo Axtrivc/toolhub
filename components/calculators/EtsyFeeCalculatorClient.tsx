@@ -23,10 +23,10 @@ export const EtsyFeeCalculatorClient = makeCalculatorClient({
     { key: 'ordersMonth', label: 'Orders per month', default: '10', slider: { min: 1, max: 500, step: 1 } },
     { key: 'procPct', label: 'Payment processing rate', suffix: '%', default: '3', slider: { min: 0, max: 6, step: 0.1 } },
     { key: 'procFixed', label: 'Processing fixed fee', suffix: '$', default: '0.25', slider: { min: 0, max: 1, step: 0.05 } },
-    { key: 'offsiteAds', label: 'Offsite Ads fee (15% if 12-mo sales under $10k, then 12.5%)', default: '15', options: [
+    { key: 'offsiteAds', label: 'Offsite Ads fee (15% if 12-mo sales under $10k, then 12%)', default: '15', options: [
       { label: 'None', value: '0' },
       { label: '15%', value: '15' },
-      { label: '12.5%', value: '12.5' },
+      { label: '12%', value: '12' },
     ]},
   ],
   outputs: [
@@ -58,7 +58,8 @@ export const EtsyFeeCalculatorClient = makeCalculatorClient({
     const listing = 0.2 * qty
     const tx = T * 0.065
     const proc = T * (pp / 100) + pf
-    const off = T * (ads / 100)
+    // 官方:单笔归因订单的 Offsite Ads 费用封顶 $100(etsy.com/legal/fees,2026-12 核对)
+    const off = Math.min(T * (ads / 100), 100)
     const fees = listing + tx + proc + off
     return {
       orderTotal: fmtUSD(T),
@@ -75,7 +76,7 @@ export const EtsyFeeCalculatorClient = makeCalculatorClient({
   presets: [
     { label: 'Digital download (no shipping)', values: { price: '12', shipping: '0', quantity: '1', offsiteAds: '15' } },
     { label: 'Handmade + shipping', values: { price: '35', shipping: '5.5', quantity: '1', offsiteAds: '0' } },
-    { label: 'Volume seller (12.5% ads)', values: { price: '25', shipping: '4', quantity: '2', offsiteAds: '12.5', ordersMonth: '60' } },
+    { label: 'Volume seller (12% ads)', values: { price: '25', shipping: '4', quantity: '2', offsiteAds: '12', ordersMonth: '60' } },
   ],
   chart: {
     title: 'Fee breakdown per order',
@@ -87,5 +88,5 @@ export const EtsyFeeCalculatorClient = makeCalculatorClient({
     ],
     centerLabel: 'Total fees',
   },
-  note: '🧾 Etsy also charges $0.20 to (re)list each item, a 6.5% transaction fee on price + shipping, and payment processing that varies by seller country (US: 3% + $0.25). Offsite Ads becomes mandatory at 12.5% once you pass $10k in 12-month sales.',
+  note: '🧾 Etsy also charges $0.20 to (re)list each item, a 6.5% transaction fee on price + shipping, and payment processing that varies by seller country (US: 3% + $0.25). Offsite Ads becomes mandatory at 12% once you pass $10k in 12-month sales, and is capped at $100 per order. Rates checked 2026-12 against etsy.com/legal/fees and the Etsy Payments policy.',
 })
