@@ -57,7 +57,7 @@ export const HouseAffordabilityCalculatorL10n: ToolL10n = {
       'preset.0': 'Primer comprador ($70k, sin deudas)',
       'preset.1': 'Doble ingreso ($140k, con coche)',
       'preset.2': 'Endeudado ($85k, $1.500/mes)',
-      'note': '🏠 Los bancos ajustan la vivienda al 28% del ingreso bruto (frontal) y vivienda más deudas al 36% (posterior): tu precio máximo lo fija la más estricta. FHA llega al 43%+ con seguro hipotecario. Esta estimación incluye impuesto, seguro y HOA en la cuota, igual que la suscripción real.',
+      'note': '🏠 Los bancos ajustan la vivienda al 28% del ingreso bruto (frontal) y vivienda más deudas al 36% (posterior): tu precio máximo lo fija la más estricta. FHA llega al 43%+ con seguro hipotecario. Esta estimación incluye impuesto, seguro y HOA en la cuota, igual que la suscripción real. Tipo por defecto ≈ media PMMS de Freddie Mac a 30 años fijo (7,23 % a 10 dic 2026; revisado 2026-12).',
     },
   },
   de: {
@@ -111,7 +111,7 @@ export const HouseAffordabilityCalculatorL10n: ToolL10n = {
       'preset.0': 'Erstkäufer ($70k, schuldenfrei)',
       'preset.1': 'Doppelverdiener ($140k, mit Autokredit)',
       'preset.2': 'Schuldenlastig ($85k, $1.500/Mo.)',
-      'note': '🏠 Banken deckeln Wohnen bei 28% des Bruttoeinkommens (Front-End) und Wohnen plus Schulden bei 36% (Back-End) — der strengere Wert setzt deinen Maximalpreis. FHA weitet mit Hypothekenversicherung auf 43%+. Diese Schätzung rechnet Steuern, Versicherung und HOA in die Rate ein, genau wie die echte Bonitätsprüfung.',
+      'note': '🏠 Banken deckeln Wohnen bei 28% des Bruttoeinkommens (Front-End) und Wohnen plus Schulden bei 36% (Back-End) — der strengere Wert setzt deinen Maximalpreis. FHA weitet mit Hypothekenversicherung auf 43%+. Diese Schätzung rechnet Steuern, Versicherung und HOA in die Rate ein, genau wie die echte Bonitätsprüfung. Standardzins ≈ Freddie-Mac-PMMS-Durchschnitt 30 Jahre fest (7,23 % am 10. Dez. 2026; geprüft 2026-12).',
     },
   },
 }

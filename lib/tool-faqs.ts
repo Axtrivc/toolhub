@@ -3525,11 +3525,11 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'etsy-fee-calculator': [
     {
       q: 'How much does Etsy take per sale?',
-      a: 'Etsy charges a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping, and payment processing (3% + $0.25 in the US). Offsite Ads adds 15% (12.5% above $10k/yr) on attributed orders — a typical $29 order with ads runs near 26% total.',
+      a: 'Etsy charges a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping, and payment processing (3% + $0.25 in the US). Offsite Ads adds 15% (12% above $10k/yr) on attributed orders — a typical $29 order with ads runs near 26% total.',
     },
     {
       q: 'What are Offsite Ads and when do they apply?',
-      a: "Offsite Ads is Etsy's off-platform advertising. If a buyer clicks an ad on Google or social media before purchasing, Etsy adds 15% of the order total — 12.5% if you sell more than $10k in a 12-month period, at which point participation becomes mandatory.",
+      a: "Offsite Ads is Etsy's off-platform advertising. If a buyer clicks an ad on Google or social media before purchasing, Etsy adds 15% of the order total — 12% if you sell more than $10k in a 12-month period, at which point participation becomes mandatory.",
     },
     {
       q: 'Do Etsy fees apply to shipping?',
@@ -3543,7 +3543,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'amazon-seller-fee-calculator': [
     {
       q: 'What percentage does Amazon take?',
-      a: 'Most categories carry a 15% referral fee, though it ranges from 8% (consumer electronics) to 45% (Amazon device accessories), with a $0.30-per-item minimum. FBA fulfillment is a separate per-unit fee set by size tier.',
+      a: 'Most categories carry a 15% referral fee, though it ranges from 5% (clothing priced $15 or less) and 8% (consumer electronics) up to 45% (Amazon device accessories), with a $0.30-per-item minimum. FBA fulfillment is a separate per-unit fee set by size tier.',
     },
     {
       q: 'What is the FBA fulfillment fee?',
@@ -3889,7 +3889,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'How is the purchase price determined?',
-      a: 'Price = face value × (1 − rate × days ÷ 360). A 13-week bill at a 4.5% discount rate costs $988.63 per $1,000 of face value.',
+      a: 'Price = face value × (1 − rate × days ÷ 360). A 13-week bill at a 4.25% discount rate costs $989.26 per $1,000 of face value.',
     },
     {
       q: 'How are T-bills taxed?',

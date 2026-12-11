@@ -13,15 +13,15 @@ export const MortgageCalculatorClient = makeCalculatorClient({
   urlState: true,
   allowCompare: true,
   presets: [
-    { label: '30-Yr Fixed (6.8%)', values: { rate: '6.8', years: '30' } },
-    { label: '15-Yr Fixed (6.1%)', values: { rate: '6.1', years: '15' } },
+    { label: '30-Yr Fixed (7.2%)', values: { rate: '7.2', years: '30' } },
+    { label: '15-Yr Fixed (6.5%)', values: { rate: '6.5', years: '15' } },
     { label: 'FHA Loan (3.5% Down)', values: { down: '3.5', pmiRate: '0.55' } },
     { label: 'Jumbo Loan ($1M)', values: { home: '1000000', down: '20' } },
   ],
   inputs: [
     { key: 'home', label: 'Home price', suffix: '$', default: '400000' },
     { key: 'down', label: 'Down payment', suffix: '%', default: '20', slider: { min: 0, max: 100, step: 1 } },
-    { key: 'rate', label: 'Interest rate', suffix: '%', default: '6.8', slider: { min: 0, max: 15, step: 0.05 } },
+    { key: 'rate', label: 'Interest rate', suffix: '%', default: '7.2', slider: { min: 0, max: 15, step: 0.05 } },
     { key: 'years', label: 'Loan term', suffix: 'years', default: '30', slider: { min: 1, max: 40, step: 1 } },
     { key: 'tax', label: 'Property tax (per year)', suffix: '$', default: '3600' },
     { key: 'insurance', label: 'Home insurance (per year)', suffix: '$', default: '1500' },
@@ -151,7 +151,7 @@ export const MortgageCalculatorClient = makeCalculatorClient({
       principal: fmtUSD(loan, 0),
     }
   },
-  note: '🏠 PMI is added automatically only when your down payment is under 20% (LTV above 80%) — at 20%+ down it is $0. Tax & insurance are yearly amounts ÷ 12; HOA is monthly. Extra payments go straight to principal.',
+  note: '🏠 PMI is added automatically only when your down payment is under 20% (LTV above 80%) — at 20%+ down it is $0. Tax & insurance are yearly amounts ÷ 12; HOA is monthly. Extra payments go straight to principal. Presets ≈ Freddie Mac PMMS averages (30-yr 7.23%, 15-yr 6.51% as of Dec 10, 2026; checked 2026-12).',
   chart: [
     {
       title: 'Total Paid: Principal vs Interest',

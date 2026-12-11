@@ -20,7 +20,7 @@ export const HouseAffordabilityCalculatorClient = makeCalculatorClient({
     { key: 'income', label: 'Annual gross income', suffix: '$', default: '84000', slider: { min: 20000, max: 400000, step: 1000 } },
     { key: 'debts', label: 'Monthly debt payments', suffix: '$', default: '650', slider: { min: 0, max: 5000, step: 25 } },
     { key: 'down', label: 'Down payment', suffix: '$', default: '40000', slider: { min: 0, max: 400000, step: 2500 } },
-    { key: 'rate', label: 'Interest rate', suffix: '%', default: '6.6', slider: { min: 2, max: 12, step: 0.05 } },
+    { key: 'rate', label: 'Interest rate', suffix: '%', default: '7.2', slider: { min: 2, max: 12, step: 0.05 } },
     { key: 'years', label: 'Loan term', default: '30', options: [
       { label: '15 years', value: '15' },
       { label: '20 years', value: '20' },
@@ -106,5 +106,5 @@ export const HouseAffordabilityCalculatorClient = makeCalculatorClient({
     ],
     centerLabel: 'PITI',
   },
-  note: '🏠 Lenders screen housing at 28% of gross income (front-end) and housing + debts at 36% (back-end) — your maximum price is set by whichever is tighter. FHA stretches to 43%+ with mortgage insurance. This estimate includes tax, insurance and HOA in the payment, as real underwriting does.',
+  note: '🏠 Lenders screen housing at 28% of gross income (front-end) and housing + debts at 36% (back-end) — your maximum price is set by whichever is tighter. FHA stretches to 43%+ with mortgage insurance. This estimate includes tax, insurance and HOA in the payment, as real underwriting does. Default rate ≈ Freddie Mac PMMS 30-year fixed average (7.23% as of Dec 10, 2026; checked 2026-12).',
 })

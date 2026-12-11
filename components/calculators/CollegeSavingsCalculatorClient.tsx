@@ -14,16 +14,16 @@ export const CollegeSavingsCalculatorClient = makeCalculatorClient({
   urlState: true,
   inputs: [
     { key: 'childAge', label: "Child's age", default: '8', slider: { min: 0, max: 17, step: 1 } },
-    { key: 'annualCost', label: 'Annual cost today', suffix: '$', default: '30000', slider: { min: 5000, max: 90000, step: 500 } },
+    { key: 'annualCost', label: 'Annual cost today', suffix: '$', default: '32000', slider: { min: 5000, max: 90000, step: 500 } },
     { key: 'years', label: 'Years of college', default: '4', slider: { min: 1, max: 6, step: 1 } },
     { key: 'inflation', label: 'Cost inflation', suffix: '%/yr', default: '5', slider: { min: 0, max: 10, step: 0.5 } },
     { key: 'currentSavings', label: 'Current savings', suffix: '$', default: '10000', slider: { min: 0, max: 200000, step: 500 } },
     { key: 'returnRate', label: 'Expected return', suffix: '%/yr', default: '6', slider: { min: 0, max: 10, step: 0.5 } },
   ],
   presets: [
-    { label: 'Public in-state', values: { annualCost: '30000' } },
-    { label: 'Public out-of-state', values: { annualCost: '49000' } },
-    { label: 'Private university', values: { annualCost: '68000' } },
+    { label: 'Public in-state', values: { annualCost: '32000' } },
+    { label: 'Public out-of-state', values: { annualCost: '52500' } },
+    { label: 'Private university', values: { annualCost: '67500' } },
   ],
   outputs: [
     { key: 'monthlyNeed', label: 'Save per month', highlight: true, sublabel: 'On top of current savings' },
@@ -98,5 +98,5 @@ export const CollegeSavingsCalculatorClient = makeCalculatorClient({
       formatY: (n2) => fmtUSD(n2, 0),
     }
   },
-  note: '🎓 Presets use 2024-25 total cost of attendance (tuition + housing + extras): in-state public ≈ $30k, out-of-state ≈ $49k, private ≈ $68k. A 529 grows tax-free for education — but only after you know the target.',
+  note: '🎓 Presets use College Board 2026-27 average on-campus budgets (tuition + housing + extras; Trends in College Pricing 2026, checked 2026-12): in-state public ≈ $32k, out-of-state ≈ $52.5k, private nonprofit ≈ $67.5k. A 529 grows tax-free for education — but only after you know the target.',
 })

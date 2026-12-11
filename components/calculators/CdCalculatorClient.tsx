@@ -15,13 +15,13 @@ export const CdCalculatorClient = makeCalculatorClient({
   l10n: cdCalculatorL10n,
   urlState: true,
   presets: [
-    { label: '1-Year CD (4.0% APY)', values: { deposit: '10000', apy: '4', term: '12' } },
-    { label: '6-Month CD (4.5% APY)', values: { deposit: '5000', apy: '4.5', term: '6' } },
+    { label: '1-Year CD (4.5% APY)', values: { deposit: '10000', apy: '4.5', term: '12' } },
+    { label: '6-Month CD (4.4% APY)', values: { deposit: '5000', apy: '4.4', term: '6' } },
     { label: '3-Year Jumbo (4.2% APY)', values: { deposit: '100000', apy: '4.2', term: '36' } },
   ],
   inputs: [
     { key: 'deposit', label: 'Deposit amount', suffix: '$', default: '10000' },
-    { key: 'apy', label: 'APY (annual yield)', suffix: '%', default: '4', slider: { min: 0, max: 8, step: 0.05 } },
+    { key: 'apy', label: 'APY (annual yield)', suffix: '%', default: '4.5', slider: { min: 0, max: 8, step: 0.05 } },
     {
       key: 'term',
       label: 'Term length',
@@ -129,5 +129,5 @@ export const CdCalculatorClient = makeCalculatorClient({
       formatTotal: (nn) => fmtUSD(nn, 0),
     }
   },
-  note: '💰 Early-withdrawal penalties are charged against accrued interest (never principal) at most US banks — typically 3 months of interest for short CDs and up to 12 for 5-year terms. The "Early exit at" slider lets you model breaking the CD partway through.',
+  note: '💰 Early-withdrawal penalties are charged against accrued interest (never principal) at most US banks — typically 3 months of interest for short CDs and up to 12 for 5-year terms. The "Early exit at" slider lets you model breaking the CD partway through. The 4.5% default reflects a typical top 1-year CD APY (Bankrate\'s best 1-year CDs ranged 4.05%-5.00%, rates updated Dec 4-10, 2026; checked 2026-12).',
 })

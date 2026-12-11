@@ -15,7 +15,7 @@ export const RentVsBuyCalculatorClient = makeCalculatorClient({
     { key: 'home', label: 'Home price', suffix: '$', default: '400000' },
     { key: 'rent', label: 'Comparable rent', suffix: '$/mo', default: '2000' },
     { key: 'down', label: 'Down payment', suffix: '%', default: '20', slider: { min: 0, max: 100, step: 1 } },
-    { key: 'rate', label: 'Mortgage rate', suffix: '%', default: '6.8', slider: { min: 0, max: 15, step: 0.05 } },
+    { key: 'rate', label: 'Mortgage rate', suffix: '%', default: '7.2', slider: { min: 0, max: 15, step: 0.05 } },
     { key: 'term', label: 'Loan term', suffix: 'years', default: '30', slider: { min: 5, max: 40, step: 5 } },
     { key: 'years', label: 'Years in home', default: '7', slider: { min: 1, max: 40, step: 1 } },
   ],
@@ -65,7 +65,7 @@ export const RentVsBuyCalculatorClient = makeCalculatorClient({
         : T('winnerRenting', 'Renting (~{amount} cheaper)').replace('{amount}', fmtUSD(buyTotal - rentTotal, 0)),
     }
   },
-  note: '🏠 Net cost to buy = down payment + mortgage payments made while living there − equity recovered at sale (home value − remaining loan balance). Simplified — excludes taxes, maintenance, appreciation, and opportunity cost of investing. Use as a rough first-pass comparison.',
+  note: '🏠 Net cost to buy = down payment + mortgage payments made while living there − equity recovered at sale (home value − remaining loan balance). Simplified — excludes taxes, maintenance, appreciation, and opportunity cost of investing. Use as a rough first-pass comparison. Default rate ≈ Freddie Mac PMMS 30-year fixed average (7.23% as of Dec 10, 2026; checked 2026-12).',
   chart: { kind: 'series', title: 'Cumulative Cost: Rent vs Buy' },
   // 累计成本交叉曲线:逐年采样,买入累计净成本(首付+已付月供−当年净值)
   // vs 租房累计租金;两条线的交点即"住满 N 年后买房更划算"的临界年。

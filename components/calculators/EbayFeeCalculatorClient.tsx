@@ -15,7 +15,7 @@ const EBAY_PRESETS: { label: string; pct: number }[] = [
   { label: 'Books (15.3%)', pct: 15.3 },
   { label: 'Sneakers (8%)', pct: 8 },
   { label: 'Jewelry (15%)', pct: 15 },
-  { label: 'Guitars (6.35%)', pct: 6.35 },
+  { label: 'Guitars & basses (6.7%)', pct: 6.7 },
 ]
 
 /**
@@ -285,7 +285,7 @@ export function EbayFeeCalculatorClient() {
       )}
 
       <CalculatorNote>
-        {L('notePrefix', '⚠️ Fees are approximations as of 2026 (eBay per-order fee: $0.40, or $0.30 for orders $10 and under). Both platforms adjust rates by category, seller tier, store subscription, and region — always verify against the current ')}{platform === 'ebay' ? 'eBay' : 'Etsy'}{L('noteSuffix', ' fee schedule before pricing an item.')}
+        {L('notePrefix', '⚠️ Fees are approximations, checked 2026-12 against the official eBay and Etsy fee pages (eBay per-order fee: $0.40, or $0.30 for orders $10 and under). Both platforms adjust rates by category, seller tier, store subscription, and region — always verify against the current ')}{platform === 'ebay' ? 'eBay' : 'Etsy'}{L('noteSuffix', ' fee schedule before pricing an item.')}
       </CalculatorNote>
     </div>
   )

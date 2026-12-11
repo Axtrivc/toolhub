@@ -226,7 +226,7 @@ export function ReverseStripeFeeCalculatorClient() {
         </CalculatorShell>
       )}
       <CalculatorNote>
-        {L('noteText', '⚠️ Passing processing fees on to customers (surcharging) is regulated and varies by country, US state, and card network — some regions ban it, others cap it or require disclosure. Check local rules before adding a surcharge. Rates shown are common presets as of 2026; your Stripe/PayPal plan may differ.')}
+        {L('noteText', '⚠️ Passing processing fees on to customers (surcharging) is regulated and varies by country, US state, and card network — some regions ban it, others cap it or require disclosure. Check local rules before adding a surcharge. Rates shown are standard US presets, checked 2026-12 against stripe.com/payments/pricing (2.9% + $0.30, +1.5% international card, +1% currency conversion) and PayPal\'s US merchant fee page (3.49% + $0.49); your Stripe/PayPal plan may differ.')}
       </CalculatorNote>
     </div>
   )
