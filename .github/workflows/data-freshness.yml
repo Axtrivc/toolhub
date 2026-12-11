@@ -1,0 +1,42 @@
+name: data-freshness
+
+# 每周一 01:00 UTC(北京时间 09:00)检查时效数据,发现漂移就开 / 更新一个 issue。
+# 只读检查,不会自动改代码:价格以厂商官方定价页为准,由人工确认后再改。
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  llm-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check LLM prices against OpenRouter
+        id: check
+        run: |
+          set +e
+          node scripts/check-llm-prices.mjs --out report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Open or update issue
+        if: steps.check.outputs.status == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Data freshness: LLM prices need review"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi
+      - name: Fail on fetch error
+        if: steps.check.outputs.status == '2'
+        run: exit 1
