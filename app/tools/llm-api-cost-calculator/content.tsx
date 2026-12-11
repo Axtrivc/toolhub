@@ -31,7 +31,7 @@ const en: ReactNode = (
 
     <h2>Reading the comparison table</h2>
     <p>
-      Rows are the current uncached list prices per 1M tokens (aggregated from tokencost.app, re-checked August 2026
+      Rows are the current uncached list prices per 1M tokens (from official provider price lists, cross-checked with OpenRouter, re-checked December 2026
       — providers change prices often, so treat numbers as planning estimates). &quot;vs cheapest&quot; shows what
       switching away from the budget tier costs you; &quot;you save vs priciest&quot; shows what picking any row over
       the frontier model banks every month.
@@ -63,7 +63,7 @@ const es: ReactNode = (
 
     <h2>Cómo leer la tabla comparativa</h2>
     <p>
-      Cada fila es la tarifa de lista sin caché por 1 M de tokens (agregada de tokencost.app, revisada en agosto de 2026 — los proveedores cambian precios a menudo, así que trata las cifras como estimaciones de planificación). «vs cheapest» muestra lo que cuesta salir de la gama económica; «you save vs priciest», lo que ahorras cada mes al elegir cualquier fila en lugar del modelo frontera.
+      Cada fila es la tarifa de lista sin caché por 1 M de tokens (de las listas oficiales de cada proveedor, contrastada con OpenRouter, revisada en diciembre de 2026 — los proveedores cambian precios a menudo, así que trata las cifras como estimaciones de planificación). «vs cheapest» muestra lo que cuesta salir de la gama económica; «you save vs priciest», lo que ahorras cada mes al elegir cualquier fila en lugar del modelo frontera.
     </p>
 
     <h2>Regla práctica de presupuesto</h2>
@@ -89,7 +89,7 @@ const de: ReactNode = (
 
     <h2>Die Vergleichstabelle lesen</h2>
     <p>
-      Jede Zeile ist der aktuelle ungecachte Listenpreis pro 1 Mio. Tokens (aggregiert von tokencost.app, geprüft im August 2026 — Anbieter ändern Preise oft, die Zahlen sind Planungsschätzungen). „vs cheapest“ zeigt, was es kostet, die Budgetklasse zu verlassen; „you save vs priciest“, was du monatlich einbehältst, wenn du statt des Frontier-Modells irgendeine andere Zeile wählst.
+      Jede Zeile ist der aktuelle ungecachte Listenpreis pro 1 Mio. Tokens (aus den offiziellen Preislisten der Anbieter, mit OpenRouter abgeglichen, geprüft im Dezember 2026 — Anbieter ändern Preise oft, die Zahlen sind Planungsschätzungen). „vs cheapest“ zeigt, was es kostet, die Budgetklasse zu verlassen; „you save vs priciest“, was du monatlich einbehältst, wenn du statt des Frontier-Modells irgendeine andere Zeile wählst.
     </p>
 
     <h2>Budget-Faustregel</h2>

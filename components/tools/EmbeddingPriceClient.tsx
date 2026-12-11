@@ -14,16 +14,18 @@ const tui = makeRegistryTui({ 'embedding-price-calculator': EmbeddingPriceCalcul
 // ── Embedding 价格计算 ──
 interface EmbedModel { id: string; label: string; dims: number; ctx: number; pricePer1M: number }
 
-// 已淘汰 text-embedding-ada-002(OpenAI 逐步下线,不再列入比价);
-// 现役矩阵:OpenAI v3 两档 + Cohere v4(默认 1536 维与 Matryoshka 截断的
-// 1024 维两档,token 同价,int8 只是压缩格式不改价/维度)+ Voyage-3 + Gemini 004(配额内免费)
+// 现役矩阵(官方定价页,核对 2026-12-11):OpenAI v3 两档 + Cohere Embed 5 Pro/Fast
+// (默认 2048 维,Matryoshka 可截断,token 同价)+ Voyage 4 三档(默认 1024 维)
+// + Gemini Embedding 2(默认 3072 维)。text-embedding-004 已下线,ada-002 为旧款不列入。
 const EMBED_MODELS: EmbedModel[] = [
   { id: 'openai-3-small', label: 'OpenAI text-embedding-3-small', dims: 1536, ctx: 8191, pricePer1M: 0.02 },
   { id: 'openai-3-large', label: 'OpenAI text-embedding-3-large', dims: 3072, ctx: 8191, pricePer1M: 0.13 },
-  { id: 'cohere-embed-v4', label: 'Cohere embed-v4', dims: 1536, ctx: 128000, pricePer1M: 0.11 },
-  { id: 'cohere-embed-1024', label: 'Cohere embed-v4 (1024-dim)', dims: 1024, ctx: 128000, pricePer1M: 0.11 },
-  { id: 'voyage-3', label: 'Voyage voyage-3', dims: 1024, ctx: 32000, pricePer1M: 0.06 },
-  { id: 'gemini-emb', label: 'Gemini text-embedding-004', dims: 768, ctx: 2048, pricePer1M: 0.0 },
+  { id: 'cohere-embed-5-pro', label: 'Cohere Embed 5 Pro', dims: 2048, ctx: 128000, pricePer1M: 0.12 },
+  { id: 'cohere-embed-5-fast', label: 'Cohere Embed 5 Fast', dims: 2048, ctx: 128000, pricePer1M: 0.08 },
+  { id: 'voyage-4-large', label: 'Voyage voyage-4-large', dims: 1024, ctx: 32000, pricePer1M: 0.12 },
+  { id: 'voyage-4', label: 'Voyage voyage-4', dims: 1024, ctx: 32000, pricePer1M: 0.06 },
+  { id: 'voyage-4-lite', label: 'Voyage voyage-4-lite', dims: 1024, ctx: 32000, pricePer1M: 0.02 },
+  { id: 'gemini-embedding-2', label: 'Google gemini-embedding-2', dims: 3072, ctx: 8192, pricePer1M: 0.2 },
 ]
 
 /** 向量库内存占用(float32 口径):dims × 4 bytes × 条数,自动换单位 */
@@ -116,7 +118,7 @@ export function EmbeddingPriceClient() {
         mime="text/csv;charset=utf-8;"
         copyLabel={L('copySummary', 'Copy Summary')}
       />
-      <CalculatorNote>{L('note', '🧮 Prices checked 2026-08 (deprecated ada-002 removed); embedding input is cheap enough that most workloads cost cents — storage and retrieval usually dominate real RAG bills. The storage column estimates raw vector memory at float32 precision: dims × 4 bytes × documents (3072-dim vectors cost 4× the memory of 768-dim). Gemini text-embedding-004 is free within its quota.')}</CalculatorNote>
+      <CalculatorNote>{L('note', '🧮 Prices checked 2026-12 (deprecated ada-002 removed); embedding input is cheap enough that most workloads cost cents — storage and retrieval usually dominate real RAG bills. The storage column estimates raw vector memory at float32 precision: dims × 4 bytes × documents (3072-dim vectors cost 4× the memory of 768-dim). Voyage 4 models include 200M free tokens per account.')}</CalculatorNote>
     </div>
   )
 }

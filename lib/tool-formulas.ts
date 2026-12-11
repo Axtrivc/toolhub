@@ -318,7 +318,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
     formula: "monthly cost = (input tokens ÷ 1M × price_in) + (output tokens ÷ 1M × price_out)",
     variables: "price_in = Input price per 1M tokens ($)\nprice_out = Output price per 1M tokens ($)\ninput tokens = Monthly prompt (input) token volume\noutput tokens = Monthly completion (output) token volume",
     explain: "Per-model API bill from monthly token volumes. Prices are uncached list rates per million tokens; cached-input and batch discounts are not applied, so results are worst-case planning numbers.",
-    example: "Step 1: workload = 20M input tokens and 4M output tokens per month; model priced at $2 per 1M input and $10 per 1M output (Claude Sonnet 5 list rates).\nStep 2: input cost = 20 × $2 = $40.\nStep 3: output cost = 4 × $10 = $40.\nResult: about $80 per month at list rates — prompt caching could cut the input side substantially.",
+    example: "Step 1: workload = 20M input tokens and 4M output tokens per month; model priced at $2 per 1M input and $10 per 1M output (Claude Sonnet 5.5 list rates).\nStep 2: input cost = 20 × $2 = $40.\nStep 3: output cost = 4 × $10 = $40.\nResult: about $80 per month at list rates — prompt caching could cut the input side substantially.",
   },
   "embedding-price-calculator": {
     formula: "Indexing cost = documents × tokens/doc ÷ 1,000,000 × P\nMonthly query cost = queries/day × tokens/query × 30 ÷ 1,000,000 × P\nTotal first month = Indexing cost + Monthly query cost",

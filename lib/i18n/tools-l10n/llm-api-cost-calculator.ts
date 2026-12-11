@@ -36,7 +36,7 @@ export const llmApiCostCalculatorL10n: ToolL10n = {
       'sIn': 'Tokens mensuales de entrada',
       'sOut': 'Tokens mensuales de salida',
       'copySummary': 'Copiar resumen',
-      'note': '💸 Las facturas mensuales asumen tarifas de entrada sin caché por 1 M de tokens (tokencost.app, revisado 2026-08). El prompt caching abarata la entrada un 50-90 % y las API por lotes reducen la salida más o menos a la mitad — la factura real suele quedar por debajo de estos números de peor caso.',
+      'note': '💸 Las facturas mensuales asumen tarifas de entrada sin caché por 1 M de tokens (listas oficiales de proveedores, revisado 2026-12). El prompt caching abarata la entrada un 50-90 % y las API por lotes reducen la salida más o menos a la mitad — la factura real suele quedar por debajo de estos números de peor caso.',
     },
     useCases: [
       'ordenar la factura por modelo: 20 M de tokens de entrada y 4 M de salida al mes, a precios de lista, del más barato en adelante',
@@ -90,7 +90,7 @@ export const llmApiCostCalculatorL10n: ToolL10n = {
       'sIn': 'Monatliche Eingabe-Tokens',
       'sOut': 'Monatliche Ausgabe-Tokens',
       'copySummary': 'Zusammenfassung kopieren',
-      'note': '💸 Die Monatsrechnungen basieren auf ungecachten Eingangspreisen pro 1 Mio. Tokens (tokencost.app, geprüft 2026-08). Prompt-Caching macht den Input 50-90 % günstiger, Batch-APIs halbieren den Output ungefähr — echte Rechnungen liegen meist unter diesen Worst-case-Zahlen.',
+      'note': '💸 Die Monatsrechnungen basieren auf ungecachten Eingangspreisen pro 1 Mio. Tokens (offizielle Anbieterpreislisten, geprüft 2026-12). Prompt-Caching macht den Input 50-90 % günstiger, Batch-APIs halbieren den Output ungefähr — echte Rechnungen liegen meist unter diesen Worst-case-Zahlen.',
     },
     useCases: [
       'Rechnungen pro Modell sortieren: 20 M Input- und 4 M Output-Tokens im Monat zu Listenpreisen, günstigste zuerst',

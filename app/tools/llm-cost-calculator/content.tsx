@@ -6,7 +6,7 @@ export function LlmCostCalculatorContent() {
   return (
     <section className="prose-content mt-10 max-w-3xl">
       <h2>Reading the table</h2>
-      <p>Rows are sorted by projected monthly cost — the cheapest model for your exact token mix floats to the top with a green highlight. Input and output prices are uncached per-million rates from tokencost.app, re-checked 2026-08.</p>
+      <p>Rows are sorted by projected monthly cost — the cheapest model for your exact token mix floats to the top with a green highlight. Input and output prices are uncached per-million list rates from each provider's official pricing page, re-checked 2026-12.</p>
       <h2>Where the real bill hides</h2>
       <p>Output tokens cost 3-8× input tokens on most models, so a chatty assistant writing 2k tokens per call dwarfs a long prompt of cheap input. Trimming max_tokens is often the biggest single lever.</p>
       <h2>Pricing tiers that help</h2>
