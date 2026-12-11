@@ -17,7 +17,7 @@ export const CdCalculatorClient = makeCalculatorClient({
   presets: [
     { label: '1-Year CD (4.5% APY)', values: { deposit: '10000', apy: '4.5', term: '12' } },
     { label: '6-Month CD (4.4% APY)', values: { deposit: '5000', apy: '4.4', term: '6' } },
-    { label: '3-Year Jumbo (4.2% APY)', values: { deposit: '100000', apy: '4.2', term: '36' } },
+    { label: '3-Year Jumbo (4.5% APY)', values: { deposit: '100000', apy: '4.5', term: '36' } },
   ],
   inputs: [
     { key: 'deposit', label: 'Deposit amount', suffix: '$', default: '10000' },
