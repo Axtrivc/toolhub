@@ -1,5 +1,8 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import { animateIfAllowed } from '../motion/moments'
+
 /**
  * iOS/macOS 风格分段控件(Segmented Control)。
  *
@@ -12,6 +15,9 @@
  *  - 选项文字不截断:窄屏放不下时自动换行(居中,最多两行常见文案),
  *    flex 拉伸保证各段等高,滑块指示器 inset-y 自适应变高的行;
  *  - SSR 首帧渲染当前值对应位置(确定性,hydration 安全),无入场动画。
+ *  - 切换时滑块「翻叶」:Leaf Tabs, adapted from guanmo-ai/ui-moments (MIT) ——
+ *    滑块面在平移途中绕 Y 轴翻转 + 纵向微拉伸 + 轻微变暗,仅用户切换后播放
+ *    (首帧/外部同值不播),WAAPI transform/filter,reduced-motion 跳过。
  */
 export function SegmentedControl({
   options,
@@ -33,6 +39,24 @@ export function SegmentedControl({
     0,
     options.findIndex((o) => o.value === value),
   )
+  const faceRef = useRef<HTMLDivElement>(null)
+  const prevIdx = useRef(idx)
+  useEffect(() => {
+    const from = prevIdx.current
+    prevIdx.current = idx
+    if (from === idx) return
+    const turn = idx > from ? -180 : 180
+    animateIfAllowed(
+      faceRef.current,
+      [
+        { transform: 'perspective(260px) rotateY(0deg)', filter: 'brightness(1)' },
+        { transform: `perspective(260px) translateZ(10px) rotateY(${turn / 2}deg) scaleY(1.08)`, filter: 'brightness(.85)', offset: 0.5 },
+        { transform: `perspective(260px) rotateY(${turn}deg)`, filter: 'brightness(1)' },
+      ],
+      { duration: 460, easing: 'cubic-bezier(.45,.05,.25,1)' },
+    )
+  }, [idx])
+
   return (
     <div
       id={id}
@@ -43,14 +67,16 @@ export function SegmentedControl({
       {/* 滑块指示器:绝对定位 + translateX 滑动(width 不含容器左右 padding) */}
       <div
         aria-hidden="true"
-        className="absolute inset-y-1 rounded-lg bg-surface-card motion-safe:transition-transform"
+        className="absolute inset-y-1 motion-safe:transition-transform motion-safe:duration-[460ms]"
         style={{
           width: `calc((100% - 0.5rem) / ${n})`,
           left: '0.25rem',
           transform: `translateX(${idx * 100}%)`,
-          transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          transitionTimingFunction: 'cubic-bezier(.45,.05,.25,1)',
         }}
-      />
+      >
+        <div ref={faceRef} className="h-full w-full rounded-lg bg-surface-card" style={{ backfaceVisibility: 'visible' }} />
+      </div>
       {options.map((o) => {
         const selected = o.value === value
         return (

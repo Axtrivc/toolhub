@@ -1,0 +1,108 @@
+/*
+ * Micro-interactions adapted from guanmo-ai/ui-moments (MIT).
+ * Copyright (c) 2026 guanmo-ai — see THIRD_PARTY_NOTICES.md.
+ *
+ * Rules shared by components/CopyButton, ResultActions, FavoriteButton,
+ * ThemeToggle, calculator/ResultCard (RollingValue), HistoryDrawer
+ * (HoldToConfirm), SegmentedControl and motion/StrengthMeter.
+ * Everything animates transform / opacity / stroke only (no layout),
+ * and collapses to an instant state change under prefers-reduced-motion.
+ */
+:root {
+  --moment-spring: cubic-bezier(.3, 1.45, .5, 1);
+  --moment-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ── Swap label (Copy Button / Paper Plane): idle text slides up, done text slides in ── */
+.moment-swap { display: inline-grid; justify-items: start; overflow: hidden; vertical-align: top; }
+.moment-swap > * { grid-area: 1 / 1; transition: transform .4s var(--moment-spring), opacity .25s; }
+.moment-swap > :last-child { transform: translateY(110%); opacity: 0; }
+[data-done] > .moment-swap > :first-child { transform: translateY(-110%); opacity: 0; }
+[data-done] > .moment-swap > :last-child { transform: none; opacity: 1; }
+
+/* ── Copy Button: clipboard shrinks away, check stroke draws in ── */
+.moment-copy-icon { display: inline-grid; flex: none; }
+.moment-copy-icon > svg { grid-area: 1 / 1; width: 1rem; height: 1rem; transition: transform .35s var(--moment-spring), opacity .2s; }
+.moment-copy-icon .moment-check { stroke-dasharray: 16; stroke-dashoffset: 16; opacity: 0; transition: stroke-dashoffset .35s var(--moment-ease) .1s, opacity .1s; }
+[data-done] > .moment-copy-icon .moment-clip { transform: scale(.4); opacity: 0; }
+[data-done] > .moment-copy-icon .moment-check { stroke-dashoffset: 0; opacity: 1; }
+
+/* ── Download Ring: label fades, ring fills, check draws — width never changes ── */
+.moment-dl { position: relative; }
+.moment-dl-label { display: inline-flex; align-items: center; gap: .5rem; transition: opacity .2s; }
+.moment-dl:not([data-state='idle']) .moment-dl-label { opacity: 0; }
+.moment-dl-ring, .moment-dl-check { position: absolute; inset: 0; margin: auto; opacity: 0; pointer-events: none; }
+.moment-dl-ring { width: 24px; height: 24px; transform: rotate(-90deg); transition: opacity .2s; }
+.moment-dl-ring circle { fill: none; stroke-width: 2.5; }
+.moment-dl-ring .moment-dl-track { stroke: currentColor; opacity: .2; }
+.moment-dl-ring .moment-dl-bar { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 62.9; stroke-dashoffset: 62.9; }
+.moment-dl[data-state='loading'] .moment-dl-ring { opacity: 1; }
+.moment-dl[data-state='loading'] .moment-dl-bar { animation: moment-dl-fill .55s cubic-bezier(.35, .1, .25, 1) forwards; }
+.moment-dl-check { width: 18px; height: 18px; stroke-dasharray: 18; stroke-dashoffset: 18; transition: opacity .2s, stroke-dashoffset .35s var(--moment-ease) .08s; }
+.moment-dl[data-state='done'] .moment-dl-check { opacity: 1; stroke-dashoffset: 0; }
+@keyframes moment-dl-fill {
+  0% { stroke-dashoffset: 62.9; }
+  55% { stroke-dashoffset: 22; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ── Like Burst (Favorite): ring + sparks around the heart ── */
+.moment-like { position: relative; display: inline-grid; place-items: center; }
+.moment-like-ring { position: absolute; inset: -5px; border: 2px solid rgb(var(--primary)); border-radius: 999px; opacity: 0; pointer-events: none; }
+.moment-like-sparks { position: absolute; inset: 0; pointer-events: none; }
+.moment-like-sparks i { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgb(var(--primary)); opacity: 0; }
+.moment-like-sparks i:nth-child(even) { width: 3px; height: 3px; margin: -1.5px; background: rgb(var(--accent-amber)); }
+
+/* ── Theme toggle (Bloom Toggle + Ink Switch): sun rays bloom out, moon bite slides in ──
+   Driven by html.dark (set before first paint by ThemeInitScript), so the right
+   icon shows on the very first frame and nothing animates on load. */
+.moment-theme { position: relative; overflow: hidden; isolation: isolate; }
+.moment-theme-ink { position: absolute; inset: 0; border-radius: inherit; background: rgb(var(--primary) / .18); transform: scale(0); opacity: 0; pointer-events: none; z-index: -1; }
+.moment-theme svg { overflow: visible; transition: transform .6s var(--moment-spring); transform: rotate(-30deg); }
+.moment-theme .moment-theme-core { transform-box: fill-box; transform-origin: center; transition: transform .5s var(--moment-spring); transform: scale(1); }
+.moment-theme .moment-theme-bite { transition: transform .5s var(--moment-ease); transform: translate(0, 0); }
+.moment-theme .moment-theme-rays line { transform-box: view-box; transform-origin: 12px 12px; transform: rotate(calc(var(--r) - 40deg)) scale(0); opacity: 0; transition: transform .45s var(--moment-spring), opacity .2s; transition-delay: 0s; }
+html.dark .moment-theme svg { transform: rotate(0deg); }
+html.dark .moment-theme .moment-theme-core { transform: scale(.5); }
+html.dark .moment-theme .moment-theme-bite { transform: translate(9px, -9px); }
+html.dark .moment-theme .moment-theme-rays line { transform: rotate(var(--r)) scale(1); opacity: 1; transition-delay: calc(.12s + var(--i) * 28ms); }
+
+/* ── Odometer roll (RollingValue): changed digits roll in, old digit fades upward ──
+   Uses position:relative + top on plain inline spans: offsets never affect flow or
+   line breaking, and the DOM text is always the final value (copy-safe). */
+.moment-roll-digit { position: relative; animation: moment-roll-up .42s cubic-bezier(.2, .9, .3, 1.12) both; animation-delay: var(--d, 0ms); }
+.moment-roll-digit[data-dir='down'] { animation-name: moment-roll-down; }
+.moment-roll-digit[data-old]::before {
+  content: attr(data-old) / '';
+  position: absolute; left: 0; top: -.55em;
+  animation: moment-roll-ghost .42s ease-out both; animation-delay: var(--d, 0ms);
+  pointer-events: none; user-select: none;
+}
+.moment-roll-digit[data-dir='down'][data-old]::before { top: .55em; }
+@keyframes moment-roll-up { from { top: .55em; opacity: .15; } to { top: 0; opacity: 1; } }
+@keyframes moment-roll-down { from { top: -.55em; opacity: .15; } to { top: 0; opacity: 1; } }
+@keyframes moment-roll-ghost { from { opacity: .55; } 60%, to { opacity: 0; } }
+
+/* ── Hold to Confirm ── */
+.moment-hold { position: relative; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: transform .25s var(--moment-spring), background-color .2s, color .2s; }
+.moment-hold[data-holding] { transform: scale(.97); }
+.moment-hold-track { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.moment-hold-fill { position: absolute; inset: 0; background: rgb(var(--error) / .16); transform-origin: left center; transform: scaleX(0); pointer-events: none; }
+.moment-hold-label { position: relative; display: inline-flex; align-items: center; gap: .5rem; }
+.moment-hold[data-holding] .moment-hold-label { animation: moment-tremble .11s linear infinite; animation-delay: .5s; }
+.moment-hold[data-done] { background-color: rgb(var(--error)); border-color: rgb(var(--error)); color: #fff; }
+.moment-hold-hint { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px); white-space: nowrap; border-radius: 6px; padding: 2px 8px; font-size: 11px; background: rgb(var(--surface-dark)); color: rgb(var(--on-dark)); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--moment-spring); }
+.moment-hold-hint[data-show] { opacity: 1; transform: translate(-50%, 0); }
+@keyframes moment-tremble { 0%, 100% { translate: 0 0; } 33% { translate: -.6px 0; } 66% { translate: .6px 0; } }
+
+/* ── Strength Meter: segments fill left-to-right with a stagger ── */
+.moment-meter-seg { position: relative; flex: 1 1 0%; overflow: hidden; border-radius: 999px; }
+.moment-meter-seg > span { position: absolute; inset: 0; border-radius: inherit; transform: scaleX(0); transform-origin: left center; transition: transform .35s var(--moment-ease), background-color .3s; transition-delay: calc(var(--n) * 50ms); }
+.moment-meter-seg[data-on] > span { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .moment-roll-digit, .moment-roll-digit::before, .moment-hold[data-holding] .moment-hold-label,
+  .moment-dl[data-state='loading'] .moment-dl-bar { animation: none !important; }
+  .moment-roll-digit[data-old]::before { content: none; }
+  .moment-hold[data-holding] { transform: none; }
+}

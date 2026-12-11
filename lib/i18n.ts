@@ -143,6 +143,10 @@ export interface Dict {
   historyTitle: string // 抽屉标题 "Calculation History"
   historyEmpty: string // 无记录时的空态文案
   historyClear: string // "Clear history"
+  historyClearHoldHint: string // Hold-to-confirm 按钮的说明 "Press and hold to clear"
+  historyClearKeepHolding: string // 短按时提示 "Keep holding to clear"
+  historyClearPressAgain: string // 读屏/辅助点击二次确认 "Press again to clear"
+  historyCleared: string // 清空完成播报 "History cleared"
   historyExportCsv: string // "Export CSV"
   historyPrivate: string // 隐私承诺声明
   historyLoadHint: string // "Click a record to reload its inputs"
@@ -430,6 +434,10 @@ const en: Dict = {
   historyTitle: 'Calculation History',
   historyEmpty: 'No calculations yet — complete a calculation and it will appear here automatically.',
   historyClear: 'Clear history',
+  historyClearHoldHint: 'Press and hold to clear all history',
+  historyClearKeepHolding: 'Keep holding to clear',
+  historyClearPressAgain: 'Press again to clear',
+  historyCleared: 'History cleared',
   historyExportCsv: 'Export CSV',
   historyPrivate: '🔒 100% Private — Stored locally on your device only',
   historyLoadHint: 'Click a record to reload its inputs',

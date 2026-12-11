@@ -1,10 +1,13 @@
 'use client'
 
+// Micro-interactions in this file: Adapted from guanmo-ai/ui-moments (MIT). See THIRD_PARTY_NOTICES.md.
+
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { History as HistoryIcon, X, Trash2, Download } from 'lucide-react'
 import { useApp } from '../providers/AppProviders'
 import { t } from '@/lib/i18n'
+import { HoldToConfirm } from '../motion/HoldToConfirm'
 
 /**
  * 本地计算历史留存引擎 —— useCalcHistory + HistoryDrawer
@@ -298,15 +301,20 @@ export function HistoryDrawer({
               <Download className="h-4 w-4" aria-hidden="true" />
               {t(locale, 'historyExportCsv')}
             </button>
-            <button
-              type="button"
-              onClick={onClear}
+            {/* 清空历史:不可撤销 → Hold to Confirm(adapted from guanmo-ai/ui-moments, MIT),
+                长按 ~0.9s 确认;键盘长按 Enter/Space;读屏虚拟点击走二次确认 */}
+            <HoldToConfirm
+              onConfirm={onClear}
               disabled={entries.length === 0}
               className="btn btn-secondary flex-1 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+              holdHint={t(locale, 'historyClearHoldHint')}
+              keepHoldingText={t(locale, 'historyClearKeepHolding')}
+              pressAgainText={t(locale, 'historyClearPressAgain')}
+              doneText={t(locale, 'historyCleared')}
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               {t(locale, 'historyClear')}
-            </button>
+            </HoldToConfirm>
           </div>
           <p className="text-center text-[11px]" style={{ color: 'rgb(var(--text-subtle))' }}>
             {t(locale, 'historyPrivate')}

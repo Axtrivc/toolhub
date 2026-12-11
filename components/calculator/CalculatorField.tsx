@@ -1,7 +1,10 @@
 'use client'
 
+// Micro-interactions in this file: Adapted from guanmo-ai/ui-moments (MIT). See THIRD_PARTY_NOTICES.md.
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from '@/components/motion/useReducedMotion'
+import { RollingValue } from '@/components/motion/RollingValue'
 
 /**
  * 结果数字 tween:值变化时旧值→新值平滑滚动(约 400ms easeOut)。
@@ -257,8 +260,12 @@ export function ResultCard({
       <div className={error ? 'mt-2 text-base font-medium' : `mt-2 break-words font-serif font-normal leading-[1.1] tracking-[-0.8px] ${longValue ? 'text-[1.6rem] sm:text-[1.9rem]' : 'text-[2rem] sm:text-[2.5rem]'}`}>
         {/* 全部分支等宽数字(值变化不抖动);error 文案串混排数字同样受益。
             权威结果直出终值不走 AnimatedNumber:避免 ~400ms tween 期间出现
-            可复制的动画中间值(AnimatedNumber 仍供装饰性统计条使用) */}
-        <span className={`tabular-nums${error ? ' text-red-600 dark:text-red-400' : ''}`}>{value}</span>
+            可复制的动画中间值(AnimatedNumber 仍供装饰性统计条使用)。
+            字符串结果走 RollingValue(odometer roll,adapted from
+            guanmo-ai/ui-moments, MIT):DOM 始终是终值,仅变化的数位做滚入动画 */}
+        <span className={`tabular-nums${error ? ' text-red-600 dark:text-red-400' : ''}`}>
+          {typeof value === 'string' && !error ? <RollingValue text={value} /> : value}
+        </span>
       </div>
       {sublabel && <div className={`mt-2 text-[13px] ${highlight && !error ? 'text-on-dark-soft' : 'text-body'}`}>{sublabel}</div>}
     </div>
