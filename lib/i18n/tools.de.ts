@@ -1203,7 +1203,7 @@ export const deTools: Record<string, { name: string; shortIntro: string }> = {
   },
   'mileage-reimbursement-calculator': {
     name: 'Meilen-Erstattungsrechner',
-    shortIntro: 'Meilen × IRS-Pauschale: 70 ¢ geschäftlich ab 2025.',
+    shortIntro: 'Meilen × IRS-Pauschale: 72,5 ¢ / 76 ¢ geschäftlich in 2026.',
   },
   'contractor-vs-employee-calculator': {
     name: '1099-vs-W-2-Rechner',

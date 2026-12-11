@@ -18,7 +18,7 @@ const en: ReactNode = (
     <h2>Why 401(k) contributions hurt less than they look</h2>
     <p>Traditional 401(k) dollars come out before income tax, so a 6% contribution does not shrink your check by 6% — typically by about 4.5-5%. This calculator models that interaction directly.</p>
     <h2>Standard deduction assumption</h2>
-    <p>The estimate applies the standard deduction ($15,000 single / $30,000 married for 2025). Itemizers with large mortgages or charity may see lower actual withholding.</p>
+    <p>The estimate applies the IRS standard deduction for the tax year you pick: $16,600 single / $33,200 married for 2027 (the default, matching 2027 paychecks), or $16,100 / $32,200 for 2026. The Social Security wage base is $192,300 in 2027 and $184,500 in 2026. Itemizers with large mortgages or charity may see lower actual withholding.</p>
     <h2>What is not included</h2>
     <p>State and local income tax, Roth contributions (after-tax), HSA, garnishments, and tax credits. Treat results as a close first-order estimate, not payroll-grade output.</p>
   </section>
@@ -33,7 +33,7 @@ const es: ReactNode = (
     <h2>Por qué el 401(k) duele menos de lo que parece</h2>
     <p>Los dólares del 401(k) tradicional salen antes del impuesto sobre la renta, así que aportar el 6 % no reduce tu paga un 6 % — típicamente un 4,5-5 %. Esta calculadora modela esa interacción directamente.</p>
     <h2>Supuesto de deducción estándar</h2>
-    <p>La estimación aplica la deducción estándar (15 000 $ individual / 30 000 $ matrimonio conjunto para 2025). Quien detalla deducciones por hipoteca grande o donaciones puede ver una retención real menor.</p>
+    <p>La estimación aplica la deducción estándar del IRS del año fiscal que elijas: 16 600 $ individual / 33 200 $ matrimonio conjunto en 2027 (por defecto, para las nóminas de 2027) o 16 100 $ / 32 200 $ en 2026. La base salarial del Seguro Social es de 192 300 $ en 2027 y 184 500 $ en 2026. Quien detalla deducciones por hipoteca grande o donaciones puede ver una retención real menor.</p>
     <h2>Qué no está incluido</h2>
     <p>Impuesto estatal y local, aportaciones Roth (después de impuestos), HSA, embargos y créditos fiscales. Toma el resultado como una estimación de primer orden razonable, no como una nómina exacta.</p>
   </section>
@@ -47,7 +47,7 @@ const de: ReactNode = (
     <h2>Warum 401(k)-Beiträge weniger wehtun, als sie aussehen</h2>
     <p>Traditionelle 401(k)-Dollar gehen vor der Einkommensteuer ab, deshalb schrumpft dein Netto bei 6 % Beitrag nicht um 6 % — typischerweise um etwa 4,5-5 %. Dieser Rechner bildet diese Wechselwirkung direkt ab.</p>
     <h2>Standardabzug-Annahme</h2>
-    <p>Die Schätzung setzt den Standardabzug an (15 000 $ Single / 30 000 $ Zusammenveranlagung für 2025). Wer mit hoher Hypothek oder Spenden einzeln absetzt, sieht im echten Einbehalt oft weniger.</p>
+    <p>Die Schätzung setzt den IRS-Standardabzug des gewählten Steuerjahres an: 16 600 $ Single / 33 200 $ Zusammenveranlagung für 2027 (Standard, passend zu den Lohnabrechnungen 2027) oder 16 100 $ / 32 200 $ für 2026. Die Social-Security-Bemessungsgrenze liegt 2027 bei 192 300 $ und 2026 bei 184 500 $. Wer mit hoher Hypothek oder Spenden einzeln absetzt, sieht im echten Einbehalt oft weniger.</p>
     <h2>Was nicht enthalten ist</h2>
     <p>Staats- und Kommunalsteuer, Roth-Beiträge (nach Steuern), HSA, Pfändungen und Steuergutschriften. Behandle das Ergebnis als solide Näherung erster Ordnung, nicht als exakte Gehaltsabrechnung.</p>
   </section>

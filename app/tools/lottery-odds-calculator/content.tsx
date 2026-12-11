@@ -12,7 +12,7 @@ import { useApp } from '@/components/providers/AppProviders'
 const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Where "1 in 292 million" comes from</h2>
-    <p>Powerball asks you to match 5 of 69 white balls plus 1 of 26 red ones. There are C(69,5) = 11,238,513 ways to draw the whites and 26 reds, so 292,201,338 equally likely tickets — exactly one of which is the jackpot. Mega Millions works the same way to 1 in 302,575,350; EuroMillions, with 2 lucky stars out of 12, lands at 1 in 139,838,160.</p>
+    <p>Powerball asks you to match 5 of 69 white balls plus 1 of 26 red ones. There are C(69,5) = 11,238,513 ways to draw the whites and 26 reds, so 292,201,338 equally likely tickets — exactly one of which is the jackpot. Mega Millions (5 of 70 plus 1 of 24 Mega Balls since April 2025) works the same way to 1 in 290,472,336; EuroMillions, with 2 lucky stars out of 12, lands at 1 in 139,838,160.</p>
     <h2>The any-prize number flatters only slightly</h2>
     <p>Powerball advertises "1 in 24.9" for winning something, and the calculator reproduces it by summing all nine prize tiers. But the bulk of that chance is the $4 bottom tier (matching the Powerball alone, 1 in 38). The tiers that would change your life remain at one in hundreds of thousands to hundreds of millions — the donut chart is mostly gray for a reason.</p>
     <h2>Why more tickets feel different than they are</h2>
@@ -27,7 +27,7 @@ const en: ReactNode = (
 const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>De dónde sale el «1 entre 292 millones»</h2>
-    <p>Powerball pide acertar 5 de 69 bolas blancas más 1 de 26 rojas. Hay C(69,5) = 11.238.513 formas de sacar las blancas y 26 rojas: 292.201.338 boletos igual de probables, y exactamente uno es el bote. Mega Millions funciona igual hasta 1 entre 302.575.350; EuroMillions, con 2 estrellas de 12, queda en 1 entre 139.838.160.</p>
+    <p>Powerball pide acertar 5 de 69 bolas blancas más 1 de 26 rojas. Hay C(69,5) = 11.238.513 formas de sacar las blancas y 26 rojas: 292.201.338 boletos igual de probables, y exactamente uno es el bote. Mega Millions (5 de 70 más 1 de 24 Mega Balls desde abril de 2025) funciona igual hasta 1 entre 290.472.336; EuroMillions, con 2 estrellas de 12, queda en 1 entre 139.838.160.</p>
     <h2>El «cualquier premio» adula muy poco</h2>
     <p>Powerball anuncia «1 entre 24,9» de ganar algo, y la calculadora lo reproduce sumando las nueve categorías. Pero casi toda esa probabilidad es el escalón de 4 $ (acertar solo el Powerball, 1 entre 38). Las categorías que cambiarían tu vida siguen entre 1 en cientos de miles y 1 en cientos de millones — el gráfico de donut es gris en su mayoría por algo.</p>
     <h2>Por qué más boletos se sienten distintos de lo que son</h2>
@@ -41,7 +41,7 @@ const es: ReactNode = (
 const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Woher „1 zu 292 Millionen" kommt</h2>
-    <p>Powerball verlangt 5 aus 69 weißen Kugeln plus 1 aus 26 roten. Es gibt C(69,5) = 11.238.513 Möglichkeiten für die Weißen und 26 Rote — also 292.201.338 gleichwahrscheinliche Tipps, von denen genau einer den Jackpot trifft. Mega Millions rechnet sich auf 1 zu 302.575.350; EuroMillions mit 2 aus 12 Sternen landet bei 1 zu 139.838.160.</p>
+    <p>Powerball verlangt 5 aus 69 weißen Kugeln plus 1 aus 26 roten. Es gibt C(69,5) = 11.238.513 Möglichkeiten für die Weißen und 26 Rote — also 292.201.338 gleichwahrscheinliche Tipps, von denen genau einer den Jackpot trifft. Mega Millions (5 aus 70 plus 1 aus 24 Mega Balls seit April 2025) rechnet sich auf 1 zu 290.472.336; EuroMillions mit 2 aus 12 Sternen landet bei 1 zu 139.838.160.</p>
     <h2>Die Irgendwas-Gewinn-Charge schmeichelt nur wenig</h2>
     <p>Powerball wirbt mit „1 zu 24,9" für irgendeinen Gewinn — der Rechner bildet das ab, indem er alle neun Gewinnklassen summiert. Doch der Löwenanteil entfällt auf die unterste 4-$-Klasse (nur die Powerball-Zahl, 1 zu 38). Die klassen, die dein Leben verändern würden, bleiben bei 1 zu Hunderttausenden bis Hundertmillionen — der Donut-Chart ist nicht ohne Grund meist grau.</p>
     <h2>Warum mehr Tipps sich anders anfühlen, als sie sind</h2>

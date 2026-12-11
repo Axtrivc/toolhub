@@ -15,7 +15,7 @@ const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Roth vs. Traditional: the only difference is tax timing</h2>
     <p>
-      Both accounts share the same $7,500 contribution limit (2026: $8,600 if you&apos;re 50 or older) and grow
+      Both accounts share the same $7,500 contribution limit (2026 and 2027: $8,600 if you&apos;re 50 or older; Roth eligibility starts phasing out at $158,000 single / $250,000 joint MAGI in 2027, up from $153,000 / $242,000) and grow
       tax-free inside the account. The entire decision comes down to <em>when</em> you pay tax: a{' '}
       <strong>Traditional IRA</strong>{' '}
       deducts contributions today (lowering this year&apos;s tax bill) but taxes
@@ -56,7 +56,7 @@ const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Roth frente a Tradicional: la única diferencia es cuándo pagas impuestos</h2>
     <p>
-      Ambas cuentas comparten el mismo límite de aportación de 7.500 $ (2026: 8.600 $ a partir de los 50 años) y
+      Ambas cuentas comparten el mismo límite de aportación de 7.500 $ (2026 y 2027: 8.600 $ a partir de los 50 años; la elegibilidad Roth empieza a reducirse con un MAGI de 158.000 $ soltero / 250.000 $ conjunta en 2027, frente a 153.000 $ / 242.000 $) y
       crecen libres de impuestos en su interior. Toda la decisión se reduce a <em>cuándo</em> pagas el impuesto: una{' '}
       <strong>Traditional IRA</strong> deduce las aportaciones hoy (reduce la factura de este año) pero grava cada
       retirada en la jubilación; una <strong>Roth IRA</strong> recibe dinero ya tributado y cada retirada
@@ -96,7 +96,7 @@ const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Roth vs. Traditional: Der einzige Unterschied ist der Steuerzeitpunkt</h2>
     <p>
-      Beide Konten teilen sich dieselbe Beitragsgrenze von 7.500 $ (2026: 8.600 $ ab 50 Jahren) und wachsen im
+      Beide Konten teilen sich dieselbe Beitragsgrenze von 7.500 $ (2026 und 2027: 8.600 $ ab 50 Jahren; die Roth-Berechtigung wird 2027 ab einem MAGI von 158.000 $ Ledige / 250.000 $ gemeinsam abgeschmolzen, zuvor 153.000 $ / 242.000 $) und wachsen im
       Konto steuerfrei. Die gesamte Entscheidung läuft auf <em>wann</em> du Steuern zahlst hinaus: Ein{' '}
       <strong>Traditional IRA</strong> zieht Beiträge heute ab (senkt die diesjährige Steuerrechnung), besteuert
       aber jede Entnahme im Ruhestand; ein <strong>Roth IRA</strong> nimmt heute versteuertes Geld auf, und jede

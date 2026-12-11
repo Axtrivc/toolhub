@@ -19,7 +19,7 @@ const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>What Is This Tool?</h2>
     <p>
-      This estimator calculates your US federal income tax using 2026 tax brackets. It applies
+      This estimator calculates your US federal income tax using 2026 tax brackets (the return due April 15, 2027), with a 2027 option for planning ahead. It applies
       the standard deduction automatically and shows your estimated tax, effective rate, and
       take-home pay. This is an estimate only &mdash; your actual tax depends on deductions, credits,
       and state taxes.
@@ -51,9 +51,9 @@ const en: ReactNode = (
     <div>
       <h2>What&apos;s Included and Excluded</h2>
       <ul>
-        <li><strong>Included:</strong> Federal income tax using 2026 brackets</li>
-        <li><strong>NOT included:</strong> State tax (0-13% depending on state), FICA (Social Security + Medicare = 7.65%), local taxes</li>
-        <li><strong>Standard deduction:</strong> $16,100 single / $32,200 married (2026)</li>
+        <li><strong>Included:</strong> Federal income tax using 2026 or 2027 brackets, plus an employee FICA estimate (7.65% up to the Social Security wage base: $184,500 in 2026, $192,300 in 2027)</li>
+        <li><strong>NOT included:</strong> State tax (0-13% depending on state), the 0.9% Additional Medicare Tax, local taxes</li>
+        <li><strong>Standard deduction:</strong> $16,100 single / $24,150 head of household / $32,200 married (2026); $16,600 / $24,925 / $33,200 (2027)</li>
         <li><strong>Not considered:</strong> 401(k) contributions, child credits, education credits, itemized deductions</li>
       </ul>
     </div>
@@ -77,7 +77,7 @@ const es: ReactNode = (
     <h2>¿Qué es esta herramienta?</h2>
     <p>
       Este estimador calcula tu impuesto federal sobre la renta de EE. UU. usando los tramos
-      fiscales de 2026. Aplica automáticamente la deducción estándar y muestra tu impuesto
+      fiscales de 2026 (la declaración que vence el 15 de abril de 2027), con una opción de 2027 para planificar. Aplica automáticamente la deducción estándar y muestra tu impuesto
       estimado, tu tipo efectivo y tu sueldo neto. Esto es solo una estimación — tu impuesto real
       depende de deducciones, créditos e impuestos estatales.
     </p>
@@ -108,9 +108,9 @@ const es: ReactNode = (
     <div>
       <h2>Lo que se incluye y lo que no</h2>
       <ul>
-        <li><strong>Incluido:</strong> Impuesto federal sobre la renta con los tramos de 2026</li>
-        <li><strong>NO incluido:</strong> Impuesto estatal (0-13 % según el estado), FICA (Seguridad Social + Medicare = 7,65 %), impuestos locales</li>
-        <li><strong>Deducción estándar:</strong> $16,100 soltero / $32,200 casado (2026)</li>
+        <li><strong>Incluido:</strong> Impuesto federal sobre la renta con los tramos de 2026 o 2027, más una estimación de FICA del empleado (7,65 % hasta la base salarial de la Seguridad Social: $184,500 en 2026, $192,300 en 2027)</li>
+        <li><strong>NO incluido:</strong> Impuesto estatal (0-13 % según el estado), el recargo de Medicare del 0,9 %, impuestos locales</li>
+        <li><strong>Deducción estándar:</strong> $16,100 soltero / $24,150 cabeza de familia / $32,200 casado (2026); $16,600 / $24,925 / $33,200 (2027)</li>
         <li><strong>No considerado:</strong> Aportaciones 401(k), créditos por hijos, créditos educativos, deducciones detalladas</li>
       </ul>
     </div>
@@ -131,7 +131,7 @@ const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Was ist dieses Werkzeug?</h2>
     <p>
-      Dieser Schätzer berechnet deine US-Bundeseinkommensteuer anhand der Steuerklassen von 2026.
+      Dieser Schätzer berechnet deine US-Bundeseinkommensteuer anhand der Steuerklassen von 2026 (Erklärung fällig am 15. April 2027), mit einer 2027-Option für die Vorausplanung.
       Er wendet den Standardabzug automatisch an und zeigt deine geschätzte Steuer, deinen
       effektiven Steuersatz und dein Nettoeinkommen. Dies ist nur eine Schätzung — deine
       tatsächliche Steuer hängt von Abzügen, Freibeträgen und Bundesstaatensteuern ab.
@@ -164,9 +164,9 @@ const de: ReactNode = (
     <div>
       <h2>Was enthalten ist und was nicht</h2>
       <ul>
-        <li><strong>Enthalten:</strong> Bundeseinkommensteuer mit den Klassen von 2026</li>
-        <li><strong>NICHT enthalten:</strong> Bundesstaatensteuer (0-13 % je nach Bundesstaat), FICA (Social Security + Medicare = 7,65 %), lokale Steuern</li>
-        <li><strong>Standardabzug:</strong> $16,100 Single / $32,200 verheiratet (2026)</li>
+        <li><strong>Enthalten:</strong> Bundeseinkommensteuer mit den Klassen von 2026 oder 2027, plus eine FICA-Schätzung für Arbeitnehmer (7,65 % bis zur Social-Security-Bemessungsgrenze: $184,500 in 2026, $192,300 in 2027)</li>
+        <li><strong>NICHT enthalten:</strong> Bundesstaatensteuer (0-13 % je nach Bundesstaat), der 0,9 %-Medicare-Zuschlag, lokale Steuern</li>
+        <li><strong>Standardabzug:</strong> $16,100 Single / $24,150 Haushaltsvorstand / $32,200 verheiratet (2026); $16,600 / $24,925 / $33,200 (2027)</li>
         <li><strong>Nicht berücksichtigt:</strong> 401(k)-Beiträge, Kinderfreibeträge, Bildungsfreibeträge, itemisierte Abzüge</li>
       </ul>
     </div>

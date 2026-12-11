@@ -4,6 +4,7 @@ import { makeCalculatorClient } from '../calculator/makeCalculatorClient'
 import { fmtUSD, fmtNum, toNum } from '@/lib/format'
 import { capitalGainsTaxEstimatorL10n } from '@/lib/i18n/tools-l10n/capital-gains-tax-estimator'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
+import { LTCG_THRESHOLDS, ORDINARY_BRACKETS, toFiling, toTaxYear } from '@/lib/us-tax-tables'
 
 const tui = makeRegistryTui({ 'capital-gains-tax-estimator': capitalGainsTaxEstimatorL10n })
 
@@ -18,7 +19,13 @@ export const CapitalGainsTaxEstimatorClient = makeCalculatorClient({
     { key: 'taxableIncome', label: 'Taxable income', suffix: '$', default: '80000', slider: { min: 0, max: 500000, step: 5000 } },
     { key: 'filing', label: 'Filing status', default: 'single', options: [
       { label: 'Single', value: 'single' },
+      { label: 'Head of household', value: 'hoh' },
       { label: 'Married, filing jointly', value: 'married' },
+    ]},
+    // 2026 默认(2027-04-15 前申报);2027 供提前规划
+    { key: 'year', label: 'Tax year', default: '2026', options: [
+      { label: '2026', value: '2026' },
+      { label: '2027', value: '2027' },
     ]},
   ],
   outputs: [
@@ -30,16 +37,15 @@ export const CapitalGainsTaxEstimatorClient = makeCalculatorClient({
     const gain = toNum(v.sale) - toNum(v.purchase)
     const years = toNum(v.years)
     const income = toNum(v.taxableIncome)
-    const married = v.filing === 'married'
+    const year = toTaxYear(v.year, '2026')
+    const filing = toFiling(v.filing)
     const posGain = Math.max(0, gain)
     // 长期持有(>1年)按 0/15/20% 优惠税率,判档基数 = 应税收入 + 收益本身
-    // (收益"堆叠"在普通收入之上;2026 年阈值,IRS Rev. Proc. 2025-32)
-    const zeroMax = married ? 98900 : 49450
-    const fifteenMax = married ? 613700 : 545500
-    // 短期(<1年)按普通收入边际档征税,落点同样按 收入+收益 计算(2026)
-    const ordinaryBrackets = married
-      ? [[0, 0.10], [24800, 0.12], [100800, 0.22], [211400, 0.24], [403550, 0.32], [512450, 0.35], [768700, 0.37]]
-      : [[0, 0.10], [12400, 0.12], [50400, 0.22], [105700, 0.24], [201775, 0.32], [256225, 0.35], [640600, 0.37]]
+    // (收益"堆叠"在普通收入之上;阈值见 lib/us-tax-tables.ts:
+    //  2026 = IRS Rev. Proc. 2025-32,2027 = Rev. Proc. 2026-35)
+    const { zeroMax, fifteenMax } = LTCG_THRESHOLDS[year][filing]
+    // 短期(<1年)按普通收入边际档征税,落点同样按 收入+收益 计算
+    const ordinaryBrackets = ORDINARY_BRACKETS[year][filing]
     const isLong = years > 1
     const label = isLong
       ? tui('capital-gains-tax-estimator', locale, 'longTerm', 'Long-term ')
@@ -89,20 +95,18 @@ export const CapitalGainsTaxEstimatorClient = makeCalculatorClient({
     if (!(purchase >= 0) || !(sale >= 0) || sale < purchase) return null
     // 与 compute 相同口径的税额估算(长期逐档/短期堆叠)
     const income = toNum(v.taxableIncome)
-    const married = v.filing === 'married'
+    const year = toTaxYear(v.year, '2026')
+    const filing = toFiling(v.filing)
     const isLong = toNum(v.years) > 1
     let tax = 0
     if (isLong) {
-      const zeroMax = married ? 98900 : 49450
-      const fifteenMax = married ? 613700 : 545500
+      const { zeroMax, fifteenMax } = LTCG_THRESHOLDS[year][filing]
       const zeroPortion = Math.min(gain, Math.max(0, zeroMax - income))
       const fifteenPortion = Math.min(gain - zeroPortion, Math.max(0, fifteenMax - Math.max(income, zeroMax)))
       const twentyPortion = gain - zeroPortion - fifteenPortion
       tax = fifteenPortion * 0.15 + twentyPortion * 0.2
     } else {
-      const brackets = married
-        ? [[0, 0.10], [24800, 0.12], [100800, 0.22], [211400, 0.24], [403550, 0.32], [512450, 0.35], [768700, 0.37]]
-        : [[0, 0.10], [12400, 0.12], [50400, 0.22], [105700, 0.24], [201775, 0.32], [256225, 0.35], [640600, 0.37]]
+      const brackets = ORDINARY_BRACKETS[year][filing]
       for (let i = 0; i < brackets.length; i++) {
         const lo = brackets[i][0] as number
         const rate = brackets[i][1] as number
@@ -123,5 +127,5 @@ export const CapitalGainsTaxEstimatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n, 0),
     }
   },
-  note: '📈 US capital gains: held more than 1 year = long-term (0/15/20% by 2026 taxable income). Held 1 year or less = short-term (ordinary income rate). Gains stack on top of ordinary income for bracket purposes (long-term brackets and the short-term marginal rate are based on income plus gain). Simplified — excludes NIIT and state tax.',
+  note: '📈 US capital gains: held more than 1 year = long-term (0/15/20% by taxable income, using 2026 thresholds by default or 2027; single, head of household, or joint). Held 1 year or less = short-term (ordinary income rate). Gains stack on top of ordinary income for bracket purposes (long-term brackets and the short-term marginal rate are based on income plus gain). Simplified — excludes NIIT and state tax.',
 })

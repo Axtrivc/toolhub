@@ -4,6 +4,7 @@ import { makeCalculatorClient } from '../calculator/makeCalculatorClient'
 import { fmtUSD, toNum, toNumStrict } from '@/lib/format'
 import { ContractorVsEmployeeCalculatorL10n } from '@/lib/i18n/tools-l10n/contractor-vs-employee-calculator'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
+import { SS_WAGE_BASE } from '@/lib/us-tax-tables'
 
 const tui = makeRegistryTui({ 'contractor-vs-employee-calculator': ContractorVsEmployeeCalculatorL10n })
 
@@ -14,7 +15,8 @@ const tui = makeRegistryTui({ 'contractor-vs-employee-calculator': ContractorVsE
 /** 两套身份的完整测算(compute 与 compare 共用)。输入非法返回 null。 */
 function contractorVsEmployee(pay: number, effRate: number, health1099: number, premiumsW2: number, matchValue: number) {
   if (!(pay > 0) || effRate < 0 || effRate > 60 || health1099 < 0 || premiumsW2 < 0 || matchValue < 0) return null
-  const ssCap = 176100 // 2025
+  // 社保工资基数取 2027 年 SSA 公布值 $192,300(2026 为 $184,500),见 lib/us-tax-tables.ts
+  const ssCap = SS_WAGE_BASE['2027']
   const addlThreshold = 200000 // 单身 0.9% 附加医保线(与 self-employment-tax 工具同口径)
   // 1099:SE 税按 92.35% 计;超 $200k 部分加 0.9% 附加医保(Form 8959);
   // 半额 SE 税与 SE 医保都减所得税税基

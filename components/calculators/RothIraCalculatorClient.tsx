@@ -16,14 +16,14 @@ export const RothIraCalculatorClient = makeCalculatorClient({
   urlState: true,
   allowCompare: true,
   presets: [
-    { label: 'Young saver (24% → 12%)', values: { age: '30', retireAge: '65', contribution: '7000', currentTax: '24', retireTax: '12', returnRate: '7' } },
-    { label: 'Peak earner (32% → 22%)', values: { age: '40', retireAge: '67', contribution: '7000', currentTax: '32', retireTax: '22', returnRate: '7' } },
-    { label: 'Early start (22% → 22%)', values: { age: '25', retireAge: '65', contribution: '7000', currentTax: '22', retireTax: '22', returnRate: '7' } },
+    { label: 'Young saver (24% → 12%)', values: { age: '30', retireAge: '65', contribution: '7500', currentTax: '24', retireTax: '12', returnRate: '7' } },
+    { label: 'Peak earner (32% → 22%)', values: { age: '40', retireAge: '67', contribution: '7500', currentTax: '32', retireTax: '22', returnRate: '7' } },
+    { label: 'Early start (22% → 22%)', values: { age: '25', retireAge: '65', contribution: '7500', currentTax: '22', retireTax: '22', returnRate: '7' } },
   ],
   inputs: [
     { key: 'age', label: 'Current age', default: '30', slider: { min: 18, max: 80, step: 1 } },
     { key: 'retireAge', label: 'Retirement age', default: '65', slider: { min: 40, max: 80, step: 1 } },
-    { key: 'contribution', label: 'Annual contribution', suffix: '$', default: '7000', slider: { min: 0, max: 30000, step: 500 } },
+    { key: 'contribution', label: 'Annual contribution', suffix: '$', default: '7500', slider: { min: 0, max: 30000, step: 500 } },
     { key: 'currentTax', label: 'Tax rate today', suffix: '%', default: '24', slider: { min: 0, max: 50, step: 1 } },
     { key: 'retireTax', label: 'Tax rate in retirement', suffix: '%', default: '12', slider: { min: 0, max: 50, step: 1 } },
     { key: 'returnRate', label: 'Expected annual return', suffix: '%', default: '7', slider: { min: 0, max: 15, step: 0.5 } },
@@ -122,5 +122,5 @@ export const RothIraCalculatorClient = makeCalculatorClient({
       formatY: (n) => fmtUSD(n, 0),
     }
   },
-  note: '💡 The 2026 IRA limit is $7,500 ($8,600 if 50+). Roth vs Traditional is only about tax timing: same limit, same growth — the winner is decided by your tax rate today vs. retirement.',
+  note: '💡 The IRA limit is $7,500 in both 2026 and 2027 ($8,600 if 50+). Roth eligibility starts phasing out at $158,000 single / $250,000 joint MAGI in 2027 ($153,000 / $242,000 in 2026). Roth vs Traditional is only about tax timing: same limit, same growth — the winner is decided by your tax rate today vs. retirement.',
 })

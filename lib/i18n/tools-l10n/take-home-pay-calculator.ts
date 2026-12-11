@@ -1,5 +1,5 @@
 /**
- * take-home-pay-calculator 本地化 bundle —— zh / es / de(2025-08 扩张批次)
+ * take-home-pay-calculator 本地化 bundle —— zh / es / de(2025-08 扩张批次;2026-12 税表更新到 2026/2027)
  * 覆盖: ui。useCases/formula/faqs 缺失自动回退英文。
  */
 import type { ToolL10n } from '../tool-l10n'
@@ -9,7 +9,7 @@ export const TakeHomePayCalculatorL10n: ToolL10n = {
   es: {
     useCases: ['estimar el neto de una nueva oferta de trabajo', 'ver la mejora real de una subida', 'comparar la declaración individual con la conjunta', 'planificar el porcentaje de 401(k)'],
     faqs: [
-      { q: '¿Cómo de precisa es la estimación?', a: 'Aplica los tramos federales reales de 2025 y la deducción estándar (15 000 $ individual, 30 000 $ matrimonio conjunto), más las tasas exactas de FICA: 6,2 % de Seguro Social hasta la base salarial de 176 100 $ y 1,45 % de Medicare sin tope. No modela impuesto estatal, créditos ni retenciones extra: tómala como línea base, no como nómina.' },
+      { q: '¿Cómo de precisa es la estimación?', a: 'Aplica los tramos federales reales del IRS y la deducción estándar del año fiscal que elijas — 2027 por defecto para las nóminas de 2027 (16 600 $ individual, 33 200 $ matrimonio conjunto) o 2026 (16 100 $ / 32 200 $) —, más las tasas exactas de FICA: 6,2 % de Seguro Social hasta la base salarial (192 300 $ en 2027, 184 500 $ en 2026) y 1,45 % de Medicare sin tope. No modela impuesto estatal, créditos ni retenciones extra: tómala como línea base, no como nómina.' },
       { q: '¿Por qué el 401(k) baja el impuesto pero no FICA?', a: 'Las aportaciones al 401(k) tradicional salen de la renta imponible, así que la calculadora las resta antes de aplicar tramos. FICA sí grava ese dinero — solo excluye las primas de salud pre-impuestos — igual que en una nómina real.' },
       { q: '¿La cifra quincenal es mi paga real?', a: 'Se acerca, pero es el neto anual ÷ 26 sin suavizado, y los beneficios que no introduzcas (HSA, dental, seguro de vida) la desplazarán. Úsala para valorar ofertas o subidas, no para cuadrar céntimo a céntimo con la nómina.' },
       { q: '¿Incluye impuestos estatales?', a: 'No: el impuesto estatal va del 0 % (Texas, Florida) a más del 10 % en el tramo alto (California, Hawái), y un único modelo nacional confundiría a casi todos. Estima tu carga estatal aparte y réstala del neto anual mostrado aquí.' },
@@ -24,11 +24,12 @@ export const TakeHomePayCalculatorL10n: ToolL10n = {
       'in.fedTax': 'Impuesto federal est.',
       'in.fica': 'FICA (SS + Medicare)',
       'in.filing': 'Estado civil',
+      'in.year': 'Año fiscal',
       'in.gross': 'Salario bruto anual',
       'in.perPaycheck': 'Por nómina quincenal',
       'in.preTaxPct': '401(k)/% pre-impuestos',
       'in.premiums': 'Primas médicas/año',
-      'note': '🇺🇸 Estimación simplificada: solo deducción estándar, sin impuesto estatal, créditos ni retenciones suplementarias; la nómina real varía. FICA con tasas legales exactas (6,2 % SS hasta la base, 1,45 % Medicare).',
+      'note': '🇺🇸 Estimación simplificada con los tramos del IRS de 2027 (por defecto, para las nóminas de 2027) o de 2026 (la declaración que se presenta hasta el 15 de abril de 2027): solo deducción estándar (16 600 $ individual / 33 200 $ conjunta en 2027; 16 100 $ / 32 200 $ en 2026), sin impuesto estatal, créditos ni retenciones suplementarias; la nómina real varía. FICA con tasas legales exactas (6,2 % SS hasta la base — 192 300 $ en 2027, 184 500 $ en 2026 — y 1,45 % Medicare).',
       'opt.filing.married': 'Matrimonio conjunto',
       'opt.filing.single': 'Soltero',
       'out.annualNet': 'Neto anual estimado',
@@ -45,7 +46,7 @@ export const TakeHomePayCalculatorL10n: ToolL10n = {
   de: {
     useCases: ['das Netto eines neuen Angebots schätzen', 'ausrechnen, was eine Gehaltserhöhung real bringt', 'Einzel- mit Zusammenveranlagung vergleichen', 'den 401(k)-Anteil planen'],
     faqs: [
-      { q: 'Wie genau ist diese Schätzung?', a: 'Sie nutzt die echten Bundessteuertarife 2025 und den Standardabzug (15 000 $ Single, 30 000 $ Zusammenveranlagung), plus exakte FICA-Sätze: 6,2 % Social Security bis zur Bemessungsgrenze von 176 100 $ und 1,45 % Medicare ohne Obergrenze. Steuern der Bundesstaaten, Steuergutschriften und zusätzliche Lohnabzüge sind nicht modelliert — als Anhaltspunkt verstehen, nicht als Lohnabrechnung.' },
+      { q: 'Wie genau ist diese Schätzung?', a: 'Sie nutzt die echten IRS-Bundessteuertarife und den Standardabzug des gewählten Steuerjahres — standardmäßig 2027 für die Lohnabrechnungen 2027 (16 600 $ Single, 33 200 $ Zusammenveranlagung) oder 2026 (16 100 $ / 32 200 $) —, plus exakte FICA-Sätze: 6,2 % Social Security bis zur Bemessungsgrenze (192 300 $ in 2027, 184 500 $ in 2026) und 1,45 % Medicare ohne Obergrenze. Steuern der Bundesstaaten, Steuergutschriften und zusätzliche Lohnabzüge sind nicht modelliert — als Anhaltspunkt verstehen, nicht als Lohnabrechnung.' },
       { q: 'Warum senkt 401(k) die Einkommensteuer, aber nicht FICA?', a: 'Traditionelle 401(k)-Beiträge senken das steuerpflichtige Einkommen, deshalb zieht der Rechner sie vor den Tarifen ab. FICA besteuert dieses Geld trotzdem — ausgenommen sind nur die Krankenversicherungsbeiträge vor Steuern — exakt wie in einer echten Abrechnung.' },
       { q: 'Ist der Zweiwochen-Betrag mein echter Nettolohn?', a: 'Fast — er ist Jahresnetto ÷ 26 ohne Glättung, und nicht erfasste Benefits (HSA, Zahnversicherung, Lebensversicherung) verschieben ihn. Nutze ihn, um Angebote oder Erhöhungen einzuschätzen, nicht zum Cent-Abgleich mit der Lohnabrechnung.' },
       { q: 'Werden Staatssteuern berücksichtigt?', a: 'Nein — die Einkommensteuer der Bundesstaaten reicht von null (Texas, Florida) bis über 10 % im Spitzensatz (Kalifornien, Hawaii); ein einheitliches nationales Modell würde fast alle in die Irre führen. Schätze deine Staatssteuer separat und ziehe sie vom hier gezeigten Jahresnetto ab.' },
@@ -60,11 +61,12 @@ export const TakeHomePayCalculatorL10n: ToolL10n = {
       'in.fedTax': 'Bundessteuer (geschätzt)',
       'in.fica': 'FICA (SS + Medicare)',
       'in.filing': 'Veranlagungsstatus',
+      'in.year': 'Steuerjahr',
       'in.gross': 'Jahresbruttogehalt',
       'in.perPaycheck': 'Pro Zweiwochenzahlung',
       'in.preTaxPct': '401(k)/vor Steuern %',
       'in.premiums': 'Krankenversicherung/Jahr',
-      'note': '🇺🇸 Vereinfachte Schätzung: nur Standardabzug, ohne Landessteuern, Steuergutschriften oder Zusatzabzüge — die echte Lohnabrechnung weicht ab. FICA mit exakten Sätzen (6,2 % SS bis zur Bemessungsgrenze, 1,45 % Medicare).',
+      'note': '🇺🇸 Vereinfachte Schätzung mit den IRS-Tarifen 2027 (Standard, für die Lohnabrechnungen 2027) oder 2026 (Steuererklärung bis 15. April 2027): nur Standardabzug (16 600 $ Single / 33 200 $ zusammen in 2027; 16 100 $ / 32 200 $ in 2026), ohne Landessteuern, Steuergutschriften oder Zusatzabzüge — die echte Lohnabrechnung weicht ab. FICA mit exakten Sätzen (6,2 % SS bis zur Bemessungsgrenze — 192 300 $ in 2027, 184 500 $ in 2026 — und 1,45 % Medicare).',
       'opt.filing.married': 'Zusammen veranlagt',
       'opt.filing.single': 'Einzel',
       'out.annualNet': 'Geschätztes Jahres-Netto',

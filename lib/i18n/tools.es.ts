@@ -1203,7 +1203,7 @@ export const esTools: Record<string, { name: string; shortIntro: string }> = {
   },
   'mileage-reimbursement-calculator': {
     name: 'Calculadora de Kilometraje IRS',
-    shortIntro: 'Millas × tarifa estándar del IRS: 70¢ negocios en 2025.',
+    shortIntro: 'Millas × tarifa estándar del IRS: 72,5¢ / 76¢ negocios en 2026.',
   },
   'contractor-vs-employee-calculator': {
     name: 'Calculadora 1099 vs W-2',

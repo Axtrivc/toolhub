@@ -14,7 +14,7 @@ export const CommuteCostCalculatorL10n: ToolL10n = {
     ],
     faqs: [
       { q: '¿Puedo deducir los kilómetros del trayecto al trabajo?', a: 'No. Las millas entre casa y el lugar de trabajo fijo nunca han contado como millas de negocios, y desde 2017 el empleado tampoco puede deducir gastos no reembolsados a nivel federal. Para viajes deducibles usa la calculadora de reembolso por millas.' },
-      { q: '¿Tarifa por milla o cálculo con MPG?', a: 'Los 70¢ por milla (criterio IRS 2025) pagan el coche entero: gasolina, neumáticos, mantenimiento, seguros y depreciación. MPG × precio del combustible solo cubre la gasolina y suele quedarse a la mitad del coste real.' },
+      { q: '¿Tarifa por milla o cálculo con MPG?', a: 'Los 76¢ por milla (tarifa IRS de julio–diciembre de 2026) pagan el coche entero: gasolina, neumáticos, mantenimiento, seguros y depreciación. MPG × precio del combustible solo cubre la gasolina y suele quedarse a la mitad del coste real.' },
       { q: '¿Cómo se calcula el valor del tiempo?', a: 'Minutos de ida × 2 × días por semana × semanas laborables ÷ 60 da las horas anuales, que se multiplican por tu tarifa neta por hora. Con 30 minutos a la ida, cinco días, son unas 240 horas al año: seis semanas de trabajo.' },
       { q: '¿Qué deja fuera esta calculadora?', a: 'Aparcamiento, peajes, abonos de transporte y las semanas puntuales de teletrabajo van aparte. Y mide el coste presente, no el compromiso: un trayecto que puedes dejar en un mes no es uno atado a 30 años de hipoteca.' },
     ],
@@ -64,7 +64,7 @@ export const CommuteCostCalculatorL10n: ToolL10n = {
     ],
     faqs: [
       { q: 'Sind Pendelmeilen absetzbar?', a: 'Nein. Die Strecke zwischen Wohnung und festem Arbeitsplatz zählt nie als Geschäftsmeilen, und seit 2017 können Angestellte auch nicht erstattete Geschäftsfahrten bundesweit gar nicht mehr absetzen. Für absetzbare Fahrten nutze den Meilen-Erstattungsrechner.' },
-      { q: 'Meilensatz oder MPG-Methode?', a: '70 ¢ pro Meile (IRS-Referenz 2025) bezahlen das ganze Auto: Sprit, Reifen, Wartung, Versicherung, Wertverlust. MPG × Benzinpreis erfasst nur den Kraftstoff und liegt meist um etwa die Hälfte unter den echten Kosten.' },
+      { q: 'Meilensatz oder MPG-Methode?', a: '76 ¢ pro Meile (IRS-Satz Juli–Dezember 2026) bezahlen das ganze Auto: Sprit, Reifen, Wartung, Versicherung, Wertverlust. MPG × Benzinpreis erfasst nur den Kraftstoff und liegt meist um etwa die Hälfte unter den echten Kosten.' },
       { q: 'Wie wird der Zeitwert berechnet?', a: 'Minuten einfach × 2 × Tage pro Woche × Arbeitswochen ÷ 60 ergibt die Jahresstunden, multipliziert mit deinem Nettostundenlohn. 30 Minuten einfach bei 5 Tagen sind rund 240 Stunden im Jahr — sechs Arbeitswochen.' },
       { q: 'Was lässt dieser Rechner außen vor?', a: 'Parken, Maut, Monatstickets und gelegentliche Homeoffice-Wochen kommen dazu. Außerdem misst er Gegenwartskosten, keine Bindung: Ein Pendelweg, den man in einem Monat kündigen kann, ist keine 30-jährige Hypothek.' },
     ],
