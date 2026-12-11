@@ -1,10 +1,13 @@
 'use client'
 
+// Micro-interactions in this file: Adapted from guanmo-ai/ui-moments (MIT). See THIRD_PARTY_NOTICES.md.
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Printer, History as HistoryIcon } from 'lucide-react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 import { CopyButton } from './CopyButton'
+import { canAnimate, stripCheck } from './motion/moments'
 
 interface ResultActionsProps {
   /** 复制用的纯文本摘要(通常含输入 + 结果) */
@@ -95,7 +98,10 @@ function PrintReportHeader() {
  * 分享链接用 URLSearchParams 组装,绝对地址(origin+pathname)保证
  * 粘贴到论坛/社群后可直接访问;剪贴板失败时回退 execCommand。
  *
- * 动画:下载/分享按钮 whileTap scale 0.95 弹簧触感(与 CopyButton 统一)。
+ * 动画(adapted from guanmo-ai/ui-moments, MIT,样式见 app/moments.css):
+ *  - Download Ring:点击即同步下载文件,随后环形进度 → ✓ 描边(宽度不变,无布局抖动);
+ *  - Share Link:同 CopyButton 的图标 → ✓ + 文案上滑切换;
+ *  - 状态经 sr-only aria-live 播报;reduced-motion 下瞬时切换。
  */
 export function ResultActions({
   summary,
@@ -111,7 +117,9 @@ export function ResultActions({
   history,
 }: ResultActionsProps) {
   const { locale } = useApp()
-  const [downloaded, setDownloaded] = useState(false)
+  // Download Ring (adapted from guanmo-ai/ui-moments, MIT): idle → loading(ring) → done(✓) → idle
+  const [dlState, setDlState] = useState<'idle' | 'loading' | 'done'>('idle')
+  const dlTimersRef = useRef<ReturnType<typeof setTimeout>[]>([])
   const [linkCopied, setLinkCopied] = useState(false)
   // "Link copied!" 回退计时器:重复复制时重置;卸载时清理
   const linkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -119,6 +127,7 @@ export function ResultActions({
   useEffect(
     () => () => {
       if (linkTimerRef.current) clearTimeout(linkTimerRef.current)
+      dlTimersRef.current.forEach(clearTimeout)
     },
     [],
   )
@@ -134,8 +143,14 @@ export function ResultActions({
     a.click()
     document.body.removeChild(a)
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setDownloaded(true)
-    setTimeout(() => setDownloaded(false), 1500)
+    // 文件已同步交付;环形进度只是 ~0.55s 的确认动画(reduced-motion 直接 ✓)
+    dlTimersRef.current.forEach(clearTimeout)
+    const motion = canAnimate()
+    setDlState(motion ? 'loading' : 'done')
+    dlTimersRef.current = [
+      ...(motion ? [setTimeout(() => setDlState('done'), 560)] : []),
+      setTimeout(() => setDlState('idle'), motion ? 1900 : 1500),
+    ]
   }, [downloadContent, filename, mime])
 
   const handleShareLink = useCallback(async () => {
@@ -185,22 +200,45 @@ export function ResultActions({
         type="button"
         onClick={handleDownload}
         disabled={disabled || !downloadContent}
-        className={`btn ${downloaded ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
-        aria-live="polite"
+        data-state={dlState}
+        className={`btn moment-dl motion-safe:active:scale-95 ${dlState === 'done' ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
       >
-        {downloaded ? t(locale, 'toolDownloaded') : t(locale, 'toolDownload')}
+        <span className="moment-dl-label">
+          <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" />
+          </svg>
+          {t(locale, 'toolDownload')}
+        </span>
+        <svg className="moment-dl-ring" viewBox="0 0 24 24" aria-hidden="true">
+          <circle className="moment-dl-track" cx="12" cy="12" r="10" />
+          <circle className="moment-dl-bar" cx="12" cy="12" r="10" />
+        </svg>
+        <svg className="moment-dl-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+        </svg>
       </button>
       {shareParams && (
         <button
           type="button"
           onClick={handleShareLink}
           disabled={disabled}
-          className={`btn ${linkCopied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
-          aria-live="polite"
+          data-done={linkCopied ? '' : undefined}
+          className={`btn motion-safe:active:scale-95 ${linkCopied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
         >
-          {linkCopied
-            ? `✓ ${shareCopiedLabel ?? t(locale, 'linkCopied')}`
-            : (shareLabel ?? t(locale, 'shareLink'))}
+          {/* Copy Button morph (ui-moments):链环图标 → ✓ 描边,文案上滑切换 */}
+          <span className="moment-copy-icon" aria-hidden="true">
+            <svg className="moment-clip" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8.5 11.5a3 3 0 0 0 4.24 0l2.5-2.5a3 3 0 0 0-4.24-4.24l-.75.75" />
+              <path d="M11.5 8.5a3 3 0 0 0-4.24 0l-2.5 2.5a3 3 0 0 0 4.24 4.24l.75-.75" />
+            </svg>
+            <svg className="moment-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+            </svg>
+          </span>
+          <span className="moment-swap">
+            <span>{shareLabel ?? t(locale, 'shareLink')}</span>
+            <span aria-hidden="true">{stripCheck(shareCopiedLabel ?? t(locale, 'linkCopied'))}</span>
+          </span>
         </button>
       )}
       {history && (
@@ -232,6 +270,14 @@ export function ResultActions({
         </button>
       )}
       </div>
+      {/* 下载 / 分享链接状态播报(按钮自身可访问名称保持不变) */}
+      <span className="sr-only" role="status" aria-live="polite">
+        {dlState === 'done'
+          ? stripCheck(t(locale, 'toolDownloaded'))
+          : linkCopied
+            ? stripCheck(shareCopiedLabel ?? t(locale, 'linkCopied'))
+            : ''}
+      </span>
     </>
   )
 }

@@ -9,6 +9,7 @@ import {
   type PasswordOptions,
 } from '@/lib/password'
 import { CopyButton } from '@/components/CopyButton'
+import { StrengthMeter } from '@/components/motion/StrengthMeter'
 import { useApp } from '@/components/providers/AppProviders'
 import { tui } from '@/lib/i18n/tool-l10n-accessors/tools/PasswordGeneratorClient'
 
@@ -68,16 +69,7 @@ export function PasswordGeneratorClient() {
 
         {/* 强度指示器 */}
         <div className="mt-3 flex items-center gap-3">
-          <div className="flex h-2 min-w-0 flex-1 gap-1">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className={`flex-1 rounded-full transition-colors ${
-                  strength.score >= i ? STRENGTH_COLORS[strength.score] : 'bg-slate-200 dark:bg-slate-700'
-                }`}
-              />
-            ))}
-          </div>
+          <StrengthMeter score={strength.score} toneClass={STRENGTH_COLORS[strength.score]} className="h-2 min-w-0 flex-1" />
           <span className="shrink-0 whitespace-nowrap text-right text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
             {L(STRENGTH_KEYS[strength.score].key, STRENGTH_KEYS[strength.score].fb)} ({strength.entropyBits} {L('bits', 'bits')})
           </span>

@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import { ResultCard, CalculatorNote } from '../calculator/CalculatorField'
 import { useApp } from '@/components/providers/AppProviders'
+import { StrengthMeter } from '@/components/motion/StrengthMeter'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { passwordStrengthCheckerL10n } from '@/lib/i18n/tools-l10n/password-strength-checker'
 
@@ -33,11 +34,7 @@ export function PasswordStrengthCheckerClient() {
       </div>
       {pw && (
         <div className="space-y-4">
-          <div className="flex h-3 gap-1">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className={`flex-1 rounded-full ${analysis.score >= i ? analysis.color : 'bg-slate-200 dark:bg-slate-700'}`} />
-            ))}
-          </div>
+          <StrengthMeter score={analysis.score} toneClass={analysis.color} className="h-3" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <ResultCard label={L('strength', 'Strength')} value={L(strengthKeys[analysis.score], analysis.label)} highlight />
             <ResultCard label={L('length', 'Length')} value={String(pw.length)} />

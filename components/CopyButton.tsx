@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
+import { stripCheck } from './motion/moments'
 
 interface CopyButtonProps {
   value: string | (() => string)
@@ -11,13 +12,15 @@ interface CopyButtonProps {
 }
 
 /**
- * 通用复制按钮 - i18n 反馈 + 主题适配 + 极客微交互动画
+ * 通用复制按钮 - i18n 反馈 + 主题适配 + 微交互动画
  *
- * 动画(GPU 加速,transform/opacity-only):
- *  - whileTap: scale 0.95 —— 按下触感反馈(弹簧)。
- *  - 复制成功:✓ 图标弹簧放大入场(AnimatePresence + scale 弹性曲线),
- *    文案从 "Copy" 切换为 "✓ Copied"。
- *  - 无障碍:useReducedMotion 时降级为瞬时切换。
+ * Copy feedback adapted from guanmo-ai/ui-moments (MIT) "Copy Button":
+ *  - 剪贴板图标缩小淡出,✓ 描边绘制入场(stroke-dashoffset);
+ *  - 文案上滑切换(idle ↑ 出 / copied ↑ 入),两段文案叠在同一 grid 格,
+ *    按钮宽度取两者较大值 —— 状态切换零布局抖动;
+ *  - 屏幕阅读器:独立 sr-only aria-live 区播报「Copied」,按钮可访问名称不变;
+ *  - prefers-reduced-motion:全局规则把过渡压到 0,状态瞬时切换。
+ * 样式见 app/moments.css。
  */
 export function CopyButton({ value, label, disabled }: CopyButtonProps) {
   const { locale } = useApp()
@@ -62,31 +65,35 @@ export function CopyButton({ value, label, disabled }: CopyButtonProps) {
     }
   }, [value, armCopiedReset])
 
-  return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      disabled={disabled || !value}
-      className={`btn motion-safe:active:scale-95 ${copied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
-      aria-live="polite"
-    >
-      {/* 成功反馈:✓ 图标弹簧放大入场;非成功态不渲染(AnimatePresence 处理卸载退场)。 */}
-        {copied ? (
-          <svg
-            key="check"
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={3}
-            aria-hidden="true"
-            // 弹簧放大入场:scale 0 → 1.3 → 1(overshoot 弹性手感)
+  const idleLabel = label || t(locale, 'toolCopy')
+  const doneLabel = stripCheck(t(locale, 'toolCopied'))
 
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleCopy}
+        disabled={disabled || !value}
+        data-done={copied ? '' : undefined}
+        className={`btn motion-safe:active:scale-95 ${copied ? 'btn-primary' : 'btn-secondary'} disabled:cursor-not-allowed disabled:opacity-50`}
+      >
+        <span className="moment-copy-icon" aria-hidden="true">
+          <svg className="moment-clip" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+            <rect x="6.5" y="6.5" width="10" height="10" rx="2.5" />
+            <path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7a1.5 1.5 0 0 0 1.5 1.5h1.5" />
           </svg>
-        ) : null}
-      {copied ? t(locale, 'toolCopied') : label || t(locale, 'toolCopy')}
-    </button>
+          <svg className="moment-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+          </svg>
+        </span>
+        <span className="moment-swap">
+          <span>{idleLabel}</span>
+          <span aria-hidden="true">{doneLabel}</span>
+        </span>
+      </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? doneLabel : ''}
+      </span>
+    </>
   )
 }
