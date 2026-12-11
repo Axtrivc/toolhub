@@ -4,18 +4,22 @@ import { makeCalculatorClient } from '../calculator/makeCalculatorClient'
 import { fmtUSD, toNum, toNumStrict } from '@/lib/format'
 import { SelfEmploymentTaxCalculatorL10n } from '@/lib/i18n/tools-l10n/self-employment-tax-calculator'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
+import { SS_WAGE_BASE } from '@/lib/us-tax-tables'
 
 const tui = makeRegistryTui({ 'self-employment-tax-calculator': SelfEmploymentTaxCalculatorL10n })
 
 // ───────────────────────────────────────────
 // Self-Employment Tax Calculator (SECA)
 // ───────────────────────────────────────────
-// 社保工资基数(SSA contribution & benefit base):2026 已公布 $184,500
-const SE_SS_CAPS: Record<string, number> = { '2026': 184500, '2025': 176100, '2024': 168600 }
+// 社保工资基数(SSA contribution & benefit base):2027 $192,300 / 2026 $184,500 /
+// 2025 $176,100 / 2024 $168,600(见 lib/us-tax-tables.ts)
+const SE_SS_CAPS: Record<string, number> = SS_WAGE_BASE
+const LATEST_SS_CAP = SS_WAGE_BASE['2027']
 
 /** compute 与 compare 共用的 SECA + 对照 FICA 测算(两处口径必须一致)。 */
 function seTaxCalc(v: Record<string, string | undefined>, profit: number, w2: number) {
-  const ssCap = SE_SS_CAPS[v.year ?? ''] ?? 176100
+  // 未知年份回退到最新已公布基数
+  const ssCap = SE_SS_CAPS[v.year ?? ''] ?? LATEST_SS_CAP
   const addThreshold = v.filing === 'married' ? 250000 : 200000
   // Schedule SE:净营收 = 净利润 × 92.35%(等价于先扣雇主份额 7.65%)
   const netEarnings = profit * 0.9235
@@ -47,6 +51,7 @@ export const SelfEmploymentTaxCalculatorClient = makeCalculatorClient({
     { key: 'netProfit', label: 'Net profit from self-employment', suffix: '$', default: '80000', slider: { min: 0, max: 500000, step: 1000 } },
     { key: 'w2Wages', label: 'W-2 wages already taxed for Social Security', suffix: '$', default: '0', slider: { min: 0, max: 300000, step: 1000 } },
     { key: 'year', label: 'Tax year', default: '2026', options: [
+      { label: '2027', value: '2027' },
       { label: '2026', value: '2026' },
       { label: '2025', value: '2025' },
       { label: '2024', value: '2024' },
@@ -95,5 +100,5 @@ export const SelfEmploymentTaxCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '🧾 SE tax hits 92.35% of net profit (Schedule SE). The 12.4% Social Security part stops at the wage base ($184,500 in 2026; $176,100 in 2025) and shares it with your W-2 wages; the 2.9% Medicare part never stops, plus 0.9% on combined W-2 wages and SE income over $200k single / $250k joint (Form 8959). Half the tax is deductible whether or not you itemize.',
+  note: '🧾 SE tax hits 92.35% of net profit (Schedule SE). The 12.4% Social Security part stops at the wage base ($192,300 in 2027; $184,500 in 2026; $176,100 in 2025) and shares it with your W-2 wages; the 2.9% Medicare part never stops, plus 0.9% on combined W-2 wages and SE income over $200k single / $250k joint (Form 8959). Half the tax is deductible whether or not you itemize.',
 })

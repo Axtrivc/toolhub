@@ -40,11 +40,11 @@ export const Match401kCalculatorClient = makeCalculatorClient({
         yourContribution: '—', maxMatch: '—', unclaimedMatch: '—',
       }
     }
-    // IRS 限额(Notice 2025-67,2026 年):员工 elective deferral 上限 $24,500;
-    // 匹配等缴存计算的年薪酬上限 $360,000。滑块上限组合($400k × 30%)若不设限,
+    // IRS 限额(Notice 2026-66,2027 年):员工 elective deferral 上限 $25,500;
+    // 匹配等缴存计算的年薪酬上限 $375,000(2026 年为 $24,500 / $360,000)。滑块上限组合($400k × 30%)若不设限,
     // "Your contribution" 会显示 $120,000、匹配按全额工资算,双双超出法定口径。
-    const deferralLimit = 24500
-    const compForMatch = Math.min(salary, 360000)
+    const deferralLimit = 25500
+    const compForMatch = Math.min(salary, 375000)
     const yourContribution = Math.min(salary * (contribPct / 100), deferralLimit)
     // 匹配只作用于工资前 limitPct%:超过上限的自缴部分照常免税,但不再有匹配。
     // 缴存被美元上限截断时,实际参与匹配的比例也随之封顶(deferralLimit/comp)。
@@ -67,5 +67,5 @@ export const Match401kCalculatorClient = makeCalculatorClient({
     ],
     centerLabel: 'Annual total',
   },
-  note: '💰 Match formulas vary: dollar-for-dollar (100% up to X%) is the most generous, 50% up to 6% the most common. Matching stops at the cap — contributing more still grows tax-advantaged, just without extra match. Capture the match before any other investing. IRS limits apply (2026): elective deferrals max out at $24,500/yr and matching is figured on compensation up to $360,000.',
+  note: '💰 Match formulas vary: dollar-for-dollar (100% up to X%) is the most generous, 50% up to 6% the most common. Matching stops at the cap — contributing more still grows tax-advantaged, just without extra match. Capture the match before any other investing. IRS limits apply (2027): elective deferrals max out at $25,500/yr (2026: $24,500), plus an $8,500 catch-up at 50+ or $11,750 at ages 60–63 (not modeled), and matching is figured on compensation up to $375,000 (2026: $360,000).',
 })

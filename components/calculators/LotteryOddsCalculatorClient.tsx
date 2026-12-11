@@ -64,7 +64,8 @@ export const LotteryOddsCalculatorClient = makeCalculatorClient({
         tiers: [[5, 1], [5, 0], [4, 1], [4, 0], [3, 1], [3, 0], [2, 1], [1, 1], [0, 1]],
       },
       mega: {
-        N: 70, K: 5, M: 25, J: 1, t2: [5, 0], t3: [4, 1],
+        // 2025-04 起 Mega Ball 池由 25 缩为 24:头奖 1/290,472,336
+        N: 70, K: 5, M: 24, J: 1, t2: [5, 0], t3: [4, 1],
         tiers: [[5, 1], [5, 0], [4, 1], [4, 0], [3, 1], [3, 0], [2, 1], [1, 1], [0, 1]],
       },
       euro: {
@@ -141,5 +142,5 @@ export const LotteryOddsCalculatorClient = makeCalculatorClient({
     ],
     centerLabel: 'Per ticket',
   },
-  note: '🎲 Odds use exact hypergeometric math on both pools (main + bonus), matching the published 1-in-292,201,338 Powerball and 1-in-139,838,160 EuroMillions jackpots. Game structures — Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/25 · EuroMillions 5/50 + 2/12. For custom games "any prize" becomes "at least one main number matched" — prize tiers vary by operator.',
+  note: '🎲 Odds use exact hypergeometric math on both pools (main + bonus), matching the published 1-in-292,201,338 Powerball and 1-in-139,838,160 EuroMillions jackpots. Game structures — Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/24 · EuroMillions 5/50 + 2/12. For custom games "any prize" becomes "at least one main number matched" — prize tiers vary by operator.',
 })

@@ -33,9 +33,9 @@ export const MileageReimbursementCalculatorClient = makeCalculatorClient({
   urlState: true,
   sample: { miles: '1200', purpose: 'business', year: '2026H2', customRate: '0.35' },
   presets: [
-    { label: '2025 business trip', values: { miles: '1200', purpose: 'business', year: '2025' } },
-    { label: 'Medical mileage 2025', values: { miles: '240', purpose: 'medical', year: '2025' } },
-    { label: 'Volunteer driving', values: { miles: '150', purpose: 'charitable', year: '2025' } },
+    { label: '2026 business trip', values: { miles: '1200', purpose: 'business', year: '2026H2' } },
+    { label: 'Medical mileage 2026', values: { miles: '240', purpose: 'medical', year: '2026H2' } },
+    { label: 'Volunteer driving', values: { miles: '150', purpose: 'charitable', year: '2026H2' } },
   ],
   inputs: [
     { key: 'miles', label: 'Miles driven', suffix: 'miles', default: '1200', slider: { min: 1, max: 100000, step: 10 } },
@@ -84,8 +84,8 @@ export const MileageReimbursementCalculatorClient = makeCalculatorClient({
   chart: { kind: 'compare', title: 'Same miles, four purposes' },
   compare: (v) => {
     const miles = toNumStrict(v.miles)
-    // 跟随所选费率年度;custom/未知年度退回 2025 基准
-    const rates = IRS_MILEAGE_RATES[v.year] ?? IRS_MILEAGE_RATES['2025']
+    // 跟随所选费率年度;custom/未知年度退回最新已公布费率(2026 Jul–Dec;2027 尚未公布)
+    const rates = IRS_MILEAGE_RATES[v.year] ?? IRS_MILEAGE_RATES['2026H2']
     if (Number.isNaN(miles) || miles < 0) return null
     const cents = (n: number) => `${Math.round(n * 1000) / 10}¢`
     const row = (label: string, rate: number, color: string) => ({

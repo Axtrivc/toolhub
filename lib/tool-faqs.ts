@@ -166,7 +166,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'What about the tax deduction for mortgage interest?',
-      a: 'Since the 2017 US tax law change, the higher standard deduction ($14,600 single / $29,200 married in 2024) means most homeowners no longer itemize, so the mortgage-interest deduction helps fewer people than it used to. Only count on it if your total itemized deductions clearly exceed the standard deduction.',
+      a: 'Since the 2017 US tax law change, the higher standard deduction ($16,100 single / $32,200 married in 2026) means most homeowners no longer itemize, so the mortgage-interest deduction helps fewer people than it used to. Only count on it if your total itemized deductions clearly exceed the standard deduction.',
     },
   ],
   'body-fat-calculator': [
@@ -2117,7 +2117,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'take-home-pay-calculator': [
     {
       q: 'How accurate is this estimate?',
-      a: 'It applies the real 2025 federal brackets and standard deduction ($15,000 single, $30,000 married filing jointly), plus exact FICA rates: 6.2% Social Security up to the $176,100 wage base and 1.45% Medicare with no cap. State tax, credits, and supplemental withholding are not modeled — treat it as a baseline, not a payroll system.',
+      a: 'It applies the real IRS federal brackets and standard deduction for the tax year you pick — 2027 by default for 2027 paychecks ($16,600 single, $33,200 married filing jointly), or 2026 ($16,100 / $32,200) — plus exact FICA rates: 6.2% Social Security up to the wage base ($192,300 in 2027, $184,500 in 2026) and 1.45% Medicare with no cap. State tax, credits, and supplemental withholding are not modeled — treat it as a baseline, not a payroll system.',
     },
     {
       q: 'Why does 401(k) cut income tax but not FICA?',
@@ -2611,11 +2611,11 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'What is the IRA contribution limit?',
-      a: '$7,500 per year in 2026, plus a $1,100 catch-up (total $8,600) if you are 50 or older. The limit is shared between Roth and Traditional — contributing to both doesn\'t double it. Your employer 401(k) limit is separate and much higher.',
+      a: '$7,500 per year in 2026 and again in 2027, plus a $1,100 catch-up (total $8,600) if you are 50 or older. The limit is shared between Roth and Traditional — contributing to both doesn\'t double it. Your employer 401(k) limit is separate and much higher.',
     },
     {
       q: 'Does the calculator account for income phase-outs?',
-      a: 'No — it isolates the tax-timing decision by growing identical contributions in both accounts. Roth contributions phase out above ~$153k single / $242k married (2026), and Traditional deductibility phases out if you have a workplace plan. Check IRS Publication 590-A for your situation.',
+      a: 'No — it isolates the tax-timing decision by growing identical contributions in both accounts. Roth eligibility starts phasing out at $153,000 single / $242,000 married filing jointly (2026 MAGI) and $158,000 / $250,000 in 2027, and Traditional deductibility phases out if you have a workplace plan. Check IRS Publication 590-A for your situation.',
     },
   ],
   'fire-calculator': [
@@ -3244,8 +3244,8 @@ export const toolFaqs: Record<string, FaqPair[]> = {
       a: 'Maximum possible match minus the match you actually receive. It compounds year after year - a decade below the 6% threshold at the example salary is $7,500 of declined employer money, before any growth.',
     },
     {
-      q: 'What is the 2025 contribution limit?',
-      a: 'The elective deferral limit is $23,500 for employees under 50 in 2025, with additional catch-up room at 50-59 and 60+. Employer matching is paid on top and does not consume your personal limit, though combined contributions face a separate pay-percentage ceiling.',
+      q: 'What is the 2027 contribution limit?',
+      a: 'The elective deferral limit is $25,500 for employees under 50 in 2027 (up from $24,500 in 2026), plus an $8,500 catch-up at 50 and over — or $11,750 at ages 60–63. Matching is figured on compensation up to $375,000. Employer matching is paid on top and does not consume your personal limit, though combined contributions face a separate pay-percentage ceiling.',
     },
     {
       q: 'Does vesting affect the result?',
@@ -3929,7 +3929,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'Which lottery is easiest to win?',
-      a: 'EuroMillions: its jackpot is 1 in 139,838,160, roughly half as hard as Powerball\'s 292,201,338, and any-prize odds are about 1 in 13 versus roughly 1 in 24-25 for the US games.',
+      a: 'EuroMillions: its jackpot is 1 in 139,838,160, roughly half as hard as Powerball\'s 292,201,338, and any-prize odds are about 1 in 13 versus roughly 1 in 23-25 for the US games.',
     },
     {
       q: 'How does custom mode work?',
@@ -3939,7 +3939,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'self-employment-tax-calculator': [
     {
       q: 'How is self-employment tax calculated?',
-      a: 'Net profit is multiplied by 92.35% to get net earnings; then 12.4% Social Security applies up to the wage base ($176,100 in 2025) and 2.9% Medicare with no cap, plus 0.9% Additional Medicare above $200k single / $250k joint.',
+      a: 'Net profit is multiplied by 92.35% to get net earnings; then 12.4% Social Security applies up to the wage base ($184,500 in 2026; $192,300 in 2027) and 2.9% Medicare with no cap, plus 0.9% Additional Medicare above $200k single / $250k joint.',
     },
     {
       q: 'Why is it taxed on 92.35% and not my full profit?',
@@ -3951,7 +3951,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'I have a W-2 job and a side business — do I pay Social Security twice?',
-      a: 'No. Wages and self-employment income share one Social Security wage base: if your salary already covers $176,100, side income skips the 12.4% layer and owes only the 2.9% Medicare part. The calculator subtracts your W-2 wages from the remaining headroom.',
+      a: 'No. Wages and self-employment income share one Social Security wage base: if your salary already covers the year\'s base ($184,500 in 2026, $192,300 in 2027), side income skips the 12.4% layer and owes only the 2.9% Medicare part. The calculator subtracts your W-2 wages from the remaining headroom.',
     },
   ],
   'depreciation-calculator': [
@@ -3974,8 +3974,8 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   ],
   'mileage-reimbursement-calculator': [
     {
-      q: 'What are the IRS standard mileage rates for 2025?',
-      a: '70 cents per business mile (up from 67 cents in 2024), 21 cents for medical and moving mileage, and 14 cents for charitable volunteer driving. The charitable rate is written into statute and moves only when Congress changes it.',
+      q: 'What are the IRS standard mileage rates for 2026?',
+      a: '72.5 cents per business mile from January through June, then a rare mid-year increase to 76 cents from July 1 (2025 was 70 cents); medical and moving mileage is 20.5 cents in the first half and 23.5 cents in the second; charitable volunteer driving stays at 14 cents. The 2027 rates have not been published yet. The charitable rate is written into statute and moves only when Congress changes it.',
     },
     {
       q: 'Can my employer reimburse more or less than the IRS rate?',
@@ -4033,7 +4033,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'Which costing method should I use?',
-      a: 'The per-mile rate (70 cents is the 2025 IRS-style figure) prices the whole car: fuel, tires, maintenance, insurance, depreciation. The MPG method prices fuel only and typically understates the true cost by half.',
+      a: 'The per-mile rate (76 cents is the IRS business rate for July–December 2026) prices the whole car: fuel, tires, maintenance, insurance, depreciation. The MPG method prices fuel only and typically understates the true cost by half.',
     },
     {
       q: 'How is the time value computed?',

@@ -14,10 +14,10 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'comparar la carga FICA de autónomo frente a un asalariado W-2',
     ],
     faqs: [
-      { q: '¿Cómo se calcula el impuesto de autónomos?', a: 'Primero el beneficio neto se multiplica por 0,9235 para obtener los ingresos netos; sobre ellos se aplica el 12,4% de Seguridad Social (tope de 184.500 $ en 2026; 176.100 $ en 2025) y el 2,9% de Medicare sin tope, más un 0,9% adicional sobre lo que la suma de salarios W-2 e ingresos autónomos pase de 200.000 $ (250.000 $ en declaración conjunta), según el formulario 8959.' },
+      { q: '¿Cómo se calcula el impuesto de autónomos?', a: 'Primero el beneficio neto se multiplica por 0,9235 para obtener los ingresos netos; sobre ellos se aplica el 12,4% de Seguridad Social (tope de 192.300 $ en 2027; 184.500 $ en 2026) y el 2,9% de Medicare sin tope, más un 0,9% adicional sobre lo que la suma de salarios W-2 e ingresos autónomos pase de 200.000 $ (250.000 $ en declaración conjunta), según el formulario 8959.' },
       { q: '¿Por qué se grava el 92,35% y no todo el beneficio?', a: 'Un asalariado nunca paga FICA por la mitad del empleador, así que la ley permite al autónomo restar antes ese equivalente (7,65%): ingresos netos = beneficio × 0,9235. Por eso el tipo efectivo real es ≈14,13% y no el 15,3% nominal.' },
       { q: '¿Qué es la mitad deducible?', a: 'La mitad del SECA es un ajuste «above the line»: reduce el AGI aunque uses la deducción estándar, y además no vuelve a computar como ingreso para el propio SECA. Cuéntala en tus pagos trimestrales o pagarás de más cada trimestre.' },
-      { q: 'Tengo empleo W-2 y además un negocio: ¿pago dos veces la Seguridad Social?', a: 'No: los salarios y el ingreso autónomo comparten la misma base salarial. Si tu sueldo ya cubre el tope del año (184.500 $ en 2026), el ingreso del negocio se salta el 12,4% y solo paga el 2,9% de Medicare. La calculadora descuenta tus salarios W-2 del margen restante.' },
+      { q: 'Tengo empleo W-2 y además un negocio: ¿pago dos veces la Seguridad Social?', a: 'No: los salarios y el ingreso autónomo comparten la misma base salarial. Si tu sueldo ya cubre el tope del año (184.500 $ en 2026; 192.300 $ en 2027), el ingreso del negocio se salta el 12,4% y solo paga el 2,9% de Medicare. La calculadora descuenta tus salarios W-2 del margen restante.' },
     ],
     ui: {
       'in.netProfit': 'Beneficio neto del negocio',
@@ -26,6 +26,7 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'in.filing': 'Umbral de Medicare adicional',
       'inSuffix.netProfit': '$',
       'inSuffix.w2Wages': '$',
+      'opt.year.2027': '2027',
       'opt.year.2026': '2026',
       'opt.year.2025': '2025',
       'opt.year.2024': '2024',
@@ -48,7 +49,7 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'cmp.0': 'SECA (autónomo)',
       'cmp.1': 'FICA (asalariado W-2)',
       'cmpseg.0': 'Impuestos',
-      'note': '🧾 El SECA grava el 92,35% del beneficio neto (Anexo SE). La Seguridad Social (12,4%) se detiene en la base salarial (184.500 $ en 2026; 176.100 $ en 2025) y se comparte con tus salarios W-2; Medicare (2,9%) no tiene tope, más 0,9% sobre la suma de salarios W-2 e ingresos autónomos por encima de 200 k$ individual / 250 k$ conjunto (formulario 8959). La mitad del impuesto es deducible siempre.',
+      'note': '🧾 El SECA grava el 92,35% del beneficio neto (Anexo SE). La Seguridad Social (12,4%) se detiene en la base salarial (192.300 $ en 2027; 184.500 $ en 2026; 176.100 $ en 2025) y se comparte con tus salarios W-2; Medicare (2,9%) no tiene tope, más 0,9% sobre la suma de salarios W-2 e ingresos autónomos por encima de 200 k$ individual / 250 k$ conjunto (formulario 8959). La mitad del impuesto es deducible siempre.',
     },
   },
   de: {
@@ -59,10 +60,10 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'die FICA-Last von Selbstständigen und W-2-Angestellten vergleichen',
     ],
     faqs: [
-      { q: 'Wie wird die Selbstständigen-Steuer berechnet?', a: 'Der Nettogewinn wird mit 0,9235 multipliziert (Nettoerwerbseinkommen); darauf fallen 12,4 % Social Security (Basis 2026: 184.500 $; 2025: 176.100 $) und 2,9 % Medicare ohne Obergrenze, plus 0,9 % Zusatz-Medicare auf den Betrag, um den W-2-Löhne plus Selbstständigen-Einkommen zusammen 200.000 $ (Einzel) bzw. 250.000 $ (Zusammenveranlagung) übersteigen (Formular 8959).' },
+      { q: 'Wie wird die Selbstständigen-Steuer berechnet?', a: 'Der Nettogewinn wird mit 0,9235 multipliziert (Nettoerwerbseinkommen); darauf fallen 12,4 % Social Security (Basis 2027: 192.300 $; 2026: 184.500 $) und 2,9 % Medicare ohne Obergrenze, plus 0,9 % Zusatz-Medicare auf den Betrag, um den W-2-Löhne plus Selbstständigen-Einkommen zusammen 200.000 $ (Einzel) bzw. 250.000 $ (Zusammenveranlagung) übersteigen (Formular 8959).' },
       { q: 'Warum 92,35 % und nicht der ganze Gewinn?', a: 'Angestellte zahlen auf den Arbeitgeberanteil niemals FICA — Selbstständige dürfen dieses Äquivalent (7,65 %) vorher abziehen: Netto = Gewinn × 0,9235. Der effektive Satz liegt deshalb bei ≈14,13 % statt 15,3 %.' },
       { q: 'Was ist die abziehbare Hälfte?', a: 'Die Hälfte der SE-Steuer ist ein Above-the-line-Abzug: Sie senkt das AGI auch beim Standardabzug und zählt nicht erneut als Einkommen in die SE-Steuer. Wer sie bei den Quartalsvorauszahlungen vergisst, zahlt jedes Quartal zu viel.' },
-      { q: 'Ich habe W-2-Job und Gewerbe — zahle ich doppelt Social Security?', a: 'Nein — Löhne und Selbstständigen-Einkommen teilen sich dieselbe Bemessungsgrundlage. Deckt das Gehalt bereits die Jahresbasis ab (2026: 184.500 $), entfällt auf das Gewerbe der 12,4-%-Anteil komplett und es bleibt nur Medicare mit 2,9 %. Der Rechner zieht deine W-2-Löhne vom Restspielraum ab.' },
+      { q: 'Ich habe W-2-Job und Gewerbe — zahle ich doppelt Social Security?', a: 'Nein — Löhne und Selbstständigen-Einkommen teilen sich dieselbe Bemessungsgrundlage. Deckt das Gehalt bereits die Jahresbasis ab (2026: 184.500 $; 2027: 192.300 $), entfällt auf das Gewerbe der 12,4-%-Anteil komplett und es bleibt nur Medicare mit 2,9 %. Der Rechner zieht deine W-2-Löhne vom Restspielraum ab.' },
     ],
     ui: {
       'in.netProfit': 'Nettogewinn (Selbstständigkeit)',
@@ -71,6 +72,7 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'in.filing': 'Zusatz-Medicare-Schwelle',
       'inSuffix.netProfit': '$',
       'inSuffix.w2Wages': '$',
+      'opt.year.2027': '2027',
       'opt.year.2026': '2026',
       'opt.year.2025': '2025',
       'opt.year.2024': '2024',
@@ -93,7 +95,7 @@ export const SelfEmploymentTaxCalculatorL10n: ToolL10n = {
       'cmp.0': 'SECA (selbstständig)',
       'cmp.1': 'FICA (W-2-Angestellte)',
       'cmpseg.0': 'Steuern',
-      'note': '🧾 Die SE-Steuer erfasst 92,35 % des Nettogewinns (Schedule SE). Der 12,4-%-Social-Security-Anteil endet an der Lohnbasis (2026: 184.500 $; 2025: 176.100 $) und teilt sie mit W-2-Löhnen; Medicare läuft mit 2,9 % unbegrenzt, dazu 0,9 % auf W-2-Löhne plus Selbstständigen-Einkommen oberhalb von 200 T$/250 T$ (Formular 8959). Die Hälfte der Steuer ist immer absetzbar.',
+      'note': '🧾 Die SE-Steuer erfasst 92,35 % des Nettogewinns (Schedule SE). Der 12,4-%-Social-Security-Anteil endet an der Lohnbasis (2027: 192.300 $; 2026: 184.500 $; 2025: 176.100 $) und teilt sie mit W-2-Löhnen; Medicare läuft mit 2,9 % unbegrenzt, dazu 0,9 % auf W-2-Löhne plus Selbstständigen-Einkommen oberhalb von 200 T$/250 T$ (Formular 8959). Die Hälfte der Steuer ist immer absetzbar.',
     },
   },
 }

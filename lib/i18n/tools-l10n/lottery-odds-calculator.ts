@@ -10,7 +10,7 @@ export const LotteryOddsCalculatorL10n: ToolL10n = {
     faqs: [
       { q: '¿Cómo se calculan las probabilidades?', a: 'Con la hipergeométrica exacta en los dos bombos: C(K,a)·C(N−K,K−a)/C(N,K) en el principal, multiplicado por la misma fórmula en el bonus — el resultado coincide con el bote oficial de Powerball de 1 entre 292.201.338.' },
       { q: '¿Sirve de algo comprar más boletos?', a: 'Cada boleto es una combinación independiente: con 10 boletos tu probabilidad de bote es 10/292.201.338, unos 1 entre 29,2 millones — diez veces más en proporción, y aun así prácticamente cero en absoluto.' },
-      { q: '¿Qué lotería es más fácil de ganar?', a: 'El bote de EuroMillions está en 1 entre 139,8 millones, casi la mitad que Powerball (292,2); y su probabilidad de cualquier premio (~1 entre 13) también supera a la de los juegos de EE. UU. (~1 entre 24-25). El tamaño del bote es otra historia.' },
+      { q: '¿Qué lotería es más fácil de ganar?', a: 'El bote de EuroMillions está en 1 entre 139,8 millones, casi la mitad que Powerball (292,2); y su probabilidad de cualquier premio (~1 entre 13) también supera a la de los juegos de EE. UU. (~1 entre 23-25). El tamaño del bote es otra historia.' },
       { q: '¿Cómo funciona el modo personalizado?', a: 'Introduce el bombo principal N y los números K, y opcionalmente el bombo extra M/J. El bote es 1 ÷ [C(N,K)×C(M,J)], y «cualquier premio» pasa a ser «acertar al menos un número principal», porque cada operador define sus categorías.' },
     ],
     ui: {
@@ -41,7 +41,7 @@ export const LotteryOddsCalculatorL10n: ToolL10n = {
       'preset.3': 'Loto 6/49 + extra',
       'errInvalid': 'Bombo principal 2-99, jugados 1-12 y ≤ bombo, extra 0-3 y ≤ bombo extra',
       'match': 'Acierta',
-      'note': '🎲 Las probabilidades usan la hipergeométrica exacta en ambos bombos (principal + extra) y replican los botes oficiales: 1 entre 292.201.338 de Powerball y 1 entre 139.838.160 de EuroMillions. Estructuras: Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/25 · EuroMillions 5/50 + 2/12. En modo personalizado «cualquier premio» pasa a ser «al menos un número principal», porque cada operador define sus categorías.',
+      'note': '🎲 Las probabilidades usan la hipergeométrica exacta en ambos bombos (principal + extra) y replican los botes oficiales: 1 entre 292.201.338 de Powerball y 1 entre 139.838.160 de EuroMillions. Estructuras: Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/24 · EuroMillions 5/50 + 2/12. En modo personalizado «cualquier premio» pasa a ser «al menos un número principal», porque cada operador define sus categorías.',
     },
   },
   de: {
@@ -49,7 +49,7 @@ export const LotteryOddsCalculatorL10n: ToolL10n = {
     faqs: [
       { q: 'Wie werden die Wahrscheinlichkeiten berechnet?', a: 'Mit der exakten Hypergeometrischen in beiden Trommeln: C(K,a)·C(N−K,K−a)/C(N,K) in der Haupttrommel, multipliziert mit derselben Formel in der Zusatztrommel — das Ergebnis deckt sich mit dem offiziellen Powerball-Jackpot von 1 zu 292.201.338.' },
       { q: 'Bringen mehr Tipps etwas?', a: 'Jeder Tipp ist eine eigenständige Kombination: Mit 10 Tipps ist die Jackpot-Chance 10/292.201.338, also rund 1 zu 29,2 Millionen — proportional verzehnfacht, absolut betrachtet weiterhin fast null.' },
-      { q: 'Welche Lotterie ist leichter zu gewinnen?', a: 'Der EuroMillions-Jackpot liegt bei 1 zu 139,8 Millionen, fast halb so schwer wie Powerball (292,2); auch die Chance auf irgendeinen Gewinn (~1 zu 13) schlägt die US-Spiele (~1 zu 24-25). Die Jackpot-Größe ist dabei eine andere Frage.' },
+      { q: 'Welche Lotterie ist leichter zu gewinnen?', a: 'Der EuroMillions-Jackpot liegt bei 1 zu 139,8 Millionen, fast halb so schwer wie Powerball (292,2); auch die Chance auf irgendeinen Gewinn (~1 zu 13) schlägt die US-Spiele (~1 zu 23-25). Die Jackpot-Größe ist dabei eine andere Frage.' },
       { q: 'Wie funktioniert der eigene Modus?', a: 'Hauptrommel N und Anzahl K eingeben, optional Zusatztrommel M/J. Der Jackpot ist 1 ÷ [C(N,K)×C(M,J)]; „irgendein Gewinn“ bedeutet hier „mindestens eine Hauptnummer getroffen“, weil jeder Anbieter eigene Gewinnklassen definiert.' },
     ],
     ui: {
@@ -80,7 +80,7 @@ export const LotteryOddsCalculatorL10n: ToolL10n = {
       'preset.3': 'Lotto 6/49 + Zusatzzahl',
       'errInvalid': 'Hauptrommel 2-99, Tipps 1-12 und ≤ Trommel, Zusatzzahlen 0-3 und ≤ Zusatztrommel',
       'match': 'Treffer',
-      'note': '🎲 Die Wahrscheinlichkeiten nutzen die exakte Hypergeometrische in beiden Trommeln (Haupt + Zusatz) und treffen die offiziellen Jackpots: 1 zu 292.201.338 bei Powerball, 1 zu 139.838.160 bei EuroMillions. Trommelstrukturen: Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/25 · EuroMillions 5/50 + 2/12. Im eigenen Modus bedeutet „irgendein Gewinn“ stattdessen „mindestens eine Hauptnummer“, da jeder Anbieter eigene Klassen definiert.',
+      'note': '🎲 Die Wahrscheinlichkeiten nutzen die exakte Hypergeometrische in beiden Trommeln (Haupt + Zusatz) und treffen die offiziellen Jackpots: 1 zu 292.201.338 bei Powerball, 1 zu 139.838.160 bei EuroMillions. Trommelstrukturen: Powerball 5/69 + 1/26 · Mega Millions 5/70 + 1/24 · EuroMillions 5/50 + 2/12. Im eigenen Modus bedeutet „irgendein Gewinn“ stattdessen „mindestens eine Hauptnummer“, da jeder Anbieter eigene Klassen definiert.',
     },
   },
 }
