@@ -69,7 +69,7 @@ export const aboutPage: LocalizedPage = {
         heading: 'What We Build',
         blocks: [
           'We focus on utilities for developers, writers, and anyone who works in a browser. Each tool is designed around a single, clearly defined task — like converting a blog post title into a clean URL slug — and is accompanied by a guide explaining how to get the most out of it.',
-          'Under the hood, the site is a static-exported Next.js + TypeScript app that installs as a PWA: pages are pre-rendered files, and every calculation runs browser-locally. It currently ships 350 tools across 15 categories, with the interface available in 3 languages (English, Español, Deutsch).',
+          'Under the hood, the site is a static-exported Next.js + TypeScript app that installs as a PWA: pages are pre-rendered files, and every calculation runs browser-locally. It currently ships more than 350 tools across 17 categories, with the interface available in 3 languages (English, Español, Deutsch).',
           'New tools are added regularly. If there is something you wish existed, {let us know} — reader requests have shaped more than one tool on this site.',
           'Curious how all of this fits together? There is a full {architecture write-up} on the blog.',
         ],
@@ -113,7 +113,7 @@ export const aboutPage: LocalizedPage = {
         heading: 'Qué construimos',
         blocks: [
           'Nos centramos en utilidades para desarrolladores, escritores y cualquiera que trabaje en un navegador. Cada herramienta gira en torno a una única tarea bien definida — como convertir el título de un artículo en un slug URL limpio — y viene con una guía para sacarle el máximo.',
-          'Bajo el capó, el sitio es una aplicación Next.js + TypeScript exportada estáticamente e instalable como PWA: las páginas son archivos prerenderizados y cada cálculo corre localmente en el navegador. Hoy reúne 350 herramientas en 15 categorías, con la interfaz disponible en 3 idiomas (English, Español, Deutsch).',
+          'Bajo el capó, el sitio es una aplicación Next.js + TypeScript exportada estáticamente e instalable como PWA: las páginas son archivos prerenderizados y cada cálculo corre localmente en el navegador. Hoy reúne más de 350 herramientas en 17 categorías, con la interfaz disponible en 3 idiomas (English, Español, Deutsch).',
           'Añadimos herramientas nuevas con regularidad. Si echas en falta algo, {dínoslo} — las peticiones de los lectores han dado forma a más de una herramienta en este sitio.',
           '¿Curioso por cómo encaja todo? En el blog hay un {repaso completo de la arquitectura}.',
         ],
@@ -156,7 +156,7 @@ export const aboutPage: LocalizedPage = {
         heading: 'Was wir bauen',
         blocks: [
           'Wir konzentrieren uns auf Helfer für Entwickler, Schreibende und alle, die im Browser arbeiten. Jedes Werkzeug ist um eine einzige klar definierte Aufgabe herum gebaut — etwa einen Blogtitel in einen sauberen URL-Slug umzuwandeln — und wird von einer Anleitung begleitet, die zeigt, wie du das Meiste herausholst.',
-          'Unter der Haube ist die Seite eine statisch exportierte Next.js-+-TypeScript-Anwendung, die sich als PWA installieren lässt: Seiten sind vorgerenderte Dateien, und jede Berechnung läuft lokal im Browser. Aktuell umfasst sie 350 Werkzeuge in 15 Kategorien, die Oberfläche gibt es in 3 Sprachen (English, Español, Deutsch).',
+          'Unter der Haube ist die Seite eine statisch exportierte Next.js-+-TypeScript-Anwendung, die sich als PWA installieren lässt: Seiten sind vorgerenderte Dateien, und jede Berechnung läuft lokal im Browser. Aktuell umfasst sie mehr als 350 Werkzeuge in 17 Kategorien, die Oberfläche gibt es in 3 Sprachen (English, Español, Deutsch).',
           'Neue Werkzeuge kommen regelmäßig dazu. Wenn du dir etwas wünschst, das es noch nicht gibt, {sag uns Bescheid} — Leserwünsche haben hier schon mehr als ein Werkzeug geprägt.',
           'Neugierig, wie das alles zusammengebaut ist? Im Blog gibt es eine {vollständige Architektur-Rückschau}.',
         ],

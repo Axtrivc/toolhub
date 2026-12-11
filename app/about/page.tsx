@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { LocalizedPageShell } from '@/components/LocalizedPageShell'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
+import { getPublishedTools } from '@/lib/tools'
 
 const title = 'About ToolHub — Independent & Browser-First'
 const description =
-  'Who builds ToolHub, how a static-exported Next.js + TypeScript site ships 350 tools that run locally in your browser, and what data stays on your device.'
+  `Who builds ToolHub, how a static-exported Next.js + TypeScript site ships ${getPublishedTools().length} tools that run locally in your browser, and what data stays on your device.`
 
 export const metadata: Metadata = {
   title,

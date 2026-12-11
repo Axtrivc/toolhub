@@ -120,7 +120,7 @@ export const howIBuiltToolHubArticle: LocalizedArticle = {
       {
         heading: 'Project log — October 29, 2026',
         blocks: [
-          'This article was originally published with **169 tools and 676 tool-level structured-data blocks**. ToolHub now has **350 tools across 15 categories**, three interface languages, and **1,400 tool-level JSON-LD blocks (350 × 4)**. The 169/676 figures below are preserved as the August 2026 historical snapshot, not presented as the current count.',
+          'This article was originally published with **169 tools and 676 tool-level structured-data blocks**. ToolHub now has **350+ tools across 17 categories**, three interface languages, and **1,400 tool-level JSON-LD blocks (350 × 4)**. The 169/676 figures below are preserved as the August 2026 historical snapshot, not presented as the current count.',
           'The implementation has also evolved: result cards show final values without animation intermediates, synthetic ratings have been removed, ad units require real numeric IDs, and the privacy policy distinguishes local computation from values placed in shareable URLs. Reserving ad space reduces layout shift; it is not a guarantee of measured zero CLS in every scenario.',
         ],
       },
@@ -276,7 +276,7 @@ export const howIBuiltToolHubArticle: LocalizedArticle = {
       {
         heading: 'Registro del proyecto — 29 de octubre de 2026',
         blocks: [
-          'El artículo se publicó originalmente con **169 herramientas y 676 bloques de datos estructurados**. Ahora ToolHub tiene **350 herramientas en 15 categorías**, tres idiomas y **1.400 bloques JSON-LD de herramientas (350 × 4)**. Las cifras 169/676 se conservan como la instantánea histórica de agosto de 2026, no como el recuento actual.',
+          'El artículo se publicó originalmente con **169 herramientas y 676 bloques de datos estructurados**. Ahora ToolHub tiene **más de 350 herramientas en 17 categorías**, tres idiomas y **1.400 bloques JSON-LD de herramientas (350 × 4)**. Las cifras 169/676 se conservan como la instantánea histórica de agosto de 2026, no como el recuento actual.',
           'La implementación también ha cambiado: los resultados muestran valores finales sin interpolaciones, las valoraciones sintéticas se han eliminado, los anuncios exigen IDs numéricos reales y la privacidad distingue el cálculo local de los valores en URLs compartidas. Reservar espacio publicitario reduce el desplazamiento; no garantiza un CLS cero medido en todos los casos.',
         ],
       },
@@ -430,7 +430,7 @@ export const howIBuiltToolHubArticle: LocalizedArticle = {
       {
         heading: 'Projektprotokoll — 29. Oktober 2026',
         blocks: [
-          'Der Artikel erschien ursprünglich mit **169 Werkzeugen und 676 strukturierten Datenblöcken**. ToolHub umfasst jetzt **350 Werkzeuge in 15 Kategorien**, drei Sprachen und **1.400 JSON-LD-Blöcke auf Werkzeugebene (350 × 4)**. Die Werte 169/676 bleiben als historischer Stand vom August 2026 erhalten und sind nicht die aktuelle Zahl.',
+          'Der Artikel erschien ursprünglich mit **169 Werkzeugen und 676 strukturierten Datenblöcken**. ToolHub umfasst jetzt **mehr als 350 Werkzeuge in 17 Kategorien**, drei Sprachen und **1.400 JSON-LD-Blöcke auf Werkzeugebene (350 × 4)**. Die Werte 169/676 bleiben als historischer Stand vom August 2026 erhalten und sind nicht die aktuelle Zahl.',
           'Die Implementierung hat sich ebenfalls weiterentwickelt: Ergebniskarten zeigen Endwerte ohne Zwischenanimation, synthetische Bewertungen wurden entfernt, Werbung verlangt echte numerische IDs, und die Datenschutzerklärung trennt lokale Berechnung von Werten in teilbaren URLs. Reservierter Werbeplatz reduziert Layoutverschiebungen, garantiert aber nicht in jedem Szenario einen gemessenen CLS-Wert von null.',
         ],
       },

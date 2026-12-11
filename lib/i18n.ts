@@ -209,6 +209,7 @@ export interface Dict {
   hubTaglineConverters: string
   hubTaglineUtilities: string
   hubExploreAll: string // "Explore all {count} tools"
+  hubShowAll: string // "Show all {count} tools" (expands the theme in place on the homepage)
   toolsCount: string // 主题头 "{count} tools"
   hubBackToThemes: string // 从主题过滤视图返回总览 "All themes"
   // 工作台折叠抽屉(Quick Access + Scratchpad 容器)
@@ -364,7 +365,7 @@ export interface Dict {
 
 const en: Dict = {
   navAllTools: 'All Tools',
-  toolsDirHeroBody: "{count} free online tools across finance, math, health, unit conversion, text, and developer utilities. Pick a category below or search from the home page.",
+  toolsDirHeroBody: "{count} free online tools across finance, math, health, unit conversion, text, and developer utilities. Pick a category below or filter by name.",
   toolsDirCta: "search from the home page",
   toolsDirCategoriesAria: "Tool categories",
   toolsDirSeoTitle: "One Toolbox for Everyday Tasks",
@@ -488,6 +489,7 @@ const en: Dict = {
   hubTaglineConverters: 'Units, time & number formats — instant conversions',
   hubTaglineUtilities: 'Everyday math, health, time & education helpers',
   hubExploreAll: 'Explore all {count} tools',
+  hubShowAll: 'Show all {count} tools',
   toolsCount: '{count} tools',
   hubBackToThemes: 'All themes',
   workspaceDrawerSubtitle: 'Saved tools, recents & scratchpad',

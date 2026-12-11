@@ -222,7 +222,7 @@ function MortgageDemoCell() {
             {t(locale, 'bentoMortgageParams')}
           </div>
           <div className="mt-1 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-            {t(locale, 'bentoMortgageDemo')}: <span className="font-mono font-medium">{typed || '\u00a0'}</span>%
+            {t(locale, 'bentoMortgageDemo')}: <span className="font-mono font-medium">{typed}</span>{showTyping && <span aria-hidden="true" className="animate-pulse">|</span>}{typed ? '%' : ''}
           </div>
         </div>
         <div className="text-right">

@@ -99,15 +99,21 @@ export function LoanCalculatorClient() {
     const p = amountN
     const r = rateN
     const y = yearsN
-    // 年限过短(y < 1/12 ⇒ months = Math.round(0.04×12) = 0)会导致除零 → Infinity/NaN。
-    // 要求 months >= 1,即 years >= 1/12(约 0.0833 年),否则显示空结果提示。
-    if (p <= 0 || y < 1 / 12 || !isFinite(p) || !isFinite(r) || !isFinite(y)) return null
+    // 三项都没填才走空态;任何一项填了但不合法,都要明确告诉用户是哪一项(而不是静默清空结果)。
+    if (amount.trim() === '' || rate.trim() === '' || years.trim() === '') return null
+    if (!isFinite(p)) return { error: L('errAmountInvalid', 'Loan amount must be a number, e.g. 20000.') }
+    if (!isFinite(r)) return { error: L('errRateInvalid', 'Interest rate must be a number, e.g. 7.5.') }
+    if (!isFinite(y)) return { error: L('errTermInvalid', 'Loan term must be a number of years, e.g. 5.') }
+    if (p <= 0) return { error: L('errAmountPositive', 'Loan amount must be greater than $0.') }
+    if (p > 1e10) return { error: L('errAmountTooLarge', 'Loan amount is too large — $10 billion maximum.') }
+    // 年限过短(y < 1/12 ⇒ months = 0)会导致除零 → Infinity/NaN,要求至少 1 个月。
+    if (y < 1 / 12) return { error: L('errTermTooShort', 'Loan term must be at least 1 month (about 0.09 years).') }
     // 负利率会算出负利息;期限过长会生成数百万行摊销表卡死页面,均直接拦截(0% 利率合法)。
     if (r < 0) return { error: L('errNegativeRate', 'Interest rate cannot be negative — enter 0% or more.') }
     if (y > 50) return { error: L('errTermTooLong', 'Loan term is too long — 50 years (600 months) maximum.') }
     return calcLoan(p, r, y)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amountN, rateN, yearsN, locale])
+  }, [amount, rate, years, amountN, rateN, yearsN, locale])
 
   // 一键加载示例(典型房贷:$400k / 6.8% / 30 年),数据来自 lib/tool-samples.ts
   const handleLoadSample = useCallback(() => {
