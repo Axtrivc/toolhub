@@ -67,7 +67,7 @@ export function HomeSitemapHubs({ tools }: { tools: ToolLink[] }) {
               {/* 首行:主题聚合入口(?hub= 直接选中该主题视图) */}
               <li>
                 <Link prefetch={false} href={`/#hub-${hub.id}`} className={`${LINK_CLASS} font-medium`}>
-                  {t(locale, 'hubExploreAll', { count: hub.categories.reduce((n, c) => n + (counts.get(c) ?? 0), 0) })}
+                  {t(locale, 'hubShowAll', { count: hub.categories.reduce((n, c) => n + (counts.get(c) ?? 0), 0) })}
                   <span aria-hidden="true" className={UNDERLINE_CLASS} />
                 </Link>
               </li>

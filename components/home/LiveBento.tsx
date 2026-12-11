@@ -7,7 +7,7 @@
  *  1. 快速百分比(两输入即时出结果)
  *  2. cm ↔ in 迷你换算(带交换按钮)
  *  3. 房贷月供自动演示(打字→出结果循环;reduced-motion 静帧)
- *  4. 实时访客(复用 SiteStats 的 D1 链路缓存,失败静默隐藏)
+ *  4. (已移除)实时访客:低流量期公开计数反而削弱信任,改为仅站长可见(见 SiteStats)
  *  5. 今日格(日期/周数/年末倒计时,挂载后填充)
  *
  * SSR 约束:1/2/3 首帧即渲染默认值终值(确定性,无水合差异);
@@ -15,13 +15,12 @@
  * 每格底部 → 链到对应完整工具页(内链,SEO 不减反增)。
  */
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { LocaleLink as Link } from '@/components/LocaleLink'
 import { useApp } from '@/components/providers/AppProviders'
 import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import { t } from '@/lib/i18n'
 import { fmtUSD } from '@/lib/format'
-import { statsCache } from '@/components/SiteStats'
 
 /* ──────────────────────────── 小工具:单元格容器 ──────────────────────────── */
 
@@ -96,7 +95,7 @@ function PercentCell() {
   const result = Number.isFinite(p) && Number.isFinite(v) ? (p / 100) * v : null
 
   return (
-    <BentoCell title={t(locale, 'bentoPercentTitle')} href="/tools/percentage-calculator" className="sm:col-span-3 lg:col-span-2">
+    <BentoCell title={t(locale, 'bentoPercentTitle')} href="/tools/percentage-calculator">
       <div className="flex items-end gap-2">
         <div className="w-24">
           <MiniInput value={pct} onChange={setPct} suffix="%" ariaLabel="percent" />
@@ -134,7 +133,7 @@ function ConverterCell() {
   const result = Number.isFinite(n) ? (dir === 'cm2in' ? n / CM_PER_IN : n * CM_PER_IN) : null
 
   return (
-    <BentoCell title={t(locale, 'bentoConverterTitle')} href="/tools/length-converter" className="sm:col-span-3 lg:col-span-2">
+    <BentoCell title={t(locale, 'bentoConverterTitle')} href="/tools/length-converter">
       <div className="flex items-center gap-2">
         <div className="w-24">
           <MiniInput value={raw} onChange={setRaw} suffix={fromUnit} ariaLabel={fromUnit} />
@@ -215,14 +214,14 @@ function MortgageDemoCell() {
   const payment = monthlyPI(DEMO_PRINCIPAL, parseFloat(DEMO_RATE), DEMO_MONTHS)
 
   return (
-    <BentoCell title={t(locale, 'bentoMortgageTitle')} href="/tools/mortgage-calculator" className="sm:col-span-3 lg:col-span-2">
+    <BentoCell title={t(locale, 'bentoMortgageTitle')} href="/tools/mortgage-calculator">
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-xs" style={{ color: 'rgb(var(--text-subtle))' }}>
             {t(locale, 'bentoMortgageParams')}
           </div>
           <div className="mt-1 text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-            {t(locale, 'bentoMortgageDemo')}: <span className="font-mono font-medium">{typed || '\u00a0'}</span>%
+            {t(locale, 'bentoMortgageDemo')}: <span className="font-mono font-medium">{typed}</span>{showTyping && <span aria-hidden="true" className="animate-pulse">|</span>}{typed ? '%' : ''}
           </div>
         </div>
         <div className="text-right">
@@ -234,74 +233,6 @@ function MortgageDemoCell() {
           </div>
           <div className="text-xs uppercase tracking-wide" style={{ color: 'rgb(var(--text-subtle))' }}>
             {t(locale, 'bentoMortgageMonthly')}
-          </div>
-        </div>
-      </div>
-    </BentoCell>
-  )
-}
-
-/* ──────────────────────────── 4. 实时访客(计数动画) ──────────────────────────── */
-
-function CountUp({ to }: { to: number }) {
-  const reduceMotion = useReducedMotion()
-  const [shown, setShown] = useState(reduceMotion ? to : 0)
-  const rafRef = useRef<number>(0)
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setShown(to)
-      return
-    }
-    const start = performance.now()
-    const dur = 900
-    const step = (now: number) => {
-      const k = Math.min(1, (now - start) / dur)
-      // easeOutCubic
-      setShown(Math.round(to * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) rafRef.current = requestAnimationFrame(step)
-    }
-    rafRef.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [to, reduceMotion])
-
-  return <span className="tabular-nums">{shown.toLocaleString('en-US')}</span>
-}
-
-function VisitorsCell() {
-  const { locale } = useApp()
-  const [stats, setStats] = useState(statsCache.value)
-
-  useEffect(() => {
-    if (statsCache.value) {
-      setStats(statsCache.value)
-      return
-    }
-    const handler = () => setStats(statsCache.value)
-    window.addEventListener('toolhub-stats', handler)
-    return () => window.removeEventListener('toolhub-stats', handler)
-  }, [])
-
-  // 无数据(本地 dev/未绑 D1):整格静默消失;TodayCell 用响应式 col-span 兜底占满行
-  if (!stats) return null
-
-  return (
-    <BentoCell title={t(locale, 'bentoVisitorsTitle')} href="/tools" className="sm:col-span-3">
-      <div className="flex items-baseline justify-between">
-        <div>
-          <div className="font-serif text-3xl font-normal tracking-[-.5px] text-ink tabular-nums">
-            <CountUp to={stats.visitors} />
-          </div>
-          <div className="text-xs uppercase tracking-wide" style={{ color: 'rgb(var(--text-subtle))' }}>
-            {t(locale, 'bentoVisitorsToday')}
-          </div>
-        </div>
-        <div className="text-right">
-          <div className="text-sm font-semibold tabular-nums" style={{ color: 'rgb(var(--text-muted))' }}>
-            <CountUp to={stats.total} />
-          </div>
-          <div className="text-xs uppercase tracking-wide" style={{ color: 'rgb(var(--text-subtle))' }}>
-            {t(locale, 'bentoVisitorsTotal')}
           </div>
         </div>
       </div>
@@ -336,7 +267,7 @@ function TodayCell() {
     : null
 
   return (
-    <BentoCell title={t(locale, 'bentoTodayTitle')} href="/tools/age-calculator" className="sm:col-span-3">
+    <BentoCell title={t(locale, 'bentoTodayTitle')} href="/tools/age-calculator">
       <div className="font-serif text-3xl font-normal tracking-[-.5px] text-ink">
         {now ? now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—'}
       </div>
@@ -362,11 +293,10 @@ export function LiveBento() {
           {t(locale, 'bentoSubtitle')}
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <PercentCell />
         <ConverterCell />
         <MortgageDemoCell />
-        <VisitorsCell />
         <TodayCell />
       </div>
     </section>

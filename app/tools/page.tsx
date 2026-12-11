@@ -6,6 +6,7 @@ import { buildItemListJsonLd } from '@/lib/seo'
 import {
   ToolCategoryPills,
   ToolDirectoryCard,
+  ToolDirectoryFilter,
   ToolDirectoryHeading,
   ToolDirectoryHeroBody,
   ToolDirectoryTitle,
@@ -64,10 +65,13 @@ export default function ToolsHubPage() {
         categories={categories.map(([category, categoryTools]) => [category, categoryTools.length])}
       />
 
+      {/* 目录内过滤:客户端显隐 SSR 卡片,不改变抓取到的 HTML */}
+      <ToolDirectoryFilter total={all.length} />
+
       {/* 分类分组展示全量工具(卡片/标题由客户端组件本地化)。
           不设 id 锚点:分类名含空格不是合法 id,且分类跳转已统一走首页 ?category= 深链。 */}
       {categories.map(([category, categoryTools]) => (
-        <section key={category} id={categoryAnchor(category)} className="mb-16 md:mb-24">
+        <section key={category} id={categoryAnchor(category)} data-tool-section="" className="mb-16 md:mb-24">
           <ToolDirectoryHeading category={category} count={categoryTools.length} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categoryTools.map((tool) => (

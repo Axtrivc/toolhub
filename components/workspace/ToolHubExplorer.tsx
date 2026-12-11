@@ -259,7 +259,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
                 <Link prefetch={false} href={`/#hub-${hub.id}`}
                   onClick={(e) => { e.preventDefault(); selectHub(hub.id) }}
                   className={`inline-flex items-center gap-1.5 text-sm font-medium ${featured ? 'text-primary' : 'text-brand-700 dark:text-primary'}`}>
-                  {t(locale, 'hubExploreAll', { count })}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {t(locale, 'hubShowAll', { count })}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>

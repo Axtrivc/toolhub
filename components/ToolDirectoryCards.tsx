@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { categoryAnchor } from '@/lib/category-anchor'
 import { LocaleLink as Link } from '@/components/LocaleLink'
 import type { ToolMeta } from '@/lib/tool-types'
@@ -15,10 +16,18 @@ import { t, tc, getToolName, getToolShortIntro } from '@/lib/i18n'
  */
 export function ToolDirectoryCard({ tool }: { tool: ToolMeta }) {
   const { locale } = useApp()
+  const name = getToolName(locale, tool.slug, tool.name)
+  const intro = getToolShortIntro(locale, tool.slug, tool.shortIntro)
+  // 供目录页过滤框使用:英文原名 + 当前语言名 + 简介 + 分类 + slug,统一小写
+  const haystack = [tool.name, name, tool.shortIntro, intro, tool.category, tc(locale, tool.category), tool.slug.replace(/-/g, ' ')]
+    .join(' ')
+    .toLowerCase()
   return (
     <Link
       href={`/tools/${tool.slug}/`}
-      className="flex flex-col gap-2 rounded-xl border border-hairline bg-card p-5 text-ink"
+      data-tool-card=""
+      data-search={haystack}
+      className="flex min-w-0 flex-col gap-2 rounded-xl border border-hairline bg-card p-5 text-ink"
     >
       <div className="flex items-center justify-between gap-3">
         <span
@@ -34,12 +43,12 @@ export function ToolDirectoryCard({ tool }: { tool: ToolMeta }) {
         </span>
       </div>
       <h3
-        className="mt-2 font-serif text-[1.75rem] font-normal leading-tight tracking-[-.3px] text-ink"
+        className="mt-2 font-serif text-[1.75rem] font-normal leading-tight tracking-[-.3px] text-ink [overflow-wrap:anywhere] hyphens-auto"
       >
-        {getToolName(locale, tool.slug, tool.name)}
+        {name}
       </h3>
       <p className="text-sm leading-6 text-body">
-        {getToolShortIntro(locale, tool.slug, tool.shortIntro)}
+        {intro}
       </p>
     </Link>
   )
@@ -64,32 +73,10 @@ export function ToolDirectoryHeading({
   )
 }
 
-/** 目录页 hero 说明段(带内嵌"从首页搜索"链接) */
+/** 目录页 hero 说明段 */
 export function ToolDirectoryHeroBody({ count }: { count: number }) {
   const { locale } = useApp()
-  const body = t(locale, 'toolsDirHeroBody', { count })
-  const cta = t(locale, 'toolsDirCta')
-  // hero 文案把 CTA 短语作为尾句嵌入;按语言包里是否包含该短语拆分渲染链接
-  const idx = body.indexOf(cta)
-  if (idx >= 0) {
-    return (
-      <p className="mt-5 text-lg leading-relaxed text-body">
-        {body.slice(0, idx)}
-        <Link href="/" className="text-brand-700 underline underline-offset-2 dark:text-primary">
-          {cta}
-        </Link>
-        {body.slice(idx + cta.length)}
-      </p>
-    )
-  }
-  return (
-    <p className="mt-5 text-lg leading-relaxed text-body">
-      {body}{' '}
-      <Link href="/" className="text-brand-700 underline underline-offset-2 dark:text-primary">
-        {cta}
-      </Link>
-    </p>
-  )
+  return <p className="mt-5 text-lg leading-relaxed text-body">{t(locale, 'toolsDirHeroBody', { count })}</p>
 }
 
 /** 目录页 H1(客户端取当前语言,复用 navAllTools;SSR 恒英文,SEO 标题由 metadata 保证) */
@@ -110,7 +97,7 @@ export function ToolCategoryPills({ categories }: { categories: Array<[string, n
   const { locale } = useApp()
   return (
     <nav
-      className="mb-14 flex flex-wrap gap-1 border-y border-hairline py-4"
+      className="mb-6 flex flex-wrap gap-1 border-y border-hairline py-4"
       aria-label="Tool categories"
     >
       {categories.map(([category, count]) => (
@@ -123,5 +110,100 @@ export function ToolCategoryPills({ categories }: { categories: Array<[string, n
         </Link>
       ))}
     </nav>
+  )
+}
+
+/** 编辑距离(仅用于短词的拼写容错,如 morgage → mortgage) */
+function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3
+  const dp = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0]
+    dp[0] = i
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j]
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1))
+      prev = tmp
+    }
+  }
+  return dp[b.length]
+}
+
+/** 单个关键词是否命中:子串优先,4 个字母以上的词允许 1 处拼写错误 */
+function tokenMatches(haystack: string, words: string[], token: string): boolean {
+  if (haystack.includes(token)) return true
+  if (token.length < 4) return false
+  return words.some((w) => editDistance(w, token) <= 1)
+}
+
+/**
+ * 目录页过滤框:在服务端渲染好的全量卡片上做客户端显隐,
+ * 不改 SSR 输出(爬虫仍看到全部 351 张卡片),只切换 hidden。
+ * 支持 / 键聚焦、Esc 清空,并在没有结果时给出出口。
+ */
+export function ToolDirectoryFilter({ total }: { total: number }) {
+  const { locale } = useApp()
+  const [query, setQuery] = useState('')
+  const [visible, setVisible] = useState(total)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
+    let shown = 0
+    document.querySelectorAll<HTMLElement>('[data-tool-section]').forEach((section) => {
+      let inSection = 0
+      section.querySelectorAll<HTMLElement>('[data-tool-card]').forEach((card) => {
+        const hay = card.dataset.search ?? ''
+        const words = tokens.length ? hay.split(/[^a-z0-9\u00c0-\u024f]+/) : []
+        const ok = tokens.every((tk) => tokenMatches(hay, words, tk))
+        card.hidden = !ok
+        if (ok) inSection++
+      })
+      section.hidden = inSection === 0
+      shown += inSection
+    })
+    setVisible(shown)
+  }, [query, locale])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      if (e.key === '/' && !typing) {
+        e.preventDefault()
+        inputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="mb-8">
+      <label htmlFor="tool-filter" className="sr-only">
+        {t(locale, 'searchPlaceholder', { count: total })}
+      </label>
+      <input
+        ref={inputRef}
+        id="tool-filter"
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setQuery('')
+        }}
+        placeholder={t(locale, 'searchPlaceholder', { count: total })}
+        autoComplete="off"
+        spellCheck={false}
+        className="w-full rounded-xl border border-hairline bg-card px-4 py-3 text-base text-ink placeholder:text-muted-ink focus:outline-none focus:ring-2 focus:ring-primary"
+      />
+      <p className="mt-2 text-sm text-body" aria-live="polite">
+        {query.trim()
+          ? visible > 0
+            ? t(locale, 'searchMatchesCount', { count: visible })
+            : t(locale, 'searchNoResults')
+          : null}
+      </p>
+    </div>
   )
 }

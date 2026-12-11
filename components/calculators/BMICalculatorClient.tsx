@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CalculatorField, ResultCard, CalculatorNote } from '@/components/calculator/CalculatorField'
 import { PresetChips } from '@/components/calculator/PresetChips'
 import { GaugeChart } from '@/components/charts/GaugeChart'
@@ -86,27 +86,43 @@ export function BMICalculatorClient() {
   const [heightFt, setHeightFt] = useState('') // imperial: ft + in 双输入框,内部合成英寸
   const [heightIn, setHeightIn] = useState('')
   const [weight, setWeight] = useState('65') // metric: kg / imperial: lb
+  // 单位来回切换时保留用户原始输入:若切换后未改动,切回时恢复原值(避免 170 → 169.9 的舍入漂移)
+  const lastSwitch = useRef<{ from: Unit; before: { height: string; heightFt: string; heightIn: string; weight: string }; after: { height: string; heightFt: string; heightIn: string; weight: string } } | null>(null)
 
   // 切换单位制:按 1in=2.54cm、1lb=0.45359237kg 就地换算并保留数值,不清空
   const switchUnit = (u: Unit) => {
     if (u === unit) return
+    const now = { height, heightFt, heightIn, weight }
+    const snap = lastSwitch.current
+    if (snap && snap.from === u && JSON.stringify(snap.after) === JSON.stringify(now)) {
+      setHeight(snap.before.height)
+      setHeightFt(snap.before.heightFt)
+      setHeightIn(snap.before.heightIn)
+      setWeight(snap.before.weight)
+      lastSwitch.current = null
+      setUnit(u)
+      return
+    }
+    let next = { ...now }
     if (u === 'imperial') {
       const cm = Number(height)
       if (isFinite(cm) && cm > 0) {
         const [ft, inch] = splitInches(cm / CM_PER_IN)
-        setHeightFt(ft)
-        setHeightIn(inch)
+        next = { ...next, heightFt: ft, heightIn: inch }
       } else {
-        setHeightFt('')
-        setHeightIn('')
+        next = { ...next, heightFt: '', heightIn: '' }
       }
-      setWeight(convertInput(weight, 1 / LB_PER_KG))
+      next.weight = convertInput(weight, 1 / LB_PER_KG)
     } else {
       const totalIn = Number(heightFt) * 12 + Number(heightIn)
-      if (isFinite(totalIn) && totalIn > 0) setHeight(String(Number((totalIn * CM_PER_IN).toFixed(1))))
-      else setHeight('')
-      setWeight(convertInput(weight, LB_PER_KG))
+      next.height = isFinite(totalIn) && totalIn > 0 ? String(Number((totalIn * CM_PER_IN).toFixed(1))) : ''
+      next.weight = convertInput(weight, LB_PER_KG)
     }
+    setHeight(next.height)
+    setHeightFt(next.heightFt)
+    setHeightIn(next.heightIn)
+    setWeight(next.weight)
+    lastSwitch.current = { from: unit, before: now, after: next }
     setUnit(u)
   }
 
@@ -122,7 +138,26 @@ export function BMICalculatorClient() {
     }
   }
 
-  const valid = isFinite(bmi) && bmi > 0
+  // 输入校验:填了但不合理时明确指出是哪一项,而不是静默显示空态或算出 5000000.0 这种值
+  const heightEntered = unit === 'metric' ? height.trim() !== '' : heightFt.trim() !== '' || heightIn.trim() !== ''
+  const weightEntered = weight.trim() !== ''
+  const [hMin, hMax] = unit === 'metric' ? [50, 272] : [20, 107] // cm / 英寸
+  const [wMin, wMax] = unit === 'metric' ? [2, 650] : [5, 1430] // kg / lb
+  let inputError: string | null = null
+  if (heightEntered && weightEntered) {
+    if (!isFinite(h) || h <= 0) inputError = L('errHeightPositive', 'Height must be greater than 0.')
+    else if (!isFinite(w) || w <= 0) inputError = L('errWeightPositive', 'Weight must be greater than 0.')
+    else if (h < hMin || h > hMax)
+      inputError = unit === 'metric'
+        ? L('errHeightRangeMetric', 'Height looks off — enter a value between 50 and 272 cm.')
+        : L('errHeightRangeImperial', 'Height looks off — enter between 1 ft 8 in and 8 ft 11 in.')
+    else if (w < wMin || w > wMax)
+      inputError = unit === 'metric'
+        ? L('errWeightRangeMetric', 'Weight looks off — enter a value between 2 and 650 kg.')
+        : L('errWeightRangeImperial', 'Weight looks off — enter a value between 5 and 1,430 lb.')
+  }
+
+  const valid = !inputError && isFinite(bmi) && bmi > 0
   const category = valid ? getCategory(bmi) : null
 
   // 健康体重范围(BMI 18.5-24.9)
@@ -246,6 +281,10 @@ export function BMICalculatorClient() {
               </div>
             </div>
           )}
+        </div>
+      ) : inputError ? (
+        <div role="status" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-800/60 dark:bg-red-950/30 dark:text-red-300">
+          ⚠️ {inputError}
         </div>
       ) : (
         <div className="rounded-lg border-2 border-dashed p-6 text-center text-sm" style={{ borderColor: 'rgb(var(--border-strong))', color: 'rgb(var(--text-subtle))' }}>

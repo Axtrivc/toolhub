@@ -37,6 +37,9 @@ export const statsCache: { value: Stats | null } = { value: null }
 /** 访客随机 ID 的 localStorage key(仅本机可见,永不上传原文) */
 const VID_KEY = 'toolhub-vid'
 
+/** 站长开关:为 '1' 时在页脚展示访客计数(公开访客默认不展示) */
+const SHOW_KEY = 'toolhub-show-stats'
+
 /** 数字按语言本地化分隔(en 12,345 / de 12.345 / zh 12,345) */
 const NUMBER_LOCALE: Record<Locale, string> = {
   en: 'en-US',
@@ -84,6 +87,18 @@ export function SiteStats() {
   const [stats, setStats] = useState<Stats | null>(null)
   // 端点不存在(本地 dev/未绑 D1)后永久放弃,避免每次路由切换都白发请求
   const dead = useRef(false)
+  const [showStats, setShowStats] = useState(false)
+
+  useEffect(() => {
+    try {
+      const flag = new URLSearchParams(window.location.search).get('stats')
+      if (flag === '1') localStorage.setItem(SHOW_KEY, '1')
+      if (flag === '0') localStorage.removeItem(SHOW_KEY)
+      setShowStats(localStorage.getItem(SHOW_KEY) === '1')
+    } catch {
+      /* localStorage 不可用:保持隐藏 */
+    }
+  }, [])
 
   useEffect(() => {
     if (dead.current) return
@@ -119,8 +134,9 @@ export function SiteStats() {
     }
   }, [pathname])
 
-  // 拿到数据前不渲染(也覆盖 SSR 首帧,无 hydration mismatch)
-  if (!stats) return null
+  // 拿到数据前不渲染(也覆盖 SSR 首帧,无 hydration mismatch)。
+  // 计数照常上报,但只对站长展示:访问任意页带 ?stats=1 开启(写入 localStorage),?stats=0 关闭。
+  if (!stats || !showStats) return null
 
   const fmt = (n: number) => n.toLocaleString(NUMBER_LOCALE[locale])
   const items: Array<[label: string, count: string]> = [

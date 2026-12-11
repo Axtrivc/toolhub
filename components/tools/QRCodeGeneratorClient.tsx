@@ -44,7 +44,8 @@ export function QRCodeGeneratorClient() {
   const L = (key: string, fb: string) => tui('qr-code-generator', locale, key, fb)
 
   const [mode, setMode] = useState<QRMode>('url')
-  const [text, setText] = useState('https://example.com')
+  // 文本模式独立起步为空,切换标签时不把 URL 示例带进来
+  const [text, setText] = useState('')
   const [urlInput, setUrlInput] = useState('https://example.com')
   const [wifi, setWifi] = useState<WifiCreds>({ ssid: '', password: '', encryption: 'WPA', hidden: false })
   const [size, setSize] = useState(256)
@@ -125,11 +126,17 @@ export function QRCodeGeneratorClient() {
       setError('')
       if (canvasRef.current) await QRCode.toCanvas(canvasRef.current, content, { ...opts, width: Math.max(size, 512) })
     }
-    generate().catch(() => {
-      if (!cancelled) setError(L('errGenerate', 'Could not generate the QR code. Please check your input and try again.'))
-    })
+    // 防抖:连续输入/粘贴时不在每个按键上重建二维码矩阵(长内容下每次重建 + 512px 画布
+    // 重绘会把主线程占满,实测约 3000 字符时页面卡死 30 秒以上)。短内容几乎无感,长内容等停手再生成。
+    const delay = byteLen > 300 ? 250 : 80
+    const timer = setTimeout(() => {
+      generate().catch(() => {
+        if (!cancelled) setError(L('errGenerate', 'Could not generate the QR code. Please check your input and try again.'))
+      })
+    }, delay)
     return () => {
       cancelled = true
+      clearTimeout(timer)
     }
   }, [content, size, ecl, fgColor, bgColor, locale])
 

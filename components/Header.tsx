@@ -20,6 +20,7 @@ const SearchPalette = dynamic(() => import('./SearchPalette').then((m) => m.Sear
 export function Header() {
   const { locale } = useApp()
   const pathname = usePathname()
+  const isToolsIndex = pathname === '/tools/' || pathname === '/tools'
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   // 首次打开后置 true 并常驻:让懒加载的 SearchPalette 保留退场动画
@@ -117,8 +118,8 @@ export function Header() {
         <div className="hidden min-w-0 flex-1 items-center justify-between gap-2 text-sm font-medium md:flex">
           <nav className="flex items-center gap-1" style={{ color: 'rgb(var(--text-muted))' }}>
             <Link prefetch={false}
-              href="/"
-              aria-current={pathname === '/' ? 'page' : undefined}
+              href="/tools/"
+              aria-current={isToolsIndex ? 'page' : undefined}
               className="rounded-lg px-3 py-2 aria-[current=page]:bg-surface-card transition-colors hover:bg-surface-card"
               style={{ color: 'rgb(var(--text-muted))' }}
             >
@@ -247,8 +248,8 @@ export function Header() {
           >
             <nav className="flex w-full flex-col px-6 py-2 sm:px-8 lg:px-10" style={{ color: 'rgb(var(--text))' }}>
               <Link prefetch={false}
-                href="/"
-                aria-current={pathname === '/' ? 'page' : undefined}
+                href="/tools/"
+                aria-current={isToolsIndex ? 'page' : undefined}
                 onClick={close}
                 className="rounded-lg px-3 py-3 aria-[current=page]:bg-surface-card text-base font-medium transition-colors hover:bg-surface-card"
               >
