@@ -27,7 +27,7 @@ export function ToolDirectoryCard({ tool }: { tool: ToolMeta }) {
       href={`/tools/${tool.slug}/`}
       data-tool-card=""
       data-search={haystack}
-      className="flex min-w-0 flex-col gap-2 rounded-xl border border-hairline bg-card p-5 text-ink"
+      className="flex min-w-0 flex-col gap-2 rounded-xl border border-hairline bg-card p-5 text-ink [&[hidden]]:hidden"
     >
       <div className="flex items-center justify-between gap-3">
         <span
