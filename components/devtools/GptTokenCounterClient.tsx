@@ -29,14 +29,14 @@ For example, "Hello, world!" is roughly 4 tokens. Longer English prose averages 
 
 Remember: real billing uses the provider's exact tokenizer (o200k_base for GPT-4o), so treat every number here as an estimate.`
 
-// 模型价格集中管理在 lib/model-pricing.ts（数据源 tokencost.app，最后核对 2026-08-14）
+// 模型价格集中管理在 lib/model-pricing.ts(数据源各厂商官方定价页,最后核对 2026-12-11)
 const MODELS: ModelPrice[] = MODEL_PRICES
 
 /** 默认模型:显式常量固定,初始化与找不到选中项时的 fallback 都用它 ——
     不再隐式依赖价格表首项,表内重排/删首项不会静默改变默认选择。
-    默认选标准命名的 Claude Sonnet 5,而非 GPT-5.6 Sol 这类带代号后缀的
+    默认选标准命名的 Claude Sonnet 5.5,而非 GPT-6.2 Sol 这类带代号后缀的
     非常规命名。 */
-const DEFAULT_MODEL_ID = 'claude-sonnet-5'
+const DEFAULT_MODEL_ID = 'claude-sonnet-5-5'
 
 const CJK_RE = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g
 
@@ -156,7 +156,7 @@ export function GptTokenCounterClient() {
       <div className="grid grid-cols-1 gap-4 rounded-lg p-4 sm:grid-cols-2" style={{ backgroundColor: 'rgb(var(--bg-subtle))' }}>
         <div>
           <label htmlFor="model-select" className="mb-1.5 block text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>
-            {L('modelPricing', 'Model pricing (as of 2026-08 — check provider pricing)')}
+            {L('modelPricing', 'Model pricing (as of 2026-12 — check provider pricing)')}
           </label>
           <select
             id="model-select"
@@ -255,7 +255,7 @@ export function GptTokenCounterClient() {
         <strong>{L('estimateWord', 'estimate')}</strong>
         {L('noteF2', ", not an exact count. Real billing uses each provider's tokenizer (GPT-4o uses ")}
         <code>o200k_base</code>
-        {L('noteF3', "); this heuristic averages the 4-chars-per-token rule of thumb (≈0.75 tokens per CJK character) with a word/punctuation split. Prices are listed as of 2026-08 and change often — always confirm on the provider's pricing page.")}
+        {L('noteF3', "); this heuristic averages the 4-chars-per-token rule of thumb (≈0.75 tokens per CJK character) with a word/punctuation split. Prices are listed as of 2026-12 and change often — always confirm on the provider's pricing page.")}
       </p>
     </div>
   )

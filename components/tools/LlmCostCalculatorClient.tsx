@@ -105,7 +105,7 @@ export function LlmCostCalculatorClient() {
         mime="text/csv;charset=utf-8;"
         copyLabel={L('copySummary', 'Copy Summary')}
       />
-      <CalculatorNote>{L('note', '💰 Prices are uncached-input rates per 1M tokens (tokencost.app, checked 2026-08). The cache slider blends input price with each provider\'s cached-input rate — effective input = input × (1 − hit rate) + cache price × hit rate, the realistic bill for agent workloads with repeated system prompts. Batch/async APIs roughly halve output costs. Monthly assumes 30.44 days.')}</CalculatorNote>
+      <CalculatorNote>{L('note', '💰 Prices are uncached-input rates per 1M tokens (official provider price lists, checked 2026-12). The cache slider blends input price with each provider\'s cached-input rate — effective input = input × (1 − hit rate) + cache price × hit rate, the realistic bill for agent workloads with repeated system prompts. Batch/async APIs roughly halve output costs. Monthly assumes 30.44 days.')}</CalculatorNote>
     </div>
   )
 }

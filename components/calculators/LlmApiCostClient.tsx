@@ -174,7 +174,7 @@ export function LlmApiCostClient() {
         copyLabel={L('copySummary', 'Copy Summary')}
       />
       <CalculatorNote>
-        {L('note', '💸 Monthly bills assume uncached input rates per 1M tokens (tokencost.app, checked 2026-08). Cached prompts run 50-90% cheaper on input and batch APIs roughly halve output costs — real bills are usually lower than these worst-case numbers.')}
+        {L('note', '💸 Monthly bills assume uncached input rates per 1M tokens (official provider price lists, checked 2026-12). Cached prompts run 50-90% cheaper on input and batch APIs roughly halve output costs — real bills are usually lower than these worst-case numbers.')}
       </CalculatorNote>
     </div>
   )

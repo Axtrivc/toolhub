@@ -48,7 +48,7 @@ const en: ReactNode = (
       <h2>Budgeting prompts with the price table</h2>
       <p>
         The dropdown lists per-million-token prices for the current flagship models from OpenAI, Anthropic,
-        Google, DeepSeek and others — for example GPT-5.6, Claude Sonnet 5 and Gemini 3.6 Flash —{' '}
+        Google, DeepSeek and others — for example GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Hydrogen —{' '}
         <em>as of 2026</em>. Providers change pricing frequently, so verify before committing. A quick sanity
         check: a 1,000-word prompt is roughly 1,300 tokens, which at the input prices in the dropdown costs at
         most a cent or two. Costs only become meaningful at scale, so multiply by your real request volume — and
@@ -110,7 +110,7 @@ const es: ReactNode = (
       <h2>Presupuestar prompts con la tabla de precios</h2>
       <p>
         El menú desplegable lista los precios por millón de tokens de los modelos insignia actuales de OpenAI,
-        Anthropic, Google, DeepSeek y otros — por ejemplo GPT-5.6, Claude Sonnet 5 y Gemini 3.6 Flash —{' '}
+        Anthropic, Google, DeepSeek y otros — por ejemplo GPT-6.2 Sol, Claude Sonnet 5.5 y Gemini 4 Hydrogen —{' '}
         <em>a fecha de 2026</em>. Los proveedores cambian los precios con frecuencia, así que verifica los precios
         antes de decidirte. Una comprobación rápida: un prompt de 1.000 palabras son unos 1.300 tokens, que a los
         precios de entrada del desplegable cuestan como mucho uno o dos céntimos. Los costes solo cobran importancia a
@@ -171,7 +171,7 @@ const de: ReactNode = (
       <h2>Prompts mit der Preistabelle budgetieren</h2>
       <p>
         Das Dropdown listet die Preise pro Million Tokens für die aktuellen Flaggschiff-Modelle von OpenAI,
-        Anthropic, Google, DeepSeek und anderen — etwa GPT-5.6, Claude Sonnet 5 und Gemini 3.6 Flash —{' '}
+        Anthropic, Google, DeepSeek und anderen — etwa GPT-6.2 Sol, Claude Sonnet 5.5 und Gemini 4 Hydrogen —{' '}
         <em>Stand 2026</em>. Anbieter ändern ihre Preise häufig, also prüfe sie, bevor du dich darauf verlässt. Ein
         kurzer Plausibilitätscheck: Ein 1.000-Wörter-Prompt sind etwa 1.300 Tokens, was zu den Eingabepreisen
         im Dropdown höchstens ein bis zwei Cent kostet. Kosten werden erst bei größerem Volumen relevant, also
