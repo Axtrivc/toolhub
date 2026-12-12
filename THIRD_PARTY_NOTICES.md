@@ -13,8 +13,11 @@ ToolHub includes code adapted from the following third-party project.
   - **Bloom Toggle** + **Ink Switch** → `components/ThemeToggle.tsx`
   - **Odometer Stepper** (digit roll) → `components/motion/RollingValue.tsx`, used by `ResultCard` in `components/calculator/CalculatorField.tsx`
   - **Hold to Confirm** → `components/motion/HoldToConfirm.tsx`, used by `components/calculator/HistoryDrawer.tsx`
-  - **Strength Meter** → `components/motion/StrengthMeter.tsx`
+  - **Strength Meter** → `components/motion/StrengthMeter.tsx`, used by `components/tools/PasswordGeneratorClient.tsx` and `components/devtools/PasswordStrengthCheckerClient.tsx`
   - **Leaf Tabs** → `components/calculator/SegmentedControl.tsx`
+  - **Notch Slider** and **Code Shake** → `components/calculator/CalculatorField.tsx` and `components/calculator/makeCalculatorClient.tsx`. Slider options live in `lib/calculator-types.ts`.
+  - **Tide Progress** → `components/motion/TideProgress.tsx`, used by `components/devtools/IpCheckerClient.tsx` and `components/texttools/HashGeneratorClient.tsx`
+  - **Ripple Pad** (single press ripple) → `components/ToolDirectoryCards.tsx` and `components/workspace/ToolHubExplorer.tsx`
   - Shared styles → `app/moments.css`; helpers → `components/motion/moments.ts`
 
 Only the project's own original works were adapted; none of the third-party

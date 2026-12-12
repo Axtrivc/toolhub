@@ -1,5 +1,7 @@
 'use client'
 
+// Adapted from guanmo-ai/ui-moments (MIT) — Strength Meter.
+
 import { useState, useEffect, useCallback } from 'react'
 import {
   generatePassword,
@@ -70,7 +72,7 @@ export function PasswordGeneratorClient() {
         {/* 强度指示器 */}
         <div className="mt-3 flex items-center gap-3">
           <StrengthMeter score={strength.score} toneClass={STRENGTH_COLORS[strength.score]} className="h-2 min-w-0 flex-1" />
-          <span className="shrink-0 whitespace-nowrap text-right text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
+          <span role="status" aria-live="polite" aria-atomic="true" className="shrink-0 whitespace-nowrap text-right text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
             {L(STRENGTH_KEYS[strength.score].key, STRENGTH_KEYS[strength.score].fb)} ({strength.entropyBits} {L('bits', 'bits')})
           </span>
         </div>

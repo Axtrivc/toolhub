@@ -11,12 +11,11 @@
  * - Assistive tech / virtual clicks (click with detail === 0 that did not come from a
  *   held key): two-step confirm — first activation announces "press again", a second
  *   within 4s confirms. So nobody is locked out of the action.
- * - Hints/results are announced through an aria-live region; the fill is driven by
- *   requestAnimationFrame (works the same with reduced motion, which only drops the
- *   decorative tremble/scale). Styles live in app/moments.css.
+ * - Hints/results use a live region. The hold timer also works with motion
+ *   disabled. CSS handles the decorative sweep independently of confirmation.
  */
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 const HOLD_MS = 900
 
@@ -41,37 +40,32 @@ export function HoldToConfirm({
   doneText: string
 }) {
   const hintId = useId()
-  const fillRef = useRef<HTMLSpanElement>(null)
   const [holding, setHolding] = useState(false)
   const [done, setDone] = useState(false)
   const [hint, setHint] = useState('')
   const [announce, setAnnounce] = useState('')
 
-  const frame = useRef(0)
   const startedAt = useRef(0)
-  const level = useRef(0)
-  const holdingRef = useRef(false)
-  const keyHeld = useRef(false)
   const suppressClick = useRef(false)
   const armed = useRef(false)
-  const timers = useRef<{ hint?: ReturnType<typeof setTimeout>; done?: ReturnType<typeof setTimeout>; arm?: ReturnType<typeof setTimeout> }>({})
+  const timers = useRef<{
+    hold?: ReturnType<typeof setTimeout>
+    hint?: ReturnType<typeof setTimeout>
+    done?: ReturnType<typeof setTimeout>
+    arm?: ReturnType<typeof setTimeout>
+  }>({})
 
-  const paint = (v: number) => {
-    level.current = v
-    if (fillRef.current) fillRef.current.style.transform = `scaleX(${Math.max(0, Math.min(1, v))})`
-  }
-
-  const say = useCallback((text: string, live = true) => {
+  const say = useCallback((text: string) => {
     clearTimeout(timers.current.hint)
     setHint(text)
-    if (live) setAnnounce(text)
+    setAnnounce(text)
     if (text) timers.current.hint = setTimeout(() => setHint(''), 1600)
   }, [])
 
   const finish = useCallback(() => {
-    holdingRef.current = false
-    cancelAnimationFrame(frame.current)
-    paint(1)
+    clearTimeout(timers.current.hold)
+    timers.current.hold = undefined
+    clearTimeout(timers.current.arm)
     setHolding(false)
     setDone(true)
     armed.current = false
@@ -81,78 +75,64 @@ export function HoldToConfirm({
       try { navigator.vibrate?.(12) } catch { /* unsupported */ }
     }
     clearTimeout(timers.current.done)
-    timers.current.done = setTimeout(() => {
-      setDone(false)
-      paint(0)
-    }, 1400)
+    timers.current.done = setTimeout(() => setDone(false), 1400)
   }, [onConfirm, say, doneText])
 
   const start = useCallback(() => {
-    if (disabled || done || holdingRef.current) return
-    holdingRef.current = true
+    if (disabled || done || timers.current.hold !== undefined) return
+    armed.current = false
+    clearTimeout(timers.current.arm)
+    startedAt.current = performance.now()
     setHolding(true)
-    const from = level.current
-    startedAt.current = performance.now() - from * HOLD_MS
-    const tick = (now: number) => {
-      if (!holdingRef.current) return
-      const k = Math.min(1, (now - startedAt.current) / HOLD_MS)
-      // ease-in-out so the sweep feels like it is building up
-      paint(k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)
-      if (k >= 1) finish()
-      else frame.current = requestAnimationFrame(tick)
-    }
-    frame.current = requestAnimationFrame(tick)
+    timers.current.hold = setTimeout(finish, HOLD_MS)
   }, [disabled, done, finish])
 
   const release = useCallback(() => {
-    if (!holdingRef.current) return
-    holdingRef.current = false
-    cancelAnimationFrame(frame.current)
+    if (timers.current.hold === undefined) return
+    clearTimeout(timers.current.hold)
+    timers.current.hold = undefined
     setHolding(false)
-    setTimeout(() => {
-      suppressClick.current = false
-    }, 0)
     if (performance.now() - startedAt.current < 240) say(keepHoldingText)
-    // drain the fill back to zero
-    const from = level.current
-    const t0 = performance.now()
-    const drain = (now: number) => {
-      if (holdingRef.current) return
-      const k = Math.min(1, (now - t0) / 260)
-      paint(from * (1 - k))
-      if (k < 1) frame.current = requestAnimationFrame(drain)
-    }
-    frame.current = requestAnimationFrame(drain)
   }, [say, keepHoldingText])
 
   useEffect(() => {
-    const onBlur = () => release()
+    if (disabled) release()
+    const onBlur = () => {
+      suppressClick.current = false
+      release()
+    }
     window.addEventListener('blur', onBlur)
     document.addEventListener('visibilitychange', onBlur)
-    const tm = timers.current
     return () => {
       window.removeEventListener('blur', onBlur)
       document.removeEventListener('visibilitychange', onBlur)
-      cancelAnimationFrame(frame.current)
+    }
+  }, [disabled, release])
+
+  useEffect(() => {
+    const tm = timers.current
+    return () => {
+      clearTimeout(tm.hold)
       clearTimeout(tm.hint)
       clearTimeout(tm.done)
       clearTimeout(tm.arm)
     }
-  }, [release])
+  }, [])
 
   return (
     <>
     <button
       type="button"
-      disabled={disabled}
+      disabled={disabled && !done}
+      aria-disabled={done || undefined}
+      style={{ '--moment-hold-time': `${HOLD_MS}ms` } as CSSProperties}
       aria-describedby={hintId}
       title={holdHint}
       data-holding={holding ? '' : undefined}
       data-done={done ? '' : undefined}
       className={`moment-hold ${className}`}
       onPointerDown={(e) => {
-        if (e.button !== 0) return
-        suppressClick.current = true
+        if (disabled || done || e.button !== 0) return
         try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* noop */ }
         start()
       }}
@@ -164,22 +144,21 @@ export function HoldToConfirm({
         if (e.key !== 'Enter' && e.key !== ' ') return
         e.preventDefault()
         suppressClick.current = true
-        keyHeld.current = true
         if (!e.repeat) start()
       }}
       onKeyUp={(e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return
         e.preventDefault()
-        keyHeld.current = false
+        suppressClick.current = false
         release()
       }}
-      onBlur={release}
+      onBlur={() => {
+        suppressClick.current = false
+        release()
+      }}
       onClick={(e) => {
         // Pointer and held-key activations are handled by the hold itself.
-        if (suppressClick.current || e.detail !== 0) {
-          suppressClick.current = false
-          return
-        }
+        if (disabled || done || suppressClick.current || e.detail !== 0) return
         // Virtual click (screen reader / switch access): two-step confirm.
         if (armed.current) {
           clearTimeout(timers.current.arm)
@@ -195,9 +174,12 @@ export function HoldToConfirm({
       }}
     >
       <span className="moment-hold-track" aria-hidden="true">
-        <span ref={fillRef} className="moment-hold-fill" />
+        <span className="moment-hold-fill" />
       </span>
       <span className="moment-hold-label">{children}</span>
+      <svg className="moment-hold-check" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
       <span className="moment-hold-hint" data-show={hint ? '' : undefined} aria-hidden="true">
         {hint}
       </span>

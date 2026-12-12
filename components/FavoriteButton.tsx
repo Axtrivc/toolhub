@@ -11,14 +11,14 @@
  *
  * 放在 ToolLayout 标题右侧;不影响工具本体,被 iframe 嵌入时隐藏。
  *
- * Like Burst — adapted from guanmo-ai/ui-moments (MIT):收藏时心形压缩回弹、
+ * Like Burst — Adapted from guanmo-ai/ui-moments (MIT):收藏时心形压缩回弹、
  * 主色光环外扩、8 颗火花放射;取消收藏只做轻微回缩。仅用户点击触发
  * (挂载/水合不播放),全部 WAAPI transform/opacity,reduced-motion 跳过。
  */
 
 import { useRef } from 'react'
 import { useFavorites } from '@/lib/useFavorites'
-import { animateIfAllowed } from './motion/moments'
+import { animateIfAllowed, momentTiming } from './motion/moments'
 
 const SPARKS = 8
 import { useApp } from './providers/AppProviders'
@@ -37,18 +37,16 @@ export function FavoriteButton({ slug, name }: { slug: string; name: string }) {
   const onToggle = () => {
     const willSave = !saved
     toggleFavorite(slug)
+    const timing = momentTiming(willSave ? 'accent' : 'control')
     animateIfAllowed(
       heartRef.current,
       willSave
         ? [{ transform: 'scale(1)' }, { transform: 'scale(.7)' }, { transform: 'scale(1.28)' }, { transform: 'scale(.95)' }, { transform: 'scale(1)' }]
         : [{ transform: 'scale(1)' }, { transform: 'scale(.82)' }, { transform: 'scale(1)' }],
-      { duration: willSave ? 520 : 240, easing: 'ease-out' },
+      timing,
     )
     if (!willSave) return
-    animateIfAllowed(ringRef.current, [{ transform: 'scale(.4)', opacity: 0.9 }, { transform: 'scale(1.6)', opacity: 0 }], {
-      duration: 520,
-      easing: 'cubic-bezier(.2,.7,.3,1)',
-    })
+    animateIfAllowed(ringRef.current, [{ transform: 'scale(.4)', opacity: 0.9 }, { transform: 'scale(1.6)', opacity: 0 }], timing)
     const sparks = sparksRef.current ? Array.from(sparksRef.current.children) : []
     sparks.forEach((spark, index) => {
       const angle = (index / sparks.length) * Math.PI * 2 + 0.2
@@ -59,7 +57,7 @@ export function FavoriteButton({ slug, name }: { slug: string; name: string }) {
           { transform: 'translate(0, 0) scale(1)', opacity: 1 },
           { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(.2)`, opacity: 0 },
         ],
-        { duration: 560, delay: 60, easing: 'cubic-bezier(.15,.75,.3,1)' },
+        { ...timing, delay: timing.duration * .1 },
       )
     })
   }

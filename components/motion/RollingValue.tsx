@@ -6,15 +6,14 @@
  *
  * - The DOM text is ALWAYS the final value (copy/select/screen readers never see an
  *   intermediate number); only digits that changed since the previous value get a
- *   short roll-in, with the old digit fading out in the opposite direction.
+ *   short roll-in. No second layer, stagger or intermediate numbers.
  * - Digits are aligned from the right, so "$999" → "$1,000" rolls the digits that
  *   actually moved. Direction follows the numeric change (up = roll upwards).
- * - Animation uses position:relative + top on plain inline spans (see app/moments.css):
- *   no layout shift and no change to line breaking. First render / SSR is static.
+ * - Show rapid edits directly until the user pauses. First render / SSR is static.
  * - prefers-reduced-motion: animations are disabled in CSS.
  */
 
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 function numericOf(text: string): number | null {
   const m = text.replace(/[\s\u00a0]/g, '').match(/-?\d[\d.,]*/)
@@ -25,6 +24,7 @@ function numericOf(text: string): number | null {
 }
 
 const MAX_ROLL_LENGTH = 32
+const BURST_GAP_MS = 160
 
 export function RollingValue({ text }: { text: string }) {
   // Derived-state pattern: remember the previous distinct value without effects,
@@ -37,6 +37,15 @@ export function RollingValue({ text }: { text: string }) {
   }
 
   const from = current.from
+  const root = useRef<HTMLSpanElement>(null)
+  const lastChange = useRef(-Infinity)
+  useLayoutEffect(() => {
+    if (from === null) return
+    const now = performance.now()
+    root.current?.toggleAttribute('data-quiet', now - lastChange.current < BURST_GAP_MS)
+    lastChange.current = now
+  }, [from, text])
+
   if (from === null || from === text || text.length > MAX_ROLL_LENGTH || !/\d/.test(text)) {
     return <>{text}</>
   }
@@ -47,28 +56,15 @@ export function RollingValue({ text }: { text: string }) {
 
   const chars = Array.from(text)
   const oldChars = Array.from(from)
-  let rolled = 0
   return (
-    <>
+    <span ref={root} className="moment-roll" data-dir={dir}>
       {chars.map((ch, i) => {
         const fromRight = chars.length - 1 - i
         const old = oldChars[oldChars.length - 1 - fromRight]
         const changed = /\d/.test(ch) && old !== ch
         if (!changed) return <span key={`s${fromRight}`}>{ch}</span>
-        const delay = Math.min(rolled++, 6) * 24
-        return (
-          <span
-            // New key per (position, digit, source) → remount → the CSS animation replays.
-            key={`r${fromRight}-${ch}-${old ?? ''}-${from}`}
-            className="moment-roll-digit"
-            data-dir={dir}
-            data-old={old && /\d/.test(old) ? old : undefined}
-            style={{ ['--d' as string]: `${delay}ms` }}
-          >
-            {ch}
-          </span>
-        )
+        return <span key={`r${fromRight}-${ch}`} className="moment-roll-digit">{ch}</span>
       })}
-    </>
+    </span>
   )
 }

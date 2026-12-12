@@ -7,7 +7,7 @@ import { Printer, History as HistoryIcon } from 'lucide-react'
 import { useApp } from './providers/AppProviders'
 import { t } from '@/lib/i18n'
 import { CopyButton } from './CopyButton'
-import { canAnimate, stripCheck } from './motion/moments'
+import { canAnimate, momentTiming, stripCheck } from './motion/moments'
 
 interface ResultActionsProps {
   /** 复制用的纯文本摘要(通常含输入 + 结果) */
@@ -145,11 +145,11 @@ export function ResultActions({
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     // 文件已同步交付;环形进度只是 ~0.55s 的确认动画(reduced-motion 直接 ✓)
     dlTimersRef.current.forEach(clearTimeout)
-    const motion = canAnimate()
-    setDlState(motion ? 'loading' : 'done')
+    const ringMs = canAnimate() ? momentTiming('ring').duration : 0
+    setDlState(ringMs ? 'loading' : 'done')
     dlTimersRef.current = [
-      ...(motion ? [setTimeout(() => setDlState('done'), 560)] : []),
-      setTimeout(() => setDlState('idle'), motion ? 1900 : 1500),
+      ...(ringMs ? [setTimeout(() => setDlState('done'), ringMs)] : []),
+      setTimeout(() => setDlState('idle'), ringMs + 1500),
     ]
   }, [downloadContent, filename, mime])
 

@@ -1,5 +1,7 @@
 'use client'
 
+// Adapted from guanmo-ai/ui-moments (MIT) — Tide Progress.
+import { TideProgress } from '../motion/TideProgress'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { CopyButton } from '@/components/CopyButton'
 import { useApp } from '@/components/providers/AppProviders'
@@ -649,11 +651,13 @@ export function IpCheckerClient() {
           </div>
           <div className="flex items-center gap-2">
             <CopyButton value={ipDisplay === '…' ? '' : ipDisplay} label={d.copyIp} />
-            <button type="button" onClick={() => void refresh()} disabled={loading} className="btn btn-secondary" title={d.refresh}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={loading ? 'animate-spin motion-reduce:animate-none' : ''}>
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
+            <button type="button" onClick={() => void refresh()} disabled={loading} aria-busy={loading} className="btn btn-secondary" title={d.refresh}>
+              {loading ? <TideProgress /> : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              )}
               {d.refresh}
             </button>
           </div>
@@ -678,6 +682,7 @@ export function IpCheckerClient() {
             {loading ? d.analyzing : d.analyze}
           </button>
         </div>
+        <span role="status" aria-live="polite" className="sr-only">{loading && analysis ? d.analyzing : ''}</span>
         {queryErrorKey && <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{d[queryErrorKey]}</p>}
         {errorKey && (
           <p role="alert" className="mt-3 rounded-md p-3 text-sm text-red-700 dark:text-red-300" style={{ backgroundColor: 'rgba(239,68,68,0.1)' }}>
@@ -687,7 +692,7 @@ export function IpCheckerClient() {
       </div>
 
       {loading && !analysis && (
-        <div role="status" className="surface rounded-xl border p-8 text-center text-sm shadow-sm" style={{ color: 'rgb(var(--text-subtle))' }}>
+        <div role="status" aria-live="polite" className="surface rounded-xl border p-8 text-center text-sm shadow-sm" style={{ color: 'rgb(var(--text-subtle))' }}>
           {d.loadingHint}
         </div>
       )}

@@ -1,5 +1,7 @@
 'use client'
 
+// Adapted from guanmo-ai/ui-moments (MIT) — Ripple Pad.
+
 /** Theme navigation, category deep links and localized search results. */
 
 import { useEffect, useMemo, useState } from 'react'
@@ -121,7 +123,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
     return (
       <div key={tool.slug} className="group relative h-full">
         <Link prefetch={false} href={`/tools/${tool.slug}/`} title={title} aria-label={title}
-          className="flex h-full flex-col gap-2 rounded-xl border border-hairline bg-card p-5">
+          className="moment-card flex h-full flex-col gap-2 rounded-xl border border-hairline bg-card p-5">
           <span className="flex items-center gap-2.5 pr-6">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-card text-ink">
               <SmartIcon icon={getToolIcon(tool)} className="h-4 w-4" />
@@ -245,7 +247,7 @@ export function ToolHubExplorer({ tools, matches, query, onQueryChange }: ToolHu
                   const name = getToolName(locale, tool.slug, tool.name)
                   return (
                     <li key={tool.slug} className={`group flex items-center gap-1 border-t ${featured ? 'border-on-dark/10' : 'border-hairline'}`}>
-                      <Link prefetch={false} href={`/tools/${tool.slug}/`} title={name} className="flex min-w-0 flex-1 items-center justify-between gap-2 py-2.5 text-sm leading-snug">
+                      <Link prefetch={false} href={`/tools/${tool.slug}/`} title={name} className="moment-card moment-card-row flex min-w-0 flex-1 items-center justify-between gap-2 py-2.5 text-sm leading-snug">
                         <span>{name}</span>
                         <span className={`text-right text-xs ${featured ? 'text-on-dark-soft' : 'text-muted-ink'}`}>{tc(locale, tool.category)}</span>
                       </Link>
