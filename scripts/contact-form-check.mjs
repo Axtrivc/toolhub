@@ -57,7 +57,7 @@ try {
   await page.locator('[data-testid="contact-turnstile"][data-rendered="true"]').waitFor()
   await fillRequired()
   await page.locator('input[name="name"]').fill('Browser Tester')
-  await page.locator('input[name="toolUrl"]').fill('https://toolhub.axtrivc.com/tools/bmi-calculator/')
+  await page.locator('input[name="toolUrl"]').fill('https://axtrivc.com/tools/bmi-calculator/')
   await page.getByRole('button', { name: 'Send feedback' }).click()
   // A second submit in the same render frame must be stopped by the ref lock.
   await page.locator('form').evaluate((form) => form.requestSubmit())
@@ -65,7 +65,7 @@ try {
   assert.equal(requests.length, 1)
   assert.equal(requests[0].turnstileToken, 'browser-token-1')
   assert.equal(requests[0].email, 'reader@example.com')
-  assert.equal(requests[0].toolUrl, 'https://toolhub.axtrivc.com/tools/bmi-calculator/')
+  assert.equal(requests[0].toolUrl, 'https://axtrivc.com/tools/bmi-calculator/')
   assert.equal(await page.locator('textarea[name="message"]').inputValue(), '')
   assert.equal(await page.locator('input[name="email"]').inputValue(), '')
   console.log('✓ successful submission resets the form and deduplicates same-frame submits')

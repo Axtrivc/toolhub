@@ -4,7 +4,7 @@
  * 1) Cloudflare Web Analytics(推荐,默认通道)
  *    NEXT_PUBLIC_CF_ANALYTICS_TOKEN=xxxxxxxx
  *    获取:Cloudflare Dashboard → Analytics & Logs → Web Analytics →
- *    Add a site(toolhub.axtrivc.com)→ 复制 JS beacon token。
+ *    Add a site(axtrivc.com)→ 复制 JS beacon token。
  *    特点:无 cookie、无 localStorage、不做跨站追踪与个人识别,仅在面板
  *    聚合展示 PV/UV/来源/国家/路径 —— 与隐私政策"privacy-friendly,
  *    aggregate analytics"的承诺一致,因此不经 Cookie 同意横幅门控,

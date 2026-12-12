@@ -6,7 +6,7 @@ import path from 'node:path'
  * Run after `npm run build` with `node scripts/verify-seo-export.mjs`.
  */
 const root = path.resolve('out')
-const domain = 'https://toolhub.axtrivc.com'
+const domain = 'https://axtrivc.com'
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')
 const published = (fs.readFileSync('lib/tools.ts', 'utf8').match(/\bpublished:\s*true\b/g) ?? []).length
 const toolsDir = path.join(root, 'tools')
