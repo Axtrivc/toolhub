@@ -1,5 +1,7 @@
 'use client'
 
+// Adapted from guanmo-ai/ui-moments (MIT) — Tide Progress.
+import { TideProgress } from '../motion/TideProgress'
 import { useState } from 'react'
 import { CalculatorNote } from '../calculator/CalculatorField'
 import { CopyButton } from '../CopyButton'
@@ -87,9 +89,16 @@ export function HashGeneratorClient() {
           ))}
         </select>
       </div>
-      <button type="submit" disabled={loading || !input} className="btn btn-primary disabled:opacity-50">
-        {loading ? L('hashing', 'Hashing…') : L('generateHashes', '# Generate Hashes')}
+      <button type="submit" disabled={loading || !input} aria-busy={loading} className="btn btn-primary disabled:opacity-50">
+        <span className="inline-grid place-items-center">
+          <span className={loading ? 'opacity-0' : ''} style={{ gridArea: '1 / 1' }}>{L('generateHashes', '# Generate Hashes')}</span>
+          <span aria-hidden="true" className={`inline-flex items-center gap-2 ${loading ? '' : 'invisible'}`} style={{ gridArea: '1 / 1' }}>
+            <span className="h-4 w-4">{loading && <TideProgress />}</span>
+            {L('hashing', 'Hashing…')}
+          </span>
+        </span>
       </button>
+      <span role="status" aria-live="polite" className="sr-only">{loading ? L('hashing', 'Hashing…') : ''}</span>
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-300">{error}</p>}
       {hash && (
         <div role="status" aria-live="polite">

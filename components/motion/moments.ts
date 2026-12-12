@@ -1,6 +1,6 @@
 /**
- * Shared helpers for the micro-interactions adapted from guanmo-ai/ui-moments (MIT).
- * SSR-safe: every helper checks for `window` before touching browser APIs.
+ * Adapted from guanmo-ai/ui-moments (MIT).
+ * Browser APIs are only used in event handlers and effects.
  */
 
 /** True when it is safe and welcome to run a decorative Web Animation. */
@@ -8,6 +8,16 @@ export function canAnimate(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   return typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function'
+}
+
+/** The production CSS minifier may rewrite 220ms as .22s. WAAPI always takes ms. */
+export function momentTiming(duration: 'control' | 'accent' | 'ring', curve: 'ease' | 'slide' = 'ease') {
+  const style = getComputedStyle(document.documentElement)
+  const time = style.getPropertyValue(`--moment-${duration}`).trim()
+  return {
+    duration: Math.round(parseFloat(time) * (time.endsWith('ms') ? 1 : 1000)) || 0,
+    easing: style.getPropertyValue(`--moment-${curve}`).trim() || 'ease-out',
+  }
 }
 
 /** Run el.animate only when motion is allowed; returns the Animation or null. */

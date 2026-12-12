@@ -1,3 +1,4 @@
+// Adapted from guanmo-ai/ui-moments (MIT) — Notch Slider configuration.
 /**
  * 配置驱动的计算器 Schema
  *
@@ -37,7 +38,13 @@ export interface FieldDef {
    * range 滑杆,与数字框双向绑定,拖动实时驱动计算/图表。
    * 范围之外的数字框输入仍被允许(滑杆仅 clamp 显示,不回写)。
    */
-  slider?: { min: number; max: number; step: number }
+  slider?: {
+    min: number
+    max: number
+    step: number
+    /** Draw native steps as notches. Auto for 2–12 whole steps, opt in for up to 24. */
+    stops?: boolean
+  }
 }
 
 export interface OutputDef {

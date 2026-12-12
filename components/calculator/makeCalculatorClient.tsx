@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo, useCallback, useEffect, useRef, type ComponentType } from 'react'
+// Adapted from guanmo-ai/ui-moments (MIT) — Code Shake and Notch Slider.
+import { useState, useMemo, useCallback, useEffect, useRef, useId, type ComponentType } from 'react'
 import { LocaleLink as Link } from '../LocaleLink'
 import { CalculatorField, CalculatorSliderField, ResultCard, CalculatorNote } from './CalculatorField'
 import { SegmentedControl } from './SegmentedControl'
@@ -23,6 +24,23 @@ import { SmartIcon } from '@/components/SmartIcon'
 import { useApp } from '@/components/providers/AppProviders'
 import { t, getToolName } from '@/lib/i18n'
 import { tuiCalc, tuiFromEntry } from '@/lib/i18n/tool-l10n-core'
+
+/**
+ * A calculator reports one validation message per scenario. Associate it with
+ * the field whose edit first triggered it. Don't flag other fields as the user
+ * types, or shake on hydration, restore, sample load or preset selection.
+ */
+function useFieldError(values: Record<string, string>, invalid: boolean) {
+  const messageId = useId()
+  const edited = useRef('')
+  const [source, setSource] = useState('')
+  useEffect(() => {
+    const key = edited.current
+    edited.current = ''
+    setSource(previous => invalid && key ? previous || key : '')
+  }, [values, invalid])
+  return { messageId, edited, source: invalid ? source : '' }
+}
 
 /**
  * makeCalculatorClient 通用 UI key(跨工具共享,译一次在 COMMON_CALC_UI)。
@@ -132,7 +150,7 @@ function NextStepsBar() {
             key={nt.slug}
             href={`/tools/${nt.slug}/`}
             title={`${nt.name} — ${nt.shortIntro}`}
-            className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/40"
+            className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/40"
             style={{
               borderColor: 'rgb(var(--border))',
               backgroundColor: 'rgb(var(--bg-card))',
@@ -140,7 +158,7 @@ function NextStepsBar() {
             }}
           >
             <SmartIcon icon={getToolIcon(nt)} className="h-4 w-4 shrink-0" />
-            <span className="truncate">{getToolName(locale, nt.slug, nt.name)}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{getToolName(locale, nt.slug, nt.name)}</span>
             <span aria-hidden="true" style={{ color: 'rgb(var(--text-subtle))' }}>→</span>
           </Link>
         ))}
@@ -532,6 +550,8 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
     // 主结果是否错误态:compute 用 "⚠️ 文案" 表达校验失败。
     // 此前错误被渲染成主色渐变大字卡,视觉上像正确答案;现降级为红色错误卡。
     const highlightIsError = !!highlightValue && highlightValue.startsWith('⚠️')
+    const fieldError = useFieldError(values, highlightIsError)
+    const bFieldError = useFieldError(bValues, !!highlightOut && !!bResults?.[highlightOut.key]?.startsWith('⚠️'))
     const stickyVisible =
       resultsOffscreen &&
       !!highlightValue &&
@@ -654,6 +674,12 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
       }
       // 默认 number/text:由 f.type 决定输入框 type(默认 number,select 在上方分支已处理)
       // 声明 slider 的 number 字段 → 数字框 + 滑杆双向绑定
+      const feedback = idPrefix ? bFieldError : fieldError
+      const errorId = feedback.source === f.key ? feedback.messageId : undefined
+      const edit = (v: string) => {
+        feedback.edited.current = f.key
+        setV(f.key, v)
+      }
       if (f.slider && f.type !== 'text') {
         return (
           <CalculatorSliderField
@@ -661,12 +687,14 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
             id={fieldId}
             label={inLabel(f.key, f.label)}
             value={vals[f.key] ?? ''}
-            onChange={(v) => setV(f.key, v)}
+            onChange={edit}
+            errorId={errorId}
             suffix={f.suffix ? inSuffix(f.key, f.suffix) : undefined}
             placeholder={f.placeholder}
             min={f.slider.min}
             max={f.slider.max}
             step={f.slider.step}
+            stops={f.slider.stops}
           />
         )
       }
@@ -676,7 +704,8 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
           id={fieldId}
           label={inLabel(f.key, f.label)}
           value={vals[f.key] ?? ''}
-          onChange={(v) => setV(f.key, v)}
+          onChange={edit}
+          errorId={errorId}
           suffix={f.suffix ? inSuffix(f.key, f.suffix) : undefined}
           placeholder={f.placeholder}
           type={f.type === 'text' ? 'text' : 'number'}
@@ -859,10 +888,10 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
                           {outLabel(o.key, o.label)}
                         </td>
                         <td className="px-3 py-2 text-right font-mono tabular-nums" style={{ color: o.highlight ? 'rgb(var(--primary))' : 'rgb(var(--text))', fontWeight: o.highlight ? 700 : 400 }}>
-                          {aV}
+                          {o === highlightOut ? <span id={fieldError.messageId} aria-live="polite">{aV}</span> : aV}
                         </td>
                         <td className="px-3 py-2 text-right font-mono tabular-nums" style={{ color: 'rgb(var(--text))' }}>
-                          {bV}
+                          {o === highlightOut ? <span id={bFieldError.messageId} aria-live="polite">{bV}</span> : bV}
                         </td>
                         <td className="px-3 py-2 text-right font-mono font-semibold tabular-nums" style={{ color: d ? (d.better === 'b' ? 'var(--positive-text)' : 'var(--negative-text)') : 'rgb(var(--text-subtle))' }}>
                           {d ? d.text : '—'}
@@ -883,7 +912,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
             避免 Mortgage/Average 这类 11 项工具桌面只剩 2 列变长清单。
             错误态(⚠️ 主结果)单独以红色卡片呈现,不用主色渐变,不做数字动画。 */}
         {highlightIsError && highlightOut && (
-          <div ref={resultsRef}>
+          <div id={fieldError.messageId} ref={resultsRef}>
             <ResultCard
               label={outLabel(highlightOut.key, highlightOut.label)}
               value={highlightValue}

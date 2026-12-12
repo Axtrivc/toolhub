@@ -97,7 +97,9 @@ export function CalculatorField({
   id,
   step = 'any',
   inputMode,
+  errorId,
 }: {
+  errorId?: string
   label: string
   value: string
   onChange: (v: string) => void
@@ -115,8 +117,10 @@ export function CalculatorField({
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>
         {label}
       </label>
-      <div className="relative">
+      <div className="moment-field relative" data-invalid={errorId ? '' : undefined}>
         <input
+          aria-invalid={errorId ? true : undefined}
+          aria-describedby={errorId}
           id={id}
           type={type}
           value={value}
@@ -157,11 +161,15 @@ export function CalculatorSliderField({
   min,
   max,
   step,
+  stops,
   ...field
 }: {
   min: number
   max: number
   step: number
+  /** Show the native step positions as notches. False always keeps a plain track. */
+  stops?: boolean
+  errorId?: string
   label: string
   value: string
   onChange: (v: string) => void
@@ -171,24 +179,40 @@ export function CalculatorSliderField({
 }) {
   const parsed = parseFloat(field.value)
   const safe = Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : min
-  const pct = max > min ? ((safe - min) / (max - min)) * 100 : 0
+  // Native step remains the source of truth for drag, arrow keys and AT.
+  // Do not round the paired text field, even if it falls between stops.
+  const steps = (max - min) / step
+  const showStops = stops ?? (Number.isInteger(step) && steps <= 12)
+  const notched = showStops && Number.isInteger(steps) && steps >= 2 && steps <= 24
+  const index = notched ? Math.round((safe - min) / step) : 0
+  const thumb = notched ? min + index * step : safe
+  const pct = max > min ? ((thumb - min) / (max - min)) * 100 : 0
   const decimals = (String(step).split('.')[1] ?? '').length
   const [bubble, setBubble] = useState(false)
 
-  // 气泡水平定位:精确对齐 thumb 中心 —— pct% 轨道位置再补偿
-  // thumb 半宽随首尾两端向内收的偏移(16px thumb → ±8px 线性插值)。
-  const bubbleLeft = `calc(${pct}% + ${(0.5 - pct / 100) * 16}px)`
+  const thumbWidth = notched ? 'var(--notch-thumb)' : '16px'
+  const bubbleLeft = `calc(${pct}% + ${0.5 - pct / 100} * ${thumbWidth})`
+  const bubbleText = `${thumb.toFixed(decimals)}${field.suffix ? ` ${field.suffix}` : ''}`
 
   return (
-    <div className="relative">
+    <div className={notched ? 'moment-stepped relative self-start' : 'relative'}>
       <CalculatorField {...field} type="number" />
+      {notched && (
+        <span className="moment-notches" aria-hidden="true">
+          <span className="moment-notch-fill" style={{ transform: `scaleX(${index / steps})` }} />
+          {Array.from({ length: steps + 1 }, (_, i) => (
+            <i key={i} data-filled={i <= index ? '' : undefined} data-on={i === index ? '' : undefined} />
+          ))}
+        </span>
+      )}
       <input
         type="range"
         className="calc-slider"
         min={min}
         max={max}
         step={step}
-        value={safe}
+        value={thumb}
+        aria-valuetext={notched ? bubbleText : undefined}
         aria-label={field.label}
         onChange={(e) => field.onChange(String(Number((Number(e.target.value)).toFixed(decimals))))}
         onPointerDown={() => setBubble(true)}
@@ -196,7 +220,7 @@ export function CalculatorSliderField({
         onPointerCancel={() => setBubble(false)}
         onFocus={() => setBubble(true)}
         onBlur={() => setBubble(false)}
-        style={{
+        style={notched ? undefined : {
           /* 只设 image 长hand:globals.css 触屏规则用 background-size/position
              把这条渐变压成 32px 命中区中央的 6px 视觉轨道(简写会把它们重置掉) */
           backgroundImage: `linear-gradient(to right, rgb(var(--primary)) ${pct}%, rgb(var(--slider-track)) ${pct}%)`,
@@ -207,13 +231,12 @@ export function CalculatorSliderField({
           aria-hidden="true"
           className="pointer-events-none absolute bottom-4 z-10 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium"
           style={{
-            left: bubbleLeft,
+            left: notched ? `clamp(2rem, ${bubbleLeft}, 100% - 2rem)` : bubbleLeft,
             backgroundColor: 'rgb(var(--primary))',
             color: '#fff',
           }}
         >
-          {safe.toFixed(decimals)}
-          {field.suffix ? ` ${field.suffix}` : ''}
+          {bubbleText}
         </div>
       )}
     </div>

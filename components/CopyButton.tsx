@@ -14,7 +14,7 @@ interface CopyButtonProps {
 /**
  * 通用复制按钮 - i18n 反馈 + 主题适配 + 微交互动画
  *
- * Copy feedback adapted from guanmo-ai/ui-moments (MIT) "Copy Button":
+ * Copy feedback — Adapted from guanmo-ai/ui-moments (MIT) "Copy Button":
  *  - 剪贴板图标缩小淡出,✓ 描边绘制入场(stroke-dashoffset);
  *  - 文案上滑切换(idle ↑ 出 / copied ↑ 入),两段文案叠在同一 grid 格,
  *    按钮宽度取两者较大值 —— 状态切换零布局抖动;

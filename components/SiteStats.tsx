@@ -87,6 +87,12 @@ export function SiteStats() {
 
   useEffect(() => {
     if (dead.current) return
+    // Static localhost has no Pages Functions. Branch and commit previews
+    // have no production D1 binding and shouldn't add visits to live counts.
+    const { hostname } = window.location
+    const local = ['localhost', '127.0.0.1', '[::1]', '0.0.0.0'].includes(hostname)
+    const pagesPreview = /^[^.]+\.[^.]+\.pages\.dev$/.test(hostname)
+    if (local || pagesPreview) return
     // 被嵌入 iframe 时前台 chrome 整体隐藏,也不计入统计
     if (document.documentElement.classList.contains('embed')) return
     let cancelled = false
