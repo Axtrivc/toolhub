@@ -35,7 +35,7 @@ jobs:
       - name: Build static export
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://toolhub.axtrivc.com
+          NEXT_PUBLIC_SITE_URL: https://axtrivc.com
 
       - name: Verify static output
         run: test -f out/index.html && test -f out/sitemap.xml

@@ -7,5 +7,5 @@
 #   2. Add that record here in this format:
 #      google.com, pub-YOUR-REAL-ID, DIRECT, f08c47fec0942fa0
 #   3. Configure a valid NEXT_PUBLIC_ADSENSE_CLIENT and numeric ad-unit ID in the deployment environment.
-#   4. Redeploy and verify https://toolhub.axtrivc.com/ads.txt against the AdSense dashboard.
+#   4. Redeploy and verify https://axtrivc.com/ads.txt against the AdSense dashboard.
 # =============================================================================

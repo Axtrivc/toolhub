@@ -10,7 +10,7 @@ const moduleUnderTest = { exports: {} }
 new Function('exports', 'module', outputText)(moduleUnderTest.exports, moduleUnderTest)
 const { onRequest, isAllowedServiceEndpoint } = moduleUnderTest.exports
 
-const ORIGIN = 'https://toolhub.axtrivc.com'
+const ORIGIN = 'https://axtrivc.com'
 const ENDPOINT = `${ORIGIN}/api/contact`
 const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/siteverify'
 const RESEND_URL = 'https://api.resend.com/emails'
@@ -66,7 +66,7 @@ function validBody() {
     name: 'Test User',
     email: 'reader@example.com',
     topic: 'bug',
-    toolUrl: 'https://toolhub.axtrivc.com/tools/bmi-calculator/',
+    toolUrl: 'https://axtrivc.com/tools/bmi-calculator/',
     message: 'This is a sufficiently detailed feedback message.',
     website: '',
     locale: 'en',
@@ -99,7 +99,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url === TURNSTILE_URL) {
     return new Response(JSON.stringify(behavior.turnstile ?? {
       success: true,
-      hostname: 'toolhub.axtrivc.com',
+      hostname: 'axtrivc.com',
       action: 'contact',
     }), { status: behavior.turnstileStatus ?? 200, headers: { 'content-type': 'application/json' } })
   }
@@ -204,9 +204,9 @@ await run('missing server configuration returns 503 without external calls', asy
 
 await run('Turnstile failure, hostname and action mismatches block delivery', async () => {
   for (const turnstile of [
-    { success: false, hostname: 'toolhub.axtrivc.com', action: 'contact' },
+    { success: false, hostname: 'axtrivc.com', action: 'contact' },
     { success: true, hostname: 'other.example', action: 'contact' },
-    { success: true, hostname: 'toolhub.axtrivc.com', action: 'other' },
+    { success: true, hostname: 'axtrivc.com', action: 'other' },
   ]) {
     behavior = { turnstile }
     const response = await onRequest({ request: requestWith(), env: envWith(createDb()) })

@@ -5,7 +5,7 @@
  * 客户端组件(AdSlot / EmbedTool)不应 import 它,故抽到这里。
  * next.config.ts 从此文件 re-export,保持既有引用兼容。
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolhub.axtrivc.com'
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://axtrivc.com'
 
 /**
  * 站名(客户端安全):Header/Footer 等 'use client' 组件请从这里取,

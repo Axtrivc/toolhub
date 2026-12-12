@@ -161,11 +161,11 @@ function getHost(siteUrl) {
  *
  * 请求体格式(IndexNow 官方规范):
  * {
- *   "host": "toolhub.axtrivc.com",
+ *   "host": "axtrivc.com",
  *   "key": "<32+hex 密钥>",
- *   "keyLocation": "https://toolhub.axtrivc.com/<key>.txt",
+ *   "keyLocation": "https://axtrivc.com/<key>.txt",
  *   "urlList": [
- *     "https://toolhub.axtrivc.com/tools/loan-calculator/",
+ *     "https://axtrivc.com/tools/loan-calculator/",
  *     ...
  *   ]
  * }

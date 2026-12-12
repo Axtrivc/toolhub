@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, 'docs', 'assets')
 const args = process.argv.slice(2)
 const baseArg = args.indexOf('--base')
-const BASE = (baseArg >= 0 ? args[baseArg + 1] : 'https://toolhub.axtrivc.com').replace(/\/$/, '')
+const BASE = (baseArg >= 0 ? args[baseArg + 1] : 'https://axtrivc.com').replace(/\/$/, '')
 const VIEWPORT = { width: 1440, height: 900 }
 
 const browserCandidates = [

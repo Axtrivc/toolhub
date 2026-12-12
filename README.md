@@ -13,7 +13,7 @@
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
 ![i18n](https://img.shields.io/badge/i18n-EN_%C2%B7_ES_%C2%B7_DE-2EA043)
 
-[🌐 **Live Site**](https://toolhub.axtrivc.com) &nbsp;·&nbsp; [🧭 **Browse All Tools**](https://toolhub.axtrivc.com/tools)
+[🌐 **Live Site**](https://axtrivc.com) &nbsp;·&nbsp; [🧭 **Browse All Tools**](https://axtrivc.com/tools)
 
 <br/>
 
@@ -83,7 +83,7 @@
 | ⏰ **Time Calculators** — 15 | 🤖 **AI Tools** — 12 | 🔐 **Security Tools** — 10 |
 | 🎲 **Game Tools** — 6 | 🐶 **Pet Tools** — 4 | 🎓 **Education Calculators** — 3 |
 
-👉 [Explore the full directory](https://toolhub.axtrivc.com/tools)
+👉 [Explore the full directory](https://axtrivc.com/tools)
 
 ---
 
@@ -167,6 +167,6 @@ docs/assets/   # README screenshots
 
 **🧰 ToolHub** — built with Next.js, hosted on Cloudflare Pages
 
-[🌐 toolhub.axtrivc.com](https://toolhub.axtrivc.com)
+[🌐 axtrivc.com](https://axtrivc.com)
 
 </div>

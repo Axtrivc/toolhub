@@ -36,7 +36,7 @@ jobs:
         run: npm run build
         env:
           # 静态导出不需要真实 URL,但 SITE_URL 有默认值,这里保持一致
-          NEXT_PUBLIC_SITE_URL: 'https://toolhub.axtrivc.com'
+          NEXT_PUBLIC_SITE_URL: 'https://axtrivc.com'
 
       - name: Verify static output exists
         run: |
