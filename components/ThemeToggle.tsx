@@ -19,7 +19,7 @@
  *    在首帧前已设好 class:首屏即是正确状态,加载时不播放动画;
  *  - 拉伸/日食环只在点击时用 Web Animations 播放(animateIfAllowed),
  *    prefers-reduced-motion 下瞬时切换;
- *  - 外框尺寸固定(72×40),无布局位移;
+ *  - 外框尺寸固定(84×36,与页眉其他按钮同高),无布局位移;
  *  - role(button)/ aria-pressed / aria-label / title 与原实现一致。
  */
 
@@ -32,7 +32,7 @@ import { LENS_MAP_URI } from './themeToggleLensMap'
 const RAYS = [0, 45, 90, 135, 180, 225, 270, 315]
 /** Knob box in CSS px — must match --gt-kw / --gt-kh in app/theme-toggle.css. */
 const KW = 40
-const KH = 34
+const KH = 30
 
 export function ThemeToggle() {
   const { theme, toggleTheme, locale } = useApp()

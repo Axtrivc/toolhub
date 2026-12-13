@@ -1,5 +1,5 @@
 # Generates the theme toggle lens displacement map (components/themeToggleLensMap.ts).
-# Usage: python3 scripts/gen-theme-lens-map.py 40 34 9 2  -> map.png + map.b64 (needs numpy, pillow)
+# Usage: python3 scripts/gen-theme-lens-map.py 40 30 8 2  -> map.png + map.b64 (needs numpy, pillow)
 import numpy as np, base64, io, sys
 from PIL import Image
 W,H=float(sys.argv[1]),float(sys.argv[2]); S=int(sys.argv[4]) if len(sys.argv)>4 else 2  # px scale
