@@ -69,9 +69,7 @@ export function FavoriteButton({ slug, name }: { slug: string; name: string }) {
       aria-pressed={saved}
       aria-label={t(locale, saved ? 'favRemoveAria' : 'favAddAria', { name })}
       title={t(locale, saved ? 'favSavedTitle' : 'favSaveTitle')}
-      className={`btn min-h-10 shrink-0 gap-1.5 rounded-lg border px-4 text-sm font-medium ${
-        saved ? 'border-primary bg-primary/10 text-ink' : 'border-hairline bg-canvas text-ink hover:bg-surface-soft'
-      }`}
+      className="btn btn-glass min-h-10 shrink-0 gap-1.5 rounded-lg border px-4 text-sm font-medium"
     >
       {/* 实心 / 空心 心形随状态切换;光环 + 火花为纯装饰层 */}
       <span className="moment-like" aria-hidden="true">

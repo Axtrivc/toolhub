@@ -1,31 +1,35 @@
 import type { Config } from 'tailwindcss'
 
-const warmGray = {
-  50: '#faf9f5',
-  100: '#f5f0e8',
-  200: '#e6dfd8',
-  300: '#d6cec2',
-  400: '#a09d96',
-  500: '#8e8b82',
-  600: '#6c6a64',
-  700: '#3d3d3a',
-  800: '#252320',
-  900: '#1f1e1b',
-  950: '#141413',
+// Neutral tool-site grays (slightly cool). The `slate/gray/zinc/neutral` aliases
+// below all resolve here, so every legacy tool class picks the new palette up.
+const neutralGray = {
+  50: '#fafafa',
+  100: '#f4f4f5',
+  200: '#e4e4e7',
+  300: '#d4d4d8',
+  400: '#a1a1aa',
+  500: '#71717a',
+  600: '#52525b',
+  700: '#3f3f46',
+  800: '#27272a',
+  900: '#18181b',
+  950: '#0e0e10',
 }
 
-const coral = {
-  50: '#fcf5f1',
-  100: '#f8e7de',
-  200: '#f0d1bf',
-  300: '#e7b39e',
-  400: '#dc9981',
-  500: '#cc785c',
-  600: '#a9583e',
-  700: '#8c4632',
-  800: '#703b2b',
-  900: '#553024',
-  950: '#36221b',
+// Champagne / brushed-bronze accent (taken from the theme-toggle reference).
+// 600+ carries white text at AA; 300–400 read at AA on the near-black canvas.
+const champagne = {
+  50: '#faf7f2',
+  100: '#f2ebdf',
+  200: '#e5d7c0',
+  300: '#d3bd98',
+  400: '#c2a479',
+  500: '#a68759',
+  600: '#7f6440',
+  700: '#685133',
+  800: '#523f28',
+  900: '#3f311f',
+  950: '#241c12',
 }
 
 const teal = {
@@ -82,23 +86,25 @@ const config: Config = {
         'warning': token('warning'),
         'error': token('error'),
         'muted-ink': token('muted'),
-        'coral': { ...coral, DEFAULT: token('primary') },
+        'coral': { ...champagne, DEFAULT: token('primary') },
         background: token('canvas'),
         card: token('surface-card'),
         border: token('hairline'),
         muted: token('surface-card'),
-        brand: coral,
-        slate: warmGray, gray: warmGray, zinc: warmGray, neutral: warmGray,
-        blue: coral, indigo: coral, sky: coral, violet: coral, purple: coral, fuchsia: coral,
+        brand: champagne,
+        slate: neutralGray, gray: neutralGray, zinc: neutralGray, neutral: neutralGray,
+        blue: champagne, indigo: champagne, sky: champagne, violet: champagne, purple: champagne, fuchsia: champagne,
         cyan: teal, teal,
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        // `font-serif` is the display face: sans for UI/tool pages, serif inside blog
+        // articles (see --font-display in app/globals.css).
+        serif: ['var(--font-display)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        sm: '0 1px 3px rgba(20,20,19,.08)',
+        sm: '0 1px 2px rgba(16,16,20,.06), 0 1px 3px rgba(16,16,20,.06)',
         DEFAULT: 'none', md: 'none', lg: 'none', xl: 'none', '2xl': 'none', inner: 'none',
       },
     },

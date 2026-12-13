@@ -295,12 +295,12 @@ export function HomeClient({ tools }: { tools: ToolLink[] }) {
 
       <div className="container-page py-16 md:py-24">
         <a href="https://whatif.axtrivc.com" target="_blank" rel="noopener noreferrer"
-          className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-xl bg-primary p-8 text-[#141413] sm:flex-nowrap md:p-12">
+          className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-xl bg-primary p-8 text-on-primary sm:flex-nowrap md:p-12">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-current/40">
             <TrendingUp className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-[1_1_15rem]">
-            <span className="block font-serif text-3xl font-normal tracking-[-.015em] text-on-dark">{t(locale, 'whatifTitle')}</span>
+            <span className="block font-serif text-3xl font-normal tracking-[-.015em] text-on-primary">{t(locale, 'whatifTitle')}</span>
             <span className="mt-1 block leading-relaxed">{t(locale, 'whatifBody')}</span>
           </span>
           <span className="shrink-0 rounded-lg bg-surface-dark px-5 py-2.5 text-sm font-medium text-on-dark">{t(locale, 'whatifCta')}</span>

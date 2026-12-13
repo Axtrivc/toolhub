@@ -18,7 +18,7 @@ function colorLine(line: string): ReactNode[] {
         : 'text-[#367c6f] dark:text-accent-teal'
       return <span key={index} className={color}>{token}</span>
     }
-    if (/^\d|^false$/.test(token)) return <span key={index} className="text-[#a9583e] dark:text-[#e0a08a]">{token}</span>
+    if (/^\d|^false$/.test(token)) return <span key={index} className="text-[#7a5f3c] dark:text-[#d3bd98]">{token}</span>
     return token
   })
 }

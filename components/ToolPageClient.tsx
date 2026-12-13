@@ -140,7 +140,7 @@ export function ToolPageClient({ tool, l10n, children, related, next, formula, e
       {/* 工具标题 + 收藏按钮 */}
       <header data-embed-hide className="relative mb-8 sm:mb-10">
         <div className="mb-4 flex flex-wrap items-center gap-2 sm:pr-28">
-          <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-[1.5px] text-white">
+          <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-[1.5px] text-on-primary">
             {t(locale, 'badgeFree')}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-card px-3 py-1 text-xs font-medium text-ink">
@@ -167,7 +167,7 @@ export function ToolPageClient({ tool, l10n, children, related, next, formula, e
           .tool-shell 挂钩 globals.css:内部输入框双层 Ring 焦点态、
           数据表格圆角容器/斑马纹/表头/行 hover 统一由全局 CSS 提供;
           卡片自身 hover 升阴影(transition-all 平滑过渡)。 */}
-      <div className="tool-shell min-w-0 rounded-2xl border border-hairline bg-card p-4 sm:p-8">
+      <div className="tool-shell min-w-0 rounded-2xl border border-hairline bg-card p-4 sm:p-6">
         <NextToolsContext.Provider value={next}>{toolInterface}</NextToolsContext.Provider>
       </div>
 
