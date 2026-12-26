@@ -26,23 +26,7 @@ const en: ReactNode = (
       <li><strong>Percentage off:</strong> 20%, 30%, 50% &mdash; the most common type</li>
       <li><strong>Buy one get one (BOGO):</strong> Effectively 50% off per item</li>
       <li><strong>Fixed amount off:</strong> $10 off any purchase over $50</li>
-      <li><strong>Stacked discounts:</strong> Multiple discounts applied in sequence</li>
     </ul>
-
-    <h2>How Stacked Discounts Work</h2>
-    <p>
-      When stores offer &quot;an extra 20% off already reduced items,&quot; the second discount
-      applies to the already-discounted price, not the original. A $100 item first marked down 30%
-      becomes $70. An additional 20% off applies to $70, giving $56 &mdash; a total savings of 44%, not
-      50%. Use this calculator twice (once per discount) to handle stacked discounts correctly.
-    </p>
-
-    <h2>Reverse Discount: Find the Original Price</h2>
-    <p>
-      If you only know the sale price and the discount percentage, you can find the original price
-      by dividing: <code>original = sale price ÷ (1 − discount%)</code>. For example, if an item
-      costs $60 after a 25% discount, the original was <code>60 ÷ 0.75 = $80</code>.
-    </p>
 
     <h2>Is the Deal Actually Good?</h2>
     <p>
@@ -75,22 +59,6 @@ const es: ReactNode = (
       <li><strong>Descuentos acumulados:</strong> Varios descuentos aplicados en secuencia</li>
     </ul>
 
-    <h2>Cómo funcionan los descuentos acumulados</h2>
-    <p>
-      Cuando las tiendas ofrecen «un 20 % adicional sobre artículos ya rebajados», el segundo
-      descuento se aplica al precio ya descontado, no al original. Un artículo de $100 rebajado
-      primero un 30 % pasa a $70. Un 20 % adicional se aplica sobre $70, lo que da $56 — un ahorro
-      total del 44 %, no del 50 %. Usa esta calculadora dos veces (una por descuento) para manejar
-      correctamente los descuentos acumulados.
-    </p>
-
-    <h2>Descuento inverso: hallar el precio original</h2>
-    <p>
-      Si solo conoces el precio de venta y el porcentaje de descuento, puedes hallar el precio
-      original dividiendo: <code>original = sale price ÷ (1 − discount%)</code>. Por ejemplo, si un
-      artículo cuesta $60 tras un descuento del 25 %, el original era <code>60 ÷ 0.75 = $80</code>.
-    </p>
-
     <h2>¿Es la oferta realmente buena?</h2>
     <p>No todos los descuentos son iguales. Cuidado con:</p>
     <ul>
@@ -118,22 +86,6 @@ const de: ReactNode = (
       <li><strong>Fester Rabattbetrag:</strong> $10 Rabatt ab einem Einkauf von über $50</li>
       <li><strong>Gestaffelte Rabatte:</strong> Mehrere Rabatte nacheinander angewendet</li>
     </ul>
-
-    <h2>Wie gestaffelte Rabatte funktionieren</h2>
-    <p>
-      Wenn Geschäfte „nochmals 20 % auf bereits reduzierte Artikel“ anbieten, wird der zweite Rabatt
-      auf den bereits rabattierten Preis angewendet, nicht auf den Originalpreis. Ein $100-Artikel,
-      der zuerst um 30 % reduziert wurde, kostet $70. Ein zusätzlicher 20 % Rabatt wird auf $70
-      angewendet und ergibt $56 — eine Gesamtersparnis von 44 %, nicht 50 %. Nutze diesen Rechner
-      zweimal (einmal pro Rabatt), um gestaffelte Rabatte korrekt zu berechnen.
-    </p>
-
-    <h2>Rabatt rückrechnen: den Originalpreis finden</h2>
-    <p>
-      Wenn du nur den Verkaufspreis und den Rabattprozentsatz kennst, kannst du den Originalpreis
-      durch Division finden: <code>original = sale price ÷ (1 − discount%)</code>. Beispiel: Wenn ein
-      Artikel nach einem 25 %-Rabatt $60 kostet, war der Originalpreis <code>60 ÷ 0.75 = $80</code>.
-    </p>
 
     <h2>Ist das Angebot wirklich gut?</h2>
     <p>Nicht alle Rabatte sind gleich. Achte auf:</p>

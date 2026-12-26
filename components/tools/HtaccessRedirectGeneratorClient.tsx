@@ -28,33 +28,67 @@ export function HtaccessRedirectGeneratorClient() {
   const [canonicalWww, setCanonicalWww] = useState<'none' | 'www' | 'nonwww'>('none')
 
   const output = useMemo(() => {
-    const blocks: string[] = []
-    blocks.push('RewriteEngine On')
-    if (forceHttps) {
-      blocks.push('\n# Force HTTPS\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]')
-    }
-    if (canonicalWww === 'www') {
-      blocks.push('\n# Canonical: add www\nRewriteCond %{HTTP_HOST} !^www\\. [NC]\nRewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]')
-    } else if (canonicalWww === 'nonwww') {
-      blocks.push('\n# Canonical: remove www\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^(.*)$ https://%1/$1 [L,R=301]')
-    }
+    const escapeHost = (host: string) => host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const lines: string[] = ['<IfModule mod_rewrite.c>', 'RewriteEngine On']
+
+    // 1) Whole-domain migration FIRST:必须在 Canonical(Always www)之前,
+    //    否则旧域先被改写成 www.old-... 导致迁移失效。锚定 ^(www\.)?host$。
     if (oldDomain.trim() && newDomain.trim()) {
-      blocks.push(`\n# Whole-domain migration\nRewriteCond %{HTTP_HOST} ^${oldDomain.replace(/^https?:\/\//, '').replace(/\./g, () => '\\.')} [NC]\nRewriteRule ^(.*)$ ${newDomain}/$1 [L,R=301]`)
+      const rawHost = oldDomain.trim().replace(/^https?:\/\//i, '').split(/[\s/]/)[0].replace(/^www\./i, '')
+      let targetBase = newDomain.trim().replace(/\/+$/, '')
+      if (!/^https?:\/\//i.test(targetBase)) targetBase = 'https://' + targetBase
+      if (rawHost) {
+        lines.push(
+          '',
+          '# Whole-domain migration',
+          'RewriteCond %{HTTP_HOST} ^(www\\.)?' + escapeHost(rawHost) + '$ [NC]',
+          'RewriteRule ^(.*)$ ' + targetBase + '/$1 [R=301,L]',
+        )
+      }
     }
+
+    // 2) Force HTTPS:同时校验 %{HTTPS} 与反向代理 X-Forwarded-Proto,避免代理后死循环
+    if (forceHttps) {
+      lines.push(
+        '',
+        '# Force HTTPS',
+        'RewriteCond %{HTTPS} off',
+        'RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]',
+        'RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]',
+      )
+    }
+
+    // 3) Canonical host(位于迁移规则之后)
+    if (canonicalWww === 'www') {
+      lines.push(
+        '',
+        '# Canonical: add www',
+        'RewriteCond %{HTTP_HOST} !^www\\. [NC]',
+        'RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]',
+      )
+    } else if (canonicalWww === 'nonwww') {
+      lines.push(
+        '',
+        '# Canonical: remove www',
+        'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]',
+        'RewriteRule ^(.*)$ https://%1/$1 [R=301,L]',
+      )
+    }
+
+    // 4) Individual page redirects
     const singles = pairs.filter((p) => p.from.trim() && p.to.trim())
       .map((p) => {
-        // 粘贴宽容:先归一前后/重复斜杠再转义。旧写法 slice(1) 会把无前导斜杠的
-        // "old-page" 吞掉首字母(生成 ^ld-page/?$),匹配到错误路径;目标缺前导
-        // 斜杠(且非完整 URL)时 Apache 会按相对路径解析,同样需要补上
         const from = p.from.trim().replace(/^\/+|\/+$/g, '').replace(/\/{2,}/g, '/')
           .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
         const toRaw = p.to.trim()
         const to = /^https?:\/\//i.test(toRaw) || toRaw.startsWith('/') ? toRaw : '/' + toRaw
-        return `# ${p.from} → ${p.to}\nRewriteRule ^${from}/?$ ${to} [R=301,L]`
+        return '# ' + p.from + ' → ' + p.to + '\nRewriteRule ^' + from + '/?$ ' + to + ' [R=301,L]'
       })
       .join('\n\n')
-    if (singles) blocks.push(`\n# Individual redirects\n${singles}`)
-    return blocks.join('\n')
+    if (singles) lines.push('', '# Individual redirects', singles)
+
+    lines.push('</IfModule>')
+    return lines.join('\n')
   }, [pairs, oldDomain, newDomain, forceHttps, canonicalWww])
 
   const inpCls = 'w-full rounded-lg border p-3 shadow-sm outline-none transition focus:ring-2'
@@ -115,7 +149,7 @@ export function HtaccessRedirectGeneratorClient() {
         </div>
         <pre data-code-output className="overflow-x-auto rounded-lg border p-4 font-mono text-xs whitespace-pre-wrap" style={{ borderColor: 'rgb(var(--border))', backgroundColor: 'rgb(var(--bg-subtle))', color: 'rgb(var(--text))' }}>{output}</pre>
       </div>
-      <CalculatorNote>{L('note', '🔧 Requires Apache with mod_rewrite enabled (near-universal on shared hosting). Place your rules before any conflicting blocks. Test with R=302 first and switch to R=301 once verified, so browsers don’t cache a wrong permanent redirect.')}</CalculatorNote>
+      <CalculatorNote>{L('note', '🔧 Wrapped in <IfModule mod_rewrite.c> with unified [R=301,L] flags. Whole-domain migration runs before canonical rules with an anchored host regex ^(www\.)?old-domain$; Force HTTPS also honors X-Forwarded-Proto from reverse proxies. Test with R=302 first before deploying R=301.')}</CalculatorNote>
     </div>
   )
 }

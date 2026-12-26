@@ -17,7 +17,7 @@ const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>What Is This Tool?</h2>
     <p>
-      A <strong>UUID</strong> (Universally Unique Identifier) is a 128-bit number used as a unique ID in databases, APIs, sessions, and distributed systems. This generator creates RFC 4122 version 4 UUIDs (random) using your browser&apos;s cryptographic random source.
+      A <strong>UUID</strong> (Universally Unique Identifier) is a 128-bit number used as a unique ID in databases, APIs, sessions, and distributed systems. This generator creates RFC 9562 (which obsoletes RFC 4122) version 4 (random) and version 7 (time-ordered) UUIDs using your browser&apos;s cryptographic random source.
     </p>
     <div>
       <h2>Why UUIDs?</h2>
@@ -52,7 +52,7 @@ const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>¿Qué es esta herramienta?</h2>
     <p>
-      Un <strong>UUID</strong> (Identificador Único Universal) es un número de 128 bits usado como identificador único en bases de datos, APIs, sesiones y sistemas distribuidos. Este generador crea UUIDs RFC 4122 versión 4 (aleatorios) usando la fuente criptográfica de tu navegador.
+      Un <strong>UUID</strong> (Identificador Único Universal) es un número de 128 bits usado como identificador único en bases de datos, APIs, sesiones y sistemas distribuidos. Este generador crea UUIDs RFC 9562 (que sustituye a RFC 4122) versión 4 (aleatorios) y versión 7 (ordenados por tiempo) usando la fuente criptográfica de tu navegador.
     </p>
     <div>
       <h2>¿Por qué UUID?</h2>
@@ -86,7 +86,7 @@ const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Was ist dieses Werkzeug?</h2>
     <p>
-      Eine <strong>UUID</strong> (Universally Unique Identifier / universell eindeutiger Bezeichner) ist eine 128-Bit-Zahl, die als eindeutige ID in Datenbanken, APIs, Sessions und verteilten Systemen verwendet wird. Dieser Generator erzeugt RFC 4122 Version-4-UUIDs (zufällig) mit der kryptografischen Zufallsquelle deines Browsers.
+      Eine <strong>UUID</strong> (Universally Unique Identifier / universell eindeutiger Bezeichner) ist eine 128-Bit-Zahl, die als eindeutige ID in Datenbanken, APIs, Sessions und verteilten Systemen verwendet wird. Dieser Generator erzeugt RFC-9562-UUIDs (Nachfolger von RFC 4122) der Version 4 (zufällig) und Version 7 (zeitgeordnet) mit der kryptografischen Zufallsquelle deines Browsers.
     </p>
     <div>
       <h2>Warum UUIDs?</h2>

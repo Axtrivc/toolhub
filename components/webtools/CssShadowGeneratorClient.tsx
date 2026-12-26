@@ -138,8 +138,8 @@ export function CssShadowGeneratorClient() {
     props.push(`box-shadow: ${shadowValue};`)
     if (glass.enabled) {
       props.push(`background: ${hexToRgba('#ffffff', glass.bgOpacity)};`)
-      props.push(`backdrop-filter: blur(${glass.blur}px);`)
       props.push(`-webkit-backdrop-filter: blur(${glass.blur}px);`)
+      props.push(`backdrop-filter: blur(${glass.blur}px);`)
       const bc = hexToRgba(glass.borderColor, 40)
       props.push(`border: 1px solid ${bc};`)
     }

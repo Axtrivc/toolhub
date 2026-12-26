@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { LlmCostCalculatorClient } from '@/components/tools/LlmCostCalculatorClient'
+import { LlmCostModesClient } from '@/components/tools/MergedToolWrappers'
 import { LlmCostCalculatorContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('llm-cost-calculator')
@@ -17,7 +17,7 @@ export default function LlmCostCalculatorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }} />
       <ToolLayout tool={tool} l10n={getToolL10nRecord('llm-cost-calculator')}>
-        <LlmCostCalculatorClient />
+        <LlmCostModesClient />
         <LlmCostCalculatorContent />
       </ToolLayout>
     </>

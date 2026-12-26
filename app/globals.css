@@ -490,3 +490,72 @@ footer a[href^="/tools/#category-"] {
   .cookie-consent > p { margin: 0; max-width: 76ch; }
   .cookie-consent > div { margin: 0; flex: none; flex-wrap: nowrap; }
 }
+
+/* Compact, server-rendered directory rows. Shared classes avoid repeating long
+   utility strings in every category tool link and keep exported HTML small. */
+@layer components {
+  .directory-heading {
+    @apply mb-10 max-w-3xl;
+  }
+  .directory-heading h1 {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl;
+    color: rgb(var(--text));
+  }
+  .directory-heading > p {
+    @apply mt-4 text-lg leading-relaxed;
+    color: rgb(var(--text-muted));
+  }
+  .directory-heading .directory-count {
+    @apply mt-3 font-mono text-xs uppercase tracking-wider;
+    color: rgb(var(--text-faint));
+  }
+  .directory-category-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+  .directory-category-card {
+    @apply flex flex-col rounded-xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md;
+    border-color: rgb(var(--border));
+    background: rgb(var(--bg-card));
+  }
+  .directory-category-title {
+    @apply text-lg font-semibold;
+    color: rgb(var(--text));
+  }
+  .directory-category-intro {
+    @apply mt-2 flex-1 text-sm leading-relaxed;
+    color: rgb(var(--text-subtle));
+  }
+  .directory-category-count {
+    @apply mt-4 text-sm font-medium text-brand-600;
+  }
+  .category-tool-list {
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3;
+  }
+  .category-tool-link {
+    @apply flex h-full flex-col rounded-lg border px-4 py-3 transition-colors hover:border-brand-300;
+    border-color: rgb(var(--border));
+    background: rgb(var(--bg-card));
+  }
+  .category-tool-name {
+    @apply font-medium;
+    color: rgb(var(--text));
+  }
+  .category-tool-intro {
+    @apply mt-1 text-xs leading-relaxed;
+    color: rgb(var(--text-subtle));
+  }
+}
+
+
+/* 全局等宽代码与文本输入输出禁用字体连字:避免 != 显示成 ≠、--> 显示成 → */
+code,
+pre,
+kbd,
+samp,
+.font-mono,
+textarea,
+input[type="text"],
+input[type="search"] {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}

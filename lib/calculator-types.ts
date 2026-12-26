@@ -45,6 +45,10 @@ export interface FieldDef {
     /** Draw native steps as notches. Auto for 2–12 whole steps, opt in for up to 24. */
     stops?: boolean
   }
+  /** 条件显隐:返回 false 时隐藏该输入项(已输入的值保留,切回适用模式即恢复)。 */
+  visibleIf?: (values: Record<string, string>) => boolean
+  /** 互斥输入组:同组任一字段填入非空值时自动清空同组其他字段(如数字↔罗马数字互转) */
+  exclusiveGroup?: string
 }
 
 export interface OutputDef {
@@ -63,8 +67,12 @@ export interface OutputDef {
 export interface CalculatorConfig {
   /** 输入字段 */
   inputs: FieldDef[]
+  /** 输入分组(可选):声明后按组卡片各自成组排布(如 Option 1 / Option 2),避免平铺网格交叉混排 */
+  inputGroups?: { title: string; keys: string[] }[]
   /** 输出字段 */
   outputs: OutputDef[]
+  /** 按当前输入动态调整输出标签(如反解不同字段时标签随未知量变化) */
+  outputsForValues?: (values: Record<string, string>) => OutputDef[]
   /**
    * 纯计算函数
    * 接收所有输入(都是 string,需自己转换),返回 key-value 的结果对象。

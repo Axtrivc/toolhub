@@ -69,7 +69,7 @@ export const aboutPage: LocalizedPage = {
         heading: 'What We Build',
         blocks: [
           'We focus on utilities for developers, writers, and anyone who works in a browser. Each tool is designed around a single, clearly defined task — like converting a blog post title into a clean URL slug — and is accompanied by a guide explaining how to get the most out of it.',
-          'Under the hood, the site is a static-exported Next.js + TypeScript app that installs as a PWA: pages are pre-rendered files, and every calculation runs browser-locally. It currently ships more than 350 tools across 17 categories, with the interface available in 3 languages (English, Español, Deutsch).',
+          'Under the hood, the site is a static-exported Next.js + TypeScript app that installs as a PWA: pages are pre-rendered files, and every calculation runs browser-locally. It currently ships 334 tools across 19 categories, with the interface available in 3 languages (English, Español, Deutsch).',
           'New tools are added regularly. If there is something you wish existed, {let us know} — reader requests have shaped more than one tool on this site.',
           'Curious how all of this fits together? There is a full {architecture write-up} on the blog.',
         ],
@@ -502,7 +502,7 @@ export { privacyPage } from './privacy-page'
 export const termsPage: LocalizedPage = {
   en: {
     title: 'Terms of Service',
-    description: 'Last updated: January 2026',
+    description: 'Last updated: December 2026',
     sections: [
       {
         heading: '',
@@ -586,7 +586,7 @@ export const termsPage: LocalizedPage = {
 
   es: {
     title: 'Términos del Servicio',
-    description: 'Última actualización: enero de 2026',
+    description: 'Última actualización: diciembre de 2026',
     sections: [
       {
         heading: '',
@@ -669,7 +669,7 @@ export const termsPage: LocalizedPage = {
   },
   de: {
     title: 'Nutzungsbedingungen',
-    description: 'Zuletzt aktualisiert: Januar 2026',
+    description: 'Zuletzt aktualisiert: Dezember 2026',
     sections: [
       {
         heading: '',

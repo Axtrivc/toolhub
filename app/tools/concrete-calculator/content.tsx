@@ -18,7 +18,7 @@ const en: ReactNode = (
     <h2>The 81-square-foot rule</h2>
     <p>At 4 inches thick, one yard covers exactly 81 ft². That single conversion prices any patio: 20×20 is 400 ÷ 81 ≈ 5 yards. Past one yard the math favors a ready-mix truck — 45 bags of Quikrete is a full day of mixing.</p>
     <h2>Columns and steps</h2>
-    <p>Round footings are π × (diameter ÷ 2)² × height — a 12-inch-by-3-foot Sonotube is 2.36 ft³, about 5 bags including waste. Steps pour as triangular prisms: tread run × rise ÷ 2, times width, per step.</p>
+    <p>Round footings are π × (diameter ÷ 2)² × height — a 12-inch-by-3-foot Sonotube is 2.36 ft³, about 5 bags including waste. Solid steps stack into width × run × rise × n(n + 1) ÷ 2 cubic inches (÷ 1,728 for ft³): a 5 ft wide, 11 in run, 7 in rise, 4-step flight is 60 × 11 × 7 × 10 ÷ 1,728 = 26.74 ft³ before waste.</p>
     <h2>Order a little over, never under</h2>
     <p>Short loads and second trips cost more than surplus. The 10% margin covers spills and uneven subgrade; if your forms are hand-dug and wavy, 15% is the honest number.</p>
   </section>
@@ -33,7 +33,7 @@ const es: ReactNode = (
     <h2>La regla de los 81 pies cuadrados</h2>
     <p>A 4 pulgadas, una yarda cubre justo 81 ft². Esa única conversión presupuesta cualquier terraza: 20×20 es 400 ÷ 81 ≈ 5 yardas. Pasada una yarda, el camión de preparado gana — 45 sacos son una jornada entera de mezclar.</p>
     <h2>Columnas y escalones</h2>
-    <p>Las zapatas redondas son π × (diámetro ÷ 2)² × altura — un tubo de 12 pulgadas por 3 pies da 2,36 ft³, unos 5 sacos con merma. Los escalones se vierten como prismas triangulares: huella × contrahuella ÷ 2, por ancho, por peldaño.</p>
+    <p>Las zapatas redondas son π × (diámetro ÷ 2)² × altura — un tubo de 12 pulgadas por 3 pies da 2,36 ft³, unos 5 sacos con merma. Los escalones macizos suman ancho × huella × contrahuella × n(n + 1) ÷ 2 pulgadas cúbicas (÷ 1.728 para ft³).</p>
     <h2>Pide un poco de más, nunca de menos</h2>
     <p>Una carga corta o un segundo viaje cuesta más que el sobrante. El 10% cubre derrames y base irregular; si tus encofrados están cavados a mano, el 15% es la cifra honesta.</p>
   </section>
@@ -47,7 +47,7 @@ const de: ReactNode = (
     <h2>Die 81-Quadratfuß-Regel</h2>
     <p>Bei 4 Zoll deckt ein Yard genau 81 ft². Diese eine Umrechnung beziffert jede Terrasse: 20×20 sind 400 ÷ 81 ≈ 5 Yards. Über einen Yard gewinnt der Fertigbeton-LKW — 45 Säcke sind ein ganzer Tag Mischen.</p>
     <h2>Stützen und Stufen</h2>
-    <p>Runde Fundamente sind π × (Durchmesser ÷ 2)² × Höhe — ein 12-Zoll-×-3-Fuß-Schlauchformrohr ergibt 2,36 ft³, mit Verschnitt etwa 5 Säcke. Stufen werden als Dreiecksprismen gegossen: Auftritt × Höhe ÷ 2, mal Breite, pro Stufe.</p>
+    <p>Runde Fundamente sind π × (Durchmesser ÷ 2)² × Höhe — ein 12-Zoll-×-3-Fuß-Schlauchformrohr ergibt 2,36 ft³, mit Verschnitt etwa 5 Säcke. Massive Stufen summieren sich zu Breite × Auftritt × Steigung × n(n + 1) ÷ 2 Kubikzoll (÷ 1.728 für ft³).</p>
     <h2>Lieber etwas mehr bestellen</h2>
     <p>Eine Restladung oder zweite Anfahrt kostet mehr als der Überschuss. Die 10% decken Verschüttetes und unebenen Untergrund; bei handgegrabenen Schalungen sind 15% die ehrliche Zahl.</p>
   </section>

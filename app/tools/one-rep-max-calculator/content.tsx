@@ -14,7 +14,7 @@ import { useApp } from '@/components/providers/AppProviders'
 const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Three formulas, three personalities</h2>
-    <p>Epley (w × (1 + reps/30)) reads the highest and dominates gym culture; Brzycki (w × 36/(37 − reps)) and Lander (w ÷ (1.0278 − 0.0278 × reps)) sit 3-5% lower. At five reps they agree within a couple of kilos; at ten they diverge enough that the average shown here is the honest pick for programming.</p>
+    <p>Epley (w × (1 + reps/30)) reads the highest and dominates gym culture; Brzycki (w × 36/(37 − reps)) and Lander (w ÷ (1.013 − 0.0267123 × reps)) track close to it at low reps. At five reps they agree within a couple of kilos; at ten they diverge enough that the average shown here is the honest pick for programming.</p>
     <h2>Why estimate instead of maxing out</h2>
     <p>A true 1RM test demands a spotter, a fresh week, and accepts real injury risk for a number you will not use again for months. A hard set of 3-8 taken near failure lands within roughly 5-10% of the same figure — close enough to set training loads, and far cheaper to recover from mid-program.</p>
     <h2>Reading the percentage table</h2>
@@ -29,7 +29,7 @@ const en: ReactNode = (
 const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Tres fórmulas, tres personalidades</h2>
-    <p>Epley (w × (1 + reps/30)) da el valor más alto y domina la cultura de gimnasio; Brzycki (w × 36/(37 − reps)) y Lander (w ÷ (1,0278 − 0,0278 × reps)) quedan un 3-5 % por debajo. Con 5 repeticiones coinciden en un par de kilos; a las 10 ya divergen lo suficiente para que la media que mostramos sea la opción honesta a la hora de programar.</p>
+    <p>Epley (w × (1 + reps/30)) da el valor más alto y domina la cultura de gimnasio; Brzycki (w × 36/(37 − reps)) y Lander (w ÷ (1,013 − 0,0267123 × reps)) siguen de cerca a Epley con pocas repeticiones. Con 5 repeticiones coinciden en un par de kilos; a las 10 ya divergen lo suficiente para que la media que mostramos sea la opción honesta a la hora de programar.</p>
     <h2>Por qué estimar en vez de testear al máximo</h2>
     <p>Un test de 1RM real exige compañero, una semana fresca y aceptar riesgo de lesión por un número que no volverás a usar en meses. Una serie dura de 3-8 repeticiones cerca del fallo cae dentro de un ~5-10 % de la misma cifra: bastante precisa para fijar cargas y mucho más barata de recuperar a mitad de programa.</p>
     <h2>Cómo leer la tabla de porcentajes</h2>
@@ -43,7 +43,7 @@ const es: ReactNode = (
 const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Drei Formeln, drei Charaktere</h2>
-    <p>Epley (w × (1 + Wdh./30)) liefert den höchsten Wert und prägt die Gym-Kultur; Brzycki (w × 36/(37 − Wdh.)) und Lander (w ÷ (1,0278 − 0,0278 × Wdh.)) liegen 3-5 % darunter. Bei 5 Wiederholungen stimmen sie auf ein paar Kilo überein; bei 10 driften sie auseinander — deshalb ist der hier gezeigte Mittelwert die ehrliche Wahl für die Trainingsplanung.</p>
+    <p>Epley (w × (1 + Wdh./30)) liefert den höchsten Wert und prägt die Gym-Kultur; Brzycki (w × 36/(37 − Wdh.)) und Lander (w ÷ (1,013 − 0,0267123 × Wdh.)) liegen bei niedrigen Wdh. dicht bei Epley. Bei 5 Wiederholungen stimmen sie auf ein paar Kilo überein; bei 10 driften sie auseinander — deshalb ist der hier gezeigte Mittelwert die ehrliche Wahl für die Trainingsplanung.</p>
     <h2>Warum schätzen statt maximalen</h2>
     <p>Ein echter 1RM-Test verlangt einen Sicherer, eine frische Woche und nimmt ein reales Verletzungsrisiko für eine Zahl in Kauf, die du monatelang nicht wiederbrauchst. Ein harter Satz mit 3-8 Wiederholungen nahe dem Versagen landet innerhalb von grob 5-10 % desselben Wertes — genau genug für Trainingslasten und deutlich billiger zu erholen.</p>
     <h2>Die Prozenttabelle lesen</h2>

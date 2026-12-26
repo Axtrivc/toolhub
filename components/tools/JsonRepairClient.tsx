@@ -9,6 +9,36 @@ import { closeTruncated, selVars } from './batch16AITools.shared'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { JsonRepairL10n } from '@/lib/i18n/tools-l10n/json-repair'
 
+/** 字符串与括号配对感知地定位最外层 { ... } 或 [ ... ] 的起止位置。
+ *  end === -1 表示根开括号未闭合(截断输出),调用方保留到串尾交给栈式补全。 */
+function findRootSpan(s: string): { start: number; end: number } | null {
+  const start = s.search(/[{[]/)
+  if (start === -1) return null
+  const stack: string[] = []
+  let quote = ''
+  let esc = false
+  for (let i = start; i < s.length; i++) {
+    const c = s[i]
+    if (quote) {
+      if (esc) esc = false
+      else if (c === '\\') esc = true
+      else if (c === quote) quote = ''
+      continue
+    }
+    if (c === '"' || c === "'") { quote = c; continue }
+    if (c === '{' || c === '[') { stack.push(c); continue }
+    if (c === '}' || c === ']') {
+      const want = stack[stack.length - 1]
+      if ((c === '}' && want === '{') || (c === ']' && want === '[')) {
+        stack.pop()
+        if (stack.length === 0) return { start, end: i }
+      }
+    }
+  }
+  return { start, end: -1 }
+}
+
+
 const tui = makeRegistryTui({ 'json-repair': JsonRepairL10n })
 
 // ══════════════ JSON Repair ══════════════
@@ -42,21 +72,23 @@ export function repairJson(input: string): { output: string; log: string[]; ok: 
     return { output: JSON.stringify(JSON.parse(s), null, 2), log, ok: true }
   } catch { /* 继续修复管线 */ }
 
-  // 1) 剥离 markdown 围栏(```json ... ``` 或 ``` ... ```)
-  const fence = /^\s*```[a-zA-Z]*\s*\n([\s\S]*?)\n?```\s*$/g.exec(s)
-  if (fence) {
-    s = fence[1]
+  // 1) 剥离 markdown 围栏(容忍截断导致的未闭合围栏)
+  const fenced = s.replace(/^\s*```[a-zA-Z0-9_+#.-]*[ \t]*\n?/, '').replace(/\n?```\s*$/, '')
+  if (fenced !== s) {
+    s = fenced
     log.push('Stripped markdown code fences')
   }
 
-  // 2) 去首尾无关文本:截取第一个 { 或 [ 到最后一个 } 或 ]
-  const firstObj = s.search(/[{[]/)
-  const lastObj = Math.max(s.lastIndexOf('}'), s.lastIndexOf(']'))
-  if (firstObj > 0 || (lastObj >= 0 && lastObj < s.length - 1)) {
-    // 全文无任何闭合括号:带前导文本的截断输出,slice 到 -1+1=0 会把内容
-    // 清空。保留到末尾,交给第 9 步栈式补全收尾。
-    s = lastObj === -1 ? s.slice(firstObj) : s.slice(firstObj, lastObj + 1)
-    log.push('Trimmed text outside the outermost { } or [ ]')
+  // 2) 外边界按根括号配对提取:根对象未闭合时保留到串尾(交给第 9 步补全),
+  //    绝不把内层 ] 或 } 误当外层结束而丢掉后面的字段。
+  const rootSpan = findRootSpan(s)
+  if (rootSpan) {
+    const { start, end } = rootSpan
+    const sliceEnd = end >= 0 ? end + 1 : s.length
+    if (start > 0 || sliceEnd < s.length) {
+      s = s.slice(start, sliceEnd)
+      log.push('Trimmed text outside the outermost { } or [ ]')
+    }
   }
 
   // 3) 智能引号 → 直引号

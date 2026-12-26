@@ -13,13 +13,13 @@
  */
 
 import type { ToolMeta } from './tool-types'
+import { pickNextToolSlugs } from './tool-topics'
 
 // 兼容服务端既有导入;客户端类型-only 消费方请直接引用 './tool-types'。
 export type { SearchIntent, ToolMeta } from './tool-types'
 
 export const tools: ToolMeta[] = [
-  // ─────────── 💳 Finance Calculators (54) ───────────
-  {
+{
     slug: 'loan-calculator',
     name: 'Loan Calculator',
     title: 'Free Loan Calculator - Calculate Monthly Payments & Interest',
@@ -47,7 +47,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Calculate monthly payments and an amortization schedule for any loan - personal, auto, or student. See total interest at a glance. Free, no signup.',
     nextTools: ['amortization-table-generator', 'mortgage-calculator'],
   },
-  {
+{
     slug: 'mortgage-calculator', name: 'Mortgage Calculator',
     title: 'Free Mortgage Calculator - Monthly Payment & Total Interest',
     description: 'Calculate monthly mortgage payments, total interest, and loan amount. Free and accurate.',
@@ -64,7 +64,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Estimate your monthly mortgage payment with PMI, taxes, and insurance. Adjust down payment and rate to compare loan scenarios. Free, no signup.',
     nextTools: ['amortization-table-generator', 'down-payment-calculator'],
   },
-  {
+{
     slug: 'compound-interest-calculator',
     name: 'Compound Interest Calculator',
     title: 'Free Compound Interest Calculator - See How Investments Grow',
@@ -91,7 +91,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Compound Interest with Monthly Contributions',
     descriptionLongTail: 'See savings grow with compound interest and monthly contributions. Compare compounding frequencies and time horizons, instantly. Free, no signup.',
   },
-  {
+{
     slug: 'apy-calculator', name: 'APY Calculator',
     title: 'Free APY Calculator - Annual Percentage Yield Online',
     description: 'Calculate APY (Annual Percentage Yield) from APR with any compounding frequency. Free and instant.',
@@ -107,7 +107,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'APY Calculator - APR to APY by Compounding',
     descriptionLongTail: 'Convert APR to APY by compounding frequency - daily, monthly, or continuous. Compare savings accounts and CD yields to earn more. Free, no signup.',
   },
-  {
+{
     slug: 'roi-calculator', name: 'ROI Calculator',
     title: 'Free ROI Calculator - Return on Investment & Annualized Return',
     description: 'Calculate return on investment (ROI) and annualized return (CAGR) instantly. Free.',
@@ -123,7 +123,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'ROI Calculator with Annualized Return',
     descriptionLongTail: 'Calculate ROI and annualized return (CAGR) by time period for any investment. Compare stocks, real estate, and crypto fairly. Free, no signup.',
   },
-  {
+{
     slug: 'credit-card-minimum-payment-calculator', name: 'Credit Card Minimum Payment Calculator',
     title: 'Free Credit Card Minimum Payment Calculator',
     description: 'See how your minimum payment is calculated and how little goes to principal. Free and instant.',
@@ -139,7 +139,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Is a Credit Card Minimum Payment Calculated?',
     descriptionLongTail: 'Compare two issuer rules with a percentage-and-floor model. See your first payment, principal reduction, estimated payoff time and interest.',
   },
-  {
+{
     slug: 'cash-back-calculator', name: 'Cash Back Calculator',
     title: 'Credit Card Cashback Calculator (Points & Rewards Value)',
     description: 'Calculate credit card cashback earnings, bonus percentage rewards, and net savings effortlessly.',
@@ -155,7 +155,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Credit Card Cashback Calculator - Rewards Value',
     descriptionLongTail: 'Calculate credit card cashback earnings, bonus percentage rewards, and net savings effortlessly.',
   },
-  {
+{
     slug: 'down-payment-calculator', name: 'Down Payment Calculator',
     title: 'Free Down Payment Calculator - How Much to Put Down',
     description: 'Calculate down payment amount and whether PMI is required. Free and instant.',
@@ -171,7 +171,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Down Payment Calculator with PMI Threshold',
     descriptionLongTail: 'Find your down payment amount by home price and check the 20% PMI threshold. Compare 5%, 10%, and 20% down scenarios instantly. Free, no signup.',
   },
-  {
+{
     slug: 'dti-calculator', name: 'Debt-to-Income Calculator',
     title: 'Free Debt-to-Income (DTI) Calculator - Loan Eligibility',
     description: 'Calculate your DTI ratio to see if you qualify for a mortgage. Free and instant.',
@@ -187,7 +187,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'DTI Calculator for Mortgage Qualification',
     descriptionLongTail: 'Calculate your debt-to-income ratio for mortgage qualification. See if your DTI meets the 43% lender threshold before you apply. Free, no signup.',
   },
-  {
+{
     slug: 'commission-calculator', name: 'Commission Calculator',
     title: 'Free Commission Calculator - Sales Earnings',
     description: 'Calculate commission earnings from sales and rate. Includes base salary. Free and instant.',
@@ -203,7 +203,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Commission Calculator with Base Salary',
     descriptionLongTail: 'Calculate sales commission plus base salary by rate and quota. See total earnings per sale and tiered overrides. Accurate. Free, no signup.',
   },
-  {
+{
     slug: 'bill-split-calculator', name: 'Bill Split Calculator',
     title: 'Free Bill Split Calculator - Split Checks & Tips Evenly',
     description: 'Split a bill evenly among any number of people including tip. Free and instant.',
@@ -219,7 +219,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Bill Split Calculator with Tip - Split Checks',
     descriptionLongTail: 'Split a bill evenly including tip and tax among any number of people. See what each person owes for a restaurant check instantly. Free, no signup.',
   },
-  {
+{
     slug: 'savings-goal-calculator', name: 'Savings Goal Calculator',
     title: 'Free Savings Goal Calculator - How Much to Save Monthly',
     description: 'Find the monthly contribution needed to hit any savings goal. Accounts for investment growth. Free and instant.',
@@ -235,7 +235,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Savings Goal Calculator - How Much to Save',
     descriptionLongTail: 'Find the monthly amount needed to reach any savings goal by a target date. Factor in interest and growth to plan deposits accurately. Free, no signup.',
   },
-  {
+{
     slug: 'net-worth-calculator', name: 'Net Worth Calculator',
     title: 'Free Net Worth Calculator - Assets Minus Liabilities',
     description: 'Calculate your net worth from total assets and liabilities. See your assets-to-debt ratio. Free and instant.',
@@ -251,7 +251,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Net Worth Calculator - Assets Minus Liabilities',
     descriptionLongTail: 'Calculate your net worth by subtracting total liabilities from assets. See your assets-to-debt ratio and track wealth over time. Free, no signup.',
   },
-  {
+{
     slug: 'annuity-calculator', name: 'Annuity Calculator',
     title: 'Free Annuity Calculator - Annual & Monthly Payout',
     description: 'Calculate how much you can withdraw annually from a principal over a set period. Free and instant.',
@@ -267,7 +267,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Annuity Payout Calculator - Monthly Income',
     descriptionLongTail: 'Find annual and monthly payouts from a principal over N years. See how long your savings last at any withdrawal rate, instantly. Free, no signup.',
   },
-  {
+{
     slug: 'capital-gains-tax-estimator', name: 'Capital Gains Tax Estimator',
     title: 'Free Capital Gains Tax Estimator - Short vs Long Term',
     description: 'Estimate US capital gains tax on stock or crypto sales. Distinguishes short vs long-term rates. Free.',
@@ -283,7 +283,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Capital Gains Tax Estimator - Short vs Long Term',
     descriptionLongTail: 'Estimate capital gains tax on stock or crypto by short vs long-term rates. See your tax bill and net proceeds by holding period. Free, no signup.',
   },
-  {
+{
     slug: 'rent-vs-buy-calculator', name: 'Rent vs Buy Calculator',
     title: 'Free Rent vs Buy Calculator - Should You Buy a Home?',
     description: 'Compare the total cost of buying vs renting over time. Free and instant. For home buying decisions.',
@@ -299,7 +299,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Rent vs Buy Calculator - Should You Buy or Rent?',
     descriptionLongTail: 'Compare the total cost of buying vs renting over any time period. See the break-even point where owning beats renting, privately. Free, no signup.',
   },
-  {
+{
     slug: 'inflation-calculator', name: 'Inflation Calculator',
     title: 'Free Inflation Calculator - See How Purchasing Power Changes',
     description: 'See how inflation erodes purchasing power over time. Calculate future equivalent costs. Free and instant.',
@@ -315,7 +315,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Inflation Calculator by Year - Purchasing Power',
     descriptionLongTail: 'See how inflation reduces the value of money over time. Convert past dollars to present value or project future costs, instantly. Free, no signup.',
   },
-  {
+{
     slug: 'retirement-calculator', name: 'Retirement Calculator',
     title: 'Free Retirement Calculator - Project Your Nest Egg',
     description: 'Project your retirement savings with current balance, contributions, and growth. Free and instant. Plan your future.',
@@ -331,7 +331,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Retirement Calculator - Project Your Nest Egg',
     descriptionLongTail: 'Project your retirement savings with compound growth and contributions. See if you are on track to retire by your target age. Free, no signup.',
   },
-  {
+{
     slug: 'simple-interest-calculator', name: 'Simple Interest Calculator',
     title: 'Free Simple Interest Calculator - Calculate Interest Earned',
     description: 'Calculate simple interest on loans or savings. Find interest earned and total amount. Free and instant.',
@@ -347,7 +347,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Simple Interest Calculator - I = Prt Formula Free',
     descriptionLongTail: 'Calculate simple interest with the I = Prt formula. Find interest earned on a principal over any time at any rate, instantly. Free, no signup.',
   },
-  {
+{
     slug: 'unit-price-calculator', name: 'Unit Price Calculator',
     title: 'Free Unit Price Calculator - Compare Value Per Ounce, Gram',
     description: 'Compare unit prices to find the best deal. Works for any product and unit. Free and instant. Save money shopping.',
@@ -363,7 +363,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Unit Price Calculator - Compare Per Ounce & Gram',
     descriptionLongTail: 'Compare unit prices to find the real best deal. Calculate price per ounce, gram, or liter across packages of any size instantly. Free, no signup.',
   },
-  {
+{
     slug: 'markup-calculator', name: 'Markup Calculator',
     title: 'Free Markup Calculator - Cost, Selling Price, Margin & Profit',
     description: 'Calculate selling price, profit, and margin from cost and markup percentage. Free.',
@@ -379,23 +379,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Markup Calculator - Cost, Selling Price & Margin',
     descriptionLongTail: 'Find selling price and margin from cost and markup percentage. See the difference between markup and margin, instantly. Free, no signup.',
   },
-  {
-    slug: 'hourly-to-salary-calculator', name: 'Hourly to Salary Calculator',
-    title: 'Free Hourly to Salary Calculator - Convert Wage to Annual Pay',
-    description: 'Convert hourly wage to annual, monthly, weekly salary instantly. Free and accurate.',
-    keywords: ['hourly to salary', 'wage to salary', 'annual salary calculator'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Hourly to Salary Calculator',
-    shortIntro: 'Convert your hourly wage to annual salary.', published: true,
-    longTailKeywords: [
-      'hourly to salary calculator with overtime',
-      'hourly wage to annual salary',
-      'convert hourly rate to yearly',
-      'salary by hours per week',
-    ],
-    titleLongTail: 'Hourly to Salary Calculator with Overtime',
-    descriptionLongTail: 'Convert hourly wage to annual salary including overtime. Adjust hours per week and overtime rate to compare job offers side by side. Free, no signup.',
-  },
-  {
+{
     slug: 'credit-card-payoff-calculator', name: 'Credit Card Payoff Calculator',
     title: 'Free Credit Card Payoff Calculator - Time & Interest to Pay Off',
     description: 'Calculate how long to pay off your credit card and total interest paid. Free and instant.',
@@ -411,7 +395,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Credit Card Payoff by Monthly Payment',
     descriptionLongTail: 'Find how long to pay off credit card debt by monthly payment, or use the snowball method. See interest saved instantly. Free, no signup.',
   },
-  {
+{
     slug: 'income-tax-estimator', name: 'Income Tax Estimator',
     title: 'Free Income Tax Estimator - US Federal Tax Calculator',
     description: 'Estimate your US federal income tax and take-home pay using 2026 and 2027 IRS brackets. Free and instant.',
@@ -428,49 +412,39 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Estimate US federal income tax by bracket and find your take-home pay for 2026 or 2027. See marginal vs effective rate, instantly. Free, no signup.',
   },
   {
-    slug: 'salary-converter', name: 'Salary Converter',
-    title: 'Free Salary Converter - Annual, Monthly, Bi-Weekly, Hourly',
-    description: 'Convert between annual, monthly, bi-weekly, and hourly salary instantly. Free.',
-    keywords: ['salary converter', 'annual to hourly', 'salary breakdown'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Salary Converter',
-    shortIntro: 'Convert salary between annual, monthly, bi-weekly, and hourly.', published: true,
-    longTailKeywords: [
-      'salary to hourly calculator with overtime',
-      'annual salary to hourly converter',
-      'salary breakdown by pay period',
-      'convert yearly salary to hourly rate',
-    ],
-    titleLongTail: 'Salary to Hourly Calculator with Overtime',
-    descriptionLongTail: 'Convert annual salary to hourly pay with overtime and bonuses. See take-home for any hours per week. Accurate, private, and instant. Free, no signup.',
+    slug: 'salary-converter',
+    name: 'Salary Converter',
+    title: 'Salary Converter - Annual, Monthly & Hourly Pay',
+    description: 'Convert salary between annual, monthly, semi-monthly, bi-weekly, weekly, and hourly pay for any hours per week.',
+    keywords: ['salary converter', 'annual to hourly', 'salary breakdown', 'hourly to salary', 'wage to salary', 'annual salary calculator', 'hourly to salary calculator'],
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Salary Converter',
+    shortIntro: 'Convert salary between annual, monthly, bi-weekly, weekly, and hourly pay (hourly-to-salary included).',
+    published: true,
+    longTailKeywords: ['salary to hourly calculator', 'annual salary to hourly converter', 'salary breakdown by pay period', 'hourly to salary calculator', 'hourly wage to annual salary', 'convert hourly rate to yearly'],
   },
   {
     slug: 'sales-tax-calculator',
     name: 'Sales Tax Calculator',
-    title: 'Free Sales Tax Calculator - Add or Remove Tax Instantly',
+    title: 'Sales Tax Calculator - Add or Remove Tax Online',
     description:
-      'Free sales tax calculator. Add sales tax to any price, or remove tax to find the pre-tax amount. Works for VAT, GST, and local sales tax. No signup.',
+          'Free sales tax calculator. Add sales tax to any price, or remove tax to find the pre-tax amount. Works for VAT, GST, and local sales tax. No signup.',
     keywords: [
-      'sales tax calculator',
-      'tax calculator',
-      'vat calculator',
-      'gst calculator',
-      'reverse tax calculator',
-    ],
+          'sales tax calculator',
+          'tax calculator',
+          'vat calculator',
+          'gst calculator',
+          'reverse tax calculator',
+        ],
     intent: 'commercial',
     category: 'Finance Calculators',
     h1: 'Sales Tax Calculator',
     shortIntro: 'Add or remove sales tax from any price instantly.',
     published: true,
-    longTailKeywords: [
-      'sales tax calculator by state',
-      'reverse sales tax calculator',
-      'add or remove sales tax',
-      'pre tax price calculator',
-    ],
-    titleLongTail: 'Sales Tax Calculator by State & Reverse',
-    descriptionLongTail: 'Add or reverse sales tax by state for any price. Works for VAT and GST too. Find the pre-tax amount before a sale, instantly. Free, no signup.',
+    longTailKeywords: ['sales tax calculator', 'reverse sales tax calculator', 'add or remove sales tax', 'pre tax price calculator'],
   },
-  {
+{
     slug: 'tip-calculator',
     name: 'Tip Calculator',
     title: 'Free Tip Calculator - Calculate Tips & Split Bills Easily',
@@ -500,31 +474,23 @@ export const tools: ToolMeta[] = [
   {
     slug: 'discount-calculator',
     name: 'Discount Calculator',
-    title: 'Free Discount Calculator - Find Sale Price & Savings Instantly',
-    description:
-      'Free discount calculator. Find the final price after percent off, stacked discounts, and coupons, or work back to the original price. No signup.',
+    title: 'Discount Calculator - Percent Off & Savings',
+    description: 'Find the final sale price and amount saved after any percentage discount off an original price. Free and instant.',
     keywords: [
-      'discount calculator',
-      'percent off calculator',
-      'sale price calculator',
-      'coupon calculator',
-      'markdown calculator',
-    ],
+          'discount calculator',
+          'percent off calculator',
+          'sale price calculator',
+          'coupon calculator',
+          'markdown calculator',
+        ],
     intent: 'commercial',
     category: 'Finance Calculators',
     h1: 'Discount Calculator',
     shortIntro: 'Find the final price after any discount and see how much you save.',
     published: true,
-    longTailKeywords: [
-      'discount calculator percent off',
-      'stacked discount calculator',
-      'final price after discount',
-      'original price before discount',
-    ],
-    titleLongTail: 'Discount Calculator - Percent Off & Stacked',
-    descriptionLongTail: 'Find the final price after percent off or stacked discounts and coupons. Reverse it to find the original price, instantly. Free, no signup.',
+    longTailKeywords: ['discount calculator', 'percent off calculator', 'sale price calculator', 'final price after discount'],
   },
-  {
+{
     slug: 'mortgage-affordability-calculator',
     name: 'House Affordability Calculator',
     title: 'House Affordability Calculator - What Can I Afford?',
@@ -544,7 +510,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Much House Can I Afford? 28/36 DTI Calculator',
     descriptionLongTail: 'Enter your income, debts, and down payment to see the maximum home price you can carry, with taxes, insurance, and HOA solved into the payment. Free, no signup.',
   },
-  {
+{
     slug: 'refinance-break-even-calculator',
     name: 'Refinance Break-Even Calculator',
     title: 'Refinance Break-Even Calculator - Months to Recover',
@@ -564,7 +530,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Refinance Break-Even Point Calculator: When It Pays',
     descriptionLongTail: 'Divide closing costs by monthly savings to see how many months until refinancing pays for itself, plus the interest change if the new term runs longer. Free.',
   },
-  {
+{
     slug: 'biweekly-mortgage-payment-calculator',
     name: 'Biweekly Payment Calculator',
     title: 'Biweekly Mortgage Payment Calculator - Save Interest',
@@ -596,15 +562,15 @@ export const tools: ToolMeta[] = [
     shortIntro: 'Line-by-line buyer and seller closing costs, plus cash to close.',
     published: true,
     longTailKeywords: [
-      'how much are closing costs for buyer',
-      'closing costs calculator seller net proceeds',
-      'cash needed to close calculator',
-      'fha closing costs calculator',
-    ],
+          'how much are closing costs for buyer',
+          'closing costs calculator seller net proceeds',
+          'cash needed to close calculator',
+          'fha closing costs calculator',
+        ],
     titleLongTail: 'Closing Cost Calculator: Buyer, Seller & Cash to Close',
-    descriptionLongTail: 'Break down every closing line item — origination, title, transfer tax, prepaids, commissions — and see the cash you bring to the table and the seller net proceeds.',
+    descriptionLongTail: 'Break down origination, title, transfer tax, prepaids, and commissions to see buyer cash to close and seller net proceeds.',
   },
-  {
+{
     slug: 'property-tax-calculator',
     name: 'Property Tax Calculator',
     title: 'Property Tax Calculator - Annual Tax & Monthly Escrow',
@@ -624,7 +590,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Property Tax Calculator: Mills, Assessment & Monthly',
     descriptionLongTail: 'Enter market value, assessment ratio, and mills to get the yearly tax, the monthly escrow share of your mortgage payment, and your effective tax rate. Free.',
   },
-  {
+{
     slug: 'prorated-rent-calculator',
     name: 'Prorated Rent Calculator',
     title: 'Prorated Rent Calculator - First & Last Month Rent',
@@ -644,7 +610,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Prorated Rent Calculator: Daily Rate & Days Charged',
     descriptionLongTail: 'Enter your rent and move-in date to split the first month fairly — daily rate by days in month or a 365-day year, days charged, and the exact amount due.',
   },
-  {
+{
     slug: 'rental-property-calculator',
     name: 'Rental Property Calculator',
     title: 'Rental Property Calculator - NOI, Cap Rate & Cash Flow',
@@ -664,7 +630,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Rental Property Calculator: Cap Rate & Cash-on-Cash',
     descriptionLongTail: 'Enter price, rent, and expenses to get NOI, cap rate, monthly cash flow, cash-on-cash return, and a 1% rule check — the full first-pass screen for any deal.',
   },
-  {
+{
     slug: 'house-flip-calculator',
     name: 'House Flip Calculator',
     title: 'House Flipping Calculator - 70% Rule, Profit & ROI',
@@ -684,7 +650,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'House Flip Calculator: 70% Rule Max Purchase Price',
     descriptionLongTail: 'Enter ARV, repairs, and holding costs to get the 70% rule maximum offer, projected profit, and ROI — the numbers flippers scribble before making a bid. Free.',
   },
-  {
+{
     slug: 'college-savings-calculator', name: 'College Savings Calculator',
     title: 'College Savings Calculator - Monthly 529 Savings Goal',
     description: 'Project the real cost of college with tuition inflation, then see your exact monthly savings target - current 529 balance, growth, and per-year costs included.',
@@ -702,7 +668,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your child\'s age and target school type; the calculator inflates tuition to enrollment and returns the exact monthly 529 contribution needed.',
     nextTools: ['compound-interest-calculator', 'savings-goal-calculator'],
   },
-  {
+{
     slug: '401k-match-calculator', name: '401k Match Calculator',
     title: '401k Match Calculator - Free Money You Leave Behind',
     description: 'Enter your salary and employer match formula to see annual match dollars, the contribution that maxes it, and the free money left on the table. No signup.',
@@ -720,7 +686,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your salary and plan formula - like 50% up to 6% - to see the annual employer match, the maximum available, and the free money you are leaving behind.',
     nextTools: ['take-home-pay-calculator', 'compound-interest-calculator'],
   },
-  {
+{
     slug: 'social-security-break-even-calculator', name: 'Social Security Break-Even Calculator',
     title: 'Social Security Break-Even Calculator - 62, 67 or 70',
     description: 'Compare claiming Social Security at 62, full retirement age, or 70 - monthly amounts, break-even ages, and cumulative benefits at 80 and 85. Free, no signup.',
@@ -739,42 +705,48 @@ export const tools: ToolMeta[] = [
     nextTools: ['retirement-calculator'],
   },
   {
-    slug: 'student-loan-payment-calculator', name: 'Student Loan Calculator',
+    slug: 'student-loan-payment-calculator',
+    name: 'Student Loan Calculator',
     title: 'Student Loan Calculator - Standard vs Extended vs Graduated',
     description: 'Compare standard 10-year, graduated, and extended 25-year student loan payments side by side, with total interest and grace-period capitalization. Free.',
     keywords: ['student loan calculator', 'student loan payment calculator', 'graduated repayment calculator', 'extended repayment calculator', 'standard vs extended repayment', 'student loan grace period interest'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Student Loan Calculator',
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'Student Loan Calculator',
     shortIntro: 'Compare standard, graduated, and extended repayments with total interest.',
     published: true,
     longTailKeywords: [
-      'standard vs extended repayment calculator',
-      'graduated repayment plan first payment',
-      'student loan grace period interest capitalization',
-      '25 year student loan payment calculator',
-    ],
-    titleLongTail: 'Student Loan Payment - Standard vs Extended vs Graduated',
+          'standard vs extended repayment calculator',
+          'graduated repayment plan first payment',
+          'student loan grace period interest capitalization',
+          '25 year student loan payment calculator',
+        ],
+    titleLongTail: 'Student Loan Calculator - Repayment Plans Compared',
     descriptionLongTail: 'Compare the standard 10-year, graduated, and extended 25-year student loan plans: monthly payments, total interest, and what grace-period capitalization adds.',
     nextTools: ['loan-calculator', 'amortization-table-generator'],
   },
   {
-    slug: 'car-lease-calculator', name: 'Car Lease Calculator',
+    slug: 'car-lease-calculator',
+    name: 'Car Lease Calculator',
     title: 'Car Lease Calculator - Monthly Payment & Money Factor',
     description: 'Calculate a car lease payment from MSRP, price, residual value, and money factor. See the APR equivalent and total lease cost before you sign. Free, no signup.',
     keywords: ['car lease calculator', 'lease payment calculator', 'money factor calculator', 'car lease payment formula', 'residual value lease calculator', 'auto lease calculator'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Car Lease Calculator',
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'Car Lease Calculator',
     shortIntro: 'Work out the lease payment, APR equivalent, and total lease cost.',
     published: true,
     longTailKeywords: [
-      'money factor to apr conversion lease',
-      'how is a lease payment calculated',
-      'lease payment formula with residual value',
-      'total lease cost calculator',
-    ],
+          'money factor to apr conversion lease',
+          'how is a lease payment calculated',
+          'lease payment formula with residual value',
+          'total lease cost calculator',
+        ],
     titleLongTail: 'Car Lease Payment Formula with Money Factor & Residual',
-    descriptionLongTail: 'See the lease math dealers use: cap cost minus residual over the term, rent charge on the sum, and the APR hiding behind the money factor. Verify before signing.',
+    descriptionLongTail: 'See lease math: cap cost minus residual, rent charge, and the APR behind the money factor. Verify the numbers before signing.',
     nextTools: ['auto-loan-calculator', 'car-cost-calculator'],
   },
-  {
+{
     slug: 'ev-charging-cost-calculator', name: 'EV Charging Cost Calculator',
     title: 'EV Charging Cost Calculator - Cost Per Mile & Year',
     description: 'Compare home and public EV charging costs against gas. Enter efficiency and electricity rates to see cost per mile and annual savings instantly. Free tool.',
@@ -792,7 +764,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Blend your home and public charging rates, divide by efficiency, and compare the result with your gas car\'s cost per mile - annual savings included.',
     nextTools: ['fuel-cost-calculator', 'electricity-cost-calculator'],
   },
-  {
+{
     slug: 'rent-budget-calculator', name: 'Rent Budget Calculator',
     title: 'Rent Budget Calculator - How Much Rent Can I Afford?',
     description: 'Find your affordable rent with the 30% rule and the 50/30/20 budget. Enter gross or after-tax income and see exactly what to spend on housing. Free, instant.',
@@ -810,7 +782,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your monthly income to see the rent cap under the 30% rule and where rent fits in a 50/30/20 budget - gross and after-tax views side by side.',
     nextTools: ['rent-vs-buy-calculator'],
   },
-  {
+{
     slug: 'christmas-budget-calculator', name: 'Christmas Budget Calculator',
     title: 'Christmas Budget Calculator - Holiday Spending Planner',
     description: 'Split your Christmas budget across family, friends, coworkers, decorations, and food. See suggested per-person amounts so no one gets left out. Instant.',
@@ -828,7 +800,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Set a total holiday budget and get suggested per-person amounts for family, friends, and coworkers, plus allocations for decorations and holiday food.',
     nextTools: ['wedding-budget-calculator'],
   },
-  {
+{
     slug: 'dividend-calculator', name: 'Dividend Calculator',
     title: 'Dividend Calculator - Yield, Income & DRIP Projection',
     description: 'Estimate dividend yield and annual income from any stock, then project how reinvested dividends (DRIP) compound your income over 10, 20, or 30 years. Free tool.',
@@ -845,7 +817,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'See how reinvested dividends compound: enter shares, yield, and dividend growth to project income over 10-30 years, DRIP versus taking cash.',
     nextTools: ['stock-average-calculator', 'dca-calculator'],
   },
-  {
+{
     slug: 'dca-calculator', name: 'Dollar Cost Averaging Calculator',
     title: 'Dollar Cost Averaging Calculator - DCA vs Lump Sum',
     description: 'Compare dollar cost averaging with a lump-sum buy: average cost per share, shares accumulated, final value, and which strategy wins for your price path.',
@@ -863,23 +835,27 @@ export const tools: ToolMeta[] = [
     nextTools: ['stock-average-calculator', 'dividend-calculator'],
   },
   {
-    slug: 'stock-average-calculator', name: 'Stock Average Down Calculator',
+    slug: 'stock-average-calculator',
+    name: 'Stock Average Down Calculator',
     title: 'Stock Average Down Calculator - Cost Basis & Unrealized P/L',
     description: "Enter multiple stock purchases with commissions to get your weighted average cost basis, total shares, and unrealized profit or loss at today's price.",
     keywords: ['average down calculator', 'stock average calculator', 'average cost basis calculator', 'stock cost basis calculator', 'weighted average share price calculator', 'average down stock formula'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Stock Average Down Calculator',
-    shortIntro: 'Weighted average cost, total basis, and P/L across all your buy lots.', published: true,
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'Stock Average Down Calculator',
+    shortIntro: 'Weighted average cost, total basis, and P/L across all your buy lots.',
+    published: true,
     longTailKeywords: [
-      'how to calculate average down on a stock',
-      'average cost basis with multiple purchases',
-      'stock profit loss calculator average price',
-      'adding to a losing position calculator',
-    ],
-    titleLongTail: 'Average Cost Basis Calculator for Multiple Stock Purchases',
+          'how to calculate average down on a stock',
+          'average cost basis with multiple purchases',
+          'stock profit loss calculator average price',
+          'adding to a losing position calculator',
+        ],
+    titleLongTail: 'Stock Average Cost Basis Calculator for Multiple Buys',
     descriptionLongTail: 'Add up to four buy lots with per-order commissions and instantly see your weighted average cost per share, total basis, and unrealized P/L at the current price.',
     nextTools: ['dividend-calculator', 'options-profit-calculator'],
   },
-  {
+{
     slug: 'options-profit-calculator', name: 'Options Profit Calculator',
     title: 'Options Profit Calculator - Payoff, Breakeven, Max P/L',
     description: 'Model any option trade at expiration: long or short calls and puts, breakeven price, max profit and loss, and a full payoff curve across stock prices.',
@@ -896,7 +872,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Pick long or short, call or put, then see breakeven, max profit, max loss, and the full at-expiration payoff curve across a range of stock prices.',
     nextTools: ['stock-average-calculator'],
   },
-  {
+{
     slug: 'crypto-profit-calculator', name: 'Crypto Profit Calculator',
     title: 'Crypto Profit Calculator - Net P/L, ROI & Target Price',
     description: 'Calculate net crypto profit after exchange fees on both legs, your ROI on invested capital, and the exact sell price needed to hit your profit target.',
@@ -914,40 +890,48 @@ export const tools: ToolMeta[] = [
     nextTools: ['dca-calculator'],
   },
   {
-    slug: 'treasury-bill-calculator', name: 'T-Bill Calculator',
+    slug: 'treasury-bill-calculator',
+    name: 'T-Bill Calculator',
     title: 'T-Bill Calculator - Price, Discount Rate & Investment Yield',
     description: 'Work out any Treasury bill: purchase price per $100 of face value, discount interest, bank discount yield on a 360-day basis, and the 365-day investment yield.',
     keywords: ['t bill calculator', 'treasury bill calculator', 't bill yield calculator', 'treasury bill price calculator', 't bill discount rate calculator', 'investment yield calculator'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'T-Bill Calculator',
-    shortIntro: 'Price per $100, discount interest, and both yield conventions for any T-bill.', published: true,
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'T-Bill Calculator',
+    shortIntro: 'Price per $100, discount interest, and both yield conventions for any T-bill.',
+    published: true,
     longTailKeywords: [
-      't bill price per 100 calculator',
-      'bank discount yield vs investment yield',
-      '13 week t bill price calculation',
-      'treasury bill interest calculator',
-    ],
+          't bill price per 100 calculator',
+          'bank discount yield vs investment yield',
+          '13 week t bill price calculation',
+          'treasury bill interest calculator',
+        ],
     titleLongTail: 'Treasury Bill Price & Investment Yield Calculator',
-    descriptionLongTail: 'Enter face value, auction discount rate, and days to maturity to get the purchase price, discount interest, and the 365-day investment yield you can compare with CDs.',
+    descriptionLongTail: 'Enter face value, discount rate, and days to maturity for purchase price, interest, and a 365-day investment yield you can compare with CDs.',
     nextTools: ['bond-yield-calculator'],
   },
   {
-    slug: 'bond-yield-calculator', name: 'Bond Yield Calculator',
+    slug: 'bond-yield-calculator',
+    name: 'Bond Yield Calculator',
     title: 'Bond Yield Calculator - Current Yield & YTM Estimate',
     description: 'Enter coupon rate, face value, price, and years to maturity for current yield and an approximate YTM, plus total coupons and the pull-to-par gain at maturity.',
     keywords: ['bond yield calculator', 'yield to maturity calculator', 'current yield calculator', 'bond ytm calculator', 'coupon rate vs yield', 'bond price and yield'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Bond Yield Calculator',
-    shortIntro: "Current yield and approximate YTM for any coupon bond at today's price.", published: true,
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'Bond Yield Calculator',
+    shortIntro: "Current yield and approximate YTM for any coupon bond at today's price.",
+    published: true,
     longTailKeywords: [
-      'how to calculate yield to maturity',
-      'current yield vs yield to maturity',
-      'bond yield approximation formula',
-      'discount bond yield calculator',
-    ],
-    titleLongTail: 'Yield to Maturity Calculator - Current Yield & Approx YTM',
+          'how to calculate yield to maturity',
+          'current yield vs yield to maturity',
+          'bond yield approximation formula',
+          'discount bond yield calculator',
+        ],
+    titleLongTail: 'Yield to Maturity Calculator - Current Yield & YTM',
     descriptionLongTail: 'Type in coupon, price, and maturity to separate current yield from approximate YTM and see exactly how much of your return is coupons versus the pull to par.',
     nextTools: ['treasury-bill-calculator', 'compound-interest-calculator'],
   },
-  {
+{
     slug: 'self-employment-tax-calculator', name: 'Self-Employment Tax Calculator',
     title: 'Self-Employment Tax Calculator - SECA 15.3% Breakdown',
     description: 'Calculate self-employment tax on freelance income: 12.4% Social Security up to the wage base, 2.9% Medicare, the deductible half, and the W-2 comparison.',
@@ -972,7 +956,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Self-Employment Tax Calculator with Deductible Half',
     descriptionLongTail: 'Enter net profit and W-2 wages to get SECA tax with the Social Security cap, Additional Medicare, the 50% deduction, and what a W-2 worker pays instead.',
   },
-  {
+{
     slug: 'depreciation-calculator', name: 'Depreciation Calculator',
     title: 'Depreciation Calculator - Straight Line, DDB & SYD',
     description: 'Compute straight-line, double-declining balance, and sum-of-the-years-digits depreciation with a year-by-year book value chart. For any asset and life.',
@@ -998,32 +982,36 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'See the same asset depreciated three ways at once — straight line, double declining balance, and SYD — with book value curves for every year of its life.',
   },
   {
-    slug: 'mileage-reimbursement-calculator', name: 'Mileage Reimbursement Calculator',
+    slug: 'mileage-reimbursement-calculator',
+    name: 'Mileage Reimbursement Calculator',
     title: 'Mileage Reimbursement Calculator - IRS Rates 2026',
     description: 'Multiply miles by the IRS standard rate: 72.5 cents business Jan–Jun 2026 and 76 cents from July 1, plus medical, moving, and charitable rates. Custom rates supported for employers.',
     keywords: [
-      'mileage reimbursement calculator',
-      'mileage calculator',
-      'irs mileage rate 2026',
-      'standard mileage rate calculator',
-      'business mileage reimbursement',
-      'cents per mile calculator',
-      'medical mileage rate',
-      'charitable mileage rate',
-    ],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Mileage Reimbursement Calculator',
-    shortIntro: 'Miles × IRS standard rate — 72.5¢/76¢ business for 2026, medical, moving, charitable.', published: true,
+          'mileage reimbursement calculator',
+          'mileage calculator',
+          'irs mileage rate 2026',
+          'standard mileage rate calculator',
+          'business mileage reimbursement',
+          'cents per mile calculator',
+          'medical mileage rate',
+          'charitable mileage rate',
+        ],
+    intent: 'commercial',
+    category: 'Finance Calculators',
+    h1: 'Mileage Reimbursement Calculator',
+    shortIntro: 'Miles × IRS rate — 2026 (Jan–Jun / Jul–Dec), 2025, 2024, or custom rate per mile.',
+    published: true,
     longTailKeywords: [
-      'irs mileage reimbursement rate 2026',
-      '76 cents per mile calculator',
-      'medical mileage rate 23.5 cents 2026',
-      'charitable mileage rate 14 cents',
-      'how much to reimburse per mile',
-    ],
+          'irs mileage reimbursement rate 2026',
+          '76 cents per mile calculator',
+          'medical mileage rate 23.5 cents 2026',
+          'charitable mileage rate 14 cents',
+          'how much to reimburse per mile',
+        ],
     titleLongTail: 'IRS Mileage Rate Calculator 2026 - 76¢ Per Mile',
     descriptionLongTail: 'Enter miles and purpose to apply the IRS standard rate — business, medical, moving, or charitable — with 2026 half-year rates, past years, and custom rates.',
   },
-  {
+{
     slug: 'contractor-vs-employee-calculator', name: '1099 vs W-2 Calculator',
     title: '1099 vs W-2 Calculator - Same Salary, Different Net',
     description: 'Compare the same annual pay as a 1099 contractor and a W-2 employee: self-employment tax, self-bought benefits, and the 401(k) match you keep or lose.',
@@ -1048,7 +1036,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: '1099 vs W-2 Calculator: Same Salary, What You Keep',
     descriptionLongTail: 'Enter one salary and see both worlds: SECA tax and self-paid benefits on the 1099 side against FICA, premiums, and a 401(k) match on the W-2 side, instantly.',
   },
-  {
+{
     slug: 'gross-up-calculator', name: 'Gross-Up Calculator',
     title: 'Gross-Up Calculator - Reverse Tax to Hit a Net Bonus',
     description: 'Know the net you want to deliver? Gross it up: enter the target take-home and the tax rate to find the gross payment that lands exactly on that number.',
@@ -1073,7 +1061,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Gross-Up Calculator: Pay an Exact Net Bonus Amount',
     descriptionLongTail: 'Enter the net you promised and the combined tax rate (22% supplemental withholding plus 7.65% FICA is a common 29.65% bonus preset) to get the gross to pay.',
   },
-  {
+{
     slug: 'commute-cost-calculator', name: 'Commute Cost Calculator',
     title: 'Commute Cost Calculator - Your Drive to Work, Priced',
     description: 'Price your commute: one-way distance, days per week, and either the IRS-style rate per mile or your own MPG and gas price — plus the value of the hours.',
@@ -1098,7 +1086,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Much Your Commute Costs per Year (Miles + Hours)',
     descriptionLongTail: 'Enter one-way distance and days per week to get annual miles, yearly cost at a per-mile rate or real MPG, and what those commuting hours are worth to you.',
   },
-  {
+{
     slug: 'smoking-cost-calculator', name: 'Smoking Cost Calculator',
     title: 'Smoking Cost Calculator - Cigarette Money + Investment',
     description: 'See what smoking really costs: weekly, yearly, and ten-year totals from your daily habit, plus what the same money grows to if invested instead. Free.',
@@ -1122,7 +1110,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Smoking Cost Calculator - Pack a Day, 10-Year Cost',
     descriptionLongTail: 'Enter cigarettes per day and pack price for weekly and yearly spend, then see the compounded investment value of the same money over ten years of quitting.',
   },
-  {
+{
     slug: 'emergency-fund-calculator', name: 'Emergency Fund Calculator',
     title: 'Emergency Fund Calculator - How Much You Need & When',
     description: 'Size your emergency fund: enter monthly essentials, current savings, and what you can save monthly to see months of coverage and how long a full fund takes.',
@@ -1147,26 +1135,22 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Emergency Fund Calculator - Months of Coverage Left',
     descriptionLongTail: 'Enter monthly essential spending and current savings to see your months of coverage today, your 3/6/9/12-month target, and how long a full fund takes.',
   },
-
-  // ─────────── ⚙️ Developer Tools (52) ───────────
   {
-    slug: 'json-formatter', name: 'JSON Formatter',
-    title: 'Free JSON Formatter - Beautify & Validate JSON Online',
-    description: 'Format, beautify, and validate JSON instantly. 2-space indentation. Free and private. No signup.',
-    keywords: ['json formatter', 'json beautifier', 'json validator', 'pretty print json'],
-    intent: 'informational', category: 'Developer Tools', h1: 'JSON Formatter',
-    shortIntro: 'Format and validate JSON with proper indentation.', published: true, featured: true,
-    longTailKeywords: [
-      'json formatter and validator',
-      'pretty print json online',
-      'json beautifier 2 spaces',
-      'format and validate json',
-    ],
-    titleLongTail: 'JSON Formatter & Validator - Beautify JSON Free',
-    descriptionLongTail: 'Format and validate JSON with proper indentation. Pretty-print JSON with 2-space indent and instant error highlighting, privately. Free, no signup.',
+    slug: 'json-formatter',
+    name: 'JSON Formatter',
+    title: 'JSON Formatter & Minifier - Beautify & Minify',
+    description: 'Switch between Format (pretty-print with indent) and Minify in one JSON tool, with syntax validation and compression percentage.',
+    keywords: ['json formatter', 'json beautifier', 'json validator', 'pretty print json', 'json minifier', 'minify json', 'compress json', 'json compressor'],
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'JSON Formatter',
+    shortIntro: 'Format, validate, or minify JSON with indent options and exact byte compression stats.',
+    published: true,
+    featured: true,
+    longTailKeywords: ['json formatter and validator', 'pretty print json online', 'json beautifier 2 spaces', 'format and validate json', 'json minifier online', 'compress json remove whitespace', 'minify json for api', 'reduce json file size'],
     nextTools: ['json-to-typescript', 'json-diff'],
   },
-  {
+{
     slug: 'jwt-decoder',
     name: 'JWT Decoder',
     title: 'Free JWT Decoder - Decode JSON Web Token Header & Payload Online',
@@ -1188,7 +1172,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Decode and inspect JWT tokens (JSON Web Tokens) online instantly. View header, payload, and signature with 100% local browser privacy.',
   },
-  {
+{
     slug: 'base64-encoder', name: 'Base64 Encode & Decode',
     title: 'Base64 Encode & Decode',
     description: 'Encode UTF-8 text to Base64 or decode a Base64 or Base64url string to readable text in your browser.',
@@ -1202,9 +1186,9 @@ export const tools: ToolMeta[] = [
   {
     slug: 'regex-tester',
     name: 'Regex Tester & Explainer',
-    title: 'Free Regex Tester & Explainer - Test Regular Expressions Online',
+    title: 'Regex Tester - Highlighted Matches & Groups',
     description:
-      'Test regular expressions against text with live highlighted matches, capture groups, and a syntax cheat sheet. 100% client-side. Free, no signup.',
+          'Test regular expressions against text with live highlighted matches, capture groups, and a syntax cheat sheet. 100% client-side. Free, no signup.',
     keywords: ['regex tester', 'regular expression tester', 'regex checker', 'regex tester online', 'regex highlighter'],
     intent: 'informational',
     category: 'Developer Tools',
@@ -1212,32 +1196,33 @@ export const tools: ToolMeta[] = [
     shortIntro: 'Test regex with live highlighted matches and a syntax cheat sheet.',
     published: true,
     longTailKeywords: [
-      'regex tester with capture groups',
-      'regular expression highlighter online',
-      'javascript regex tester online',
-      'regex cheat sheet and tester',
-    ],
-    titleLongTail: 'Regex Tester with Highlighted Matches & Capture',
+          'regex tester with capture groups',
+          'regular expression highlighter online',
+          'javascript regex tester online',
+          'regex cheat sheet and tester',
+        ],
     descriptionLongTail:
-      'Enter a regex and test text to see matches highlighted live, plus capture groups and a syntax cheat sheet. Runs in your browser. Free, no signup.',
+          'Enter a regex and test text to see matches highlighted live, plus capture groups and a syntax cheat sheet. Runs in your browser. Free, no signup.',
   },
   {
-    slug: 'uuid-generator', name: 'UUID Generator',
-    title: 'Free UUID Generator - Create v4 UUIDs Online',
-    description: 'Generate RFC 4122 v4 UUIDs instantly. Create one or many. Uses Web Crypto API for true randomness. Free and private.',
+    slug: 'uuid-generator',
+    name: 'UUID Generator',
+    title: 'UUID Generator Online - RFC 9562 v4 & v7 UUIDs',
+    description: 'Generate RFC 9562 UUIDs online: random v4 or time-ordered v7. Create up to 100 at once using Web Crypto randomness. Free and private.',
     keywords: ['uuid generator', 'guid generator', 'uuid v4', 'unique id generator'],
-    intent: 'informational', category: 'Developer Tools', h1: 'UUID Generator',
-    shortIntro: 'Generate random v4 UUIDs for databases, sessions, and APIs.', published: true,
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'UUID Generator',
+    shortIntro: 'Generate RFC 9562 v4 and time-ordered v7 UUIDs for databases, sessions, and APIs.',
+    published: true,
     longTailKeywords: [
-      'uuid v4 generator online',
-      'generate multiple uuids at once',
-      'random guid generator',
-      'uuid for database primary key',
-    ],
-    titleLongTail: 'UUID v4 Generator - Create Multiple UUIDs Free',
-    descriptionLongTail: 'Generate random v4 UUIDs for databases, sessions, and APIs. Create one or many RFC 4122 UUIDs with true Web Crypto randomness. Free, no signup.',
+          'uuid v4 generator online',
+          'generate multiple uuids at once',
+          'random guid generator',
+          'uuid for database primary key',
+        ],
   },
-  {
+{
     slug: 'curl-converter',
     name: 'Curl to Code Converter',
     title: 'Free Curl to Code Converter - JavaScript Fetch & Python Requests',
@@ -1259,7 +1244,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Paste a curl command and get JavaScript (Fetch, Axios) and Python (requests) code with headers and body. Runs in your browser. Free, no signup.',
   },
-  {
+{
     slug: 'markdown-to-html',
     name: 'Markdown to HTML Converter',
     title: 'Free Markdown to HTML Converter - Render MD Online',
@@ -1281,7 +1266,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Type or paste Markdown and get clean HTML instantly with a live rendered preview. Supports headings, lists, code, links, and tables. Free, no signup.',
   },
-  {
+{
     slug: 'hash-generator', name: 'Hash Generator (SHA-256)',
     title: 'Free Hash Generator - SHA-256, SHA-1 Online',
     description: 'Generate SHA-256 and SHA-1 hashes from any text. Uses SubtleCrypto for true cryptographic hashing.',
@@ -1298,38 +1283,19 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Generate SHA-256 and SHA-1 hashes from text using real SubtleCrypto. Compare checksums and verify file integrity in your browser. Free, no signup.',
   },
   {
-    slug: 'binary-to-text', name: 'Binary to Text Converter',
-    title: 'Free Binary to Text Converter - Decode Binary Online',
-    description: 'Convert binary (1s and 0s) back to readable text instantly. Free and private.',
-    keywords: ['binary to text', 'binary decoder', 'binary to ascii'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Binary to Text Converter',
-    shortIntro: 'Decode binary back to readable text.', published: true,
-    longTailKeywords: [
-      'binary to text converter',
-      'decode binary to ascii',
-      'binary string to readable text',
-      'translate binary 1s and 0s',
-    ],
-    titleLongTail: 'Binary to Text Converter - Decode Binary to ASCII',
-    descriptionLongTail: 'Decode binary back to readable text instantly. Paste 1s and 0s to translate any binary string into ASCII characters in your browser. Free, no signup.',
+    slug: 'binary-to-text',
+    name: 'Binary to Text Converter',
+    title: 'Binary to Text & Text to Binary Converter',
+    description: 'Convert between binary bytes and text in both directions with UTF-8 support and a Swap button. Handles Chinese and emoji.',
+    keywords: ['binary to text', 'binary decoder', 'binary to ascii', 'text to binary', 'binary encoder', 'text to ascii binary', 'text to binary converter'],
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'Binary to Text Converter',
+    shortIntro: 'Convert binary to text and text to UTF-8 binary with a one-click Swap button.',
+    published: true,
+    longTailKeywords: ['binary to text converter', 'decode binary to ascii', 'binary string to readable text', 'translate binary 1s and 0s', 'text to binary converter', 'encode text as binary', 'ascii to binary translator', 'string to 1s and 0s'],
   },
-  {
-    slug: 'text-to-binary', name: 'Text to Binary Converter',
-    title: 'Free Text to Binary Converter - Encode Text as Binary',
-    description: 'Convert text to binary (1s and 0s) for each character. Free and instant.',
-    keywords: ['text to binary', 'binary encoder', 'text to ascii binary'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Text to Binary Converter',
-    shortIntro: 'Convert text characters to binary representation.', published: true,
-    longTailKeywords: [
-      'text to binary converter',
-      'encode text as binary',
-      'ascii to binary translator',
-      'string to 1s and 0s',
-    ],
-    titleLongTail: 'Text to Binary Converter - Encode Text as Binary',
-    descriptionLongTail: 'Convert text characters to binary representation. Encode any string into 1s and 0s per character for coding, puzzles, and learning. Free, no signup.',
-  },
-  {
+{
     slug: 'url-query-parser', name: 'URL Query Parser',
     title: 'Free URL Query String Parser - Extract Parameters Online',
     description: 'Parse URL query strings into a clean JSON object. Free and private. For debugging and API development.',
@@ -1345,7 +1311,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'URL Query String Parser - Parameters to JSON Free',
     descriptionLongTail: 'Extract URL query parameters into a clean JSON object. Parse and debug query strings for API and web development, privately. Free, no signup.',
   },
-  {
+{
     slug: 'text-size-estimator', name: 'Text Size Estimator',
     title: 'Free Text Size Estimator - Bytes, KB, Word Count Online',
     description: 'Estimate storage size of text in bytes, KB, and Base64. Free and private. For API and database planning.',
@@ -1362,54 +1328,19 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Estimate byte size of your text in UTF-8 and Base64. Plan database columns and API payloads by exact byte length, instantly. Free, no signup.',
   },
   {
-    slug: 'json-minifier', name: 'JSON Minifier',
-    title: 'Free JSON Minifier - Compress JSON Online',
-    description: 'Minify JSON by removing all whitespace. Reduce file size for APIs. Free and private.',
-    keywords: ['json minifier', 'minify json', 'compress json', 'json compressor'],
-    intent: 'informational', category: 'Developer Tools', h1: 'JSON Minifier',
-    shortIntro: 'Remove all whitespace to minimize JSON size.', published: true,
-    longTailKeywords: [
-      'json minifier online',
-      'compress json remove whitespace',
-      'minify json for api',
-      'reduce json file size',
-    ],
-    titleLongTail: 'JSON Minifier - Compress & Remove Whitespace Free',
-    descriptionLongTail: 'Remove all whitespace to minimize JSON size. Compress JSON for APIs and smaller payloads in one click, instantly and privately. Free, no signup.',
+    slug: 'csv-to-json',
+    name: 'CSV to JSON Converter',
+    title: 'CSV to JSON & JSON to CSV Converter Online',
+    description: 'Two-way CSV to JSON and JSON to CSV converter with a Swap direction button, delimiter auto-detection, and proper quote escaping.',
+    keywords: ['csv to json', 'csv converter', 'convert csv to json', 'json to csv', 'json converter', 'convert json to csv', 'json to csv converter'],
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'CSV to JSON Converter',
+    shortIntro: 'Convert CSV to JSON and JSON to CSV with a Swap button, delimiter auto-detect, and proper escaping.',
+    published: true,
+    longTailKeywords: ['csv to json converter online', 'convert csv with header to json', 'csv rows to json array', 'csv to json object keys', 'json to csv converter online', 'convert json array to csv', 'json objects to csv rows', 'export json to csv file'],
   },
-  {
-    slug: 'csv-to-json', name: 'CSV to JSON Converter',
-    title: 'Free CSV to JSON Converter - Online & Instant',
-    description: 'Convert CSV data to JSON array instantly. Uses header row as object keys. Free and private.',
-    keywords: ['csv to json', 'csv converter', 'convert csv to json'],
-    intent: 'informational', category: 'Developer Tools', h1: 'CSV to JSON Converter',
-    shortIntro: 'Convert CSV data to a JSON array using the header row.', published: true,
-    longTailKeywords: [
-      'csv to json converter online',
-      'convert csv with header to json',
-      'csv rows to json array',
-      'csv to json object keys',
-    ],
-    titleLongTail: 'CSV to JSON Converter - Header Row to Keys Free',
-    descriptionLongTail: 'Convert CSV data to a JSON array using the header row as object keys. Paste your CSV and get clean JSON instantly for APIs and apps. Free, no signup.',
-  },
-  {
-    slug: 'json-to-csv', name: 'JSON to CSV Converter',
-    title: 'Free JSON to CSV Converter - Online & Instant',
-    description: 'Convert a JSON array of objects to CSV format. Handles escaping. Free and private.',
-    keywords: ['json to csv', 'json converter', 'convert json to csv'],
-    intent: 'informational', category: 'Developer Tools', h1: 'JSON to CSV Converter',
-    shortIntro: 'Convert a JSON array of objects to CSV format.', published: true,
-    longTailKeywords: [
-      'json to csv converter online',
-      'convert json array to csv',
-      'json objects to csv rows',
-      'export json to csv file',
-    ],
-    titleLongTail: 'JSON to CSV Converter - Array of Objects Free',
-    descriptionLongTail: 'Convert a JSON array of objects to CSV format with proper escaping. Export JSON data to CSV for spreadsheets, privately. Free, no signup.',
-  },
-  {
+{
     slug: 'lorem-ipsum-generator', name: 'Lorem Ipsum Generator',
     title: 'Free Lorem Ipsum Generator - Placeholder Text Online',
     description: 'Generate Lorem Ipsum placeholder text instantly. Choose number of paragraphs. Free and easy. For mockups and designs.',
@@ -1425,7 +1356,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Lorem Ipsum Generator - Fast Placeholder Text',
     descriptionLongTail: 'Generate placeholder text for mockups and designs. Create one or many Lorem Ipsum paragraphs of dummy text instantly and privately. Free, no signup.',
   },
-  {
+{
     slug: 'random-number-generator', name: 'Random Number Generator',
     title: 'Free Random Number Generator - Pick Numbers Online',
     description: 'Generate random numbers within any range. Pick unique numbers, generate multiple at once. Free and instant.',
@@ -1441,7 +1372,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Random Number Generator in Range - Pick Unique',
     descriptionLongTail: 'Generate random numbers in any range with optional uniqueness. Pick unique numbers and generate many at once for draws, privately. Free, no signup.',
   },
-  {
+{
     slug: 'html-escape', name: 'HTML Entity Encode & Decode',
     title: 'HTML Entity Encode & Decode',
     description: 'Escape HTML characters and unescape named or numeric entities to readable text. Compare input and output and copy the result.',
@@ -1452,7 +1383,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'HTML Entity Encode & Decode',
     descriptionLongTail: 'Escape HTML characters and unescape named or numeric entities to readable text. Compare input and output and copy the result.',
   },
-  {
+{
     slug: 'url-encoder', name: 'URL Encode & Decode',
     title: 'URL Encode & Decode',
     description: 'Encode a URL component or full URI and decode percent escapes. Choose how to interpret plus signs when reading form data.',
@@ -1463,7 +1394,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'URL Encode & Decode',
     descriptionLongTail: 'Encode a URL component or full URI and decode percent escapes. Choose how to interpret plus signs when reading form data.',
   },
-  {
+{
     slug: 'slug-generator',
     name: 'Slug Generator',
     title: 'Free URL Slug Generator - Create SEO-Friendly Slugs Online',
@@ -1487,9 +1418,9 @@ export const tools: ToolMeta[] = [
   {
     slug: 'json-to-typescript',
     name: 'JSON to TypeScript',
-    title: 'Free JSON to TypeScript Converter - Generate TS Interfaces Online',
+    title: 'JSON to TypeScript Interface Generator',
     description:
-      'Paste JSON and instantly get clean nested TypeScript interfaces. 100% client-side — no data leaves your browser. Free, no signup, no upload.',
+          'Paste JSON and instantly get clean nested TypeScript interfaces. 100% client-side — no data leaves your browser. Free, no signup, no upload.',
     keywords: ['json to typescript', 'json to ts', 'typescript interface generator', 'json to interface', 'ts types from json'],
     intent: 'informational',
     category: 'Developer Tools',
@@ -1497,16 +1428,15 @@ export const tools: ToolMeta[] = [
     shortIntro: 'Paste JSON and generate clean, nested TypeScript interfaces instantly.',
     published: true,
     longTailKeywords: [
-      'json to typescript interface generator',
-      'convert json to ts types online',
-      'nested typescript interface from json',
-      'json to typescript type inference',
-    ],
-    titleLongTail: 'JSON to TypeScript Interface Generator - Nested',
+          'json to typescript interface generator',
+          'convert json to ts types online',
+          'nested typescript interface from json',
+          'json to typescript type inference',
+        ],
     descriptionLongTail:
-      'Paste any JSON and instantly get clean, nested TypeScript interfaces with proper type inference. Runs fully in your browser. Free, no signup.',
+          'Paste any JSON and instantly get clean, nested TypeScript interfaces with proper type inference. Runs fully in your browser. Free, no signup.',
   },
-  {
+{
     slug: 'yaml-to-json',
     name: 'YAML to JSON Converter',
     title: 'Free YAML to JSON Converter - Convert YAML Online',
@@ -1528,7 +1458,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Paste a YAML document and get formatted JSON instantly, with a hand-written parser for nesting, lists, quotes, and comments. Free, no signup.',
   },
-  {
+{
     slug: 'sql-formatter',
     name: 'SQL Formatter',
     title: 'Free SQL Formatter - Beautify & Format SQL Queries Online',
@@ -1550,7 +1480,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Paste a messy SQL query and get clean formatting with indentation and uppercase keywords. Works for SELECT, JOIN, INSERT, UPDATE. Free, no signup.',
   },
-  {
+{
     slug: 'image-to-base64',
     name: 'Image to Base64 Converter',
     title: 'Free Image to Base64 Converter - PNG, JPG to Data URI Online',
@@ -1572,7 +1502,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Upload a PNG, JPG, or WebP and get a Base64 data URI to embed in HTML, CSS, or JSON. Your image is read locally and never uploaded. Free, no signup.',
   },
-  {
+{
     slug: 'faq-schema-generator',
     name: 'FAQ Schema Generator',
     title: 'FAQ Schema Generator - Free FAQPage JSON-LD Markup',
@@ -1596,15 +1526,17 @@ export const tools: ToolMeta[] = [
     title: "Ohm's Law Calculator - Solve Volts, Amps, Ohms & Watts",
     description: "Enter any two of voltage, current, resistance, or power and this Ohm's law calculator solves the other two, including every watt's law combination. No signup.",
     keywords: ['ohms law calculator', 'voltage current resistance calculator', 'watts law calculator', 'calculate amps from volts and ohms', 'electrical power calculator', 'volts to amps calculator'],
-    intent: 'informational', category: 'Developer Tools', h1: "Ohm's Law Calculator",
+    intent: 'informational',
+    category: 'Electronics Tools',
+    h1: "Ohm's Law Calculator",
     shortIntro: 'Enter any two of V, I, R, P and solve the other two instantly.',
     published: true,
     longTailKeywords: [
-      'calculate amps from volts and ohms',
-      'ohms law with power calculator',
-      'find resistance from voltage and current',
-      'watts from volts and amps calculator',
-    ],
+          'calculate amps from volts and ohms',
+          'ohms law with power calculator',
+          'find resistance from voltage and current',
+          'watts from volts and amps calculator',
+        ],
     titleLongTail: "Ohm's Law With Power - Volts, Amps, Ohms, Watts Solver",
     descriptionLongTail: 'Solve any two of voltage, current, resistance, or power and get the other two - all watts-law combinations included, plus a current-vs-resistance chart.',
     nextTools: ['led-resistor-calculator', 'voltage-divider-calculator'],
@@ -1615,15 +1547,17 @@ export const tools: ToolMeta[] = [
     title: 'LED Resistor Calculator - Find the Right Current Limiter',
     description: 'Calculate the current-limiting resistor for any LED from supply voltage, forward voltage, and target current, with the nearest E12 value and power dissipation.',
     keywords: ['led resistor calculator', 'led current limiting resistor', 'led series resistor', 'calculate resistor for led', 'led ballast resistor', 'e12 resistor value'],
-    intent: 'informational', category: 'Developer Tools', h1: 'LED Resistor Calculator',
+    intent: 'informational',
+    category: 'Electronics Tools',
+    h1: 'LED Resistor Calculator',
     shortIntro: 'LED, supply, and target current in - ideal and E12 resistor out.',
     published: true,
     longTailKeywords: [
-      'what resistor do i need for an led',
-      'led resistor value for 12v',
-      'current limiting resistor calculator 20ma',
-      'led series resistor for 5v arduino',
-    ],
+          'what resistor do i need for an led',
+          'led resistor value for 12v',
+          'current limiting resistor calculator 20ma',
+          'led series resistor for 5v arduino',
+        ],
     titleLongTail: 'What Resistor for an LED? Current Limiting Calculator',
     descriptionLongTail: 'Enter supply voltage, forward voltage, and target current to get the exact limiting resistor, its nearest E12 value, and the real current it delivers. Free.',
     nextTools: ['resistor-color-code-calculator', 'ohms-law-calculator'],
@@ -1634,15 +1568,17 @@ export const tools: ToolMeta[] = [
     title: 'Resistor Color Code Calculator - Decode 4, 5, 6 Bands',
     description: 'Decode 4, 5, and 6 band resistor color codes into resistance, tolerance, and temperature coefficient - or type an ohm value to get the band colors back.',
     keywords: ['resistor color code', 'resistor color code calculator', '4 band resistor color code', '5 band resistor color code', 'resistor value from colors', 'resistor bands to ohms'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Resistor Color Code Calculator',
+    intent: 'informational',
+    category: 'Electronics Tools',
+    h1: 'Resistor Color Code Calculator',
     shortIntro: 'Decode 4-6 band resistor color codes, or turn ohms back into colors.',
     published: true,
     longTailKeywords: [
-      '4 band resistor color code chart',
-      'how to read 5 band resistor colors',
-      'resistor color code calculator 4.7k',
-      'what color is a 1k resistor',
-    ],
+          '4 band resistor color code chart',
+          'how to read 5 band resistor colors',
+          'resistor color code calculator 4.7k',
+          'what color is a 1k resistor',
+        ],
     titleLongTail: 'How to Read Resistor Color Codes and Values (4-6 Band)',
     descriptionLongTail: 'Pick the band colors and see resistance, tolerance, and temperature drift - or type a value like 4.7k and get the color bands back. Works for 4, 5, and 6 bands.',
     nextTools: ['led-resistor-calculator', 'ohms-law-calculator'],
@@ -1650,20 +1586,20 @@ export const tools: ToolMeta[] = [
   {
     slug: 'voltage-divider-calculator',
     name: 'Voltage Divider Calculator',
-    title: 'Voltage Divider Calculator - Vout or Resistor Values',
+    title: 'Voltage Divider Calculator - Vout & R2 Solver',
     description: 'Compute divider output voltage, current, and resistor power from Vin, R1, and R2 - or solve backwards for the R2 that hits a target voltage like 3.3 V. Free.',
     keywords: ['voltage divider calculator', 'voltage divider formula', 'resistor divider calculator', 'vout calculator', 'voltage divider solve for r2', 'adc voltage divider'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Voltage Divider Calculator',
+    intent: 'informational',
+    category: 'Electronics Tools',
+    h1: 'Voltage Divider Calculator',
     shortIntro: 'Vin, R1, R2 to Vout and power - or solve R2 for a target voltage.',
     published: true,
     longTailKeywords: [
-      'voltage divider formula calculator',
-      'solve voltage divider for r2',
-      '12v to 3.3v voltage divider resistor values',
-      'adc voltage divider resistor calculator',
-    ],
-    titleLongTail: 'Solve a Voltage Divider for R1, R2, or Vout Instantly',
-    descriptionLongTail: 'Enter Vin and both resistors to get Vout, current, and power - or flip to solve mode and find the exact R2 for a 3.3 V or 5 V reference from any supply. Free.',
+          'voltage divider formula calculator',
+          'solve voltage divider for r2',
+          '12v to 3.3v voltage divider resistor values',
+          'adc voltage divider resistor calculator',
+        ],
     nextTools: ['ohms-law-calculator', 'led-resistor-calculator'],
   },
   {
@@ -1672,15 +1608,17 @@ export const tools: ToolMeta[] = [
     title: 'Online Tone Generator - Sine, Square & Sawtooth Waves',
     description: 'Play pure test tones in your browser: sine, square, triangle, and sawtooth waves from 20 Hz to 20 kHz with volume and duration control, right in the tab. Free.',
     keywords: ['tone generator', 'online tone generator', 'audio frequency generator', 'sine wave generator', 'test tone generator', 'hz tone player'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Online Tone Generator',
+    intent: 'informational',
+    category: 'Audio & Speech Tools',
+    h1: 'Online Tone Generator',
     shortIntro: 'Play sine, square, triangle, and sawtooth tones from 20 Hz to 20 kHz.',
     published: true,
     longTailKeywords: [
-      'online tone generator sine wave',
-      'play 440 hz test tone',
-      'tone generator for hearing test',
-      'square wave sound generator online',
-    ],
+          'online tone generator sine wave',
+          'play 440 hz test tone',
+          'tone generator for hearing test',
+          'square wave sound generator online',
+        ],
     titleLongTail: 'Play a 440 Hz Test Tone Online - Sine, Square, Saw',
     descriptionLongTail: 'Play tones from 20 Hz to 20 kHz in your browser - sine, square, triangle, and sawtooth - with a note readout in cents against A4 440 Hz. Nothing to install.',
     nextTools: ['bpm-tap-counter', 'delay-time-calculator'],
@@ -1691,15 +1629,17 @@ export const tools: ToolMeta[] = [
     title: 'BPM Tap Tempo Counter - Find Song Tempo by Tapping',
     description: 'Tap along to any song and this BPM counter averages your last taps into a stable tempo, with a consistency meter that shows when the reading can be trusted.',
     keywords: ['tap tempo', 'bpm tap counter', 'tap bpm finder', 'tempo tap calculator', 'find bpm of a song', 'beats per minute counter'],
-    intent: 'informational', category: 'Developer Tools', h1: 'BPM Tap Counter',
+    intent: 'informational',
+    category: 'Audio & Speech Tools',
+    h1: 'BPM Tap Counter',
     shortIntro: 'Tap along to any song and read its tempo, with consistency check.',
     published: true,
     longTailKeywords: [
-      'find the bpm of a song by tapping',
-      'tap tempo calculator online',
-      'bpm tap counter for dj',
-      'tap tempo to set delay pedal',
-    ],
+          'find the bpm of a song by tapping',
+          'tap tempo calculator online',
+          'bpm tap counter for dj',
+          'tap tempo to set delay pedal',
+        ],
     titleLongTail: 'Find the BPM of a Song by Tapping - Free Tap Tempo',
     descriptionLongTail: "Tap along with any song and read its tempo in BPM - the counter averages your last eight taps and shows how steady your rhythm is. Works with any audio source.",
     nextTools: ['delay-time-calculator', 'tone-generator'],
@@ -1710,20 +1650,22 @@ export const tools: ToolMeta[] = [
     title: 'Delay Time Calculator - BPM to Milliseconds & LFO Hz',
     description: 'Convert any tempo into delay times in milliseconds for quarter, dotted eighth, triplet, and sixteenth notes - plus LFO rates for modulation pedals and synths.',
     keywords: ['delay time calculator', 'bpm to milliseconds', 'delay pedal time calculator', 'dotted eighth delay calculator', 'lfo rate calculator', 'reverb pre delay bpm'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Delay Time Calculator',
+    intent: 'informational',
+    category: 'Audio & Speech Tools',
+    h1: 'Delay Time Calculator',
     shortIntro: 'BPM to delay times in ms for every note value, plus LFO rates.',
     published: true,
     longTailKeywords: [
-      'delay pedal settings for song bpm',
-      'bpm to ms delay calculator',
-      'dotted eighth delay time calculator',
-      'delay time for 120 bpm',
-    ],
+          'delay pedal settings for song bpm',
+          'bpm to ms delay calculator',
+          'dotted eighth delay time calculator',
+          'delay time for 120 bpm',
+        ],
     titleLongTail: 'Delay Pedal Settings by BPM - Milliseconds per Note',
     descriptionLongTail: 'Turn any tempo into delay times in milliseconds - quarter, dotted eighth, triplet, and sixteenth notes - plus LFO rates so your modulation locks to the beat.',
     nextTools: ['bpm-tap-counter', 'tone-generator'],
   },
-  {
+{
     slug: 'utm-link-builder', name: 'UTM Link Builder',
     title: 'Free UTM Link Builder - Build Trackable Campaign URLs',
     description: 'Build UTM tracking links in seconds: base URL plus source, medium, campaign, term and content, with common-value dropdowns and case-sensitivity hints.',
@@ -1740,7 +1682,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'UTM Builder With Source, Medium & Campaign Fields',
     descriptionLongTail: 'Paste a base URL, pick common source and medium values or type your own, and copy a finished tracking link — with hints when naming breaks GA4 attribution.',
   },
-  {
+{
     slug: 'credit-card-validator', name: 'Credit Card Validator',
     title: 'Credit Card Validator - Free Luhn Check & Brand Lookup',
     description: 'Check any card number offline: Luhn checksum, brand detection from the IIN prefix, and length rules for Visa, Mastercard, Amex and Discover. Format only.',
@@ -1758,40 +1700,46 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Paste a number to see its brand, expected length, formatted grouping and Luhn result — all computed locally, with no network request and no stored digits.',
   },
   {
-    slug: 'iban-validator', name: 'IBAN Validator',
+    slug: 'iban-validator',
+    name: 'IBAN Validator',
     title: 'IBAN Validator - Mod-97 Checksum & Country Lengths',
     description: 'Validate any IBAN: country length from the official registry plus the ISO 7064 mod-97 checksum, formatted in clean blocks. Valid format is not a valid account.',
     keywords: ['iban checker', 'iban validator', 'iban check', 'validate iban', 'iban checksum', 'mod 97 calculator'],
-    intent: 'informational', category: 'Developer Tools', h1: 'IBAN Validator',
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'IBAN Validator',
     shortIntro: 'Registry country lengths plus the ISO 7064 mod-97 checksum, in your browser.',
     published: true,
     longTailKeywords: [
-      'iban mod 97 check explained',
-      'validate iban checksum online',
-      'iban length by country table',
-      'why is my iban invalid',
-    ],
+          'iban mod 97 check explained',
+          'validate iban checksum online',
+          'iban length by country table',
+          'why is my iban invalid',
+        ],
     titleLongTail: 'IBAN Checker - Validate Mod-97 Checksum & Length',
-    descriptionLongTail: 'Enter an IBAN in any spacing and get the country, expected length, formatted blocks and mod-97 remainder — plus the difference between a valid checksum and a real account.',
+    descriptionLongTail: 'Enter an IBAN to check its country, expected length, formatting, and mod-97 remainder. A valid checksum does not prove a real account.',
   },
   {
-    slug: 'graphql-formatter', name: 'GraphQL Formatter',
+    slug: 'graphql-formatter',
+    name: 'GraphQL Formatter',
     title: 'GraphQL Formatter - Beautify & Minify GraphQL Queries',
     description: 'Beautify and minify GraphQL with a real tokenizer — queries and schema files both work. Pretty indentation, comments preserved, safe minify, clear errors.',
     keywords: ['graphql formatter', 'format graphql', 'graphql beautifier', 'graphql minifier', 'pretty print graphql', 'graphql prettifier'],
-    intent: 'informational', category: 'Developer Tools', h1: 'GraphQL Formatter',
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'GraphQL Formatter',
     shortIntro: 'Tokenizer-based GraphQL beautify and minify for queries and SDL schemas.',
     published: true,
     longTailKeywords: [
-      'format graphql query online',
-      'graphql query beautifier with indentation',
-      'minify graphql query for production',
-      'prettify graphql schema sdl',
-    ],
+          'format graphql query online',
+          'graphql query beautifier with indentation',
+          'minify graphql query for production',
+          'prettify graphql schema sdl',
+        ],
     titleLongTail: 'Format GraphQL Queries Online - Beautify or Minify',
-    descriptionLongTail: 'Paste an operation or an SDL schema: strings, directives, variables and fragments round-trip safely, comments survive beautify, and incomplete input fails with a position.',
+    descriptionLongTail: 'Format operations or SDL schemas while preserving strings, directives, variables, fragments, and comments. Invalid input returns an error position.',
   },
-  {
+{
     slug: 'http-status-code-lookup', name: 'HTTP Status Code Lookup',
     title: 'HTTP Status Codes - Complete Lookup With Troubleshooting',
     description: 'Search all 62 IANA HTTP status codes by number or keyword: meaning, typical cause, and a practical troubleshooting tip for each, from 100 Continue to 511.',
@@ -1808,7 +1756,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'HTTP Status Code List With Meaning and Fixes',
     descriptionLongTail: 'Look up any code by number or keyword — 401 vs 403, 502 vs 504 — and get the typical cause plus the one troubleshooting move that actually helps.',
   },
-  {
+{
     slug: 'css-minifier', name: 'CSS Minifier',
     title: 'CSS Minifier Online - Safe, Conservative Compression',
     description: 'Minify CSS safely in your browser: comments and whitespace stripped, 0px folded to 0, while calc() spacing, strings and /*! banners survive intact and valid.',
@@ -1826,25 +1774,26 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Strings and /*! banners are protected before any whitespace work, calc() keeps its required spaces, and the byte counter shows exactly what you saved.',
   },
   {
-    slug: 'csv-to-sql-converter', name: 'CSV to SQL Converter',
+    slug: 'csv-to-sql-converter',
+    name: 'CSV to SQL Converter',
     title: 'CSV to SQL Converter - Batch INSERT Statements Online',
     description: 'Turn pasted CSV into multi-row INSERT statements: auto column detection, batch size, NULL handling and quote escaping. MySQL backticks or ANSI quotes.',
     keywords: ['csv to sql', 'csv to sql converter', 'convert csv to insert statements', 'csv import sql', 'csv to insert', 'csv sql generator'],
-    intent: 'informational', category: 'Developer Tools', h1: 'CSV to SQL Converter',
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'CSV to SQL Converter',
     shortIntro: 'CSV in, batched multi-row INSERTs out — with escaping and NULL options.',
     published: true,
     longTailKeywords: [
-      'convert csv to sql insert statements online',
-      'csv to multi row insert generator',
-      'bulk insert from csv batch size',
-      'escape quotes csv to sql',
-    ],
+          'convert csv to sql insert statements online',
+          'csv to multi row insert generator',
+          'bulk insert from csv batch size',
+          'escape quotes csv to sql',
+        ],
     titleLongTail: 'Convert CSV to SQL INSERT Statements With Batching',
-    descriptionLongTail: 'Paste any CSV (commas, semicolons or tabs) and get batched multi-row INSERTs with sanitized identifiers, doubled-quote escaping and your choice of NULL handling.',
+    descriptionLongTail: 'Paste CSV with commas, semicolons, or tabs to get batched INSERT statements with safe identifiers, quote escaping, and NULL handling.',
   },
-
-  // ─────────── 🔤 Text Tools (26) ───────────
-  {
+{
     slug: 'word-counter',
     name: 'Word Counter',
     title: 'Free Word Counter - Count Words, Characters & Reading Time Online',
@@ -1873,22 +1822,32 @@ export const tools: ToolMeta[] = [
     relatedTools: ['character-frequency', 'add-line-numbers', 'speech-to-text', 'reading-level-checker'],
   },
   {
-    slug: 'text-diff', name: 'Text Diff Checker',
-    title: 'Free Text Diff Checker - Compare Two Texts Online',
-    description: 'Compare two texts word by word and highlight differences. Free and private. For editing and proofreading.',
-    keywords: ['text diff', 'compare texts', 'text difference checker'],
-    intent: 'informational', category: 'Text Tools', h1: 'Text Diff Checker',
-    shortIntro: 'Compare two texts and see what changed.', published: true,
-    longTailKeywords: [
-      'compare two texts for differences',
-      'text diff checker online',
-      'highlight changes between texts',
-      'word by word text compare',
-    ],
-    titleLongTail: 'Text Diff Checker - Compare Two Texts Online Free',
-    descriptionLongTail: 'Compare two texts and see what changed, word by word. Highlight added and removed lines for editing and proofreading, privately. Free, no signup.',
+    slug: 'case-converter',
+    name: 'Case Converter',
+    title: 'Case Converter - Upper, Lower & Title Case',
+    description: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, and slug-to-title in one free online case converter.',
+    keywords: ['uppercase converter', 'text to uppercase', 'caps converter', 'all caps text', 'lowercase converter', 'text to lowercase', 'small letters converter', 'title case converter'],
+    intent: 'informational',
+    category: 'Text Tools',
+    h1: 'Case Converter',
+    shortIntro: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, and Slug to Title.',
+    published: true,
+    longTailKeywords: ['convert text to uppercase', 'all caps converter online', 'text to all capitals', 'make text uppercase instantly', 'convert text to lowercase', 'small letters converter', 'text to all lower case', 'make text lowercase instantly'],
   },
   {
+    slug: 'text-diff',
+    name: 'Text Diff Checker',
+    title: 'Text Diff Checker - Word & Line Diff Online',
+    description: 'Compare two texts with both Word diff and Line diff modes. Switch between word-level and line-level differences instantly.',
+    keywords: ['text diff', 'compare texts', 'text difference checker', 'line diff', 'text diff checker', 'compare two files online', 'diff checker', 'code diff'],
+    intent: 'informational',
+    category: 'Text Tools',
+    h1: 'Text Diff Checker',
+    shortIntro: 'Compare two texts in Word diff or Line diff mode with clear highlighted changes.',
+    published: true,
+    longTailKeywords: ['compare two texts for differences', 'text diff checker online', 'highlight changes between texts', 'word by word text compare', 'compare two text files diff', 'online diff tool for code', 'side by side text comparison', 'whats different between two texts'],
+  },
+{
     slug: 'remove-line-breaks', name: 'Remove Line Breaks',
     title: 'Free Remove Line Breaks Tool - Join Text Into One Line',
     description: 'Remove all line breaks and join text into a single line. Free, fast, and private. No signup.',
@@ -1904,7 +1863,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Remove Line Breaks - Join Text Into One Line Free',
     descriptionLongTail: 'Join multi-line text into a single line by removing line breaks. Replace newlines with spaces or nothing instantly, privately. Free, no signup.',
   },
-  {
+{
     slug: 'find-and-replace', name: 'Find and Replace Text',
     title: 'Free Find and Replace Text Tool - Bulk Replace Online',
     description: 'Find and replace text instantly in your browser. Supports any search and replacement. Free and private.',
@@ -1920,87 +1879,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Find and Replace Text - Bulk Replace Online Free',
     descriptionLongTail: 'Find and replace any text instantly. Bulk replace all occurrences of words or phrases in your text, privately and instantly. Free, no signup.',
   },
-  {
-    slug: 'uppercase-converter', name: 'Uppercase Converter',
-    title: 'Free Uppercase Converter - Convert Text to ALL CAPS Online',
-    description: 'Convert any text to uppercase instantly. Free, fast, and works in your browser. No signup required.',
-    keywords: ['uppercase converter', 'text to uppercase', 'caps converter', 'all caps text'],
-    intent: 'informational', category: 'Text Tools', h1: 'Uppercase Converter',
-    shortIntro: 'Convert any text to ALL UPPERCASE instantly.', published: true,
-    longTailKeywords: [
-      'convert text to uppercase',
-      'all caps converter online',
-      'text to all capitals',
-      'make text uppercase instantly',
-    ],
-    titleLongTail: 'Uppercase Converter - Convert Text to ALL CAPS',
-    descriptionLongTail: 'Convert any text to ALL UPPERCASE instantly. Turn sentences, words, or paragraphs into all caps in your browser, privately. Free, no signup.',
-  },
-  {
-    slug: 'lowercase-converter', name: 'Lowercase Converter',
-    title: 'Free Lowercase Converter - Convert Text to lowercase Online',
-    description: 'Convert any text to lowercase instantly. Free, fast, and private. No signup required.',
-    keywords: ['lowercase converter', 'text to lowercase', 'small letters converter'],
-    intent: 'informational', category: 'Text Tools', h1: 'Lowercase Converter',
-    shortIntro: 'Convert any text to lowercase instantly.', published: true,
-    longTailKeywords: [
-      'convert text to lowercase',
-      'small letters converter',
-      'text to all lower case',
-      'make text lowercase instantly',
-    ],
-    titleLongTail: 'Lowercase Converter - Convert Text to lowercase',
-    descriptionLongTail: 'Convert any text to lowercase instantly. Turn ALL CAPS sentences into small letters right in your browser, privately and instantly. Free, no signup.',
-  },
-  {
-    slug: 'title-case-converter', name: 'Title Case Converter',
-    title: 'Free Title Case Converter - Capitalize Each Word Online',
-    description: 'Convert text to title case, capitalizing the first letter of each word. Free and instant.',
-    keywords: ['title case converter', 'capitalize each word', 'title case generator'],
-    intent: 'informational', category: 'Text Tools', h1: 'Title Case Converter',
-    shortIntro: 'Capitalize the first letter of each word for titles and headings.', published: true,
-    longTailKeywords: [
-      'capitalize first letter of each word',
-      'title case generator',
-      'convert text to title case',
-      'heading capitalizer tool',
-    ],
-    titleLongTail: 'Title Case Converter - Capitalize Each Word Free',
-    descriptionLongTail: 'Capitalize the first letter of each word for titles and headings. Convert text to title case for blog posts, headlines, and essays. Free, no signup.',
-  },
-  {
-    slug: 'sentence-case-converter', name: 'Sentence Case Converter',
-    title: 'Free Sentence Case Converter - Capitalize Sentences Online',
-    description: 'Convert text to sentence case, capitalizing the first letter of each sentence. Free and instant.',
-    keywords: ['sentence case converter', 'sentence capitalizer', 'capitalize sentences'],
-    intent: 'informational', category: 'Text Tools', h1: 'Sentence Case Converter',
-    shortIntro: 'Capitalize the first letter of each sentence automatically.', published: true,
-    longTailKeywords: [
-      'capitalize first letter of each sentence',
-      'sentence case generator',
-      'convert text to sentence case',
-      'auto capitalize sentence starts',
-    ],
-    titleLongTail: 'Sentence Case Converter - Capitalize Sentences',
-    descriptionLongTail: 'Capitalize the first letter of each sentence automatically. Convert text to sentence case for paragraphs and articles, privately. Free, no signup.',
-  },
-  {
-    slug: 'slug-to-title', name: 'Slug to Title Converter',
-    title: 'Free Slug to Title Converter - URL to Readable Title',
-    description: 'Convert URL slugs back to readable titles. Replaces hyphens with spaces. Free and instant.',
-    keywords: ['slug to title', 'url to title', 'slug converter'],
-    intent: 'informational', category: 'Text Tools', h1: 'Slug to Title Converter',
-    shortIntro: 'Convert URL slugs back to readable titles.', published: true,
-    longTailKeywords: [
-      'convert url slug to title',
-      'slug to readable heading',
-      'hyphen slug to title case',
-      'url slug to page title',
-    ],
-    titleLongTail: 'Slug to Title Converter - URL Slug to Heading',
-    descriptionLongTail: 'Convert URL slugs back to readable titles. Replace hyphens with spaces and title-case the result for page headings, privately. Free, no signup.',
-  },
-  {
+{
     slug: 'html-tag-stripper', name: 'HTML Tag Stripper',
     title: 'Free HTML Tag Stripper - Remove Tags to Plain Text',
     description: 'Remove all HTML tags and get clean readable text. Free and safe. For copy-pasting from websites.',
@@ -2016,7 +1895,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'HTML Tag Stripper - Remove Tags to Plain Text',
     descriptionLongTail: 'Remove all HTML tags to get clean readable text. Strip markup from copied web pages and keep only the plain content, privately. Free, no signup.',
   },
-  {
+{
     slug: 'character-frequency', name: 'Character Frequency Counter',
     title: 'Free Character Frequency Counter - Letter Count Online',
     description: 'Count the frequency of each character in your text. Sorted by count. Free and private. For analysis.',
@@ -2032,7 +1911,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Character Frequency Counter - Letter Count Free',
     descriptionLongTail: 'Count how often each character appears in text. See letter frequency sorted by count for ciphers and analysis, privately. Free, no signup.',
   },
-  {
+{
     slug: 'email-extractor', name: 'Email Extractor',
     title: 'Free Email Extractor - Find All Emails in Text Online',
     description: 'Extract all email addresses from any text. Removes duplicates. Free and private. For data cleaning.',
@@ -2048,7 +1927,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Email Extractor - Find All Emails in Text Free',
     descriptionLongTail: 'Pull all email addresses out of any text and remove duplicates. Build clean email lists from documents and pages, privately. Free, no signup.',
   },
-  {
+{
     slug: 'url-extractor', name: 'URL Extractor',
     title: 'Free URL Extractor - Find All Links in Text Online',
     description: 'Extract all URLs (http/https) from any text. Removes duplicates. Free and private.',
@@ -2064,7 +1943,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'URL Extractor - Find All Links in Text Free',
     descriptionLongTail: 'Pull all web links out of any text and remove duplicates. Build clean lists of http and https URLs from documents, privately. Free, no signup.',
   },
-  {
+{
     slug: 'add-line-numbers', name: 'Add Line Numbers',
     title: 'Free Add Line Numbers Tool - Number Text Lines Online',
     description: 'Add line numbers to any text instantly. For code review and transcripts. Free and private.',
@@ -2080,7 +1959,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Add Line Numbers to Text - Number Each Line Free',
     descriptionLongTail: 'Add line numbers to each line of your text. Prefix lines for code review, transcripts, and documents instantly and privately. Free, no signup.',
   },
-  {
+{
     slug: 'text-to-list', name: 'Text to List Converter',
     title: 'Free Text to List Tool - Add Bullet Points Online',
     description: 'Convert lines of text into a bulleted list instantly. Free and private. For notes and outlines.',
@@ -2096,7 +1975,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Text to List Converter - Add Bullet Points Free',
     descriptionLongTail: 'Add bullet points to each line of text. Convert plain lines into a clean bulleted list for notes and outlines, privately. Free, no signup.',
   },
-  {
+{
     slug: 'reverse-text', name: 'Reverse Text Generator',
     title: 'Free Reverse Text Generator - Reverse Letters & Words Online',
     description: 'Reverse any text instantly. Reverse letters, words, or entire sentences. Free and fun.',
@@ -2112,39 +1991,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Reverse Text Generator - Backwards Letters Free',
     descriptionLongTail: 'Reverse any text backwards for puzzles and ciphers. Flip letters, words, or whole sentences instantly and privately. Free, no signup.',
   },
-  {
-    slug: 'remove-duplicate-lines', name: 'Remove Duplicate Lines',
-    title: 'Free Remove Duplicate Lines Tool - Dedupe Your List Online',
-    description: 'Remove duplicate lines from any list instantly. Preserves order. Free and private. No signup.',
-    keywords: ['remove duplicate lines', 'dedupe lines', 'delete duplicate rows', 'unique lines'],
-    intent: 'informational', category: 'Text Tools', h1: 'Remove Duplicate Lines',
-    shortIntro: 'Clean up lists by removing duplicate lines while keeping order.', published: true,
-    longTailKeywords: [
-      'remove duplicate lines keep order',
-      'dedupe list of lines',
-      'delete duplicate rows in text',
-      'unique lines preserve order',
-    ],
-    titleLongTail: 'Remove Duplicate Lines - Dedupe List & Keep Order',
-    descriptionLongTail: 'Clean up lists by removing duplicate lines while keeping order. Dedupe any list and keep the first occurrence of each line. Free, no signup.',
-  },
-  {
-    slug: 'sort-lines', name: 'Sort Text Lines',
-    title: 'Free Sort Lines Alphabetically - Sort Your List Online',
-    description: 'Sort lines alphabetically instantly. Ascending order, removes empty lines. Free and private.',
-    keywords: ['sort lines', 'alphabetical sort', 'sort text lines', 'sort list online'],
-    intent: 'informational', category: 'Text Tools', h1: 'Sort Text Lines',
-    shortIntro: 'Sort any list alphabetically in one click.', published: true,
-    longTailKeywords: [
-      'sort lines alphabetically',
-      'alphabetical sort online',
-      'order text lines a to z',
-      'sort list ascending free',
-    ],
-    titleLongTail: 'Sort Lines Alphabetically - Order Text A to Z',
-    descriptionLongTail: 'Sort any list alphabetically in one click. Order text lines from A to Z, remove empties, and clean up lists instantly and privately. Free, no signup.',
-  },
-  {
+{
     slug: 'whitespace-remover', name: 'Whitespace Remover',
     title: 'Free Whitespace Remover - Trim Extra Spaces Online',
     description: 'Remove extra whitespace, leading/trailing spaces, and collapse multiple spaces. Free and instant.',
@@ -2160,7 +2007,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Whitespace Remover - Trim & Collapse Spaces Free',
     descriptionLongTail: 'Clean up messy spacing in any text. Remove extra spaces, trim leading and trailing whitespace, and collapse gaps, privately. Free, no signup.',
   },
-  {
+{
     slug: 'list-diff',
     name: 'List Diff & Intersection Checker',
     title: 'Free List Diff & Intersection Checker - Compare Two Lists Online',
@@ -2182,7 +2029,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Paste two lists and instantly see items only in list A, only in list B, in both (intersection), and the union. Handles duplicates. Free, no signup.',
   },
-  {
+{
     slug: 'number-to-words-converter',
     name: 'Number to Words Converter',
     title: 'Number to Words Converter - Spell Out Numbers in English',
@@ -2200,7 +2047,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Spell Out Numbers in English Words - Up to Trillions',
     descriptionLongTail: 'Type or paste any number and see it spelled in English words instantly - trillions, decimals, negatives, and ordinals like forty-second. Handles commas. Free.',
   },
-  {
+{
     slug: 'rot13-converter', name: 'ROT13 Converter',
     title: 'ROT13 Converter - Encode, Decode & Custom ROT-N Shifts',
     description: 'ROT13 encode and decode any text instantly in your browser, with optional ROT5 for digits and a custom ROT-N shift slider. Paste the output back to decode.',
@@ -2217,25 +2064,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'ROT13 Encoder & Decoder With ROT5 and ROT-N',
     descriptionLongTail: 'Slide from ROT1 to ROT25 or add ROT5 digit rotation — the transform is live, self-inverse for ROT13/ROT5, and nothing leaves your browser.',
   },
-
-  // ─────────── 📐 Unit Converters (21) ───────────
-  {
-    slug: 'mass-converter', name: 'Mass Converter',
-    title: 'Free Mass Converter - kg, Carats & Grains',
-    description: 'Convert between mass units: mg, g, kg, metric tons, carats, and grains. Free and accurate. No signup.',
-    keywords: ['mass converter', 'grams to milligrams', 'carat to gram', 'grain converter'],
-    intent: 'informational', category: 'Unit Converters', h1: 'Mass Converter',
-    shortIntro: 'Convert between metric, carats, and grains.', published: true,
-    longTailKeywords: [
-      'kg to lbs body weight',
-      'grams to milligrams converter',
-      'carat to gram converter',
-      'metric to imperial mass',
-    ],
-    titleLongTail: 'Mass Converter - kg, lb, Carats & Grains',
-    descriptionLongTail: 'Convert between metric, carats, and grains instantly. Switch kg, g, mg, carats, and grains for jewelry and science, privately. Free, no signup.',
-  },
-  {
+{
     slug: 'density-converter', name: 'Density Converter',
     title: 'Free Density Converter - kg/m³, g/cm³, lb/ft³ Online',
     description: 'Convert between density units: kg/m³, g/cm³, g/L, lb/ft³, and more. Free and accurate. For physics and chemistry.',
@@ -2251,7 +2080,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Density Converter - kg/m3 to g/cm3 for Physics',
     descriptionLongTail: 'Convert between density units for physics and chemistry. Switch kg/m3, g/cm3, g/L, and lb/ft3 instantly and accurately. Free, no signup.',
   },
-  {
+{
     slug: 'power-converter', name: 'Power Converter',
     title: 'Free Power Converter - Watts, kW, Horsepower, BTU Online',
     description: 'Convert between power units: watts, kilowatts, horsepower, BTU/sec, and more. Free and accurate.',
@@ -2267,7 +2096,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Power Converter - Watts, kW, HP & BTU Free Online',
     descriptionLongTail: 'Convert between watts, kilowatts, horsepower, and BTU instantly. Switch power units for engines and appliances, privately. Free, no signup.',
   },
-  {
+{
     slug: 'flow-rate-converter', name: 'Flow Rate Converter',
     title: 'Free Flow Rate Converter - L/min, GPM, CFM Online',
     description: 'Convert between flow rate units: L/s, L/min, m³/h, gpm, CFM. For plumbing, HVAC, and irrigation. Free.',
@@ -2283,7 +2112,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Flow Rate Converter - L/min, GPM & CFM Free',
     descriptionLongTail: 'Convert between L/min, GPM, CFM and more flow units. Switch liters, gallons, and cubic feet for plumbing and HVAC, privately. Free, no signup.',
   },
-  {
+{
     slug: 'data-storage-converter', name: 'Data Storage Converter',
     title: 'Free Data Storage Converter - Bytes, KB, MB, GB, TB Online',
     description: 'Convert between bytes, KB, MB, GB, TB, and bits instantly. Free and accurate. No signup.',
@@ -2299,7 +2128,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Data Storage Converter - Bytes, KB, MB, GB, TB',
     descriptionLongTail: 'Convert between bytes, KB, MB, GB, TB and more instantly. Switch data units for files, drives, and bandwidth, privately. Free, no signup.',
   },
-  {
+{
     slug: 'time-converter', name: 'Time Converter',
     title: 'Free Time Converter - Seconds, Minutes, Hours, Days Online',
     description: 'Convert between milliseconds, seconds, minutes, hours, days, weeks, months, and years. Free.',
@@ -2315,23 +2144,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Time Converter - Seconds, Minutes, Hours & Days',
     descriptionLongTail: 'Convert between seconds, minutes, hours, days and more. Switch time units for schedules, durations, and timers, privately. Free, no signup.',
   },
-  {
-    slug: 'numeral-system-converter', name: 'Number Base Converter',
-    title: 'Free Number Base Converter - Binary, Octal, Decimal, Hex',
-    description: 'Convert between binary, octal, decimal, and hexadecimal instantly. Free and accurate. For programmers.',
-    keywords: ['binary converter', 'hex converter', 'decimal to binary', 'number base converter'],
-    intent: 'informational', category: 'Unit Converters', h1: 'Number Base Converter',
-    shortIntro: 'Convert between binary, octal, decimal, and hex.', published: true,
-    longTailKeywords: [
-      'decimal to binary converter',
-      'binary to hex converter',
-      'decimal to hexadecimal online',
-      'octal to decimal converter',
-    ],
-    titleLongTail: 'Number Base Converter - Binary, Hex, Decimal Free',
-    descriptionLongTail: 'Convert between binary, octal, decimal, and hex instantly. Switch number bases for programming and computer science, privately. Free, no signup.',
-  },
-  {
+{
     slug: 'angle-converter', name: 'Angle Converter',
     title: 'Free Angle Converter - Degrees, Radians, Gradians Online',
     description: 'Convert between degrees, radians, gradians, arcminutes, and arcseconds instantly. Free.',
@@ -2347,7 +2160,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Angle Converter - Degrees, Radians & Gradians',
     descriptionLongTail: 'Convert between degrees, radians, and gradians instantly. Switch angle units for trigonometry, math, and engineering, privately. Free, no signup.',
   },
-  {
+{
     slug: 'fuel-economy-converter', name: 'Fuel Economy Converter',
     title: 'Free Fuel Economy Converter - MPG, L/100km, km/L Online',
     description: 'Convert between MPG (US/UK) and L/100km instantly. For comparing car fuel efficiency.',
@@ -2363,7 +2176,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Fuel Economy Converter - MPG to L/100km Free',
     descriptionLongTail: 'Convert between MPG and L/100km for car efficiency. Switch US MPG, UK MPG, and km/L to compare fuel economy, privately. Free, no signup.',
   },
-  {
+{
     slug: 'pressure-converter', name: 'Pressure Converter',
     title: 'Free Pressure Converter - Bar, PSI, Pascal, atm Online',
     description: 'Convert between pascals, bar, PSI, atm, and torr instantly. For tires, weather, engineering.',
@@ -2379,7 +2192,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Pressure Converter - Bar, PSI, Pascal & atm Free',
     descriptionLongTail: 'Convert between bar, PSI, pascal, atm and more instantly. Switch pressure units for tires, weather, and engineering, privately. Free, no signup.',
   },
-  {
+{
     slug: 'energy-converter', name: 'Energy Converter',
     title: 'Free Energy Converter - Joules, Calories, kWh, BTU Online',
     description: 'Convert between joules, calories, kWh, BTU, and eV instantly. For food, electricity, physics.',
@@ -2395,7 +2208,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Energy Converter - Joules, Calories, kWh & BTU',
     descriptionLongTail: 'Convert between joules, calories, kWh, and BTU instantly. Switch energy units for food, electricity, and physics, privately. Free, no signup.',
   },
-  {
+{
     slug: 'frequency-converter', name: 'Frequency Converter',
     title: 'Free Frequency Converter - Hz, kHz, MHz, GHz, RPM Online',
     description: 'Convert between Hz, kHz, MHz, GHz, and RPM instantly. For electronics, audio, and engineering.',
@@ -2414,31 +2227,17 @@ export const tools: ToolMeta[] = [
   {
     slug: 'weight-converter',
     name: 'Weight Converter',
-    title: 'KG to LBS & Ounces Converter - Instant',
-    description:
-      'Convert kilograms (kg) to pounds (lbs) and ounces (oz) instantly in your browser. Free online weight converter with zero data tracking.',
-    keywords: [
-      'weight converter',
-      'kg to lbs',
-      'pounds to kg',
-      'mass converter',
-      'weight conversion',
-    ],
+    title: 'Weight & Mass Converter - KG, LB, Oz & Metric',
+    description: 'Convert weight and mass units including kg, lb, oz, stones, tons, milligrams, carats, and grains. Free and instant.',
+    keywords: ['weight converter', 'kg to lbs', 'pounds to kg', 'mass converter', 'weight conversion', 'grams to milligrams', 'carat to gram', 'grain converter'],
     intent: 'informational',
     category: 'Unit Converters',
-    h1: 'Weight Converter',
-    shortIntro: 'Convert between metric and imperial weight units instantly.',
+    h1: 'Weight & Mass Converter',
+    shortIntro: 'Convert everyday weight and precise mass units — kg, lb, oz, tons, carats, grains, and more.',
     published: true,
-    longTailKeywords: [
-      'kg to lbs converter for body weight',
-      'pounds to kg converter',
-      'convert kilograms to pounds',
-      'kg lbs oz grams converter',
-    ],
-    titleLongTail: 'KG to LBS & Ounces Converter - Instant',
-    descriptionLongTail: 'Convert kilograms (kg) to pounds (lbs) and ounces (oz) instantly in your browser. Free online weight converter with zero data tracking.',
+    longTailKeywords: ['kg to lbs converter for body weight', 'pounds to kg converter', 'convert kilograms to pounds', 'kg lbs oz grams converter', 'kg to lbs body weight', 'grams to milligrams converter', 'carat to gram converter', 'metric to imperial mass'],
   },
-  {
+{
     slug: 'temperature-converter',
     name: 'Temperature Converter',
     title: 'Free Temperature Converter - Celsius, Fahrenheit, Kelvin',
@@ -2465,7 +2264,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Temperature Converter - °C to °F',
     descriptionLongTail: 'Convert Celsius to Fahrenheit with our instant tool. Also handles Fahrenheit to Celsius and Kelvin for science and cooking. Free, no signup.',
   },
-  {
+{
     slug: 'speed-converter',
     name: 'Speed Converter',
     title: 'Free Speed Converter - km/h, mph, m/s, Knots & More',
@@ -2492,7 +2291,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Speed Converter - mph to km/h & Knots',
     descriptionLongTail: 'Convert mph to km/h for driving, or knots to mph for aviation and boating. Accurate speed conversion including m/s and ft/s. Free, no signup.',
   },
-  {
+{
     slug: 'area-converter',
     name: 'Area Converter',
     title: 'Free Area Converter - m², Acres & Hectares',
@@ -2519,7 +2318,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Area Converter - Sq Ft to Acres & Sq M to Sq Ft',
     descriptionLongTail: 'Convert square feet to acres for real estate, or square meters to square feet for construction. Accurate land area conversion. Free, no signup.',
   },
-  {
+{
     slug: 'volume-converter',
     name: 'Volume Converter',
     title: 'Volume Converter & US Cup to Milliliter Chart',
@@ -2546,7 +2345,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Volume Converter & US Cup to Milliliter Chart',
     descriptionLongTail: 'Convert US cups, tablespoons and fluid ounces to milliliters. Look up fractional measuring cups and distinguish US customary cups from metric cups.',
   },
-  {
+{
     slug: 'length-converter',
     name: 'Length Converter',
     title: 'Length Converter & Height Chart in Feet, Inches and cm',
@@ -2573,7 +2372,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Length Converter & Height Chart in Feet, Inches and cm',
     descriptionLongTail: 'Convert feet and inches to centimeters. Find 6 feet 1 inch in cm and compare heights from 5 feet to 6 feet 6 inches in the reference table.',
   },
-  {
+{
     slug: 'shoe-size-converter', name: 'Shoe Size Converter',
     title: 'Shoe Size Converter - US, UK, EU & Centimeter Charts',
     description: 'Convert shoe sizes between US, UK, EU and centimeters for men, women and kids using lookup charts - because shoe sizes do not convert with any formula.',
@@ -2590,7 +2389,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Shoe Size Conversion Chart: US, UK, EU & cm Charts',
     descriptionLongTail: 'Convert shoe sizes between US, UK, EU and foot length in cm for men, women and kids with lookup charts - and learn why no single formula works across brands.',
   },
-  {
+{
     slug: 'gps-coordinate-converter', name: 'GPS Coordinate Converter',
     title: 'GPS Coordinate Converter - Decimal Degrees to DMS/DDM',
     description: 'Convert GPS coordinates between decimal degrees, degrees decimal minutes, and degrees-minutes-seconds. Parses N/S/E/W letters in any position. Exact and free.',
@@ -2607,7 +2406,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Decimal Degrees to DMS Converter (GPS)',
     descriptionLongTail: 'Paste a coordinate in any format — decimal, DMS, or DDM, hemisphere letters included — and get all three back plus the lon-first pair GeoJSON expects.',
   },
-  {
+{
     slug: 'tire-size-calculator', name: 'Tire Size Calculator',
     title: 'Tire Size Calculator - Diameter, Revs & Speedo Error',
     description: 'Decode tire sizes like 225/45R17 into diameter, circumference, and revs per mile; compare two sizes for the speedometer error and % change before you buy.',
@@ -2624,9 +2423,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Tire Size Comparison & Speedometer Error',
     descriptionLongTail: 'Enter your current and new tire sizes to see the diameter change in mm and %, revolutions per mile, and how far your speedometer will under-read at 60 mph.',
   },
-
-  // ─────────── 🧮 Math Calculators (28) ───────────
-  {
+{
     slug: 'trapezoid-calculator', name: 'Trapezoid Calculator',
     title: 'Free Trapezoid Calculator - Area of a Trapezoid',
     description: 'Calculate trapezoid area from parallel sides and height. Free and instant.',
@@ -2642,7 +2439,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Trapezoid Area Calculator - Two Parallel Sides',
     descriptionLongTail: 'Find trapezoid area from two parallel sides and height. Enter base a, base b, and height to get the area with steps, instantly. Free, no signup.',
   },
-  {
+{
     slug: 'cube-calculator', name: 'Cube Calculator',
     title: 'Free Cube Calculator - Volume & Surface Area',
     description: 'Calculate cube volume and surface area from side length. Free and instant.',
@@ -2658,7 +2455,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Cube Volume & Surface Area Calculator',
     descriptionLongTail: 'Find cube volume and surface area from a single side length. Get both answers with the formulas shown, instantly and privately. Free, no signup.',
   },
-  {
+{
     slug: 'sphere-calculator', name: 'Sphere Calculator',
     title: 'Free Sphere Calculator - Volume & Surface Area',
     description: 'Calculate sphere volume and surface area from radius. Free and instant.',
@@ -2674,7 +2471,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Sphere Volume & Surface Area Calculator',
     descriptionLongTail: 'Find sphere volume and surface area from the radius. Get both answers with formulas shown, instantly and privately in your browser. Free, no signup.',
   },
-  {
+{
     slug: 'scientific-notation-converter', name: 'Scientific Notation Converter',
     title: 'Free Scientific Notation Converter - Standard & Engineering Form',
     description: 'Convert numbers to and from scientific notation, E-notation, and engineering notation. Free and instant.',
@@ -2691,38 +2488,37 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Convert numbers to scientific, E-, and engineering notation. Switch between standard form and scientific notation, instantly. Free, no signup.',
   },
   {
-    slug: 'prime-number-checker', name: 'Prime Number Checker',
-    title: 'Prime Number Checker & Factorization Online',
-    description: 'Check if any number is prime instantly, find prime factors, and explore number theory online.',
+    slug: 'prime-number-checker',
+    name: 'Prime Number Checker',
+    title: 'Prime Number Checker - Primality Test Online',
+    description: 'Check instantly whether a whole number is prime, and find the previous and next prime numbers. Free and private.',
     keywords: ['prime number checker', 'is it prime', 'prime checker'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Prime Number Checker',
-    shortIntro: 'Check if any number is prime and find adjacent primes.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Prime Number Checker',
+    shortIntro: 'Check if any number is prime and find adjacent primes.',
+    published: true,
     longTailKeywords: [
-      'is this number prime checker',
-      'next and previous prime',
-      'prime number test online',
-      'list primes near a number',
-    ],
-    titleLongTail: 'Prime Number Checker & Factorization Online',
-    descriptionLongTail: 'Check if any number is prime instantly, find prime factors, and explore number theory online.',
+          'is this number prime checker',
+          'next and previous prime',
+          'prime number test online',
+          'list primes near a number',
+        ],
   },
   {
-    slug: 'prime-factorization-calculator', name: 'Prime Factorization Calculator',
-    title: 'Free Prime Factorization Calculator - Factor Any Number',
-    description: 'Find the prime factorization of any number. Free and instant. For math homework and cryptography.',
+    slug: 'prime-factorization-calculator',
+    name: 'Prime Factorization Calculator',
+    title: 'Prime Factorization Calculator - Factor Any Number',
+    description: 'Factor any whole number from 2 to 1,000,000,000,000 into its prime factors with exponents. Free and instant.',
     keywords: ['prime factorization', 'factor tree', 'prime factors calculator'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Prime Factorization Calculator',
-    shortIntro: 'Decompose any number into its prime factors.', published: true,
-    longTailKeywords: [
-      'prime factorization calculator with steps',
-      'factor tree calculator',
-      'prime factors of a number',
-      'decompose number into primes',
-    ],
-    titleLongTail: 'Prime Factorization Calculator with Steps',
-    descriptionLongTail: 'Decompose any number into its prime factors with a step-by-step factor tree. Get the full prime factorization for homework. Free, no signup.',
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Prime Factorization Calculator',
+    shortIntro: 'Decompose any number into its prime factors.',
+    published: true,
+    longTailKeywords: ['prime factorization calculator', 'prime decomposition online', 'prime factors of a number'],
   },
-  {
+{
     slug: 'combination-calculator', name: 'Combination Calculator',
     title: 'Free Combination Calculator - nCr, Choose r from n',
     description: 'Calculate combinations C(n,r) — how many ways to choose r items from n. Free and instant. For probability and lottery.',
@@ -2738,7 +2534,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Combination Calculator - nCr with Step Math',
     descriptionLongTail: 'Calculate combinations (n choose r) for probability and odds. Solve lottery odds and nCr problems with the full formula shown. Free, no signup.',
   },
-  {
+{
     slug: 'permutation-calculator', name: 'Permutation Calculator',
     title: 'Free Permutation Calculator - nPr, Arrange r from n',
     description: 'Calculate permutations P(n,r) — how many ways to arrange r items from n. Free and instant.',
@@ -2754,7 +2550,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Permutation Calculator - nPr, Arrange r from n',
     descriptionLongTail: 'Calculate permutations (arrangements where order matters) with the nPr formula. Solve how many ways to arrange items, privately. Free, no signup.',
   },
-  {
+{
     slug: 'circle-calculator', name: 'Circle Calculator',
     title: 'Free Circle Calculator - Area, Circumference & Diameter',
     description: 'Calculate circle area, circumference, and diameter from radius. Free and accurate. For math, engineering, and construction.',
@@ -2770,7 +2566,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Circle Calculator - Area, Circumference & Diameter',
     descriptionLongTail: 'Find circle area, circumference, and diameter from the radius. Get all three values with formulas shown for math and engineering. Free, no signup.',
   },
-  {
+{
     slug: 'triangle-calculator', name: 'Triangle Calculator',
     title: 'Free Triangle Calculator - Pythagorean Theorem & Area',
     description: 'Solve right triangles with the Pythagorean theorem. Find hypotenuse, area, and perimeter. Free and instant.',
@@ -2786,7 +2582,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Right Triangle Calculator - Hypotenuse & Area',
     descriptionLongTail: 'Solve right triangles for hypotenuse, area, and perimeter with the Pythagorean theorem. Enter two sides to get the solution. Free, no signup.',
   },
-  {
+{
     slug: 'rectangle-calculator', name: 'Rectangle Calculator',
     title: 'Free Rectangle Calculator - Area, Perimeter & Diagonal',
     description: 'Calculate rectangle area, perimeter, and diagonal. Free and accurate. For construction, flooring, and design.',
@@ -2802,7 +2598,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Rectangle Calculator - Area, Perimeter & Diagonal',
     descriptionLongTail: 'Find rectangle area, perimeter, and diagonal from length and width. Get square footage for flooring and construction, privately. Free, no signup.',
   },
-  {
+{
     slug: 'standard-deviation-calculator', name: 'Standard Deviation Calculator',
     title: 'Free Standard Deviation Calculator - Mean, Variance, Stats',
     description: 'Calculate standard deviation, mean, and variance from any list of numbers. Free and accurate. For statistics and data analysis.',
@@ -2819,54 +2615,57 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Calculate standard deviation, variance, and mean from any list. Switch between population and sample deviation with steps shown. Free, no signup.',
   },
   {
-    slug: 'percentile-calculator', name: 'Percentile Calculator',
-    title: 'Free Percentile Calculator - Find Any Percentile Online',
+    slug: 'percentile-calculator',
+    name: 'Percentile Calculator',
+    title: 'Percentile Calculator - Find Any Percentile',
     description: 'Find the value at any percentile of a dataset. Free and accurate. For test scores, salaries, and performance metrics.',
     keywords: ['percentile calculator', '90th percentile', 'percentile rank', 'data percentile'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Percentile Calculator',
-    shortIntro: 'Find the value at any percentile of your data.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Percentile Calculator',
+    shortIntro: 'Find the value at any percentile of your data.',
+    published: true,
     longTailKeywords: [
-      'percentile rank calculator',
-      '90th percentile of data set',
-      'value at percentile calculator',
-      'percentile from data points',
-    ],
-    titleLongTail: 'Percentile Calculator - Find Any Percentile of',
+          'percentile rank calculator',
+          '90th percentile of data set',
+          'value at percentile calculator',
+          'percentile from data points',
+        ],
     descriptionLongTail: 'Find the value at any percentile of your data set. Calculate percentile rank for test scores, salaries, and performance metrics. Free, no signup.',
   },
   {
-    slug: 'fraction-calculator', name: 'Fraction Calculator',
-    title: 'Free Fraction Calculator - Add, Subtract, Multiply, Divide Fractions',
-    description: 'Add, subtract, multiply, and divide fractions. Results simplified to lowest terms. Free.',
+    slug: 'fraction-calculator',
+    name: 'Fraction Calculator',
+    title: 'Fraction Calculator - Add, Subtract & Simplify',
+    description: 'Add, subtract, multiply, and divide fractions with exact results simplified to lowest terms. Free and instant.',
     keywords: ['fraction calculator', 'add fractions', 'simplify fractions', 'fraction math'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Fraction Calculator',
-    shortIntro: 'Add, subtract, multiply, divide fractions with exact math.', published: true,
-    longTailKeywords: [
-      'fraction calculator with steps',
-      'add subtract multiply divide fractions',
-      'simplify fractions calculator',
-      'fractions with exact math',
-    ],
-    titleLongTail: 'Fraction Calculator with Steps - Add & Simplify',
-    descriptionLongTail: 'Add, subtract, multiply, and divide fractions with exact math. Get simplified results and step-by-step working for homework. Free, no signup.',
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Fraction Calculator',
+    shortIntro: 'Add, subtract, multiply, divide fractions with exact math.',
+    published: true,
+    longTailKeywords: ['fraction calculator', 'add fractions', 'simplify fractions', 'multiply fractions'],
   },
   {
-    slug: 'ratio-calculator', name: 'Ratio Calculator',
-    title: 'Free Ratio Calculator - Solve Proportions & Ratios Online',
+    slug: 'ratio-calculator',
+    name: 'Ratio Calculator',
+    title: 'Ratio Calculator - Solve Proportions Online',
     description: 'Solve ratios and proportions instantly. Find the missing value in A:B = C:D. Free and accurate.',
     keywords: ['ratio calculator', 'proportion solver', 'solve ratio', 'cross multiply'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Ratio Calculator',
-    shortIntro: 'Solve proportions and find missing ratio values.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Ratio Calculator',
+    shortIntro: 'Solve proportions and find missing ratio values.',
+    published: true,
     longTailKeywords: [
-      'ratio calculator solve proportion',
-      'find missing value in ratio',
-      'cross multiply proportion solver',
-      'solve proportion a b c d',
-    ],
-    titleLongTail: 'Ratio Calculator - Solve Proportions & Find',
+          'ratio calculator solve proportion',
+          'find missing value in ratio',
+          'cross multiply proportion solver',
+          'solve proportion a b c d',
+        ],
     descriptionLongTail: 'Solve proportions and find missing ratio values with cross multiplication. Find the unknown value in any A:B = C:D ratio instantly. Free, no signup.',
   },
-  {
+{
     slug: 'lcm-gcd-calculator', name: 'LCM & GCD Calculator',
     title: 'Free LCM & GCD Calculator - Least Common Multiple & Greatest Common Divisor',
     description: 'Find the LCM (least common multiple) and GCD (greatest common divisor) of any numbers. Free.',
@@ -2882,7 +2681,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'LCM & GCD Calculator - LCM of Three Numbers Free',
     descriptionLongTail: 'Find LCM and GCD of any set of numbers. Get the least common multiple and greatest common divisor for fractions and homework. Free, no signup.',
   },
-  {
+{
     slug: 'average-calculator',
     name: 'Average Calculator',
     title: 'Free Average Calculator - Mean, Median, Min, Max & Range',
@@ -2914,79 +2713,91 @@ export const tools: ToolMeta[] = [
     name: 'Percentage Calculator',
     title: 'Free Percentage Calculator - Calculate Percent, Increase & Decrease',
     description:
-      'Free percentage calculator. Find what is X% of Y, percentage increase/decrease, and more. Works for discounts, grades, tips, and business.',
+          'Free percentage calculator. Find what is X% of Y, percentage increase/decrease, and more. Works for discounts, grades, tips, and business.',
     keywords: [
-      'percentage calculator',
-      'percent calculator',
-      'percentage increase calculator',
-      'percent change calculator',
-      'discount calculator',
-    ],
+          'percentage calculator',
+          'percent calculator',
+          'percentage increase calculator',
+          'percent change calculator',
+          'discount calculator',
+        ],
     intent: 'informational',
     category: 'Math Calculators',
     h1: 'Percentage Calculator',
     shortIntro: 'Calculate percentages, increases, decreases, and discounts instantly.',
-    published: true, featured: true,
+    published: true,
+    featured: true,
     longTailKeywords: [
-      'percentage increase and decrease calculator',
-      'what is x percent of y',
-      'percentage of total calculator',
-      'percent change between two numbers',
-    ],
-    titleLongTail: 'Percentage Calculator - Increase, Decrease & Of',
+          'percentage increase and decrease calculator',
+          'what is x percent of y',
+          'percentage of total calculator',
+          'percent change between two numbers',
+        ],
+    titleLongTail: 'Percentage Calculator - Percent Of, Increase & Decrease',
     descriptionLongTail: 'Find percentage increase or decrease, what is X% of Y, and percent of total. Quick, accurate math for discounts, grades, and tips. Free, no signup.',
   },
   {
-    slug: 'lottery-odds-calculator', name: 'Lottery Odds Calculator',
+    slug: 'lottery-odds-calculator',
+    name: 'Lottery Odds Calculator',
     title: 'Lottery Odds Calculator - Powerball & Mega Millions',
     description: 'Exact jackpot and prize-tier odds for Powerball, Mega Millions, and EuroMillions, plus custom n-choose-k pools - with the probability of winning anything at all.',
     keywords: ['lottery calculator', 'lottery odds calculator', 'powerball odds calculator', 'mega millions odds calculator', 'euromillions odds calculator', 'lottery probability calculator'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Lottery Odds Calculator',
-    shortIntro: 'Exact Powerball, Mega Millions, and EuroMillions odds - or your own pools.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Lottery Odds Calculator',
+    shortIntro: 'Exact Powerball, Mega Millions, and EuroMillions odds - or your own pools.',
+    published: true,
     longTailKeywords: [
-      'powerball odds of winning jackpot',
-      'lottery number combinations probability',
-      '1 in 292 million powerball explained',
-      'custom lottery odds calculator',
-    ],
-    titleLongTail: 'Powerball & Mega Millions Odds - Exact Prize Probabilities',
+          'powerball odds of winning jackpot',
+          'lottery number combinations probability',
+          '1 in 292 million powerball explained',
+          'custom lottery odds calculator',
+        ],
+    titleLongTail: 'Powerball & Mega Millions Odds - Prize Probabilities',
     descriptionLongTail: 'Hypergeometric math on both drums reproduces the official 1-in-292,201,338 Powerball jackpot and prices every tier, or run your own pool sizes for any lottery.',
     nextTools: ['combination-calculator'],
   },
   {
-    slug: 'wind-chill-calculator', name: 'Wind Chill Calculator',
+    slug: 'wind-chill-calculator',
+    name: 'Wind Chill Calculator',
     title: 'Wind Chill Calculator - Feels-Like Temperature (JAG/TI)',
     description: 'Calculate wind chill from air temperature and wind speed using the official JAG/TI formula of Environment Canada and the US NWS. °C/°F and km/h, mph, m/s units.',
     keywords: ['wind chill calculator', 'feels like temperature calculator', 'wind chill formula', 'wind chill index', 'apparent temperature calculator', 'cold weather calculator'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Wind Chill Calculator',
+    intent: 'informational',
+    category: 'Weather & Climate Tools',
+    h1: 'Wind Chill Calculator',
     shortIntro: 'Air temperature + wind speed → feels-like temperature, JAG/TI formula.',
     published: true,
     longTailKeywords: [
-      'wind chill calculator celsius km/h',
-      'what is the wind chill formula',
-      'wind chill at minus 5 degrees 30 km/h',
-      'wind chill vs actual temperature',
-    ],
+          'wind chill calculator celsius km/h',
+          'what is the wind chill formula',
+          'wind chill at minus 5 degrees 30 km/h',
+          'wind chill vs actual temperature',
+        ],
     titleLongTail: 'Wind Chill Temperature - °C or °F, km/h or mph',
     descriptionLongTail: 'Enter air temperature and wind speed in metric or imperial units to get the JAG/TI wind chill, how much colder than calm air it feels, and a range check.',
   },
   {
-    slug: 'quadratic-equation-solver', name: 'Quadratic Equation Solver',
+    slug: 'quadratic-equation-solver',
+    name: 'Quadratic Equation Solver',
     title: 'Quadratic Equation Solver - Roots, Vertex & Discriminant',
     description: 'Solve any quadratic ax² + bx + c = 0 instantly: discriminant, both roots (real or complex), vertex, axis of symmetry, and the factored form of the trinomial.',
     keywords: ['quadratic formula calculator', 'quadratic equation solver', 'discriminant calculator', 'vertex calculator', 'factoring quadratics', 'roots of quadratic equation'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Quadratic Equation Solver',
-    shortIntro: 'Discriminant, both roots, vertex and factored form in one pass.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Quadratic Equation Solver',
+    shortIntro: 'Discriminant, both roots, vertex and factored form in one pass.',
+    published: true,
     longTailKeywords: [
-      'quadratic formula step by step',
-      'find the vertex of a parabola from an equation',
-      'discriminant negative complex roots',
-      'factor a quadratic from its roots',
-    ],
+          'quadratic formula step by step',
+          'find the vertex of a parabola from an equation',
+          'discriminant negative complex roots',
+          'factor a quadratic from its roots',
+        ],
     titleLongTail: 'Quadratic Formula Calculator - Roots & Vertex',
-    descriptionLongTail: 'Enter a, b and c to get the discriminant, both real or complex roots, the vertex and axis of symmetry, and the factored form of your quadratic — free and instant.',
+    descriptionLongTail: 'Enter a, b, and c to get the discriminant, real or complex roots, vertex, axis of symmetry, and factored form of your quadratic.',
   },
-  {
+{
     slug: 'slope-calculator', name: 'Slope Calculator',
     title: 'Slope Calculator - Two Points to Slope, Intercept & Angle',
     description: 'Find the slope between two points instantly: m, the y-intercept, the inclination angle, the full line equation, plus the perpendicular slope in the same pass.',
@@ -3003,38 +2814,46 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter (x₁, y₁) and (x₂, y₂) to get slope m, the y-intercept, the inclination angle, the line equation y = mx + b, and the perpendicular slope — instantly.',
   },
   {
-    slug: 'confidence-interval-calculator', name: 'Confidence Interval Calculator',
+    slug: 'confidence-interval-calculator',
+    name: 'Confidence Interval Calculator',
     title: 'Confidence Interval Calculator - Mean & Proportion CI',
     description: 'Compute 90%, 95% or 99% confidence intervals for a sample mean or a proportion, with margin of error, standard error and the z value behind every result shown.',
     keywords: ['confidence interval calculator', 'margin of error calculator', 'ci calculator', '95 confidence interval formula', 'proportion confidence interval', 'sample mean confidence interval'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Confidence Interval Calculator',
-    shortIntro: 'Mean or proportion CI at 90/95/99% with margin of error.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Confidence Interval Calculator',
+    shortIntro: 'Mean or proportion CI at 90/95/99% with margin of error.',
+    published: true,
     longTailKeywords: [
-      'confidence interval for a sample mean formula',
-      'margin of error for a proportion',
-      '90 95 99 percent confidence interval z values',
-      'what does a 95 confidence interval mean',
-    ],
+          'confidence interval for a sample mean formula',
+          'margin of error for a proportion',
+          '90 95 99 percent confidence interval z values',
+          'what does a 95 confidence interval mean',
+        ],
     titleLongTail: 'Confidence Interval for Mean & Proportion - 90/95/99%',
-    descriptionLongTail: 'Enter the mean (or proportion), standard deviation, sample size and confidence level to get the interval, the margin of error and the z value — with the math shown.',
+    descriptionLongTail: 'Enter the mean or proportion, standard deviation, sample size, and confidence level to get the interval, margin of error, and z value.',
   },
   {
-    slug: 'sample-size-calculator', name: 'Sample Size Calculator',
+    slug: 'sample-size-calculator',
+    name: 'Sample Size Calculator',
     title: 'Sample Size Calculator - How Many Respondents You Need',
     description: 'Work out how many respondents your survey needs: pick a confidence level, margin of error and expected proportion, with an optional finite population correction included.',
     keywords: ['sample size calculator', 'survey sample size', 'cochran formula calculator', 'margin of error sample size', 'how many respondents do i need', 'population proportion sample size'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Sample Size Calculator',
-    shortIntro: 'Required survey n for any confidence level and margin of error.', published: true,
+    intent: 'informational',
+    category: 'Math Calculators',
+    h1: 'Sample Size Calculator',
+    shortIntro: 'Required survey n for any confidence level and margin of error.',
+    published: true,
     longTailKeywords: [
-      'sample size for 95 confidence 5 margin of error',
-      'how many people to survey for statistical significance',
-      'finite population correction sample size',
-      'sample size for proportion calculator',
-    ],
+          'sample size for 95 confidence 5 margin of error',
+          'how many people to survey for statistical significance',
+          'finite population correction sample size',
+          'sample size for proportion calculator',
+        ],
     titleLongTail: 'Survey Sample Size Calculator - 95% Confidence, ±5%',
-    descriptionLongTail: 'Get the number of respondents for any confidence level and margin of error — including the famous 385, the finite-population correction, and why ±1% costs 9,604.',
+    descriptionLongTail: 'Get the respondents needed for your confidence level and margin of error, including the 385 example, finite-population correction, and ±1% cost.',
   },
-  {
+{
     slug: 'z-score-calculator', name: 'Z Score Calculator',
     title: 'Z Score Calculator - Z-Score, Percentile & P-Value',
     description: 'Convert any raw score to a z score from its mean and standard deviation, then read the percentile, upper-tail and two-tailed p-values. Reverse z to x included.',
@@ -3050,7 +2869,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Z Score to Percentile & P-Value Calculator',
     descriptionLongTail: 'Standardize x against μ and σ to get the z score, its percentile, upper-tail probability and two-tailed p — or reverse a z cutoff back to a raw score.',
   },
-  {
+{
     slug: 'bayes-theorem-calculator', name: 'Bayes Theorem Calculator',
     title: 'Bayes Theorem Calculator - Posterior From a Positive Test',
     description: 'Apply Bayes theorem the medical screening way: enter base rate, sensitivity and specificity to get P(disease | positive) and beat the base-rate fallacy.',
@@ -3067,40 +2886,46 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'A 95% sensitive test with a 1% base rate still produces mostly false positives. See the exact posterior, the 1-in-N rate, and why specificity is the real fix.',
   },
   {
-    slug: 'heat-index-calculator', name: 'Heat Index Calculator',
+    slug: 'heat-index-calculator',
+    name: 'Heat Index Calculator',
     title: 'Heat Index Calculator - Apparent Temperature & Risk',
     description: 'Enter air temperature and relative humidity for the NWS heat index (Rothfusz regression), converted between °F and °C, with the official heat risk band explained.',
     keywords: ['heat index calculator', 'apparent temperature calculator', 'feels like temperature calculator', 'humidity heat index', 'nws heat index', 'rothfusz equation'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Heat Index Calculator',
-    shortIntro: 'Temperature + humidity → NWS heat index and health risk band.', published: true,
+    intent: 'informational',
+    category: 'Weather & Climate Tools',
+    h1: 'Heat Index Calculator',
+    shortIntro: 'Temperature + humidity → NWS heat index and health risk band.',
+    published: true,
     longTailKeywords: [
-      'heat index formula temperature and humidity',
-      'feels like temperature vs actual temperature',
-      'heat index at 90 degrees and 70 humidity',
-      'how does humidity affect heat index',
-    ],
+          'heat index formula temperature and humidity',
+          'feels like temperature vs actual temperature',
+          'heat index at 90 degrees and 70 humidity',
+          'how does humidity affect heat index',
+        ],
     titleLongTail: 'Feels-Like Temperature: Heat Index from Humidity',
     descriptionLongTail: 'Type air temperature and humidity to get the NWS heat index in °F and °C, how much hotter it feels than the thermometer, and the health risk band it lands in.',
   },
   {
-    slug: 'dew-point-calculator', name: 'Dew Point Calculator',
+    slug: 'dew-point-calculator',
+    name: 'Dew Point Calculator',
     title: 'Dew Point Calculator - Magnus Formula & Absolute Humidity',
     description: 'Calculate dew point from temperature and relative humidity with the Magnus-Tetens formula, plus absolute humidity in g/m³ and the comfort band the air lands in.',
     keywords: ['dew point calculator', 'magnus formula dew point', 'absolute humidity calculator', 'relative humidity to dew point', 'dew point comfort scale', 'calculate dew point from rh'],
-    intent: 'informational', category: 'Math Calculators', h1: 'Dew Point Calculator',
-    shortIntro: 'Magnus-Tetens dew point, absolute humidity g/m³ and comfort band.', published: true,
+    intent: 'informational',
+    category: 'Weather & Climate Tools',
+    h1: 'Dew Point Calculator',
+    shortIntro: 'Magnus-Tetens dew point, absolute humidity g/m³ and comfort band.',
+    published: true,
     longTailKeywords: [
-      'dew point from temperature and relative humidity',
-      'dew point vs relative humidity comfort',
-      'magnus tetens formula dew point',
-      'what dew point is uncomfortable',
-    ],
+          'dew point from temperature and relative humidity',
+          'dew point vs relative humidity comfort',
+          'magnus tetens formula dew point',
+          'what dew point is uncomfortable',
+        ],
     titleLongTail: 'Dew Point from Temperature & Relative Humidity',
     descriptionLongTail: 'Convert temperature and RH into the dew point (Magnus-Tetens, ±0.35°C), absolute humidity in g/m³, and whether the air will feel dry, comfortable or sticky.',
   },
-
-  // ─────────── ❤️ Health Calculators (16) ───────────
-  {
+{
     slug: 'bmi-calculator',
     name: 'BMI Calculator',
     title: 'Free BMI Calculator - Body Mass Index (Metric & Imperial)',
@@ -3128,7 +2953,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Calculate adult BMI with metric or imperial units and see your BMI category and healthy weight range. Runs privately in your browser. Free, no signup.',
   },
-  {
+{
     slug: 'calorie-calculator', name: 'Calorie Calculator',
     title: 'Free Calorie Calculator - TDEE, BMR & Weight Loss Calories',
     description: 'Calculate your daily calorie needs (TDEE) and BMR. Find calories to lose, maintain, or gain weight.',
@@ -3144,7 +2969,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Calorie Calculator by Goal - Lose or Gain Weight',
     descriptionLongTail: 'Find your daily calories for weight loss or gain by activity level and goal pace. Get your TDEE and a macro starting point instantly. Free, no signup.',
   },
-  {
+{
     slug: 'tdee-calculator',
     name: 'TDEE Calculator',
     title: 'Free TDEE Calculator - Total Daily Energy Expenditure Online',
@@ -3167,22 +2992,19 @@ export const tools: ToolMeta[] = [
       'Calculate Total Daily Energy Expenditure from BMR and activity level. See daily calories to lose fat, maintain, or build muscle. Free, no signup.',
   },
   {
-    slug: 'bmr-calculator', name: 'BMR Calculator',
-    title: 'Free BMR Calculator - Basal Metabolic Rate (Mifflin-St Jeor)',
-    description: 'Calculate your Basal Metabolic Rate (BMR) — calories burned at complete rest. Free and accurate.',
+    slug: 'bmr-calculator',
+    name: 'BMR Calculator',
+    title: 'BMR Calculator - Mifflin-St Jeor Formula',
+    description: 'Calculate your Basal Metabolic Rate (BMR) with the Mifflin-St Jeor equation from weight, height, age, and sex. Free, private, and instant.',
     keywords: ['bmr calculator', 'basal metabolic rate', 'resting calorie burn'],
-    intent: 'commercial', category: 'Health Calculators', h1: 'BMR Calculator',
-    shortIntro: 'Calculate calories your body burns at complete rest.', published: true,
-    longTailKeywords: [
-      'bmr calculator mifflin st jeor',
-      'bmr harris benedict formula',
-      'resting calorie burn calculator',
-      'bmr by age and gender',
-    ],
-    titleLongTail: 'BMR Calculator - Mifflin & Harris-Benedict',
-    descriptionLongTail: 'Calculate BMR with Mifflin-St Jeor or Harris-Benedict formulas. See calories burned at rest by age, weight, and gender, privately. Free, no signup.',
+    intent: 'commercial',
+    category: 'Health Calculators',
+    h1: 'BMR Calculator',
+    shortIntro: 'Calculate calories your body burns at complete rest.',
+    published: true,
+    longTailKeywords: ['bmr calculator', 'basal metabolic rate calculator', 'mifflin st jeor calculator'],
   },
-  {
+{
     slug: 'body-fat-calculator', name: 'Body Fat Calculator',
     title: 'Free Body Fat Calculator - US Navy Method (Circumference)',
     description: 'Estimate body fat percentage using the US Navy method with circumference measurements. Free and instant.',
@@ -3198,7 +3020,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Body Fat Calculator - US Navy by Measurements',
     descriptionLongTail: 'Estimate body fat percentage with the US Navy method using neck, waist, and hip measurements. Compare your result to healthy ranges. Free, no signup.',
   },
-  {
+{
     slug: 'macro-calculator', name: 'Macro Calculator',
     title: 'Free Macro Calculator - Protein, Carbs, Fat Split',
     description: 'Calculate your ideal protein, carb, and fat split based on calorie target and goal. Free and instant.',
@@ -3214,7 +3036,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Macro Calculator by Goal - Cut or Bulk',
     descriptionLongTail: 'Split daily calories into protein, carbs, and fat by goal - cut, maintain, or bulk. Adjust protein ratio to fit your diet plan. Free, no signup.',
   },
-  {
+{
     slug: 'pregnancy-due-date-calculator', name: 'Pregnancy Due Date Calculator',
     title: 'Free Pregnancy Due Date Calculator - Naegele\'s Rule',
     description: 'Estimate your pregnancy due date from your last menstrual period. Uses Naegele\'s rule. Free and instant.',
@@ -3230,7 +3052,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Pregnancy Due Date Calculator - from LMP',
     descriptionLongTail: 'Estimate your due date from your last menstrual period using the Naegele rule. See your pregnancy week by week and conception date. Free, no signup.',
   },
-  {
+{
     slug: 'water-intake-calculator', name: 'Water Intake Calculator',
     title: 'Daily Water Intake Calculator (Hydration & Weight)',
     description: 'Calculate your recommended daily water intake based on body weight, activity level, and climate.',
@@ -3247,22 +3069,19 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Calculate your recommended daily water intake based on body weight, activity level, and climate.',
   },
   {
-    slug: 'ideal-weight-calculator', name: 'Ideal Weight Calculator',
-    title: 'Free Ideal Weight Calculator - Devine, Robinson & Hamwi Formulas',
+    slug: 'ideal-weight-calculator',
+    name: 'Ideal Weight Calculator',
+    title: 'Ideal Weight Calculator - Devine, Robinson & Hamwi',
     description: 'Calculate your ideal body weight using Devine, Robinson, and Hamwi formulas. Free and instant.',
     keywords: ['ideal weight calculator', 'healthy weight', 'devine formula'],
-    intent: 'commercial', category: 'Health Calculators', h1: 'Ideal Weight Calculator',
-    shortIntro: 'Find your ideal body weight based on height and gender.', published: true,
-    longTailKeywords: [
-      'ideal weight calculator by height',
-      'ideal weight by frame size',
-      'devine robinson hamwi formula',
-      'healthy weight range by gender',
-    ],
-    titleLongTail: 'Ideal Weight Calculator by Height & Frame',
-    descriptionLongTail: 'Find your ideal body weight by height, gender, and frame size using Devine, Robinson, and Hamwi formulas. Compare all three at once. Free, no signup.',
+    intent: 'commercial',
+    category: 'Health Calculators',
+    h1: 'Ideal Weight Calculator',
+    shortIntro: 'Find your ideal body weight based on height and gender.',
+    published: true,
+    longTailKeywords: ['ideal weight calculator by height', 'devine ideal weight formula', 'healthy weight by height and gender'],
   },
-  {
+{
     slug: 'one-rep-max-calculator', name: 'One Rep Max Calculator',
     title: 'One Rep Max Calculator - Epley, Brzycki & Lander 1RM',
     description: 'Estimate your one rep max from any hard submaximal set with three proven formulas, then pull working weights from 50-95% of 1RM for your next training block.',
@@ -3280,23 +3099,27 @@ export const tools: ToolMeta[] = [
     nextTools: ['protein-intake-calculator', 'macro-calculator'],
   },
   {
-    slug: 'race-time-predictor', name: 'Race Time Predictor',
+    slug: 'race-time-predictor',
+    name: 'Race Time Predictor',
     title: 'Race Time Predictor - 5K to Marathon with Riegel Formula',
     description: 'Predict your 5K, 10K, half marathon and marathon times from one recent race using the Riegel formula (exponent 1.06) and get equivalent paces at every distance.',
     keywords: ['race time predictor', 'race predictor', 'marathon time predictor', 'riegel formula calculator', '5k to marathon predictor', 'running race equivalency'],
-    intent: 'informational', category: 'Health Calculators', h1: 'Race Time Predictor',
-    shortIntro: 'One recent race in — predicted times for 5K through marathon out.', published: true,
+    intent: 'informational',
+    category: 'Health Calculators',
+    h1: 'Race Time Predictor',
+    shortIntro: 'One recent race in — predicted times for 5K through marathon out.',
+    published: true,
     longTailKeywords: [
-      'predict marathon time from 10k time',
-      'riegel formula race prediction',
-      'half marathon time from 5k pace',
-      'race equivalency calculator running',
-    ],
-    titleLongTail: 'Predict Marathon Time from a 10K - Riegel Race Calculator',
+          'predict marathon time from 10k time',
+          'riegel formula race prediction',
+          'half marathon time from 5k pace',
+          'race equivalency calculator running',
+        ],
+    titleLongTail: 'Marathon Time Predictor - Riegel Race Calculator',
     descriptionLongTail: 'Enter an honest race effort and see your predicted times across 5K, 10K, half and full marathon, with the goal pace you would need at each distance on race day.',
     nextTools: ['pace-calculator', 'heart-rate-zone-calculator'],
   },
-  {
+{
     slug: 'vo2-max-calculator', name: 'VO2 Max Calculator',
     title: 'VO2 Max Calculator - Cooper Test & Heart Rate Method',
     description: 'Estimate your VO2 max two ways: the Cooper 12-minute run distance and the resting heart-rate ratio. See where you land on the adult fitness rating scale.',
@@ -3313,7 +3136,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Run as far as you can in 12 minutes, enter the distance, and get your estimated VO2 max plus a fitness rating — or use the resting heart-rate shortcut.',
     nextTools: ['heart-rate-zone-calculator', 'race-time-predictor'],
   },
-  {
+{
     slug: 'body-surface-area-calculator', name: 'Body Surface Area Calculator',
     title: 'Body Surface Area Calculator - Mosteller & DuBois BSA',
     description: 'Calculate body surface area (BSA) in square meters with Mosteller and DuBois from your height and weight, plus the clinical uses behind every mg/m² dose.',
@@ -3331,23 +3154,27 @@ export const tools: ToolMeta[] = [
     nextTools: ['bmi-calculator', 'body-fat-calculator'],
   },
   {
-    slug: 'waist-to-height-ratio-calculator', name: 'Waist to Height Ratio Calculator',
+    slug: 'waist-to-height-ratio-calculator',
+    name: 'Waist to Height Ratio Calculator',
     title: 'Waist to Height Ratio Calculator - WHtR Risk Chart',
     description: 'Calculate your waist-to-height ratio and health risk band: under 0.4 low, 0.4-0.5 healthy, 0.5-0.6 increased, above 0.6 high risk. Get your target waist.',
     keywords: ['waist to height ratio', 'wht calculator', 'waist to height ratio chart', 'waist circumference to height', 'healthy waist size', 'central obesity measure'],
-    intent: 'informational', category: 'Health Calculators', h1: 'Waist to Height Ratio Calculator',
-    shortIntro: 'Waist ÷ height, with risk bands and your half-height target.', published: true,
+    intent: 'informational',
+    category: 'Health Calculators',
+    h1: 'Waist to Height Ratio Calculator',
+    shortIntro: 'Waist ÷ height, with risk bands and your half-height target.',
+    published: true,
     longTailKeywords: [
-      'waist to height ratio calculator cm',
-      'keep waist under half your height',
-      'wht 0.5 rule health risk',
-      'waist to height ratio vs bmi',
-    ],
-    titleLongTail: 'Waist-to-Height Ratio: Keep Waist Under Half Your Height',
+          'waist to height ratio calculator cm',
+          'keep waist under half your height',
+          'wht 0.5 rule health risk',
+          'waist to height ratio vs bmi',
+        ],
+    titleLongTail: 'Waist-to-Height Ratio Calculator - Half-Height Target',
     descriptionLongTail: 'Measure your waist at the midpoint between rib and hip, divide by your height, and instantly see your risk band and the waist that would hit the 0.5 mark.',
     nextTools: ['bmi-calculator', 'body-fat-calculator'],
   },
-  {
+{
     slug: 'steps-to-miles-calculator', name: 'Steps to Miles Calculator',
     title: 'Steps to Miles Calculator - Distance & Walking Time',
     description: 'Convert steps to miles and kilometers using your height or a measured stride, plus walking time at three paces. Pure distance math — no calorie guesses.',
@@ -3365,23 +3192,27 @@ export const tools: ToolMeta[] = [
     nextTools: ['steps-to-calories-calculator', 'pace-calculator'],
   },
   {
-    slug: 'weight-loss-goal-calculator', name: 'Weight Loss Goal Calculator',
+    slug: 'weight-loss-goal-calculator',
+    name: 'Weight Loss Goal Calculator',
     title: 'Weight Loss Goal Calculator - Deficit, Weeks & Date',
     description: 'Set a goal weight and weekly rate to get your daily calorie deficit, how many weeks it takes, and the actual calendar date you reach your target weight.',
     keywords: ['weight loss goal calculator', 'weight loss calculator by date', 'calorie deficit to lose weight', 'how long to lose weight calculator', 'weight loss timeline', 'goal weight calculator'],
-    intent: 'informational', category: 'Health Calculators', h1: 'Weight Loss Goal Calculator',
-    shortIntro: 'Goal weight in — daily deficit, timeline and finish date out.', published: true,
+    intent: 'informational',
+    category: 'Health Calculators',
+    h1: 'Weight Loss Goal Calculator',
+    shortIntro: 'Goal weight in — daily deficit, timeline and finish date out.',
+    published: true,
     longTailKeywords: [
-      'how long will it take to lose 10 kg',
-      'calorie deficit to lose 1 kg per week',
-      'weight loss goal date calculator',
-      'safe weekly weight loss rate',
-    ],
-    titleLongTail: 'How Long Does It Take to Lose 10 kg? Deficit & Goal Date',
+          'how long will it take to lose 10 kg',
+          'calorie deficit to lose 1 kg per week',
+          'weight loss goal date calculator',
+          'safe weekly weight loss rate',
+        ],
+    titleLongTail: 'Weight Loss Goal Calculator - Deficit & Goal Date',
     descriptionLongTail: 'Enter your current weight, target weight and weekly rate to see the daily calorie deficit, a week-by-week projection curve, and the date you hit the goal.',
     nextTools: ['calorie-calculator', 'bmi-calculator'],
   },
-  {
+{
     slug: 'fiber-intake-calculator', name: 'Fiber Intake Calculator',
     title: 'Fiber Intake Calculator - Daily Grams by Age & Sex',
     description: 'Find your daily fiber target in grams from age and sex, then see exactly how many cups of lentils, raspberries or tablespoons of chia cover the whole gap.',
@@ -3398,7 +3229,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Answer two questions — age and sex — and get your daily fiber target in grams plus real food equivalents: cups of lentils, raspberries, and chia tablespoons.',
     nextTools: ['water-intake-calculator', 'protein-intake-calculator'],
   },
-  {
+{
     slug: 'ovulation-calculator', name: 'Ovulation Calculator',
     title: 'Ovulation Calculator - Predict Your Fertile Window',
     description: 'Predict your ovulation day and six-day fertile window from your last period and cycle length. Works for 21-45 day cycles, adjustable luteal phase, free.',
@@ -3415,7 +3246,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your last period and cycle length to get your ovulation date, the six-day fertile window, and your next expected period date. Free, no signup needed.',
     nextTools: ['pregnancy-due-date-calculator'],
   },
-  {
+{
     slug: 'pregnancy-weight-gain-calculator', name: 'Pregnancy Weight Gain Calculator',
     title: 'Pregnancy Weight Gain Calculator - IOM Weekly Guide',
     description: 'See how much weight to gain in pregnancy: IOM ranges by pre-pregnancy BMI, weekly rate, and whether your current gain is on track. Single and twin pregnancies.',
@@ -3433,24 +3264,26 @@ export const tools: ToolMeta[] = [
     nextTools: ['ovulation-calculator', 'pregnancy-due-date-calculator'],
   },
   {
-    slug: 'diaper-cost-calculator', name: 'Diaper Cost Calculator',
+    slug: 'diaper-cost-calculator',
+    name: 'Diaper Cost Calculator',
     title: 'Diaper Cost Calculator - Monthly, Yearly & Total Spend',
     description: 'Add up the real cost of diapers: daily usage, price per diaper, and months in diapers to see monthly, yearly and total spend - plus a cloth diaper comparison.',
     keywords: ['diaper cost calculator', 'baby cost calculator', 'diaper prices per month', 'how much do diapers cost', 'cloth vs disposable diapers cost', 'diaper budget'],
-    intent: 'informational', category: 'Health Calculators', h1: 'Diaper Cost Calculator',
-    shortIntro: 'Monthly, yearly and total diaper spend - with a cloth comparison.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Diaper Cost Calculator',
+    shortIntro: 'Monthly, yearly and total diaper spend - with a cloth comparison.',
+    published: true,
     longTailKeywords: [
-      'how much do diapers cost per month',
-      'diaper cost first year calculator',
-      'cloth vs disposable cost comparison',
-      'how many diapers per day by age',
-    ],
+          'how much do diapers cost per month',
+          'diaper cost first year calculator',
+          'cloth vs disposable cost comparison',
+          'how many diapers per day by age',
+        ],
     titleLongTail: 'Diaper Cost Per Month, Year & Before Potty Training',
     descriptionLongTail: 'See what diapers really cost: daily usage and price per diaper give monthly, yearly and pre-potty-training totals, plus how much cloth saves. Free, no signup.',
   },
-
-  // ─────────── 🎨 Web Design Tools (7) ───────────
-  {
+{
     slug: 'svg-to-image',
     name: 'SVG to PNG Converter',
     title: 'Free SVG to PNG / WebP Converter - Convert SVG to Image Online',
@@ -3472,7 +3305,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Turn SVG into PNG or WebP at 1x-3x scale in your browser - your graphics never leave the device. Paste code or upload a file. Free, no signup.',
   },
-  {
+{
     slug: 'px-to-rem',
     name: 'PX to REM / EM Converter',
     title: 'Free PX to REM / EM Converter - Pixel to Root EM Online',
@@ -3494,7 +3327,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Convert pixels to rem and em units using your base font size, with a live conversion table for 8-80px. Two-way px/rem/em conversion. Free, no signup.',
   },
-  {
+{
     slug: 'aspect-ratio-calculator',
     name: 'Aspect Ratio Calculator',
     title: 'Free Aspect Ratio Calculator - Resize Images & Video Without Stretching',
@@ -3516,7 +3349,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Enter an aspect ratio and one dimension to get the other instantly. Works for 16:9, 4:3, 21:9 and more. Free, no signup.',
   },
-  {
+{
     slug: 'color-contrast-checker',
     name: 'Color Contrast Checker (WCAG)',
     title: 'Free WCAG Color Contrast Checker - Test Accessibility Online',
@@ -3538,7 +3371,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Pick foreground and background colors to see the WCAG contrast ratio and whether it passes AA and AAA for normal and large text. Free, no signup.',
   },
-  {
+{
     slug: 'color-converter', name: 'Color Converter',
     title: 'Free Color Converter - HEX, RGB, HSL Color Codes Online',
     description: 'Convert between HEX, RGB, and HSL color codes instantly. Pick colors with the visual picker. Free, accurate, for web design and CSS.',
@@ -3557,9 +3390,9 @@ export const tools: ToolMeta[] = [
   {
     slug: 'open-graph-generator',
     name: 'Open Graph & Meta Tag Generator',
-    title: 'Free Open Graph & Meta Tag Generator - Social Share Preview',
+    title: 'Open Graph & Meta Tag Generator With Preview',
     description:
-      'Generate Open Graph, Twitter Card, and meta tags with a preview of how your link looks on Facebook, Twitter, and LinkedIn. 100% client-side. Free.',
+          'Generate Open Graph, Twitter Card, and meta tags with a preview of how your link looks on Facebook, Twitter, and LinkedIn. 100% client-side. Free.',
     keywords: ['open graph generator', 'meta tag generator', 'og tag generator', 'twitter card generator', 'social share preview'],
     intent: 'informational',
     category: 'Web Design Tools',
@@ -3567,21 +3400,20 @@ export const tools: ToolMeta[] = [
     shortIntro: 'Build OG and Twitter Card meta tags with a live social share preview.',
     published: true,
     longTailKeywords: [
-      'open graph meta tag generator with preview',
-      'twitter card summary large image generator',
-      'facebook link preview generator',
-      'linkedin share meta tags generator',
-    ],
-    titleLongTail: 'Open Graph & Twitter Card Generator with Live',
+          'open graph meta tag generator with preview',
+          'twitter card summary large image generator',
+          'facebook link preview generator',
+          'linkedin share meta tags generator',
+        ],
     descriptionLongTail:
-      'Enter title, description, and image URL to generate Open Graph and Twitter Card meta tags with a live social-media preview. Free, no signup.',
+          'Enter title, description, and image URL to generate Open Graph and Twitter Card meta tags with a live social-media preview. Free, no signup.',
   },
   {
     slug: 'css-shadow-generator',
     name: 'CSS Box Shadow & Glassmorphism Generator',
-    title: 'Free CSS Box Shadow & Glassmorphism Generator - Live Preview',
+    title: 'CSS Box Shadow & Glassmorphism Generator',
     description:
-      'Visually tune box-shadow and glassmorphism (backdrop-blur) effects with live preview, then copy the CSS. 100% client-side. Free, no signup.',
+          'Visually tune box-shadow and glassmorphism (backdrop-blur) effects with live preview, then copy the CSS. 100% client-side. Free, no signup.',
     keywords: ['css box shadow generator', 'glassmorphism generator', 'box shadow css', 'backdrop blur generator', 'css shadow maker'],
     intent: 'informational',
     category: 'Web Design Tools',
@@ -3589,16 +3421,15 @@ export const tools: ToolMeta[] = [
     shortIntro: 'Tune box-shadow and glassmorphism visually, preview live, copy the CSS.',
     published: true,
     longTailKeywords: [
-      'glassmorphism css generator backdrop blur',
-      'box shadow generator with live preview',
-      'neumorphism shadow generator',
-      'css multiple box shadow generator',
-    ],
-    titleLongTail: 'CSS Box Shadow & Glassmorphism Generator with',
+          'glassmorphism css generator backdrop blur',
+          'box shadow generator with live preview',
+          'neumorphism shadow generator',
+          'css multiple box shadow generator',
+        ],
     descriptionLongTail:
-      'Adjust box-shadow offset, blur, spread, color and glassmorphism backdrop-blur with a live preview, copy CSS. Runs in your browser. Free, no signup.',
+          'Adjust box-shadow offset, blur, spread, color and glassmorphism backdrop-blur with a live preview, copy CSS. Runs in your browser. Free, no signup.',
   },
-  {
+{
     slug: 'favicon-generator',
     name: 'Favicon Generator',
     title: 'Free Favicon Generator - Create 16x16, 32x32 & Apple Touch Icon Online',
@@ -3620,7 +3451,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Upload a PNG or JPG and crop it into 16x16 and 32x32 favicons plus an Apple Touch Icon - your image never leaves your browser. Free, no signup.',
   },
-  {
+{
     slug: 'border-radius-generator', name: 'Border Radius Generator',
     title: 'Border Radius Generator - CSS Corner Preview & Code',
     description: 'Build CSS border-radius visually: four corner sliders, elliptical slash syntax, px or percent, live preview, and copyable code. Free, instant, no signup.',
@@ -3639,7 +3470,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Drag four corner sliders, toggle elliptical slash syntax, and copy the shortest valid CSS. Live preview shows the exact shape before you ship it. Free.',
     nextTools: ['css-gradient-generator', 'color-converter'],
   },
-  {
+{
     slug: 'color-palette-generator', name: 'Color Palette Generator',
     title: 'Color Palette Generator - Harmonies From Any Base Color',
     description: 'Generate color palettes from one base color: analogous, complementary, split, triadic, and monochrome schemes with hex, rgb, and hsl values ready to copy.',
@@ -3658,7 +3489,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Pick a base color and instantly get analogous, complementary, split, triadic, or monochrome palettes with hex, rgb, and hsl ready to copy. Free, no signup.',
     nextTools: ['css-gradient-generator', 'color-converter'],
   },
-  {
+{
     slug: 'image-compressor', name: 'Image Compressor',
     title: 'Image Compressor - Compress JPG & WebP in Your Browser',
     description: 'Compress JPG and WebP images locally in your browser with a 0-100 quality slider. See the real before-and-after file size and download instantly. Free.',
@@ -3677,31 +3508,21 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Shrink photos locally with a 0-100 quality slider and see the real before-and-after size. Nothing uploads — decoding and encoding happen on your device. Free.',
     nextTools: ['image-resizer', 'webp-to-png-converter'],
   },
-
-  // ─────────── ⏰ Time Calculators (14) ───────────
   {
     slug: 'cron-parser',
     name: 'Cron Expression Parser',
-    title: 'Free Cron Expression Parser - Cron to Human Readable & Next Runs',
-    description:
-      'Parse cron expressions into plain English and see upcoming trigger times. Supports 5-field cron, macros, and lists/ranges/steps. Free, no signup.',
-    keywords: ['cron parser', 'cron expression parser', 'cron to human readable', 'cron schedule generator', 'crontab guru'],
+    title: 'Cron Parser & Builder - Cron Expressions Online',
+    description: 'Two-in-one cron tool: parse 5-field cron expressions into plain English with next run times, and visually build cron schedules.',
+    keywords: ['cron parser', 'cron expression parser', 'cron to human readable', 'cron schedule generator', 'crontab guru', 'cron expression generator', 'cron maker', 'crontab generator'],
     intent: 'informational',
     category: 'Time Calculators',
-    h1: 'Cron Expression Parser',
-    shortIntro: 'Turn a cron expression into plain English and see the next 5 fire times.',
-    published: true, featured: true,
-    longTailKeywords: [
-      'cron expression to english',
-      'next cron run time calculator',
-      '5 field cron schedule explainer',
-      'cron job trigger time preview',
-    ],
-    titleLongTail: 'Cron Parser - Cron to English & Next 5 Run Times',
-    descriptionLongTail:
-      'Enter a cron expression and read it in plain English with the next 5 trigger times. Supports ranges, lists, steps, and macros. Free, no signup.',
+    h1: 'Cron Parser & Expression Builder',
+    shortIntro: 'Parse cron expressions into plain English on one side and build cron schedules on the other.',
+    published: true,
+    featured: true,
+    longTailKeywords: ['cron expression to english', 'next cron run time calculator', '5 field cron schedule explainer', 'cron job trigger time preview', 'crontab every day at 3am expression', 'cron every 15 minutes generator', 'quartz cron vs unix cron format', 'weekday only cron expression'],
   },
-  {
+{
     slug: 'age-calculator',
     name: 'Age Calculator',
     title: 'Free Age Calculator - Calculate Your Exact Age in Years, Months, Days',
@@ -3731,47 +3552,17 @@ export const tools: ToolMeta[] = [
   {
     slug: 'date-difference-calculator',
     name: 'Date Difference Calculator',
-    title: 'Free Date Difference Calculator - Days Between Two Dates',
-    description:
-      'Free date difference calculator. Find the duration between two dates in years, months, days, weeks, and business days. For projects and deadlines.',
-    keywords: [
-      'date difference calculator',
-      'days between dates',
-      'date duration calculator',
-      'business days calculator',
-      'time between dates',
-    ],
+    title: 'Date Difference & Age Difference Calculator',
+    description: 'Calculate exact days, weeks, months, and business days between two dates, or switch to Age difference for two birth dates.',
+    keywords: ['date difference calculator', 'days between dates', 'date duration calculator', 'business days calculator', 'time between dates', 'age difference calculator', 'age gap calculator'],
     intent: 'informational',
     category: 'Time Calculators',
     h1: 'Date Difference Calculator',
-    shortIntro: 'Find exact duration between any two dates — days, weeks, months, business days.',
+    shortIntro: 'Find exact days, weeks, and business days between dates — plus an Age difference mode for birth dates.',
     published: true,
-    longTailKeywords: [
-      'days between two dates calculator',
-      'business days between dates',
-      'date duration in weeks and months',
-      'working days calculator',
-    ],
-    titleLongTail: 'Date Difference Calculator - Business Days',
-    descriptionLongTail: 'Find days between two dates, plus business days excluding weekends. Perfect for project deadlines, contracts, and lease duration. Free, no signup.',
+    longTailKeywords: ['days between two dates calculator', 'business days between dates', 'date duration in weeks and months', 'working days calculator', 'age gap calculator between two people', 'age difference from birth years', 'calculate age gap in years', 'compare two birth dates age'],
   },
-  {
-    slug: 'age-difference-calculator', name: 'Age Difference Calculator',
-    title: 'Free Age Difference Calculator - Gap Between Two People',
-    description: 'Calculate the age gap between two people from birth years. Free and instant.',
-    keywords: ['age difference calculator', 'age gap calculator'],
-    intent: 'informational', category: 'Time Calculators', h1: 'Age Difference Calculator',
-    shortIntro: 'Find the age gap between two people.', published: true,
-    longTailKeywords: [
-      'age gap calculator between two people',
-      'age difference from birth years',
-      'calculate age gap in years',
-      'compare two birth dates age',
-    ],
-    titleLongTail: 'Age Difference Calculator - Gap Between Two',
-    descriptionLongTail: 'Find the age gap between two people from their birth years. Calculate the difference in years, months, and days instantly. Free, no signup.',
-  },
-  {
+{
     slug: 'zodiac-sign-calculator', name: 'Zodiac Sign Calculator',
     title: 'Zodiac Sign Calculator - Find Your Sign by Birthday',
     description: 'Find your zodiac sign by birth month and day, with date ranges, element, modality, polarity and cusp dates - the full astrology profile in one lookup.',
@@ -3789,23 +3580,26 @@ export const tools: ToolMeta[] = [
     nextTools: ['chinese-zodiac-calculator'],
   },
   {
-    slug: 'chinese-zodiac-calculator', name: 'Chinese Zodiac Calculator',
-    title: 'Chinese Zodiac Calculator - Animal, Element, Yin Yang',
+    slug: 'chinese-zodiac-calculator',
+    name: 'Chinese Zodiac Calculator',
+    title: 'Chinese Zodiac Calculator - Animal, Element & Yin-Yang',
     description: 'Find your Chinese zodiac animal, element and yin-yang from your birth year - with Lichun (Start of Spring) handling for January and February birthdays.',
     keywords: ['chinese zodiac calculator', 'chinese zodiac by year', 'what is my chinese zodiac', 'chinese zodiac elements', 'chinese new year animal', 'ben ming nian', 'chinese zodiac chart by year'],
-    intent: 'informational', category: 'Time Calculators', h1: 'Chinese Zodiac Calculator',
-    shortIntro: 'Your animal, element and yin-yang - with Lichun edge-case handling.', published: true,
+    intent: 'informational',
+    category: 'Time Calculators',
+    h1: 'Chinese Zodiac Calculator',
+    shortIntro: 'Your animal, element and yin-yang - with Lichun edge-case handling.',
+    published: true,
     longTailKeywords: [
-      'what is my chinese zodiac sign',
-      'chinese zodiac calculator year of birth',
-      'chinese zodiac january february cusp',
-      '2026 chinese zodiac animal',
-    ],
-    titleLongTail: 'Chinese Zodiac Animal by Birth Year - Element & Yin',
+          'what is my chinese zodiac sign',
+          'chinese zodiac calculator year of birth',
+          'chinese zodiac january february cusp',
+          '2026 chinese zodiac animal',
+        ],
     descriptionLongTail: 'Find your Chinese zodiac animal, element and yin-yang sign by birth year, with correct Lichun handling for January and February birthdays and a 1924-2031 table.',
     nextTools: ['zodiac-sign-calculator'],
   },
-  {
+{
     slug: 'time-card-calculator', name: 'Time Card Calculator',
     title: 'Time Card Calculator - Daily & Weekly Hours With Overtime',
     description: 'Turn clock in and clock out times into decimal hours per day, week totals, and overtime past 40 hours. Handles overnight shifts, unpaid breaks, and rounding.',
@@ -3822,7 +3616,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Time Card to Decimal Hours Calculator + Overtime',
     descriptionLongTail: 'Enter clock-in, clock-out, and break times to get hours in decimal and h:mm, the running week total, and how far past the 40-hour overtime line you are.',
   },
-  {
+{
     slug: 'business-days-calculator', name: 'Business Days Calculator',
     title: 'Business Days Calculator - Add or Subtract Working Days',
     description: 'Add or subtract business days from any date, skipping weekends and your own holiday list. See the target date, calendar days spanned, and holidays skipped.',
@@ -3839,7 +3633,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Add Business Days to a Date (Skip Weekends)',
     descriptionLongTail: 'Pick a start date, choose add or subtract, paste your holiday dates, and get the target date — the deadline arithmetic contracts and project plans rely on.',
   },
-  {
+{
     slug: 'week-number-calculator', name: 'Week Number Calculator',
     title: 'Week Number Calculator - ISO 8601 Week for Any Date',
     description: 'Find the ISO 8601 week number for any date, plus the Monday-Sunday week range, the ISO week-numbering year, weeks left in the year, and this week now.',
@@ -3856,7 +3650,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'What Week of the Year Is It? ISO Week Number',
     descriptionLongTail: 'Enter any date to get its ISO week number, the Monday-Sunday span of that week, and the ISO weeks left in the year — including the tricky Jan 1 edge cases.',
   },
-  {
+{
     slug: 'pto-accrual-calculator', name: 'PTO Accrual Calculator',
     title: 'PTO Accrual Calculator - Current Balance & Rollover',
     description: 'Calculate your PTO balance mid-year: hours accrued per pay period, current balance, year-end projection, carryover cap, and hours forfeited at rollover. Free.',
@@ -3873,7 +3667,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'PTO Accrual Calculator - Hours Per Paycheck',
     descriptionLongTail: 'Enter your annual allowance, pay frequency, periods elapsed, and hours used to see your accrued balance today — and what a carryover cap shaves at year end.',
   },
-  {
+{
     slug: 'download-time-calculator', name: 'Download Time Calculator',
     title: 'Download Time Calculator - File Transfer Time by Speed',
     description: 'Estimate how long a file takes to download or upload: size, speed, and 0-15% protocol overhead. Hours, minutes, seconds, plus the effective MB/s figure.',
@@ -3890,25 +3684,26 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Long to Download a File? Size ÷ Speed',
     descriptionLongTail: 'A movie, a game, or a 100 GB backup — enter size and speed tier to see the transfer time in hours, minutes, and seconds, with protocol overhead applied.',
   },
-
-  // ─────────── 🎓 Education Calculators (3) ───────────
   {
-    slug: 'grade-calculator', name: 'Grade Calculator',
-    title: 'Free Grade Calculator - Find Your Percentage & Letter',
+    slug: 'grade-calculator',
+    name: 'Grade Calculator',
+    title: 'Grade Calculator - Percentage & Letter Grade',
     description: 'Calculate your grade percentage and letter from points earned. Free and instant.',
     keywords: ['grade calculator', 'test score calculator', 'percentage grade'],
-    intent: 'informational', category: 'Education Calculators', h1: 'Grade Calculator',
-    shortIntro: 'Find your grade percentage and letter from points.', published: true,
+    intent: 'informational',
+    category: 'Education Calculators',
+    h1: 'Grade Calculator',
+    shortIntro: 'Find your grade percentage and letter from points.',
+    published: true,
     longTailKeywords: [
-      'grade calculator by points',
-      'test score to percentage grade',
-      'letter grade from points',
-      'weighted grade calculator',
-    ],
-    titleLongTail: 'Grade Calculator - Percentage & Letter from',
+          'grade calculator by points',
+          'test score to percentage grade',
+          'letter grade from points',
+          'weighted grade calculator',
+        ],
     descriptionLongTail: 'Find your grade percentage and letter from points earned. Convert test scores to a letter grade and track class standing, privately. Free, no signup.',
   },
-  {
+{
     slug: 'final-grade-calculator', name: 'Final Grade Calculator',
     title: 'Free Final Grade Calculator - Score Needed on Final Exam',
     description: 'Find what score you need on your final exam to reach your target grade. Free and instant.',
@@ -3924,7 +3719,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Final Grade Calculator - Score Needed on Final',
     descriptionLongTail: 'Find the final exam score needed for your target grade. See exactly what you need on the final to keep an A or pass a class. Free, no signup.',
   },
-  {
+{
     slug: 'gpa-calculator',
     name: 'GPA Calculator',
     title: 'Free GPA Calculator - Calculate Your College Grade Point Average',
@@ -3952,73 +3747,67 @@ export const tools: ToolMeta[] = [
     descriptionLongTail:
       'Calculate unweighted GPA on a 4.0 scale, weighted by course credits. Add courses and letter grades to see your cumulative GPA. Free, no signup.',
   },
-
-  // ─────────── 🔒 Security Tools (6) ───────────
   {
-    slug: 'password-strength-checker', name: 'Password Strength Checker',
-    title: 'Free Password Strength Checker - Test Your Password',
-    description: 'Test how strong your password is. Get instant entropy analysis and a security checklist. 100% private.',
-    keywords: ['password strength checker', 'password tester', 'how strong is my password'],
-    intent: 'commercial', category: 'Security Tools', h1: 'Password Strength Checker',
-    shortIntro: 'Test your password strength with entropy analysis and a checklist.', published: true,
-    longTailKeywords: [
-      'how strong is my password',
-      'password strength entropy checker',
-      'password security checklist',
-      'password crack time estimator',
-    ],
-    titleLongTail: 'Password Strength Checker - Entropy & Crack Time',
-    descriptionLongTail: 'Test your password strength with entropy analysis and a security checklist. See estimated crack time and fix weak passwords. Free, no signup.',
+    slug: 'password-strength-checker',
+    name: 'Password Strength Checker',
+    title: 'Password Strength Checker - Entropy & Crack Time',
+    description: 'Check password strength with a unified entropy formula, offline crack-time estimate, and a checklist. Private and local.',
+    keywords: ['password strength checker', 'password tester', 'how strong is my password', 'password entropy calculator', 'entropy bits password', 'password strength bits', 'time to crack password', 'passphrase entropy'],
+    intent: 'commercial',
+    category: 'Security Tools',
+    h1: 'Password Strength Checker',
+    shortIntro: 'Test password strength with unified entropy bits, offline crack-time estimate, and a checklist.',
+    published: true,
+    longTailKeywords: ['how strong is my password', 'password strength entropy checker', 'password security checklist', 'password crack time estimator', 'how many bits is my password', 'diceware passphrase entropy calculator', 'is 12 character password enough', 'password entropy formula explained'],
   },
   {
     slug: 'password-generator',
     name: 'Password Generator',
     title: 'Free Password Generator - Create Strong, Secure Passwords Online',
     description:
-      'Create strong, random, secure passwords. Customize length, symbols, numbers, and uppercase. 100% private, generated in your browser. No signup.',
+          'Create strong, random, secure passwords. Customize length, symbols, numbers, and uppercase. 100% private, generated in your browser. No signup.',
     keywords: [
-      'password generator',
-      'strong password generator',
-      'random password generator',
-      'secure password',
-      'password creator',
-    ],
+          'password generator',
+          'strong password generator',
+          'random password generator',
+          'secure password',
+          'password creator',
+        ],
     intent: 'commercial',
     category: 'Security Tools',
     h1: 'Password Generator',
     shortIntro: 'Create strong, random, and secure passwords in one click.',
     published: true,
     longTailKeywords: [
-      'strong random password generator',
-      'secure password with symbols',
-      'password length 16 generator',
-      'create unguessable password',
-    ],
+          'strong random password generator',
+          'secure password with symbols',
+          'password length 16 generator',
+          'create unguessable password',
+        ],
     titleLongTail: 'Strong Password Generator - Random & Secure Free',
     descriptionLongTail: 'Create strong, random, secure passwords. Customize length, symbols, numbers, and uppercase, all privately in your browser. Free, no signup.',
-    nextTools: ['password-entropy-checker', 'password-strength-checker'],
+    nextTools: ['password-strength-checker'],
   },
   {
-    slug: 'passphrase-generator', name: 'Passphrase Generator',
-    title: 'Passphrase Generator - Secure Multi-Word Passphrases',
-    description: 'Generate secure passphrases from a built-in 256-word list. Choose word count, separator, and digit suffix with live entropy in bits. Free, private, no signup.',
+    slug: 'passphrase-generator',
+    name: 'Passphrase Generator',
+    title: 'Passphrase Generator - EFF 7,776-Word Passphrases',
+    description: 'Generate secure passphrases from the EFF 7,776-word list (~12.92 bits per word). Pick word count, separator, and digit suffix with live entropy.',
     keywords: ['passphrase generator', 'random passphrase generator', 'secure passphrase generator', 'multi word password generator', 'diceware passphrase', 'memorable password generator', 'xkcd style password'],
-    intent: 'informational', category: 'Security Tools', h1: 'Passphrase Generator',
-    shortIntro: 'Multi-word passphrases from a 256-word list with live entropy bits.',
+    intent: 'informational',
+    category: 'Security Tools',
+    h1: 'Passphrase Generator',
+    shortIntro: 'Passphrases from the 7,776-word EFF list with live entropy bits.',
     published: true,
     longTailKeywords: [
-      'random passphrase generator with entropy estimate',
-      'how many words in a secure passphrase',
-      'diceware style passphrase generator online',
-      'memorable strong password made of words',
-    ],
-    titleLongTail: 'Multi-Word Passphrase Generator with Entropy Bits',
-    descriptionLongTail: 'Build strong, memorable passphrases from a 256-word list and watch the entropy climb — 8 bits per word. Crypto-random, offline, free. No signup.',
-    nextTools: ['password-generator', 'password-entropy-checker'],
+          'random passphrase generator with entropy estimate',
+          'how many words in a secure passphrase',
+          'diceware style passphrase generator online',
+          'memorable strong password made of words',
+        ],
+    nextTools: ['password-generator', 'password-strength-checker'],
   },
-
-  // ─────────── 💼 Business Tools (11) ───────────
-  {
+{
     slug: 'qr-code-generator',
     name: 'QR Code Generator',
     title: 'Free QR Code Generator - Create Custom QR Codes Online',
@@ -4045,7 +3834,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Free QR Code Generator - URL, Text & WiFi to QR',
     descriptionLongTail: 'Create free custom QR codes for URLs, text, and WiFi with no watermark. Download your QR code as PNG or SVG instantly, privately. Free, no signup.',
   },
-  {
+{
     slug: 'paypal-fee-calculator', name: 'PayPal Fee Calculator',
     title: 'PayPal Fee Calculator - Exact Fees & What to Charge',
     description: 'Calculate PayPal fees (3.49% + $0.49) on any payment. See your net after fees, or work backwards to the exact amount to charge. Free, no signup required.',
@@ -4062,7 +3851,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'See exactly what PayPal takes (3.49% + $0.49) on any sale, then flip to reverse mode to find what to charge so you net your target amount. Free, no signup.',
     nextTools: ['reverse-stripe-fee-calculator', 'freelance-invoice-generator'],
   },
-  {
+{
     slug: 'etsy-fee-calculator', name: 'Etsy Fee Calculator',
     title: 'Etsy Fee Calculator - Listing, Transaction & Ads Fees',
     description: 'Add up every Etsy fee per order: $0.20 listing, 6.5% transaction, payment processing, and Offsite Ads. See net payout and your true effective fee rate.',
@@ -4079,7 +3868,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter price, shipping, and Offsite Ads to see every Etsy fee on an order — listing, transaction, processing — plus net payout and your true effective fee rate.',
     nextTools: ['ebay-fee-calculator', 'paypal-fee-calculator'],
   },
-  {
+{
     slug: 'amazon-seller-fee-calculator', name: 'Amazon Seller Fee Calculator',
     title: 'Amazon Seller Fee Calculator - Referral + FBA Profit',
     description: 'Estimate Amazon seller profit per unit: category referral fee, FBA fulfillment fee, and your landed cost give net profit, margin, and ROI. Free, no signup.',
@@ -4097,23 +3886,25 @@ export const tools: ToolMeta[] = [
     nextTools: ['profit-margin-calculator', 'markup-calculator'],
   },
   {
-    slug: 'square-fee-calculator', name: 'Square Fee Calculator',
-    title: 'Square Fee Calculator - In-Person, Online & Keyed Rates',
-    description: 'Calculate Square processing fees (2.6% + 10¢ in person) on any sale. Find your net, or reverse it to know what to charge. Effective-rate chart included.',
+    slug: 'square-fee-calculator',
+    name: 'Square Fee Calculator',
+    title: 'Square Fee Calculator - 2.6% + 15¢ In-Person Rate',
+    description: 'Calculate Square fees at 2.6% + 15¢ in person, plus online and keyed rates. See fee, net payout, and reverse charge to hit a target net.',
     keywords: ['square fee calculator', 'square fees', 'square processing fee', 'square transaction fee', 'square payment fee', 'square reader fees'],
-    intent: 'commercial', category: 'Business Tools', h1: 'Square Fee Calculator',
-    shortIntro: 'Square fees both ways, plus the effective rate by ticket size.', published: true,
+    intent: 'commercial',
+    category: 'Business Tools',
+    h1: 'Square Fee Calculator',
+    shortIntro: 'Square fees at 2.6% + 15¢ in-person (and online/keyed rates) plus reverse charge.',
+    published: true,
     longTailKeywords: [
-      'how much does square charge per transaction',
-      'square fee calculator reverse net amount',
-      'square effective rate on small tickets',
-      'square online vs in person fee difference',
-    ],
-    titleLongTail: 'Square Fee Calculator - Net After 2.6% + 10¢',
-    descriptionLongTail: 'Enter a ticket amount to see what Square keeps at 2.6% + 10¢ (or online and keyed rates), what you receive, and what to charge to net your target.',
+          'how much does square charge per transaction',
+          'square fee calculator reverse net amount',
+          'square effective rate on small tickets',
+          'square online vs in person fee difference',
+        ],
     nextTools: ['paypal-fee-calculator', 'reverse-stripe-fee-calculator'],
   },
-  {
+{
     slug: 'youtube-money-calculator', name: 'YouTube Money Calculator',
     title: 'YouTube Money Calculator - Estimate AdSense Revenue',
     description: 'Estimate YouTube earnings from monthly views and RPM ranges. See conservative, typical, and optimistic monthly and yearly AdSense income. Free, no signup.',
@@ -4130,7 +3921,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter monthly views and an RPM range to see conservative, typical, and optimistic AdSense income — monthly and yearly — before you quit your day job.',
     nextTools: ['roi-calculator'],
   },
-  {
+{
     slug: 'nps-calculator', name: 'NPS Calculator',
     title: 'NPS Calculator - Net Promoter Score from Your Survey',
     description: 'Calculate Net Promoter Score from promoters, passives, and detractors. See your score on the -100 to +100 scale with Bain benchmark levels and percentages.',
@@ -4146,7 +3937,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'NPS Calculator - Score + Bain Benchmark Levels',
     descriptionLongTail: 'Enter counts of promoters, passives, and detractors to get your NPS instantly, with Bain benchmark levels and each group as a percentage of responses.',
   },
-  {
+{
     slug: 'conversion-rate-calculator', name: 'Conversion Rate Calculator',
     title: 'Conversion Rate Calculator - Rate, CPA & Lift Targets',
     description: 'Calculate conversion rate and CPA from visitors and conversions, then see how many extra conversions an X% lift needs — or how much traffic it would buy.',
@@ -4164,57 +3955,65 @@ export const tools: ToolMeta[] = [
     nextTools: ['break-even-calculator', 'roi-calculator'],
   },
   {
-    slug: 'gym-cost-per-visit-calculator', name: 'Cost Per Visit Calculator',
+    slug: 'gym-cost-per-visit-calculator',
+    name: 'Cost Per Visit Calculator',
     title: 'Cost Per Visit Calculator - Is Your Gym Membership Worth It',
     description: 'Divide your gym membership fee by how often you actually go. See cost per visit, break-even attendance, and whether a membership beats paying per visit.',
     keywords: ['cost per use calculator', 'cost per visit calculator', 'gym membership worth it', 'gym cost per visit', 'membership value calculator', 'gym price per visit'],
-    intent: 'informational', category: 'Business Tools', h1: 'Cost Per Visit Calculator',
-    shortIntro: 'Membership fee ÷ real visits: your true cost per workout.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Cost Per Visit Calculator',
+    shortIntro: 'Membership fee ÷ real visits: your true cost per workout.',
+    published: true,
     longTailKeywords: [
-      'is my gym membership worth the money',
-      'cost per gym visit calculator',
-      'how many gym visits to break even',
-      'gym membership vs pay per visit',
-    ],
+          'is my gym membership worth the money',
+          'cost per gym visit calculator',
+          'how many gym visits to break even',
+          'gym membership vs pay per visit',
+        ],
     titleLongTail: 'Cost Per Visit Calculator - Gym Membership Worth It?',
     descriptionLongTail: 'Enter your membership fee, billing cycle, and honest monthly visits to see cost per visit, the break-even attendance, and whether paying per visit is cheaper.',
     nextTools: ['subscription-cost-calculator'],
   },
-
-  // ─────────── 🤖 AI & Modern Dev Tools (batch 12) ───────────
   {
-    slug: 'gpt-token-counter', name: 'GPT Token Counter',
+    slug: 'gpt-token-counter',
+    name: 'GPT Token Counter',
     title: 'Free GPT Token Counter - Estimate Tokens & API Cost Online',
-    description: 'Free LLM token counter and API cost estimator. Estimate tokens, characters, words, and API cost for GPT, Claude, and Gemini prompts as you type. 100% private, no signup.',
+    description: 'Free GPT token counter and API cost estimator. Estimate tokens, words, characters, and API cost for GPT, Claude, and Gemini prompts as you type. Private.',
     keywords: ['llm token counter', 'gpt token counter', 'token counter', 'claude token counter', 'prompt token estimator', 'api cost calculator'],
-    intent: 'informational', category: 'AI Tools', h1: 'GPT Token Counter',
-    shortIntro: 'Estimate tokens and API cost for GPT, Claude, and Gemini prompts.', published: true,
+    intent: 'informational',
+    category: 'AI Tools',
+    h1: 'GPT Token Counter',
+    shortIntro: 'Estimate tokens and API cost for GPT, Claude, and Gemini prompts.',
+    published: true,
     longTailKeywords: [
-      'llm token counter online',
-      'claude prompt token estimator',
-      'how many tokens is my prompt',
-      'openai api cost calculator per prompt',
-    ],
+          'llm token counter online',
+          'claude prompt token estimator',
+          'how many tokens is my prompt',
+          'openai api cost calculator per prompt',
+        ],
     titleLongTail: 'LLM Token & API Cost Estimator',
-    descriptionLongTail: 'Paste your prompt and instantly see estimated tokens, words, and API cost across GPT, Claude, and Gemini pricing. Heuristic estimate — real billing uses each provider\u2019s tokenizer. Runs in your browser, free, no signup.',
   },
   {
-    slug: 'ip-subnet-calculator', name: 'IP Subnet Calculator',
-    title: 'IP Subnet Calculator - CIDR, Netmask & Host Range Free',
+    slug: 'ip-subnet-calculator',
+    name: 'IP Subnet Calculator',
+    title: 'CIDR IP Subnet Calculator - Network & Broadcast',
     description: 'Free IP subnet calculator. Compute network address, broadcast, subnet mask, wildcard, and host range from IPv4 CIDR. Instant, accurate, no signup.',
     keywords: ['ip subnet calculator', 'cidr calculator', 'subnet mask calculator', 'network calculator', 'broadcast address calculator'],
-    intent: 'informational', category: 'Developer Tools', h1: 'IP Subnet Calculator',
-    shortIntro: 'Compute netmask, network, broadcast, and host range from CIDR.', published: true,
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'IP Subnet Calculator',
+    shortIntro: 'Compute netmask, network, broadcast, and host range from CIDR.',
+    published: true,
     longTailKeywords: [
-      'cidr to subnet mask converter',
-      'usable host range calculator',
-      'wildcard mask calculator online',
-      'how many hosts in a /24 subnet',
-    ],
-    titleLongTail: 'CIDR Subnet Calculator - Network, Broadcast &',
+          'cidr to subnet mask converter',
+          'usable host range calculator',
+          'wildcard mask calculator online',
+          'how many hosts in a /24 subnet',
+        ],
     descriptionLongTail: 'Enter IPv4 CIDR like 192.168.1.0/24 and get subnet mask, wildcard, network and broadcast addresses plus host range. Free, instant, browser-based.',
   },
-  {
+{
     slug: 'chmod-calculator', name: 'Chmod Calculator',
     title: 'Free Chmod Calculator - Octal & Symbolic Permissions Online',
     description: 'Free chmod calculator for Linux permissions. Convert between octal (755, 644) and symbolic (rwxr-xr-x) notation with interactive permission matrix.',
@@ -4231,22 +4030,25 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Build Linux permissions visually and get the chmod command instantly. Convert octal 755/644 to symbolic rwxr-xr-x and back. Free, no signup.',
   },
   {
-    slug: 'ssh-key-generator', name: 'SSH Key Generator',
-    title: 'Free SSH Key Generator - RSA & Ed25519 Key Pairs Online',
+    slug: 'ssh-key-generator',
+    name: 'SSH Key Generator',
+    title: 'SSH Key Generator Online - Ed25519 & RSA Keys',
     description: 'Generate SSH key pairs (RSA 2048/4096, Ed25519) in your browser with the Web Crypto API. Copy the public key, download the private key. No signup.',
     keywords: ['ssh key generator', 'generate ssh key online', 'ed25519 key generator', 'rsa key pair generator', 'ssh-keygen online'],
-    intent: 'informational', category: 'Security Tools', h1: 'SSH Key Generator',
-    shortIntro: 'Generate RSA or Ed25519 SSH key pairs in your browser.', published: true,
+    intent: 'informational',
+    category: 'Security Tools',
+    h1: 'SSH Key Generator',
+    shortIntro: 'Generate RSA or Ed25519 SSH key pairs in your browser.',
+    published: true,
     longTailKeywords: [
-      'generate ed25519 key pair online',
-      'ssh-keygen online alternative',
-      'create ssh keys without terminal',
-      'authorized_keys public key generator',
-    ],
-    titleLongTail: 'SSH Key Generator Online - Ed25519 & RSA in',
+          'generate ed25519 key pair online',
+          'ssh-keygen online alternative',
+          'create ssh keys without terminal',
+          'authorized_keys public key generator',
+        ],
     descriptionLongTail: 'Create Ed25519 or RSA SSH key pairs with Web Crypto — nothing is uploaded. Get an authorized_keys-ready public key and PKCS#8 private key. Free.',
   },
-  {
+{
     slug: 'bcrypt-hash-generator', name: 'Bcrypt Hash Generator',
     title: 'Bcrypt Hash Generator - Hash & Verify Passwords Free',
     description: 'Generate bcrypt hashes with adjustable cost factor, or salted SHA-256/SHA-512 hashes, right in your browser. Verify hashes instantly. Free, private.',
@@ -4262,7 +4064,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Bcrypt Generator Online - Hash & Verify with Salt',
     descriptionLongTail: 'Create bcrypt hashes with custom cost (4-15 rounds) and verify them in your browser. Includes salted SHA-256/512 options. Free, private, no signup.',
   },
-  {
+{
     slug: 'user-agent-parser', name: 'User Agent Parser',
     title: 'User Agent Parser - Detect Browser, OS & Device Free',
     description: 'Parse any user-agent string into browser, engine, OS, and device type. Paste a UA string or detect your own browser instantly. 100% client-side, free.',
@@ -4279,22 +4081,24 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Paste any user-agent string or auto-detect yours to see browser, version, engine, OS, and device type in a clean breakdown. Free, instant, no signup.',
   },
   {
-    slug: 'json-schema-generator', name: 'JSON Schema Generator',
-    title: 'JSON Schema Generator - Draft-07 from JSON Free',
-    description: 'Generate a JSON Schema (Draft-07) from JSON payloads. Detects types, required fields, nested objects, arrays, and string formats. Free, client-side.',
+    slug: 'json-schema-generator',
+    name: 'JSON Schema Generator',
+    title: 'JSON Schema Generator - 2020-12 & Draft-07',
+    description: 'Generate JSON Schema from sample JSON — Draft 2020-12 by default with Draft-07 switch. Types, required fields, nested objects, and formats.',
     keywords: ['json schema generator', 'json to json schema', 'json schema draft-07', 'schema generator from json', 'json schema builder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'JSON Schema Generator',
-    shortIntro: 'Turn any JSON payload into a Draft-07 JSON Schema.', published: true,
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'JSON Schema Generator',
+    shortIntro: 'Turn any JSON payload into a Draft 2020-12 or Draft-07 JSON Schema.',
+    published: true,
     longTailKeywords: [
-      'generate json schema from json online',
-      'json schema draft 07 generator',
-      'infer schema from json payload',
-      'json schema required fields generator',
-    ],
-    titleLongTail: 'JSON to JSON Schema Generator - Draft-07 Free',
-    descriptionLongTail: 'Paste JSON and get a Draft-07 schema with types, required fields, nested objects, arrays, and format detection. Free, private, runs in your browser.',
+          'generate json schema from json online',
+          'json schema draft 07 generator',
+          'infer schema from json payload',
+          'json schema required fields generator',
+        ],
   },
-  {
+{
     slug: 'naming-case-converter', name: 'Naming Case Converter',
     title: 'Free Naming Case Converter - camelCase, snake_case, kebab',
     description: 'Convert variable names between camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case and more. Bulk mode converts whole lists at once. Free.',
@@ -4310,7 +4114,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'camelCase to snake_case Converter - Code Naming',
     descriptionLongTail: 'Convert between camelCase, PascalCase, snake_case, CONSTANT_CASE, and kebab-case instantly — even for pasted lists of names. Free, no signup.',
   },
-  {
+{
     slug: 'nginx-config-generator', name: 'Nginx Config Generator',
     title: 'Free Nginx Config Generator - Reverse Proxy & SSL Config',
     description: 'Generate production-ready nginx reverse proxy config with SSL, WebSocket, gzip, and caching options. Copy or download server block. Free, no signup.',
@@ -4326,9 +4130,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Nginx Reverse Proxy Config Generator - SSL Ready',
     descriptionLongTail: 'Answer questions and get a complete nginx server block: proxy headers, SSL redirect, WebSocket upgrade, gzip, and static caching. Free, no signup.',
   },
-
-  // ─────────── 🖼️ Image & CSS Utilities (batch 12) ───────────
-  {
+{
     slug: 'webp-to-png-converter', name: 'WebP to PNG Converter',
     title: 'Free WebP to PNG Converter - Convert WebP Images Online',
     description: 'Convert WebP images to PNG or JPG directly in your browser. No upload, no quality loss for PNG, adjustable JPG quality. Free, unlimited conversions.',
@@ -4344,7 +4146,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'WebP to PNG Converter - No Upload, No Quality Loss',
     descriptionLongTail: 'Turn WebP files into PNG or JPG instantly using in-browser canvas — your images never leave your device. Free, unlimited, no signup or watermark.',
   },
-  {
+{
     slug: 'png-to-webp-converter', name: 'PNG to WebP Converter',
     title: 'Free PNG to WebP Converter - Compress Images Online',
     description: 'Convert PNG or JPG images to WebP with an adjustable quality slider. See file size savings instantly. 100% browser-based, no upload. Free, unlimited.',
@@ -4361,22 +4163,25 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Shrink PNG and JPG files by converting to WebP with a live quality slider and before/after file sizes. Images stay on your device. Free, no signup.',
   },
   {
-    slug: 'image-resizer', name: 'Image Resizer',
-    title: 'Free Image Resizer - Resize & Compress Images Online',
+    slug: 'image-resizer',
+    name: 'Image Resizer',
+    title: 'Image Resizer Online - Exact Pixels, No Upload',
     description: 'Resize images to exact dimensions with aspect-ratio lock, compress to PNG, JPG, or WebP, and preview the output file size before downloading. Free.',
     keywords: ['image resizer', 'resize image online', 'image compressor', 'resize photo', 'scale image'],
-    intent: 'informational', category: 'Web Design Tools', h1: 'Image Resizer & Compressor',
-    shortIntro: 'Resize and compress images with live file-size preview.', published: true,
+    intent: 'informational',
+    category: 'Web Design Tools',
+    h1: 'Image Resizer & Compressor',
+    shortIntro: 'Resize and compress images with live file-size preview.',
+    published: true,
     longTailKeywords: [
-      'resize image to exact pixels online',
-      'image resizer with aspect ratio lock',
-      'compress image to target size',
-      'resize photo without uploading',
-    ],
-    titleLongTail: 'Image Resizer Online - Exact Pixels, No Upload,',
+          'resize image to exact pixels online',
+          'image resizer with aspect ratio lock',
+          'compress image to target size',
+          'resize photo without uploading',
+        ],
     descriptionLongTail: 'Resize any image to exact width and height with aspect-ratio lock, choose PNG/JPG/WebP output, and see the real file size before you download. Free.',
   },
-  {
+{
     slug: 'svg-minifier', name: 'SVG Minifier',
     title: 'Free SVG Minifier - Clean & Compress SVG Code Online',
     description: 'Minify SVG files by stripping comments, metadata, editor junk, and whitespace. See byte savings instantly and preview the result. Free, client-side.',
@@ -4392,7 +4197,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'SVG Minifier Online - Strip Metadata & Shrink',
     descriptionLongTail: 'Paste or upload SVG and remove comments, editor metadata, and whitespace in one click. See exact byte savings and copy clean code. Free, private.',
   },
-  {
+{
     slug: 'css-gradient-generator', name: 'CSS Gradient Generator',
     title: 'CSS Gradient Generator - Linear, Radial & Mesh Free',
     description: 'Design linear, radial, and mesh CSS gradients with a live preview. Tune colors, angles, and stops, then copy the CSS in one click. Free, no signup.',
@@ -4409,56 +4214,57 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Create beautiful linear, radial, and mesh gradients visually. Adjust color stops and angles, preview live, and copy production-ready CSS. Free.',
   },
   {
-    slug: 'css-clamp-calculator', name: 'CSS Clamp Calculator',
-    title: 'Free CSS Clamp Calculator - Fluid Typography Generator',
+    slug: 'css-clamp-calculator',
+    name: 'CSS Clamp Calculator',
+    title: 'CSS Clamp() Calculator - Fluid Typography',
     description: 'Generate fluid typography with CSS clamp(). Enter min/max font sizes and viewport range to get a ready-to-paste clamp() value with rem and vw units.',
     keywords: ['css clamp calculator', 'fluid typography calculator', 'clamp generator css', 'fluid font size calculator', 'css clamp generator'],
-    intent: 'informational', category: 'Web Design Tools', h1: 'CSS Clamp Calculator',
-    shortIntro: 'Generate fluid font sizes with CSS clamp().', published: true,
+    intent: 'informational',
+    category: 'Web Design Tools',
+    h1: 'CSS Clamp Calculator',
+    shortIntro: 'Generate fluid font sizes with CSS clamp().',
+    published: true,
     longTailKeywords: [
-      'css clamp font size generator',
-      'fluid typography clamp calculator',
-      'responsive font size without media queries',
-      'clamp min preferred max calculator',
-    ],
-    titleLongTail: 'CSS Clamp() Calculator - Fluid Typography in One',
+          'css clamp font size generator',
+          'fluid typography clamp calculator',
+          'responsive font size without media queries',
+          'clamp min preferred max calculator',
+        ],
     descriptionLongTail: 'Stop writing media queries for font sizes. Enter min/max sizes and viewport range to get a fluid clamp() expression with a preview scale table. Free.',
   },
-
-  // ─────────── 📝 Text & Content Creator Tools (batch 12) ───────────
   {
-    slug: 'csv-to-markdown-table', name: 'CSV to Markdown Table',
-    title: 'Free CSV to Markdown Table Converter - Online & Instant',
+    slug: 'csv-to-markdown-table',
+    name: 'CSV to Markdown Table',
+    title: 'CSV to Markdown Table Converter - GitHub Ready',
     description: 'Convert CSV or TSV data into a clean Markdown table. Handles quoted fields, alignment options, and pretty padding. Perfect for GitHub READMEs. Free.',
     keywords: ['csv to markdown', 'csv to markdown table', 'tsv to markdown', 'markdown table generator', 'csv to md'],
-    intent: 'informational', category: 'Text Tools', h1: 'CSV to Markdown Table Converter',
-    shortIntro: 'Turn CSV/TSV data into GitHub-ready Markdown tables.', published: true,
+    intent: 'informational',
+    category: 'Text Tools',
+    h1: 'CSV to Markdown Table Converter',
+    shortIntro: 'Turn CSV/TSV data into GitHub-ready Markdown tables.',
+    published: true,
     longTailKeywords: [
-      'csv to markdown table online',
-      'convert excel paste to markdown table',
-      'markdown table generator from csv',
-      'github readme table generator',
-    ],
-    titleLongTail: 'CSV to Markdown Table - GitHub-Ready, Handles',
+          'csv to markdown table online',
+          'convert excel paste to markdown table',
+          'markdown table generator from csv',
+          'github readme table generator',
+        ],
     descriptionLongTail: 'Paste CSV or TSV and get a properly escaped, optionally padded Markdown table for GitHub, docs, or wikis. Handles quoted cells. Free, no signup.',
   },
   {
-    slug: 'text-cleaner', name: 'Text Cleaner',
-    title: 'Text Cleaner - Remove Emojis, Accents & Symbols Free',
-    description: 'Clean messy text: strip emojis, remove accents, delete special characters, URLs, and extra whitespace. Ideal for data prep. Free, private.',
-    keywords: ['text cleaner', 'remove emojis from text', 'remove accents from text', 'strip special characters', 'clean text online'],
-    intent: 'informational', category: 'Text Tools', h1: 'Text Cleaner',
-    shortIntro: 'Strip emojis, accents, and special characters from text.', published: true,
-    longTailKeywords: [
-      'remove emoji from text online',
-      'strip accents and diacritics',
-      'remove special characters from string',
-      'clean text for database import',
-    ],
-    titleLongTail: 'Text Cleaner Online - Strip Emojis, Accents &',
-    descriptionLongTail: 'Paste messy text and remove emojis, accents, symbols, URLs, and extra spaces with toggles for exactly what to strip. Free, instant, no upload.',
+    slug: 'text-cleaner',
+    name: 'Text Cleaner',
+    title: 'Text Cleaner - Remove Duplicates, Sort & Clean Text',
+    description: 'Clean messy text by stripping emojis, accents, URLs, and HTML — with line deduplication, A-Z / Z-A sorting, and single-line or custom Join.',
+    keywords: ['text cleaner', 'remove emojis from text', 'remove accents from text', 'strip special characters', 'clean text online', 'remove duplicate lines', 'dedupe lines', 'delete duplicate rows'],
+    intent: 'informational',
+    category: 'Text Tools',
+    h1: 'Text Cleaner',
+    shortIntro: 'Clean text and run line operations: dedupe, sort A–Z/Z–A, and join into one line or a custom separator.',
+    published: true,
+    longTailKeywords: ['remove emoji from text online', 'strip accents and diacritics', 'remove special characters from string', 'clean text for database import', 'remove duplicate lines keep order', 'dedupe list of lines', 'delete duplicate rows in text', 'unique lines preserve order'],
   },
-  {
+{
     slug: 'srt-subtitle-shift', name: 'SRT Subtitle Shifter',
     title: 'Free SRT Subtitle Shifter - Sync Subtitles Online',
     description: 'Shift SRT subtitle timings forward or backward by any offset in seconds. Strip HTML/ASS formatting tags and renumber cues. Download the fixed file.',
@@ -4474,7 +4280,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'SRT Subtitle Sync Tool - Shift Timing Online Free',
     descriptionLongTail: 'Subtitles out of sync? Shift all cues by +/- seconds, clamp at zero, strip formatting tags, and download a clean SRT. Free, runs in your browser.',
   },
-  {
+{
     slug: 'code-beautifier', name: 'Code Beautifier',
     title: 'Free Code Beautifier - Format HTML, CSS, JS & JSON Online',
     description: 'Beautify and auto-indent minified HTML, CSS, JavaScript, and JSON code. Choose 2 or 4 space indentation and copy clean output. Free, client-side.',
@@ -4490,7 +4296,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Code Beautifier Online - Unminify HTML, CSS & JS',
     descriptionLongTail: 'Paste minified code and get clean, properly indented HTML, CSS, JavaScript, or JSON back. Pick your indent size and copy instantly. Free, no signup.',
   },
-  {
+{
     slug: 'secret-key-generator', name: 'Secret Key Generator',
     title: 'Secret Key Generator - Random API Keys & Tokens Free',
     description: 'Generate cryptographically secure API keys, secrets, and tokens in hex, Base64, or custom formats. Batch-generate up to 10 at once. 100% client-side.',
@@ -4506,9 +4312,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Random API Key Generator - High-Entropy Secrets',
     descriptionLongTail: 'Create unguessable API keys and secrets with crypto-grade randomness. Choose hex, Base64, or sk_live-style formats and copy in one click. Free.',
   },
-
-  // ─────────── 💼 Commercial, E-commerce & SaaS Calculators (batch 12) ───────────
-  {
+{
     slug: 'auto-loan-calculator', name: 'Auto Loan Calculator',
     title: 'Free Auto Loan Calculator - Car Payment & Amortization',
     description: 'Free auto loan calculator with down payment, trade-in, tax, and APR. See monthly payments, total interest, and the amortization schedule. No signup.',
@@ -4526,22 +4330,26 @@ export const tools: ToolMeta[] = [
     nextTools: ['car-cost-calculator', 'amortization-table-generator'],
   },
   {
-    slug: 'ebay-fee-calculator', name: 'eBay Fee Calculator',
+    slug: 'ebay-fee-calculator',
+    name: 'eBay Fee Calculator',
     title: 'Free eBay Fee Calculator - Seller Fees & Net Profit Online',
     description: 'Calculate eBay and Etsy seller fees, net payout, and true profit per sale. Includes final value fees, payment processing, and promoted listing costs.',
     keywords: ['ebay fee calculator', 'ebay seller fees', 'etsy fee calculator', 'ebay profit calculator', 'final value fee calculator'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'eBay & Etsy Fee Calculator',
-    shortIntro: 'See exactly what you net after eBay or Etsy fees.', published: true,
+    intent: 'commercial',
+    category: 'Business Tools',
+    h1: 'eBay & Etsy Fee Calculator',
+    shortIntro: 'See exactly what you net after eBay or Etsy fees.',
+    published: true,
     longTailKeywords: [
-      'ebay final value fee calculator 2026',
-      'etsy seller fee calculator',
-      'how much does ebay take per sale',
-      'ebay net profit calculator',
-    ],
+          'ebay final value fee calculator 2026',
+          'etsy seller fee calculator',
+          'how much does ebay take per sale',
+          'ebay net profit calculator',
+        ],
     titleLongTail: 'eBay Fee Calculator 2026 - Know Your Net Profit',
     descriptionLongTail: 'Enter your sale price and costs to see exact eBay or Etsy fees, payout, and profit margin. Editable rates keep it accurate. Free, no signup.',
   },
-  {
+{
     slug: 'saas-ltv-churn-calculator', name: 'SaaS LTV Calculator',
     title: 'Free SaaS LTV Calculator - Churn, ARPU & Lifetime Value',
     description: 'Calculate SaaS customer lifetime value (LTV), churn impact, LTV:CAC ratio, and CAC payback period from ARPU and churn rate. Free, instant, no signup.',
@@ -4557,7 +4365,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'SaaS LTV & Churn Calculator - Free Metrics Tool',
     descriptionLongTail: 'Enter ARPU, margin, and churn to get customer lifetime, LTV, LTV:CAC ratio, and CAC payback — with formulas explained. Free, no signup.',
   },
-  {
+{
     slug: 'freelance-invoice-generator', name: 'Invoice Generator',
     title: 'Free Invoice Generator - Create & Print Invoices Online',
     description: 'Create professional invoices in your browser: line items, tax, and totals with a preview, then print or save as PDF. No signup, no watermark, free.',
@@ -4574,22 +4382,25 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Fill in client, items, and tax to get a polished invoice with live preview. Print or save as PDF instantly — your data never leaves the browser.',
   },
   {
-    slug: 'reverse-stripe-fee-calculator', name: 'Reverse Stripe Fee Calculator',
-    title: 'Reverse Stripe Fee Calculator - Net the Right Amount',
+    slug: 'reverse-stripe-fee-calculator',
+    name: 'Reverse Stripe Fee Calculator',
+    title: 'Reverse Stripe Fee Calculator - Gross Up Fees',
     description: 'Calculate how much to charge so you net your target amount after Stripe or PayPal fees. Forward and reverse modes with editable fee presets. Free.',
     keywords: ['reverse stripe fee calculator', 'stripe fee calculator', 'how much to charge to net', 'paypal fee calculator', 'payment fee calculator'],
-    intent: 'commercial', category: 'Finance Calculators', h1: 'Reverse Stripe Fee Calculator',
-    shortIntro: 'Find how much to charge so you net exactly what you want.', published: true,
+    intent: 'commercial',
+    category: 'Business Tools',
+    h1: 'Reverse Stripe Fee Calculator',
+    shortIntro: 'Find how much to charge so you net exactly what you want.',
+    published: true,
     longTailKeywords: [
-      'how much should i charge to cover stripe fees',
-      'reverse paypal fee calculator',
-      'stripe fee gross up calculator',
-      'pass processing fees to customer calculator',
-    ],
-    titleLongTail: 'Reverse Stripe Fee Calculator - Gross Up Your',
+          'how much should i charge to cover stripe fees',
+          'reverse paypal fee calculator',
+          'stripe fee gross up calculator',
+          'pass processing fees to customer calculator',
+        ],
     descriptionLongTail: 'Want to net exactly $100 after fees? Enter your target and get the amount to charge for Stripe or PayPal, with forward-check mode included. Free.',
   },
-  {
+{
     slug: 'hysa-calculator', name: 'HYSA Calculator',
     title: 'HYSA Calculator - High-Yield Savings Growth & Interest',
     description: 'Project your high-yield savings account (HYSA) balance with daily compounding and monthly deposits. See interest earned and growth over time. Free, no signup.',
@@ -4606,7 +4417,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your deposit, monthly contribution, and APY to see your high-yield savings balance, interest earned, and growth curve. Free, instant, no signup.',
     nextTools: ['cd-calculator', 'compound-interest-calculator'],
   },
-  {
+{
     slug: 'cd-calculator', name: 'CD Calculator',
     title: 'CD Calculator - Maturity Value & Early Withdrawal Penalty',
     description: 'Calculate Certificate of Deposit maturity value with daily, monthly, or quarterly compounding — plus an early-withdrawal penalty simulation. Free, no signup.',
@@ -4623,7 +4434,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'See what your CD pays at maturity with daily compounding, and exactly what breaking it early costs after the penalty. Compare hold vs exit. Free.',
     nextTools: ['hysa-calculator', 'compound-interest-calculator'],
   },
-  {
+{
     slug: 'roth-ira-calculator', name: 'Roth IRA Calculator',
     title: 'Roth vs Traditional IRA Calculator - Which Saves More Tax?',
     description: 'Compare Roth vs Traditional IRA side by side: enter your age, tax rate today, and expected retirement tax rate to see which account leaves more after-tax money.',
@@ -4640,7 +4451,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your age, bracket today, and expected bracket in retirement: watch both accounts grow to the day you withdraw and see which hands you more after tax.',
     nextTools: ['retirement-calculator', 'compound-interest-calculator'],
   },
-  {
+{
     slug: 'fire-calculator', name: 'FIRE Calculator',
     title: 'FIRE Calculator - Your FIRE Number & Early Retirement Date',
     description: 'Calculate your FIRE number from annual spending, savings, and safe withdrawal rate. See your target retirement year and how +10% savings rate pulls it closer.',
@@ -4657,7 +4468,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'From your spending, savings, and safe withdrawal rate: your FIRE number, the exact target year, and how much earlier each +10% of savings rate gets you.',
     nextTools: ['compound-interest-calculator', 'retirement-calculator'],
   },
-  {
+{
     slug: 'break-even-calculator', name: 'Break-Even Calculator',
     title: 'Break-Even Point Calculator - Units & Revenue Instantly',
     description: 'Calculate your break-even point from fixed costs, price per unit, and variable cost. Get break-even units, revenue, and contribution margin ratio. Free.',
@@ -4674,7 +4485,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter fixed costs, unit price, and variable cost to get break-even units and revenue instantly — with contribution margin ratio explained. Free.',
     nextTools: ['profit-margin-calculator', 'markup-calculator'],
   },
-  {
+{
     slug: 'profit-margin-calculator', name: 'Profit Margin Calculator',
     title: 'Profit Margin Calculator - Margin & Markup Converter',
     description: 'Enter cost plus price, margin, or markup and get all four figures instantly. Convert margin to markup and back — the pricing tool every seller needs. Free.',
@@ -4691,7 +4502,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your cost and any one of price, margin, or markup — profit, multiplier, and the other figures fill in instantly. Free, no signup.',
     nextTools: ['markup-calculator', 'break-even-calculator'],
   },
-  {
+{
     slug: 'cac-ltv-calculator', name: 'CAC & LTV Calculator',
     title: 'CAC & LTV Calculator - LTV:CAC Ratio with 3:1 Benchmark',
     description: 'Compute customer acquisition cost, lifetime value, CAC payback months, and the LTV:CAC ratio with the 3:1 golden-rule benchmark for SaaS and e-commerce. Free.',
@@ -4708,9 +4519,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter spend, new customers, ARPU, gross margin, and churn: get CAC, margin-adjusted LTV, payback months, and a verdict against the 3:1 golden rule.',
     nextTools: ['profit-margin-calculator', 'break-even-calculator'],
   },
-
-  // ─────────── 🌍 Lifestyle & Productivity Utilities (batch 12) ───────────
-  {
+{
     slug: 'timezone-converter', name: 'Timezone Converter',
     title: 'Free Timezone Converter - Meeting Time Planner Online',
     description: 'Convert time between multiple time zones and plan meetings across regions. See offsets, day shifts, and business-hour overlap. Free, no signup.',
@@ -4726,7 +4535,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Timezone Converter & Meeting Planner',
     descriptionLongTail: 'Pick a time in one zone and instantly see it in up to six others, with UTC offsets and business-hours highlighting for painless scheduling. Free.',
   },
-  {
+{
     slug: 'days-countdown-calculator', name: 'Days Countdown Calculator',
     title: 'Days Countdown Calculator - Days Until Any Date Free',
     description: 'Count the days until a deadline, event, or holiday with a live ticking countdown, or calculate exact days between two dates including business days.',
@@ -4742,7 +4551,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Days Until Calculator - Countdown to Any Date',
     descriptionLongTail: 'Enter any target date for a live countdown in days, hours, minutes, and seconds — plus business days and weeks. Switch to days-between mode. Free.',
   },
-  {
+{
     slug: 'reading-speaking-time', name: 'Reading Time Calculator',
     title: 'Free Reading Time Calculator - Speech Duration Estimator',
     description: 'Estimate reading time and speech duration from your text. WPM presets for slow, average, and fast readers and speakers, plus a custom speed slider.',
@@ -4759,22 +4568,26 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Paste your article or script to see reading time at multiple speeds and speech duration for presentations. Custom WPM slider included. Free.',
   },
   {
-    slug: 'random-choice-picker', name: 'Random Choice Picker',
+    slug: 'random-choice-picker',
+    name: 'Random Choice Picker',
     title: 'Random Choice Picker - Spin & Decide Online Free',
     description: 'Cannot decide? Paste your options and let the random picker choose with a spin animation. Pick unique winners, keep a history. Free, no signup.',
     keywords: ['random choice picker', 'random decision maker', 'pick a random option', 'wheel picker', 'random name picker'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Random Choice Picker',
-    shortIntro: 'Paste options, spin, and let chance decide for you.', published: true,
+    intent: 'informational',
+    category: 'Game Tools',
+    h1: 'Random Choice Picker',
+    shortIntro: 'Paste options, spin, and let chance decide for you.',
+    published: true,
     longTailKeywords: [
-      'random picker from list online',
-      'decision maker wheel spinner',
-      'pick random winner from list',
-      'random choice generator with animation',
-    ],
+          'random picker from list online',
+          'decision maker wheel spinner',
+          'pick random winner from list',
+          'random choice generator with animation',
+        ],
     titleLongTail: 'Random Choice Picker - Spin Animation, Unique',
     descriptionLongTail: 'Add your options and spin for a truly random pick with crypto-grade randomness. Draw multiple unique winners and track pick history. Free.',
   },
-  {
+{
     slug: 'wordle-solver', name: 'Wordle Solver',
     title: 'Free Wordle Solver - Word Finder & Anagram Helper Online',
     description: 'Stuck on Wordle? Enter known letters, included letters, and excluded letters to find matching words from a built-in dictionary. Anagram mode included.',
@@ -4790,7 +4603,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Wordle Solver Online - Find 5-Letter Matches',
     descriptionLongTail: 'Enter your green, yellow, and grey clues to filter a built-in dictionary of five-letter words. Includes anagram mode for other word games. Free.',
   },
-  {
+{
     slug: 'ip-checker', name: 'IP Quality & Fraud Checker',
     title: 'IP Quality & Fraud Score Checker Online (Fast & Free)',
     description: 'Check IP address quality, ASN, fraud score, proxy status, and browser timezone consistency instantly in your browser.',
@@ -4806,7 +4619,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'IP Fraud Checker - Residential vs Datacenter',
     descriptionLongTail: 'Instantly check any IP for fraud risk, ASN type, proxy signals, and timezone mismatch. See platform ratings for TikTok, e-commerce, and AI tools. Free.',
   },
-  {
+{
     slug: 'epoch-converter', name: 'Epoch Converter',
     title: 'Unix Epoch Converter - Timestamp to Date & Back',
     description: 'Convert Unix timestamps to human-readable dates and back, in UTC and your local timezone. Supports seconds and milliseconds. Free, runs in your browser.',
@@ -4822,7 +4635,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Epoch Timestamp Converter - Seconds & Millis',
     descriptionLongTail: 'Paste a Unix epoch timestamp (seconds or milliseconds) to get ISO 8601, UTC, and local dates — or pick a date to get its timestamp. Free, no signup.',
   },
-  {
+{
     slug: 'json-diff', name: 'JSON Diff Checker',
     title: 'JSON Diff - Compare Two JSON Objects Online',
     description: 'Compare two JSON objects and see every added, removed, and changed field highlighted by path. Structural comparison that ignores key order. Free, private.',
@@ -4839,38 +4652,26 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Diff two JSON documents structurally: keys reordered still match, changed values show old → new at their exact path. Nothing leaves your browser.',
   },
   {
-    slug: 'line-diff-checker', name: 'Line Diff Checker',
-    title: 'Line Diff Checker - Compare Two Texts Line by Line',
-    description: 'Compare two texts or code snippets line by line. Added lines in green, removed in red, with change stats. Runs entirely in your browser.',
-    keywords: ['line diff', 'text diff checker', 'compare two files online', 'diff checker', 'code diff'],
-    intent: 'informational', category: 'Text Tools', h1: 'Line Diff Checker',
-    shortIntro: 'Line-by-line diff with additions, deletions, and change counts.', published: true,
-    longTailKeywords: [
-      'compare two text files diff',
-      'online diff tool for code',
-      'side by side text comparison',
-      'whats different between two texts',
-    ],
-    titleLongTail: 'Text Diff Checker - Side-by-Side Line Compare',
-    descriptionLongTail: 'Paste two versions of any text or code and instantly see which lines were added, removed, or changed. Private by design — input never leaves the page.',
-  },
-  {
-    slug: 'robots-txt-generator', name: 'Robots.txt Generator',
+    slug: 'robots-txt-generator',
+    name: 'Robots.txt Generator',
     title: 'Robots.txt Generator - Create Valid Robots.txt Free',
     description: 'Generate a valid robots.txt in seconds: allow or block user-agents, set crawl-delay, point to your sitemap. Live preview and common presets included.',
     keywords: ['robots.txt generator', 'robots txt file', 'disallow all robots', 'robots.txt sitemap', 'crawl delay'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Robots.txt Generator',
-    shortIntro: 'Build a correct robots.txt with presets and live preview.', published: true,
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'Robots.txt Generator',
+    shortIntro: 'Build robots.txt with separate Block AI training and Block all AI presets and custom rules.',
+    published: true,
     longTailKeywords: [
-      'robots txt generator online',
-      'allow googlebot block others',
-      'robots txt disallow everything',
-      'sitemap location robots txt',
-    ],
+          'robots txt generator online',
+          'allow googlebot block others',
+          'robots txt disallow everything',
+          'sitemap location robots txt',
+        ],
     titleLongTail: 'Robots.txt Builder - Custom Crawl Directives',
     descriptionLongTail: 'Pick a preset or craft bot directives, set crawl delays and sitemaps, then export a production-ready robots.txt. Includes allow-all and block-all presets.',
   },
-  {
+{
     slug: 'roman-numeral-converter', name: 'Roman Numeral Converter',
     title: 'Roman Numerals Converter - Numbers to Roman & Back',
     description: 'Convert numbers to Roman numerals and Roman numerals to numbers, from 1 to 3999. Instant bidirectional conversion with a reference chart. Free.',
@@ -4887,22 +4688,19 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Type a number like 2024 to get MMXXIV, or paste a numeral like MCMXCIV to get 1994. Includes the full value chart (I, V, X, L, C, D, M) below.',
   },
   {
-    slug: 'pace-calculator', name: 'Running Pace Calculator',
-    title: 'Running Pace Calculator - Pace, Time & Distance for Races',
-    description: 'Calculate your running pace per km or mile, predict finish times for 5K, 10K, half and full marathon, and plan splits for any race distance.',
+    slug: 'pace-calculator',
+    name: 'Running Pace Calculator',
+    title: 'Running Pace Calculator - Pace, Time & Distance',
+    description: 'Calculate running pace per km or mile and estimate equivalent finish times for 5K, 10K, half marathon, and marathon from a race result.',
     keywords: ['running pace calculator', 'pace calculator', 'marathon pace', '5k pace calculator', 'race time predictor'],
-    intent: 'informational', category: 'Health Calculators', h1: 'Running Pace Calculator',
-    shortIntro: 'Pace, finish-time prediction, and split table for any race distance.', published: true,
-    longTailKeywords: [
-      'half marathon pace calculator',
-      'minutes per km to mph',
-      'marathon finish time predictor',
-      'running split times calculator',
-    ],
-    titleLongTail: 'Race Pace Predictor - 5K to Marathon',
-    descriptionLongTail: 'Enter a recent race time to see your pace per km/mile, equivalent finish predictions across popular distances, and a lap-by-lap split table.',
+    intent: 'informational',
+    category: 'Health Calculators',
+    h1: 'Running Pace Calculator',
+    shortIntro: 'Running pace per km or mile and equivalent race finish times for any distance.',
+    published: true,
+    longTailKeywords: ['running pace calculator', 'race pace calculator', 'km to mile pace converter'],
   },
-  {
+{
     slug: 'protein-intake-calculator', name: 'Protein Intake Calculator',
     title: 'Protein Intake Calculator - Daily Grams by Goal & Weight',
     description: 'Find your ideal daily protein intake based on body weight, activity level, and goal (maintenance, muscle gain, or fat loss). Evidence-based ranges, instant results.',
@@ -4919,22 +4717,25 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Get a personalized daily protein range in grams based on sports-nutrition guidelines: sedentary through athlete levels, cut or bulk adjusted.',
   },
   {
-    slug: 'electricity-cost-calculator', name: 'Electricity Cost Calculator',
-    title: 'Electricity Cost Calculator - Appliance Running Cost Per Day/Year',
+    slug: 'electricity-cost-calculator',
+    name: 'Electricity Cost Calculator',
+    title: 'Electricity Cost Calculator - Appliance Running Cost',
     description: 'Work out what any appliance costs to run: enter wattage, hours used, and your electricity rate to see cost per day, month, and year. Free and instant.',
     keywords: ['electricity cost calculator', 'appliance running cost', 'power consumption calculator', 'kwh cost calculator', 'energy bill calculator'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Electricity Cost Calculator',
-    shortIntro: 'What any appliance really costs per day, month, and year.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Electricity Cost Calculator',
+    shortIntro: 'Appliance running cost per day, month, and year (default $0.18/kWh, EIA 2026-09).',
+    published: true,
     longTailKeywords: [
-      'how much does it cost to run a heater',
-      'tv power consumption per hour cost',
-      'air conditioner electricity cost calculator',
-      'kwh price running cost estimator',
-    ],
-    titleLongTail: 'Electricity Cost - Watts, Hours & Rate',
+          'how much does it cost to run a heater',
+          'tv power consumption per hour cost',
+          'air conditioner electricity cost calculator',
+          'kwh price running cost estimator',
+        ],
     descriptionLongTail: 'Enter watts, daily usage hours, and your price per kWh to see exactly what a device adds to your bill — daily, monthly, and yearly totals.',
   },
-  {
+{
     slug: 'sleep-calculator', name: 'Sleep Cycle Calculator',
     title: 'Sleep Calculator - Wake Up Refreshed Using 90-Minute Cycles',
     description: 'Find the best bedtime or wake-up time using 90-minute sleep cycles. Wake between cycles, not mid-deep-sleep, and feel less groggy. Works both directions.',
@@ -4950,7 +4751,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Sleep Cycle Calculator - Best Bedtime & Wake',
     descriptionLongTail: 'Tell us when you need to get up and we list six bedtimes that let you complete 4-9 full 90-minute cycles, including the ~15 minutes it takes to fall asleep.',
   },
-  {
+{
     slug: 'cooking-converter', name: 'Cooking Measurement Converter',
     title: 'Cooking Converter - Cups, Grams, Ounces by Ingredient',
     description: 'Convert cups, tablespoons, grams, and ounces for real ingredients — flour, sugar, butter, rice, liquids — because a cup of flour does not weigh a cup of sugar.',
@@ -4966,7 +4767,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Cups to Grams Converter by Ingredient for Baking',
     descriptionLongTail: 'Baking is chemistry: pick the ingredient and we convert between US volume units and metric weights using real densities — not one-size-fits-all guesses.',
   },
-  {
+{
     slug: 'fuel-cost-calculator', name: 'Fuel Cost Calculator',
     title: 'Fuel Cost Calculator - Trip & Commute Gas Money',
     description: 'Work out fuel money for any trip or commute: distance, efficiency, and price per gallon or liter. Split costs across passengers instantly. Free.',
@@ -4983,55 +4784,60 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter distance, your car consumption, and local fuel price to see the real cost of a trip or monthly commute — with per-passenger splitting built in.',
   },
   {
-    slug: 'subscription-cost-calculator', name: 'Subscription Cost Calculator',
+    slug: 'subscription-cost-calculator',
+    name: 'Subscription Cost Calculator',
     title: 'Subscription Cost Calculator - What Your Subscriptions Really Cost',
     description: 'Add up every streaming service, app, and membership to see your true monthly and yearly subscription spend. Spot silent budget leaks in seconds.',
     keywords: ['subscription cost calculator', 'subscription tracker', 'monthly subscriptions cost', 'recurring expenses calculator', 'streaming services cost'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Subscription Cost Calculator',
-    shortIntro: 'Total up every subscription and see the yearly damage.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Subscription Cost Calculator',
+    shortIntro: 'Total up every subscription and see the yearly damage.',
+    published: true,
     longTailKeywords: [
-      'how much do i spend on subscriptions per year',
-      'add up monthly subscriptions',
-      'are subscriptions worth it calculator',
-      'cancel unused subscriptions savings',
-    ],
+          'how much do i spend on subscriptions per year',
+          'add up monthly subscriptions',
+          'are subscriptions worth it calculator',
+          'cancel unused subscriptions savings',
+        ],
     titleLongTail: 'Monthly Subscription Spending - Yearly Total View',
-    descriptionLongTail: 'Add up monthly, yearly and quarterly totals and the calculator converts everything to true monthly and yearly spend. The yearly number is usually the eye-opener.',
+    descriptionLongTail: 'Add monthly, yearly, and quarterly subscriptions to see true monthly and annual spend, including the yearly total that reveals budget leaks.',
   },
   {
-    slug: 'overtime-calculator', name: 'Overtime Pay Calculator',
-    title: 'Overtime Pay Calculator - Time-and-a-Half & Double Time',
+    slug: 'overtime-calculator',
+    name: 'Overtime Pay Calculator',
+    title: 'Overtime Pay Calculator - 1.5x & 2x Rates',
     description: 'Calculate overtime pay at 1.5x or 2x. Enter your hourly rate and regular plus OT hours to see total weekly pay.',
     keywords: ['overtime calculator', 'overtime pay calculator', 'time and a half calculator', 'double time pay', 'ot rate calculator'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Overtime Pay Calculator',
-    shortIntro: 'Weekly pay with time-and-a-half, double time, or custom multipliers.', published: true,
-    longTailKeywords: [
-      'time and a half for 10 hours pay',
-      'overtime on salary calculator',
-      'double time holiday pay calculator',
-      'blended overtime rate calculator',
-    ],
-    titleLongTail: 'Time and a Half Calculator - Overtime Pay Rate',
-    descriptionLongTail: 'Enter your hourly rate (salaried? divide weekly pay by 40), pick your OT multiplier, and see regular vs overtime pay side by side for the week.',
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Overtime Pay Calculator',
+    shortIntro: 'Weekly pay with time-and-a-half (×1.5) or double time (×2) at your hourly rate.',
+    published: true,
+    longTailKeywords: ['overtime pay calculator', 'time and a half calculator', 'overtime rate calculator'],
   },
   {
-    slug: 'take-home-pay-calculator', name: 'Take-Home Pay Calculator',
+    slug: 'take-home-pay-calculator',
+    name: 'Take-Home Pay Calculator',
     title: 'Take-Home Pay Calculator - Net Pay After Deductions',
     description: 'Estimate your paycheck after federal tax withholding, Social Security, Medicare, and pre-tax deductions like 401(k) and health premiums. US-focused estimate.',
     keywords: ['take home pay calculator', 'net pay calculator', 'paycheck calculator', 'salary after taxes', '401k paycheck impact'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Take-Home Pay Calculator',
-    shortIntro: 'Estimate net pay after federal tax, FICA, and pre-tax deductions.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Take-Home Pay Calculator',
+    shortIntro: 'Estimate net pay after federal tax, FICA, and pre-tax deductions.',
+    published: true,
     longTailKeywords: [
-      'biweekly paycheck calculator after taxes',
-      '401k contribution take home effect',
-      'salary to net pay estimator',
-      'fica deduction calculator on paycheck',
-    ],
+          'biweekly paycheck calculator after taxes',
+          '401k contribution take home effect',
+          'salary to net pay estimator',
+          'fica deduction calculator on paycheck',
+        ],
     titleLongTail: 'Paycheck Calculator - Federal Tax, FICA & 401k',
     descriptionLongTail: 'A transparent paycheck estimate: standard deduction, bracket withholding, FICA at exact statutory rates, and how a 401(k) changes your net.',
-    nextTools: ['hourly-to-salary-calculator', 'overtime-calculator'],
+    nextTools: ['salary-converter', 'overtime-calculator'],
   },
-  {
+{
     slug: 'wedding-budget-calculator', name: 'Wedding Budget Calculator',
     title: 'Wedding Budget Calculator - Allocate Your Budget by Category',
     description: 'Split your wedding budget across venue, catering, photography, attire, and more with industry-standard percentages. See dollar amounts per category instantly.',
@@ -5047,7 +4853,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Wedding Budget Breakdown - Costs by Category',
     descriptionLongTail: 'Enter your total budget and guest count; get a realistic allocation across the six main categories plus cost per guest.',
   },
-  {
+{
     slug: 'amortization-table-generator', name: 'Amortization Table Generator',
     title: 'Amortization Table Generator - Full Payment Schedule CSV',
     description: 'Generate a complete loan amortization schedule: payment-by-payment principal and interest, running balance, and export to CSV for Excel or Sheets.',
@@ -5063,7 +4869,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Loan Payment Schedule - Monthly Amortization',
     descriptionLongTail: 'See exactly where every payment goes over the life of a mortgage, auto, or personal loan — early payments are mostly interest, and this table proves it.',
   },
-  {
+{
     slug: 'heart-rate-zone-calculator', name: 'Heart Rate Zone Calculator',
     title: 'Heart Rate Zone Calculator - Training Zones 1-5 (Karvonen)',
     description: 'Find your five heart-rate training zones using the Karvonen method with resting heart rate, plus simple max-heart-rate estimates. For runners and cyclists.',
@@ -5079,7 +4885,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Zone 2 Heart Rate - Karvonen Training Zones',
     descriptionLongTail: 'Resting heart rate makes zones personal: enter age and morning pulse for Karvonen zones Z1-Z5, plus what each zone actually trains.',
   },
-  {
+{
     slug: 'caffeine-calculator', name: 'Caffeine Calculator',
     title: 'Caffeine Calculator - How Much Caffeine Is In You Right Now',
     description: 'Track caffeine in your body over time. Enter drinks and times to see current level based on a 5-hour half-life, plus when caffeine drops below your cutoff.',
@@ -5095,7 +4901,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Caffeine Half-Life Calculator - Sleep Timing',
     descriptionLongTail: 'Log your coffees, teas, and energy drinks; see your body-wide milligrams now and at bedtime using the clinically observed ~5-hour half-life.',
   },
-  {
+{
     slug: 'intermittent-fasting-calculator', name: 'Intermittent Fasting Calculator',
     title: 'Intermittent Fasting Calculator - 16:8 Schedule & Timeline',
     description: 'Build your intermittent fasting schedule for 16:8, 18:6, 20:4, or 14:10. Get eating windows, a live fasting countdown, and the ketosis-autophagy timeline. Free.',
@@ -5112,7 +4918,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter your first meal time and protocol to get your eating window, a live fasting countdown, and when fat burning and autophagy kick in. Free.',
     nextTools: ['calorie-calculator', 'bmi-calculator'],
   },
-  {
+{
     slug: 'steps-to-calories-calculator', name: 'Steps to Calories Calculator',
     title: 'Steps to Calories Calculator - Walking Calories by Steps & Weight',
     description: 'Convert daily steps to calories burned and distance covered. Accounts for your weight and step length — 10,000 steps is not the same for everyone.',
@@ -5128,7 +4934,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Calories in 10,000 Steps by Weight',
     descriptionLongTail: 'Enter steps, height, weight, and pace: get distance in km/miles and a defensible calorie estimate instead of fitness-band guesses.',
   },
-  {
+{
     slug: 'paint-calculator', name: 'Paint Calculator',
     title: 'Paint Calculator - How Many Gallons or Liters You Need',
     description: 'Estimate paint needed for a room from wall dimensions, doors and windows, and number of coats. Works in gallons or liters with waste margin built in.',
@@ -5144,7 +4950,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Interior Paint Estimator - Gallons & Coats',
     descriptionLongTail: 'Enter wall dimensions and openings; we subtract doors/windows, multiply by coats, apply the paint-can coverage rate, and round up to buyable quantities.',
   },
-  {
+{
     slug: 'flooring-calculator', name: 'Flooring Calculator',
     title: 'Flooring Calculator - How Many Boxes of Tile or Plank?',
     description: 'Estimate flooring for any room: area in ft² and m², waste factor, boxes needed for tile, hardwood, vinyl, or marble, and the total material budget. Free.',
@@ -5161,7 +4967,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Measure your room once: we convert to ft² and m², add your waste percentage, and round up to whole boxes of tile, hardwood, vinyl, or marble with cost.',
     nextTools: ['paint-calculator', 'area-converter'],
   },
-  {
+{
     slug: 'dog-age-calculator', name: 'Dog Age Calculator',
     title: 'Dog Age Calculator - Real Dog to Human Years by Breed Size',
     description: 'Convert dog years to human years properly — the ×7 rule is wrong. Uses AVMA size-based curves for small, medium, and large breeds.',
@@ -5177,7 +4983,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Dog Years to Human Years - By Breed Size (Not ×7)',
     descriptionLongTail: 'Dogs mature fast early then slow down, and big breeds age quicker than small ones. Enter breed size and age for an evidence-based comparison.',
   },
-  {
+{
     slug: 'dog-food-calculator', name: 'Dog Food Calculator',
     title: 'Dog Food Calculator - Daily Calories, Cups & Grams',
     description: 'Science-based dog feeding calculator: RER and MER from weight, neuter status, and activity, converted to daily cups and grams from your food\'s kcal density.',
@@ -5194,7 +5000,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Enter weight, neuter status, and activity for daily calories (MER), then convert your food\'s kcal-per-cup or kcal-per-100g label into cups and grams.',
     nextTools: ['dog-age-calculator'],
   },
-  {
+{
     slug: 'keycode-info', name: 'Keyboard Event Info (Keycode)',
     title: 'JavaScript Keycode Checker - Test Any Keyboard Key',
     description: 'Press any key to see its event.key, event.code, keyCode, and modifier states. The fastest way to debug keyboard shortcuts and key handling. Free.',
@@ -5210,7 +5016,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Keycode Test - event.key, code & keyCode View',
     descriptionLongTail: 'Focus the box and press keys: get live event.key, physical code, legacy keyCode, and modifier flags for shortcut debugging. Nothing is sent anywhere.',
   },
-  {
+{
     slug: 'mime-type-lookup', name: 'MIME Type Lookup',
     title: 'MIME Type Lookup - File Extension to Content-Type',
     description: 'Look up the correct MIME content-type for any file extension, or search by MIME type. Covers web, document, media, and archive formats. Free reference.',
@@ -5226,7 +5032,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'MIME Type Reference - Web, Font & Media Lookup',
     descriptionLongTail: 'Searchable table of MIME types with the exact strings servers and code expect — including the ones people get wrong (js vs mjs, woff2, manifests).',
   },
-  {
+{
     slug: 'xml-formatter', name: 'XML Formatter & Validator',
     title: 'XML Formatter - Beautify, Minify & Validate XML Online',
     description: 'Format XML with custom indentation, minify it for transport, or validate syntax with precise error messages. All parsing runs locally in your browser.',
@@ -5242,7 +5048,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Beautify XML - Custom Indent, Error Line Numbers',
     descriptionLongTail: 'Paste XML to re-indent it cleanly, collapse it to a single line, or find exactly where it breaks. DOMParser-powered with browser-grade error reporting.',
   },
-  {
+{
     slug: 'markdown-toc-generator', name: 'Markdown TOC Generator',
     title: 'Markdown Table of Contents Generator - Anchored Heading List',
     description: 'Paste Markdown to instantly generate a linked table of contents from your headings, with GitHub-compatible anchor slugs and configurable depth.',
@@ -5258,7 +5064,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Create Linked TOC for README & Blog Markdown Files',
     descriptionLongTail: 'Handles duplicate headings (the -1 suffix rule), strips formatting inside headings, and emits indentation that renders correctly on GitHub.',
   },
-  {
+{
     slug: 'log-filter-tool', name: 'Log Filter & Grep Tool',
     title: 'Log Filter - Grep-style Search Through Log Files Online',
     description: 'Paste logs and filter by keyword, regex, or log level. Exclude noise and copy just what matters. Private — nothing uploads.',
@@ -5274,7 +5080,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Log Filter Tool - Fast Local Regex & Keywords',
     descriptionLongTail: 'Sensitive logs never belong on random websites — this one parses entirely in your browser. Filter by level, include/exclude patterns, and copy results.',
   },
-  {
+{
     slug: 'ascii-table', name: 'ASCII Table',
     title: 'ASCII Table - Character Codes Reference with Search',
     description: 'Complete ASCII table: decimal, hex, binary, octal codes for every character, searchable. Control chars included with names.',
@@ -5290,7 +5096,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'ASCII Chart - Decimal, Hexadecimal, Binary Values',
     descriptionLongTail: 'Search by character or code in any base. Includes named control characters (NUL, CR, LF) and extended notes.',
   },
-  {
+{
     slug: 'screen-time-calculator', name: 'Screen Time Calculator',
     title: 'Screen Time Calculator - Your Daily Hours as Years of Life',
     description: 'Enter daily screen or phone hours and see them as years over your lifetime — plus what reclaiming one hour a day actually adds up to.',
@@ -5307,22 +5113,24 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Four hours a day is 61 full days a year — about two months awake-time. Project your own numbers across decades and test reclaim scenarios.',
   },
   {
-    slug: 'reading-level-checker', name: 'Reading Level Checker',
-    title: 'Readability Checker - Flesch Reading Ease & Grade Level',
-    description: 'Paste text to get Flesch Reading Ease, Flesch-Kincaid grade level, word/sentence stats, and the longest sentences dragging your score down.',
+    slug: 'reading-level-checker',
+    name: 'Reading Level Checker',
+    title: 'Readability Checker - Flesch Reading Ease & Grade',
+    description: 'Paste text to get Flesch Reading Ease, Flesch-Kincaid grade level, and word and sentence statistics.',
     keywords: ['reading level checker', 'flesch reading ease', 'flesch kincaid calculator', 'text readability score', 'grade level checker'],
-    intent: 'informational', category: 'Text Tools', h1: 'Reading Level Checker',
-    shortIntro: 'Flesch scores and grade level with sentence-level breakdown.', published: true,
+    intent: 'informational',
+    category: 'Text Tools',
+    h1: 'Reading Level Checker',
+    shortIntro: 'Flesch Reading Ease and Flesch-Kincaid grade level scores for any text.',
+    published: true,
     longTailKeywords: [
-      'check readability of my writing',
-      'what grade level is my text',
-      'flesch kincaid score meaning',
-      'simplify writing readability score free',
-    ],
-    titleLongTail: 'Readability Score - Flesch-Kincaid & Syllables',
-    descriptionLongTail: 'Scores run fully offline using standard formulas. Aim for 60-70 reading ease (~8th grade) for general audiences; technical docs legitimately run lower.',
+          'check readability of my writing',
+          'what grade level is my text',
+          'flesch kincaid score meaning',
+          'simplify writing readability score free',
+        ],
   },
-  {
+{
     slug: 'hmac-generator', name: 'HMAC Generator',
     title: 'HMAC Generator - SHA-256/384/512 HMAC Signatures Online',
     description: 'Compute HMAC signatures with SHA-256, SHA-384, or SHA-512 via native WebCrypto. Verify webhook payloads or API signatures without installing anything.',
@@ -5338,7 +5146,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'HMAC Signature Generator - Hex & Base64 Hashes',
     descriptionLongTail: 'Enter message and secret key, pick an algorithm, and get the HMAC in hex or base64 — matching what Stripe, Slack, GitHub, and AWS compute server-side.',
   },
-  {
+{
     slug: 'jwt-generator', name: 'JWT Generator',
     title: 'JWT Generator - Create HS256/384/512 Tokens Online',
     description: 'Build signed JSON Web Tokens with HMAC algorithms via native WebCrypto. Edit header and payload JSON, add a secret, get the token instantly. Local only.',
@@ -5354,7 +5162,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Build & Sign JWTs - Custom Claims & Secret',
     descriptionLongTail: 'Compose header and payload, pick an HMAC algorithm, enter your secret, and copy a properly signed token. Runs on WebCrypto in your browser.',
   },
-  {
+{
     slug: 'hash-comparator', name: 'Hash Comparator',
     title: 'Hash Comparator - Verify File & String Checksums Safely',
     description: 'Compare two hashes with constant-time comparison to verify downloads, file integrity, or password digests without timing side channels. Free and private.',
@@ -5371,38 +5179,19 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Paste the expected and actual hashes; the comparator normalizes case and whitespace, then reports match/mismatch using constant-time logic.',
   },
   {
-    slug: 'base-converter', name: 'Base Converter (Any Base 2-36)',
-    title: 'Number Base Converter - Binary, Octal, Decimal, Hex & Any Base',
-    description: 'Convert numbers between any bases from 2 to 36, including fractional parts. Simultaneous display of all common bases with digit-by-digit breakdown.',
-    keywords: ['base converter', 'binary to decimal', 'hex converter', 'number base conversion', 'base 36'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Number Base Converter',
-    shortIntro: 'Any base 2-36, fractions included, all common bases at once.', published: true,
-    longTailKeywords: [
-      'convert base 10 to base 36',
-      'fractional binary conversion calculator',
-      'decimal to octal with decimals',
-      'custom number base converter programming',
-    ],
-    titleLongTail: 'Binary ↔ Decimal ↔ Hex ↔ Any Base (Fractions Work)',
-    descriptionLongTail: 'Type a value in any base 2-36 and see it converted everywhere simultaneously. Fractional digits supported up to high precision.',
+    slug: 'base-converter',
+    name: 'Base Converter',
+    title: 'Base Converter - Binary, Octal, Hex & Base 2-36',
+    description: 'Convert between base 2 and 36 including fractions, or switch to exact BigInt conversion for binary, octal, decimal, and hex.',
+    keywords: ['base converter', 'binary to decimal', 'hex converter', 'number base conversion', 'base 36', 'binary converter', 'decimal to binary', 'number base converter'],
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'Base Converter',
+    shortIntro: 'Convert any base 2-36 with fractions, plus exact BigInt binary/octal/decimal/hex conversion.',
+    published: true,
+    longTailKeywords: ['convert base 10 to base 36', 'fractional binary conversion calculator', 'decimal to octal with decimals', 'custom number base converter programming', 'decimal to binary converter', 'binary to hex converter', 'decimal to hexadecimal online', 'octal to decimal converter'],
   },
-  {
-    slug: 'cron-expression-generator', name: 'Cron Expression Generator',
-    title: 'Cron Expression Generator - Build Cron Schedules Visually',
-    description: 'Build cron expressions visually: pick minutes, hours, days and months from friendly controls. Live human-readable preview powered by our own cron engine.',
-    keywords: ['cron expression generator', 'cron maker', 'crontab generator', 'cron every 5 minutes', 'schedule expression builder'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Cron Expression Generator',
-    shortIntro: 'Click-to-build cron schedules with live plain-English preview.', published: true,
-    longTailKeywords: [
-      'crontab every day at 3am expression',
-      'cron every 15 minutes generator',
-      'quartz cron vs unix cron format',
-      'weekday only cron expression',
-    ],
-    titleLongTail: 'Crontab Generator - Schedule Every N Minutes',
-    descriptionLongTail: 'Common presets plus fine-grained control over each field; the description line updates as you click so you always know what you scheduled.',
-  },
-  {
+{
     slug: 'htaccess-redirect-generator', name: '.htaccess Redirect Generator',
     title: '.htaccess Redirect Generator - 301 & Rewrite Rules Made Easy',
     description: 'Generate Apache .htaccess redirect rules: single 301s, domain migrations with wildcards, www/non-www canonicalization, and HTTPS forcing. Copy-paste ready.',
@@ -5419,22 +5208,24 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Fill in old/new URLs or domains and get production-safe RewriteRule blocks, with flags explained inline so you know what each line does.',
   },
   {
-    slug: 'unicode-character-lookup', name: 'Unicode Character Lookup',
-    title: 'Unicode Lookup - Find Characters by Name or Code Point',
-    description: 'Search Unicode characters by name (arrow, star, checkmark) or paste a character to identify its code point, block, and category. Click any result to copy.',
+    slug: 'unicode-character-lookup',
+    name: 'Unicode Character Lookup',
+    title: 'Unicode Lookup - Code Point & Character Search',
+    description: 'Paste any character for its code point, decimal, UTF-8 bytes, and Unicode block, or search a curated set of common symbols by name.',
     keywords: ['unicode lookup', 'unicode character search', 'find unicode by name', 'code point checker', 'special characters list'],
-    intent: 'informational', category: 'Developer Tools', h1: 'Unicode Character Lookup',
-    shortIntro: 'Find any symbol by name or paste — code point and block shown.', published: true,
+    intent: 'informational',
+    category: 'Developer Tools',
+    h1: 'Unicode Character Lookup',
+    shortIntro: 'Search common symbols by name or paste any character (CJK, emoji, letters) to inspect its code point.',
+    published: true,
     longTailKeywords: [
-      'what is this symbol u2014',
-      'checkmark unicode copy paste',
-      'arrow character code points list',
-      'emoji vs unicode difference',
-    ],
-    titleLongTail: 'Unicode Character Search - Symbols & Glyphs',
-    descriptionLongTail: 'A curated searchable set covering the characters people actually hunt for: arrows, math, typography, box-drawing, and currency symbols.',
+          'what is this symbol u2014',
+          'checkmark unicode copy paste',
+          'arrow character code points list',
+          'emoji vs unicode difference',
+        ],
   },
-  {
+{
     slug: 'toml-to-json', name: 'TOML to JSON Converter',
     title: 'TOML to JSON Converter - Parse Config Files Online',
     description: 'Convert TOML configuration (Cargo.toml, pyproject.toml style) to JSON instantly. Handles tables, arrays, inline tables, and typed values per the TOML 1.0 spec.',
@@ -5450,7 +5241,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'TOML to JSON Converter - Tables, Arrays & Dates',
     descriptionLongTail: 'Paste TOML from Rust or Python projects and get structured JSON with precise error locations when syntax breaks. Zero uploads.',
   },
-  {
+{
     slug: 'dice-roller', name: 'Dice Roller',
     title: 'Online Dice Roller - D4, D6, D8, D10, D12, D20 & Custom',
     description: 'Roll virtual dice for board games and tabletop RPGs: standard polyhedrals (d4-d100), multiple dice at once, with per-die results and total. Free, no signup.',
@@ -5466,7 +5257,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Virtual Dice - Roll d20, 2d6, d100 with History',
     descriptionLongTail: 'Choose die type and count, roll instantly, see each die plus the total. Uses crypto-grade randomness — fairer than physical chipped dice.',
   },
-  {
+{
     slug: 'coin-flip', name: 'Coin Flip',
     title: 'Coin Flip Online - Heads or Tails Decider',
     description: 'Flip a virtual coin with crypto-grade randomness. Flip repeatedly and keep a running tally of heads and tails. The fastest fair decider online.',
@@ -5482,7 +5273,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Heads or Tails? Fair Virtual Coin Toss',
     descriptionLongTail: 'One click, one fair flip — backed by cryptographic randomness rather than predictable Math.random shortcuts. Tally tracks your session.',
   },
-  {
+{
     slug: 'wheel-spinner', name: 'Wheel Spinner',
     title: 'Wheel Spinner - Random Name Picker & Decision Wheel',
     description: 'Enter names, foods, tasks — anything — and spin an animated wheel to pick one at random. Great for classrooms, giveaways, and indecisive groups.',
@@ -5498,7 +5289,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Random Picker Wheel - Spin for Fast Decisions',
     descriptionLongTail: 'Type up to a dozen options, hit spin, and let physics-flavored animation land on a cryptographically fair winner. Winner is removed optionally.',
   },
-  {
+{
     slug: 'morse-code-translator', name: 'Morse Code Translator',
     title: 'Morse Code Translator - Text to Morse & Back Instantly',
     description: 'Translate text to International Morse Code and decode Morse back to text. Plays audio beeps, shows dot-dash patterns, supports letters, digits, prosigns.',
@@ -5514,7 +5305,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Write & Decode Morse Code - With Audio Playback',
     descriptionLongTail: 'Letters, digits, punctuation all mapped per the International Morse standard; the play button beeps proper timing so you can learn by ear.',
   },
-  {
+{
     slug: 'typing-speed-test', name: 'Typing Speed Test',
     title: 'Typing Speed Test - Measure Your WPM & Accuracy',
     description: 'One-minute typing test measuring words per minute and accuracy against real sentences. No signup, no ads mid-test, instant results with error breakdown.',
@@ -5530,7 +5321,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Free Typing Test - Gross vs Net WPM Explained',
     descriptionLongTail: 'Real-sentence prompts, live character highlighting, and honest net-WPM math (errors subtract). The average typist lands 38-42 WPM.',
   },
-  {
+{
     slug: 'random-team-generator', name: 'Random Team Generator',
     title: 'Random Team Generator - Split Names into Balanced Groups',
     description: 'Paste a list of names and split them into fair random teams. Choose team count or size, shuffle freely until satisfied, copy results anywhere.',
@@ -5547,71 +5338,44 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Uses Fisher-Yates shuffling for genuinely even distribution, balances team sizes automatically, and never favors the first names entered.',
   },
   {
-    slug: 'password-entropy-checker', name: 'Password Entropy Checker',
-    title: 'Password Entropy Calculator - Real Strength in Bits, Not Colors',
-    description: 'Measure password strength as information entropy in bits: length, charset pool, and pattern penalties. Understand time-to-crack honestly, offline only.',
-    keywords: ['password entropy calculator', 'entropy bits password', 'password strength bits', 'time to crack password', 'passphrase entropy'],
-    intent: 'informational', category: 'Security Tools', h1: 'Password Entropy Checker',
-    shortIntro: 'Entropy in bits — the honest measure of password strength.', published: true,
-    longTailKeywords: [
-      'how many bits is my password',
-      'diceware passphrase entropy calculator',
-      'is 12 character password enough',
-      'password entropy formula explained',
-    ],
-    titleLongTail: 'Password Strength in Bits - Entropy Math Explained',
-    descriptionLongTail: 'Length × charset pool gives baseline bits; repeats, sequences, and common words deduct. Everything computes locally — typing here is safe.',
-  },
-  {
-    slug: 'llm-cost-calculator', name: 'LLM API Cost Calculator',
-    title: 'LLM API Cost Calculator - Compare GPT, Claude & Gemini Pricing',
-    description: 'Estimate LLM API costs per request, per day, and per month across GPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. Live price table, cached-input savings included.',
+    slug: 'llm-cost-calculator',
+    name: 'LLM API Cost Calculator',
+    title: 'LLM API Cost Calculator - Compare AI Model Pricing',
+    description: 'Estimate LLM API costs per request, day, and month across GPT, Claude, Gemini, DeepSeek, Kimi, Qwen, and more. Cached-input savings included.',
     keywords: ['llm cost calculator', 'openai api pricing calculator', 'claude api cost', 'gpt token cost', 'llm price comparison'],
-    intent: 'commercial', category: 'AI Tools', h1: 'LLM API Cost Calculator',
-    shortIntro: 'Per-request and monthly API costs across 17 models, side by side.', published: true,
+    intent: 'commercial',
+    category: 'AI Tools',
+    h1: 'LLM API Cost Calculator',
+    shortIntro: 'Per-request and monthly API costs across 21 models, side by side.',
+    published: true,
     longTailKeywords: [
-      'how much does gpt api cost per month',
-      'claude vs gpt api price comparison',
-      'llm api cost estimation tool',
-      'token cost calculator openai anthropic',
-    ],
-    titleLongTail: 'LLM Cost Calculator - Compare Token Pricing',
-    descriptionLongTail: 'Enter your token volumes once and see what every major model would charge — including per-day and per-month projections and cached-input discounts.',
+          'how much does gpt api cost per month',
+          'claude vs gpt api price comparison',
+          'llm api cost estimation tool',
+          'token cost calculator openai anthropic',
+        ],
   },
   {
-    slug: 'llm-api-cost-calculator', name: 'LLM API Cost Comparison',
-    title: 'LLM API Cost Comparison 2026 - Monthly Bills Ranked',
-    description: 'Compare monthly LLM API bills across GPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. Enter token volumes once and rank every model by real cost. Free.',
-    keywords: ['llm api cost comparison', 'llm pricing comparison 2026', 'openai vs anthropic cost', 'gpt vs claude vs gemini price', 'api bill calculator'],
-    intent: 'commercial', category: 'AI Tools', h1: 'LLM API Cost Comparison 2026',
-    shortIntro: 'Rank every major model by your real monthly API bill.', published: true,
-    longTailKeywords: [
-      'llm api cost comparison 2026',
-      'monthly openai api bill estimator',
-      'cheapest llm api per million tokens',
-      'gpt vs claude vs gemini monthly cost',
-    ],
-    titleLongTail: 'LLM API Cost Comparison - Compare Model Pricing',
-    descriptionLongTail: 'Enter monthly input and output token volumes and instantly rank GPT, Claude, Gemini, DeepSeek and more by projected bill — savings gaps included. Free.',
-    nextTools: ['llm-cost-calculator', 'context-window-checker'],
-  },
-  {
-    slug: 'context-window-checker', name: 'Context Window Checker',
+    slug: 'context-window-checker',
+    name: 'Context Window Checker',
     title: 'Context Window Checker - Does Your Text Fit the Model?',
     description: 'Paste text or code and see exactly how it fills each model context window — GPT, Claude, Gemini and more — with token estimates and remaining-room percentages.',
     keywords: ['context window checker', 'llm token limit', 'how many tokens is my text', 'context length calculator', 'prompt too long'],
-    intent: 'informational', category: 'AI Tools', h1: 'Context Window Checker',
-    shortIntro: 'Token count vs every model context limit, with headroom percentages.', published: true,
+    intent: 'informational',
+    category: 'AI Tools',
+    h1: 'Context Window Checker',
+    shortIntro: 'Token count vs model context limits with plain-decimal fill percentages.',
+    published: true,
     longTailKeywords: [
-      'is my prompt too long for gpt',
-      'tokens vs context window size',
-      '8k vs 128k context how much fits',
-      'claude context limit checker',
-    ],
+          'is my prompt too long for gpt',
+          'tokens vs context window size',
+          '8k vs 128k context how much fits',
+          'claude context limit checker',
+        ],
     titleLongTail: 'Prompt Length vs Model Limits - Tokens & Headroom',
     descriptionLongTail: 'One paste, all limits: see your token estimate against each model window with a fill-percentage bar — before you hit the 400 error in production.',
   },
-  {
+{
     slug: 'json-to-zod', name: 'JSON to Zod Schema',
     title: 'JSON to Zod Converter - Generate Schemas from JSON',
     description: 'Turn any JSON into a ready-to-use Zod schema: proper types, nested objects and arrays. Perfect for AI structured output and API validation.',
@@ -5628,38 +5392,43 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Generates clean zod code with z.object, z.array, unions for mixed types, and z.null() where null appears — copy straight into a TypeScript project.',
   },
   {
-    slug: 'aes-encrypt-decrypt', name: 'AES Encrypt & Decrypt',
+    slug: 'aes-encrypt-decrypt',
+    name: 'AES Encrypt & Decrypt',
     title: 'AES Encryption Online - Encrypt & Decrypt Text (AES-GCM)',
-    description: 'Encrypt and decrypt text with AES-256-GCM in your browser via native WebCrypto. PBKDF2 key derivation, authenticated encryption, password never leaves the page.',
+    description: 'AES-256-GCM in-browser encryption with PBKDF2-SHA256 (600,000 iterations), AES-v2 versioned payloads, and legacy AES-v1 decrypt support.',
     keywords: ['aes encryption online', 'aes decrypt tool', 'aes 256 encryption', 'encrypt text with password', 'aes-gcm'],
-    intent: 'informational', category: 'Security Tools', h1: 'AES Encrypt & Decrypt',
-    shortIntro: 'AES-256-GCM in-browser: authenticated, PBKDF2-keyed, zero upload.', published: true,
+    intent: 'informational',
+    category: 'Security Tools',
+    h1: 'AES Encrypt & Decrypt',
+    shortIntro: 'AES-256-GCM with PBKDF2-SHA256 600k iterations and AES-v1/v2 compatibility.',
+    published: true,
     longTailKeywords: [
-      'encrypt text with password aes online',
-      'aes gcm decrypt base64',
-      'client side encryption tool no upload',
-      '256 bit encryption online free',
-    ],
+          'encrypt text with password aes online',
+          'aes gcm decrypt base64',
+          'client side encryption tool no upload',
+          '256 bit encryption online free',
+        ],
     titleLongTail: 'AES-256 Text Encryption - Secure Offline Tool',
-    descriptionLongTail: 'Derives a 256-bit key via PBKDF2 (150k iterations), encrypts with authenticated AES-GCM, and outputs portable Base64. 100% offline and browser-native.',
   },
   {
-    slug: 'car-cost-calculator', name: 'Car Cost Calculator',
-    title: 'Car Cost Calculator - True Monthly & Yearly Cost of Owning',
-    description: 'The real cost of a car beyond the payment: fuel, insurance, maintenance, depreciation, registration and financing combined into monthly and per-km figures.',
+    slug: 'car-cost-calculator',
+    name: 'Car Cost Calculator',
+    title: 'Car Cost Calculator - Total Ownership Cost',
+    description: 'Calculate the real cost of owning a car — depreciation, fuel, insurance, and maintenance combined into monthly, yearly, and per-km figures.',
     keywords: ['car cost calculator', 'true cost of ownership car', 'monthly car expenses calculator', 'cost per km driving', 'car depreciation calculator'],
-    intent: 'informational', category: 'Finance Calculators', h1: 'Car Cost Calculator',
-    shortIntro: 'Total ownership cost: fuel, insurance, maintenance, depreciation, financing.', published: true,
+    intent: 'informational',
+    category: 'Finance Calculators',
+    h1: 'Car Cost Calculator',
+    shortIntro: 'Total ownership cost: fuel, insurance, maintenance, and depreciation.',
+    published: true,
     longTailKeywords: [
-      'how much does a car really cost per month',
-      'true cost of owning a car calculator',
-      'cost per kilometer car ownership',
-      'new vs used car 5 year cost',
-    ],
-    titleLongTail: 'Cost of Car Ownership - Monthly & Per-KM Math',
-    descriptionLongTail: 'Calculate total car costs including fuel, insurance, maintenance, depreciation, and interest. Get honest monthly expenses and your true per-kilometer rate.',
+          'how much does a car really cost per month',
+          'true cost of owning a car calculator',
+          'cost per kilometer car ownership',
+          'new vs used car 5 year cost',
+        ],
   },
-  {
+{
     slug: 'json-repair', name: 'JSON Repair',
     title: 'JSON Repair - Fix Broken LLM JSON Output Online',
     description: 'Repair malformed JSON from LLMs: truncated objects, trailing commas, single quotes, unquoted keys, markdown fences, and control characters. See what was fixed and why.',
@@ -5675,7 +5444,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Fix Invalid JSON from AI Models - With Repair Log',
     descriptionLongTail: 'Paste the broken payload; get valid JSON back plus an itemized list of every repair applied. Handles the specific ways LLMs break JSON.',
   },
-  {
+{
     slug: 'markdown-fence-extractor', name: 'Code Block Extractor',
     title: 'Extract Code Blocks from Markdown or AI Answers',
     description: 'Pull every fenced code block out of Markdown or LLM responses — filter by language, copy each block, or download them all. Handles nested fences and indented blocks.',
@@ -5691,7 +5460,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Extract Code Blocks from AI & Markdown Files',
     descriptionLongTail: 'Paste a chat answer or README; every fenced block is listed with its language tag, one-click copy, and an all-blocks download. Prose vanishes.',
   },
-  {
+{
     slug: 'prompt-template-filler', name: 'Prompt Template Filler',
     title: 'Prompt Template Filler - Fill {{Variables}} in AI Prompts',
     description: 'Fill {{variable}} placeholders in prompt templates with a JSON object or form inputs. Live preview, missing-variable warnings, escape handling. Runs fully in-browser.',
@@ -5707,7 +5476,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Prompt Variable Filler - JSON to LLM Prompts',
     descriptionLongTail: 'Paste a template with {{name}}-style placeholders and a JSON object of values; see the filled result instantly, with unfilled-variable warnings.',
   },
-  {
+{
     slug: 'openai-tools-builder', name: 'OpenAI Tools JSON Builder',
     title: 'Function Calling Builder - Generate OpenAI/Anthropic Tools JSON',
     description: 'Build function-calling tool definitions through a form: name, description, typed parameters with enums and required flags. Output clean JSON for the tools API param.',
@@ -5723,7 +5492,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'OpenAI Tools JSON Builder - Function Schemas',
     descriptionLongTail: 'Skip hand-writing nested JSON schemas: describe parameters with types, enums, and required flags in a form, and copy the exact tools array the API expects.',
   },
-  {
+{
     slug: 'csv-to-finetune-jsonl', name: 'CSV to Fine-tuning JSONL',
     title: 'CSV to JSONL Converter - OpenAI Fine-tuning Format',
     description: 'Convert CSV training data into OpenAI fine-tuning JSONL: chat-messages format with system/user/assistant roles. Column mapping, validation, and instant preview. Runs locally.',
@@ -5739,7 +5508,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'CSV to Fine-Tuning JSONL - Chat Dataset Prep',
     descriptionLongTail: 'Point your spreadsheet columns at system/user/assistant roles and export valid .jsonl for the fine-tuning API — with per-row validation before you burn tokens.',
   },
-  {
+{
     slug: 'token-visualizer', name: 'Token Visualizer',
     title: 'Token Visualizer - See How Text Splits into LLM Tokens',
     description: 'Watch text split into approximate LLM tokens with color-coded boundaries and per-token counts. Understand why some words cost more tokens than others.',
@@ -5755,7 +5524,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Tokenizer Visualizer - Color-Coded LLM Chunks',
     descriptionLongTail: 'Paste text and see it chunked into approximate tokens, each color-coded, with counts per chunk — the fastest way to build intuition for token costs.',
   },
-  {
+{
     slug: 'embedding-price-calculator', name: 'Embedding Price Calculator',
     title: 'Embedding API Cost Calculator - Text-embedding Prices Compared',
     description: 'Compare embedding API costs across OpenAI, Cohere, and open-source-hosted models: dimensions, price per million tokens, and your real workload cost.',
@@ -5771,7 +5540,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Embedding Price Calculator - Vector DB Costs',
     descriptionLongTail: 'Enter documents and average length; get cost per run and per month across the major embedding APIs, with dimensions and context limits side by side.',
   },
-  {
+{
     slug: 'runway-calculator',
     name: 'Runway Calculator',
     title: 'Free Startup Runway Calculator - Months to Zero Cash',
@@ -5792,7 +5561,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Calculate startup and indie hacker runway in months, zero cash date, and net burn rate. Plan hiring and fundraising before cash runs out. Free, no signup.',
     nextTools: ['freelance-rate-calculator', 'cac-ltv-calculator'],
   },
-  {
+{
     slug: 'freelance-rate-calculator',
     name: 'Freelance Rate Calculator',
     title: 'Freelance Rate Calculator - Hourly & Daily Pricing Tool',
@@ -5813,7 +5582,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Calculate target freelance hourly and day rates from desired take-home pay, billable hours, taxes, and expenses. Stop undercharging. Free, no signup.',
     nextTools: ['freelance-invoice-generator', 'runway-calculator'],
   },
-  {
+{
     slug: 'docker-run-to-compose',
     name: 'Docker Run to Compose',
     title: 'Docker Run to Compose Converter - Generate YAML Online',
@@ -5834,7 +5603,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Convert docker run commands into clean docker-compose.yml files in your browser. Supports ports, volumes, environment variables, and restart rules. Free.',
     nextTools: ['nginx-config-generator', 'curl-converter'],
   },
-  {
+{
     slug: 'concrete-calculator',
     name: 'Concrete Calculator',
     title: 'Concrete Calculator - Cubic Yards & 80 lb Bags for Any Slab',
@@ -5854,7 +5623,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Concrete Calculator - Bags of Concrete for a 10x10 Slab',
     descriptionLongTail: 'Enter slab, column, or step dimensions and get cubic yards plus exact 80 lb, 60 lb, and 40 lb bag counts with the waste margin already added. Free, no signup.',
   },
-  {
+{
     slug: 'mulch-calculator',
     name: 'Mulch Calculator',
     title: 'Mulch Calculator - Cubic Yards, Bags & Cost by Depth',
@@ -5874,7 +5643,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Many Bags of Mulch Do I Need? Depth Calculator',
     descriptionLongTail: 'Enter bed size and depth in inches: cubic yards, 2 or 3 cubic foot bag counts, and cost at your price - plus a depth chart showing what each extra inch costs.',
   },
-  {
+{
     slug: 'gravel-calculator',
     name: 'Gravel Calculator',
     title: 'Gravel Calculator - Cubic Yards & Tons by Material',
@@ -5894,7 +5663,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Many Tons of Gravel Do I Need? Driveway Calculator',
     descriptionLongTail: 'Enter area and depth for crushed stone, pea gravel, or sand: cubic yards, US tons from real density presets, and material cost - the version suppliers sell by.',
   },
-  {
+{
     slug: 'drywall-calculator',
     name: 'Drywall Calculator',
     title: 'Drywall Calculator - Sheets, Screws & Joint Compound',
@@ -5914,7 +5683,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Many Sheets of Drywall Do I Need? Room Calculator',
     descriptionLongTail: 'Enter wall perimeter, height, and ceiling: get 4x8 or 4x12 sheet count with 10% waste, pounds of screws, and gallons of joint compound - one full hanging list.',
   },
-  {
+{
     slug: 'roofing-calculator',
     name: 'Roofing Calculator',
     title: 'Roofing Calculator - Squares, Shingle Bundles & Felt',
@@ -5934,7 +5703,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Roofing Calculator - How Many Bundles of Shingles?',
     descriptionLongTail: 'Measure your building footprint, pick the pitch, and get true roof area, squares, shingle bundles, and underlayment rolls with waste - no ladder, no signup.',
   },
-  {
+{
     slug: 'fence-calculator',
     name: 'Fence Calculator',
     title: 'Fence Calculator - Posts, Pickets, Rails & Concrete',
@@ -5954,7 +5723,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Fence Post Calculator - Posts, Pickets & Concrete Bags',
     descriptionLongTail: 'Enter fence length and post spacing: post count, pickets for privacy or rails for post-and-rail, and the 80 lb concrete bags for every hole - free, no signup.',
   },
-  {
+{
     slug: 'paver-calculator',
     name: 'Paver Calculator',
     title: 'Paver Calculator - Paver Count, Base Gravel & Sand',
@@ -5974,7 +5743,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Paver Calculator - How Many Pavers for a 16x12 Patio?',
     descriptionLongTail: 'Enter patio size and paver pattern: piece count with 10% waste, plus cubic yards of crushed base and bedding sand - order the whole sandwich in one delivery.',
   },
-  {
+{
     slug: 'deck-board-calculator',
     name: 'Deck Board Calculator',
     title: 'Deck Board Calculator - Boards, Linear Feet & Joists',
@@ -5994,7 +5763,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Decking Calculator - How Many Deck Boards Do I Need?',
     descriptionLongTail: 'Enter deck size, board width, and gap: board count by 8-20 ft stock length, linear footage, and joist count at 16 inch spacing - a full lumber list in seconds.',
   },
-  {
+{
     slug: 'btu-calculator', name: 'BTU Calculator',
     title: 'BTU Calculator - What Size Air Conditioner Do You Need?',
     description: 'Calculate the right BTU for any room: area, ceiling height, sun exposure, floor level, and occupants. Get cooling capacity in BTU, tons, and kW. Free.',
@@ -6010,7 +5779,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Many BTU Per Square Foot? Room AC Size Chart',
     descriptionLongTail: 'See how many BTU per square foot your room really needs — ceiling height, sun, top floor, and occupants all move the number. Get BTU, tons, and kW instantly.',
   },
-  {
+{
     slug: 'board-foot-calculator', name: 'Board Foot Calculator',
     title: 'Board Foot Calculator - Lumber Volume & Cost by Piece',
     description: 'Calculate board feet from thickness, width, and length, then price the whole lumber order. Handles nominal vs actual dimensions and MBF quotes. Free tool.',
@@ -6026,7 +5795,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Board Feet Formula for 2x4, 2x6 & Lumber Orders',
     descriptionLongTail: 'Use the board feet formula with actual (not nominal) dimensions: 2x4s, hardwood orders, and MBF quotes. Enter your numbers for instant volume and cost.',
   },
-  {
+{
     slug: 'wallpaper-calculator', name: 'Wallpaper Calculator',
     title: 'Wallpaper Calculator - How Many Rolls Do You Need?',
     description: 'Work out how many wallpaper rolls you need from wall size, doors, windows, and pattern repeat. Strip-based math for 27-inch US and Euro rolls. Free tool.',
@@ -6042,7 +5811,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Wallpaper Rolls Calculator with Pattern Repeat',
     descriptionLongTail: 'Enter wall size and pattern repeat to count strips and rolls the way installers do. Compare US double rolls against Euro widths before you order.',
   },
-  {
+{
     slug: 'raised-bed-soil-calculator', name: 'Raised Bed Soil Calculator',
     title: "Raised Bed Soil Calculator - Volume & Mel's Mix Recipe",
     description: "How much soil does your raised bed need? Get cubic feet, yards, and liters, plus Mel's Mix and budget blend quantities and a bag count. Free, no signup.",
@@ -6058,7 +5827,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Raised Bed Soil: How Many Bags for a 4×8 Bed?',
     descriptionLongTail: "A classic 4×8 raised bed takes 32 cubic feet — about 31 bags of 30 L. Get exact volumes, Mel's Mix thirds, and a budget topsoil blend for any bed size.",
   },
-  {
+{
     slug: 'generator-wattage-calculator', name: 'Generator Wattage Calculator',
     title: 'Generator Size Calculator - What Wattage Do You Need?',
     description: 'Add up running watts and starting surge for your fridge, AC, furnace, and pump, then get the recommended generator size class. Free, no signup required.',
@@ -6074,7 +5843,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'What Size Generator to Run a Refrigerator & Furnace?',
     descriptionLongTail: 'Pick appliances and see running watts plus starting surge, the number that actually sizes a generator. Find the right size class before you shop.',
   },
-  {
+{
     slug: 'pool-volume-calculator', name: 'Pool Volume Calculator',
     title: 'Pool Volume Calculator - Gallons, Liters & Turnover Time',
     description: 'Calculate pool volume in gallons and liters for rectangular, round, or kidney pools, plus pump turnover time from your flow rate. Free, no signup needed.',
@@ -6090,7 +5859,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'How Many Gallons Is My Pool? Volume & Turnover',
     descriptionLongTail: 'Measure once: gallons and liters for rectangular, round, and kidney pools, plus how long your pump takes for one full turnover at any GPM.',
   },
-  {
+{
     slug: 'coffee-ratio-calculator', name: 'Coffee Ratio Calculator',
     title: 'Coffee Ratio Calculator - Water to Coffee by Method',
     description: 'Get the right coffee-to-water ratio for pour-over, French press, espresso, and cold brew. Enter water or coffee grams and scale any brew size. Free tool.',
@@ -6106,7 +5875,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: 'Coffee to Water Ratio Chart: Grams per Cup by Method',
     descriptionLongTail: 'One ratio chart for every method: 1:16 pour-over, 1:12 French press, 1:2 espresso. Enter water or coffee grams and scale the brew to your mug.',
   },
-  {
+{
     slug: 'bread-hydration-calculator', name: 'Bread Hydration Calculator',
     title: "Bread Hydration Calculator - Baker's Percentages Made Easy",
     description: 'Calculate bread dough hydration from flour and water, adjust for levain hydration, and get salt, levain percent, and total dough weight. Free, no signup.',
@@ -6122,7 +5891,7 @@ export const tools: ToolMeta[] = [
     titleLongTail: "Dough Hydration Chart: 60% to 90% Baker's Percent",
     descriptionLongTail: 'Enter flour, water, and levain to see true baker\'s percentages. Effective hydration counts the flour and water hiding inside your starter.',
   },
-  {
+{
     slug: 'cat-age-calculator', name: 'Cat Age Calculator',
     title: 'Cat Age Calculator - Convert Cat Years to Human Years',
     description: "Convert cat years to human years with the 15/24/+4 curve vets actually use. See your cat's life stage from kitten to super senior and why the x7 rule fails.",
@@ -6139,7 +5908,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Convert cat years to human years on the 15/24/+4 curve vets use, with life stages from kitten to super senior and the numbers behind why the x7 rule fails.',
     nextTools: ['cat-food-calculator'],
   },
-  {
+{
     slug: 'cat-food-calculator', name: 'Cat Food Calculator',
     title: 'Cat Food Calculator - Daily Calories, Cans & Grams',
     description: "Work out your cat's daily calories from RER = 70 x kg^0.75 and life-stage factors, then convert to cans of wet food or grams of dry food per day. Free tool.",
@@ -6156,7 +5925,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: "Calculate your cat's daily calories (RER x life-stage factor), then convert to cans of wet food or grams of dry kibble from the label numbers. Free, no signup.",
     nextTools: ['cat-age-calculator'],
   },
-  {
+{
     slug: 'username-generator', name: 'Username Generator',
     title: 'Username Generator - Gamer, Retro & Minimal Handles',
     description: 'Generate usernames from a keyword in gamer, retro, minimal, or underscore style, filtered to your max length. Six fresh ideas per click. Free, no signup.',
@@ -6175,7 +5944,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Turn a keyword into six username ideas in gamer, retro, minimal, or underscore style, filtered to your platform max length. Free, instant, no signup.',
     nextTools: ['password-generator'],
   },
-  {
+{
     slug: 'secret-santa-generator', name: 'Secret Santa Generator',
     title: 'Secret Santa Generator - Fair Draw With Exclusions',
     description: 'Draw Secret Santa pairings that nobody can spoil: closed-loop matches, no self-draws, exclusion pairs for couples, and one-at-a-time reveals. Free, private.',
@@ -6194,35 +5963,35 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Draw a fair Secret Santa loop where nobody picks themselves and couples never match. Reveal one person at a time and copy each message. Free and private.',
     nextTools: ['random-team-generator', 'wheel-spinner'],
   },
-  // ─────────── 🎤 Speech to Text (1) ───────────
   {
-    slug: 'speech-to-text', name: 'Speech to Text',
+    slug: 'speech-to-text',
+    name: 'Speech to Text',
     title: 'Free Speech to Text - Real-Time Voice Typing in Your Browser',
     description:
-      'Free speech to text with live voice typing in your browser. Start, pause, and stop recognition, edit the transcript, then copy or download it as a .txt file.',
+          'Free speech to text with live voice typing in your browser. Start, pause, and stop recognition, edit the transcript, then copy or download it as a .txt file.',
     keywords: [
-      'speech to text',
-      'voice to text',
-      'voice typing',
-      'dictation online',
-      'transcribe voice online',
-    ],
-    intent: 'informational', category: 'Speech to Text', h1: 'Speech to Text',
+          'speech to text',
+          'voice to text',
+          'voice typing',
+          'dictation online',
+          'transcribe voice online',
+        ],
+    intent: 'informational',
+    category: 'Audio & Speech Tools',
+    h1: 'Speech to Text',
     shortIntro: 'Type with your voice using real-time browser speech recognition.',
     published: true,
     longTailKeywords: [
-      'speech to text online free no signup',
-      'voice typing in browser chrome',
-      'dictation tool english spanish german',
-      'speech recognition online without upload',
-    ],
+          'speech to text online free no signup',
+          'voice typing in browser chrome',
+          'dictation tool english spanish german',
+          'speech recognition online without upload',
+        ],
     titleLongTail: 'Speech to Text - Live Voice Typing in Your Browser',
     descriptionLongTail: 'Free speech to text with live voice typing in your browser. Speak in English, Spanish, or German, edit the transcript, then copy or download it as a .txt file.',
-    nextTools: ['word-counter', 'add-line-numbers'],
-    relatedTools: ['word-counter', 'reading-level-checker', 'add-line-numbers', 'character-frequency'],
+    nextTools: ['word-counter', 'tone-generator'],
   },
-  // ─────────── 📄 PDF Tools (3) ───────────
-  {
+{
     slug: 'pdf-merger', name: 'PDF Merger',
     title: 'Merge PDF Files Online - Free, In-Browser, No Upload',
     description:
@@ -6247,7 +6016,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Merge multiple PDFs into one file online, in any order you choose. Files are processed on your device and never uploaded. Free, no signup, no watermark.',
     nextTools: ['pdf-splitter', 'pdf-compressor'],
   },
-  {
+{
     slug: 'pdf-splitter', name: 'PDF Splitter',
     title: 'Split PDF Online - Extract Page Ranges, Free & Private',
     description:
@@ -6272,7 +6041,7 @@ export const tools: ToolMeta[] = [
     descriptionLongTail: 'Split a PDF by page ranges like 1-3,5 or save every page as a separate file in one ZIP. All processing happens locally in your browser, never uploaded. Free.',
     nextTools: ['pdf-merger', 'pdf-compressor'],
   },
-  {
+{
     slug: 'pdf-compressor', name: 'PDF Compressor',
     title: 'Compress PDF Online - Honest, In-Browser Size Reduction',
     description:
@@ -6389,15 +6158,12 @@ export function getRelatedTools(slug: string, limit = 4): ToolMeta[] {
  *  2. 未配置或过滤后为空 → 回退到相关工具轮转序列的前 2 款（与
  *     getRelatedTools 同源，顺序确定，build 产物稳定）。
  */
+/**
+ * Next Steps: strictly same-category + shared subtopic tags (lib/tool-topics.ts),
+ * never a cross-domain letter-ring or site-wide popular fallback.
+ */
 export function getNextToolSlugs(slug: string): string[] {
   const current = getTool(slug)
   if (!current) return []
-
-  const publishedSlugs = new Set(getPublishedTools().map((t) => t.slug))
-  const explicit = (current.nextTools ?? []).filter(
-    (s) => s !== slug && publishedSlugs.has(s),
-  )
-  if (explicit.length > 0) return explicit
-
-  return getRelatedTools(slug, 2).map((t) => t.slug)
+  return pickNextToolSlugs(current, getPublishedTools())
 }

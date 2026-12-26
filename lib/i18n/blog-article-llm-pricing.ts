@@ -71,7 +71,7 @@ export const llmPricingGuideArticle: LocalizedArticle = {
           {
             card: {
               title: 'LLM API Cost Comparison',
-              href: '/tools/llm-api-cost-calculator/',
+              href: '/tools/llm-cost-calculator/',
               desc: 'Monthly cost across models from your tokens-per-request and requests-per-day — compare the routing scenarios side by side.',
             },
           },
@@ -154,7 +154,7 @@ export const llmPricingGuideArticle: LocalizedArticle = {
           {
             card: {
               title: 'Comparador de Costos de API LLM',
-              href: '/tools/llm-api-cost-calculator/',
+              href: '/tools/llm-cost-calculator/',
               desc: 'Coste mensual por modelo según tus tokens/petición y peticiones/día — compara los escenarios de enrutado lado a lado.',
             },
           },
@@ -236,7 +236,7 @@ export const llmPricingGuideArticle: LocalizedArticle = {
           {
             card: {
               title: 'LLM-API-Kostenvergleich',
-              href: '/tools/llm-api-cost-calculator/',
+              href: '/tools/llm-cost-calculator/',
               desc: 'Monatskosten je Modell aus Tokens-pro-Anfrage und Anfragen-pro-Tag — die Routing-Szenarien Seite an Seite.',
             },
           },

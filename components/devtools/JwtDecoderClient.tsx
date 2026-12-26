@@ -54,8 +54,23 @@ function decodeJwt(token: string): DecodedJwt {
   if (parts.length !== 3) {
     throw new L10nParseError({ key: 'errThreeParts', fb: 'A JWT must have exactly 3 parts separated by dots.' })
   }
-  const header = JSON.parse(b64urlDecode(parts[0]))
-  const payload = JSON.parse(b64urlDecode(parts[1]))
+  // 预校验:每段只能是合法 Base64URL 字符,header/payload 必须能解码为 JSON 对象,
+  // 防止把 not.a.jwt 之类的普通文本交给 atob/JSON.parse 抛出乱码 SyntaxError。
+  if (parts.slice(0, 2).some((p) => !/^[A-Za-z0-9_-]+$/.test(p)) || !/^[A-Za-z0-9_-]*$/.test(parts[2])) {
+    throw new L10nParseError({ key: 'errBase64', fb: 'Invalid JWT: each segment must be Base64URL encoded.' })
+  }
+  let header: unknown
+  let payload: unknown
+  try {
+    header = JSON.parse(b64urlDecode(parts[0]))
+    payload = JSON.parse(b64urlDecode(parts[1]))
+  } catch {
+    throw new L10nParseError({ key: 'errJson', fb: 'Invalid JWT: header and payload segments do not contain valid JSON.' })
+  }
+  const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+  if (!isObj(header) || !isObj(payload)) {
+    throw new L10nParseError({ key: 'errJsonObj', fb: 'Invalid JWT: header and payload must be JSON objects.' })
+  }
   return { header, payload, signature: parts[2] }
 }
 

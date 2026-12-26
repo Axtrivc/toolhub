@@ -214,7 +214,7 @@ export const posts: BlogPostMeta[] = [
     published: true,
     modifiedAt: '2026-10-29',
     relatedSlugs: ['how-i-built-toolhub', 'llm-api-pricing-and-tokenomics'],
-    featuredToolSlugs: ['aes-encrypt-decrypt', 'password-generator', 'password-entropy-checker', 'jwt-decoder', 'jwt-generator', 'hmac-generator'],
+    featuredToolSlugs: ['aes-encrypt-decrypt', 'password-generator', 'password-strength-checker', 'jwt-decoder', 'jwt-generator', 'hmac-generator'],
     i18n: {
 
       es: {
@@ -266,7 +266,7 @@ export const posts: BlogPostMeta[] = [
     published: true,
     modifiedAt: '2026-10-29',
     relatedSlugs: ['saas-unit-economics-cac-ltv-churn', 'how-i-built-toolhub', 'client-side-cryptography-web-crypto-guide'],
-    featuredToolSlugs: ['llm-api-cost-calculator', 'llm-cost-calculator', 'gpt-token-counter', 'token-visualizer', 'context-window-checker', 'embedding-price-calculator'],
+    featuredToolSlugs: ['llm-cost-calculator', 'gpt-token-counter', 'token-visualizer', 'context-window-checker', 'embedding-price-calculator'],
     i18n: {
 
       es: {
@@ -389,12 +389,12 @@ export const posts: BlogPostMeta[] = [
     slug: 'how-i-built-toolhub',
     title: 'How I Built ToolHub: A Static PWA That Stays Sub-Second',
     description:
-      'An architecture retrospective updated October 29, 2026: 350 browser tools, Next.js static export, lazy Service-Worker caching, 1,400 tool-level JSON-LD blocks, and space-reserving ad slots.',
+      'An architecture retrospective updated December 26, 2026: 334 browser tools across 19 categories, Next.js static export, lazy Service-Worker caching, tool-level JSON-LD structured data, and space-reserving ad slots.',
     date: '2026-08-04',
     readTime: '9 min',
     tags: ['architecture', 'seo', 'pwa', 'build-in-public'],
     published: true,
-    modifiedAt: '2026-10-29',
+    modifiedAt: '2026-12-26',
     relatedSlugs: ['client-side-cryptography-web-crypto-guide', 'llm-api-pricing-and-tokenomics'],
     featuredToolSlugs: ['json-formatter', 'slug-generator', 'faq-schema-generator', 'open-graph-generator', 'robots-txt-generator'],
     i18n: {
@@ -402,12 +402,12 @@ export const posts: BlogPostMeta[] = [
       es: {
         title: 'Cómo construí ToolHub: una PWA estática que sigue siendo sub-segundo',
         description:
-          'Retrospectiva actualizada el 29 de octubre de 2026: 350 herramientas, Next.js estático, caché Service Worker perezosa, 1.400 bloques JSON-LD y espacio reservado para anuncios.',
+          'Retrospectiva actualizada el 26 de diciembre de 2026: 334 herramientas en 19 categorías, Next.js estático, caché Service Worker perezosa, datos estructurados JSON-LD por herramienta y espacio reservado para anuncios.',
       },
       de: {
         title: 'Wie ich ToolHub baute: Eine statische PWA, die unter einer Sekunde bleibt',
         description:
-          'Aktualisiert am 29. Oktober 2026: 350 Browser-Werkzeuge, Next.js Static Export, Lazy Service-Worker-Cache, 1.400 JSON-LD-Blöcke und reservierter Werbeplatz.',
+          'Aktualisiert am 26. Dezember 2026: 334 Browser-Werkzeuge in 19 Kategorien, Next.js Static Export, Lazy Service-Worker-Cache, JSON-LD-Strukturdaten pro Werkzeug und reservierter Werbeplatz.',
       },
     },
   },

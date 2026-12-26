@@ -7,6 +7,7 @@ import { useApp } from '@/components/providers/AppProviders'
 import { randInt } from './batch34Tools.shared'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { ColorPaletteGeneratorL10n } from '@/lib/i18n/tools-l10n/color-palette-generator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'color-palette-generator': ColorPaletteGeneratorL10n })
 
@@ -174,7 +175,7 @@ export function ColorPaletteGeneratorClient() {
       {palette.length > 0 && (
         <div className="space-y-3">
           {palette.map((sw) => {
-            const hex = hslToHex(sw.h, sw.s, sw.l)
+            const hex = sw.role === 'role.base' ? baseHex : hslToHex(sw.h, sw.s, sw.l)
             const rgb = hexToRgb(hex)!
             const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b)
             const light = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255 > 0.6

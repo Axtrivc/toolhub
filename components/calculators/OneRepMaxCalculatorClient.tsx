@@ -25,7 +25,7 @@ export const OneRepMaxCalculatorClient = makeCalculatorClient({
   outputs: [
     { key: 'epley', label: 'Epley 1RM', highlight: true, sublabel: 'w × (1 + reps/30)' },
     { key: 'brzycki', label: 'Brzycki 1RM' },
-    { key: 'lander', label: 'Lander 1RM' },
+    { key: 'lander', label: 'Lander 1RM', sublabel: 'w / (1.013 − 0.0267123 × reps)' },
     { key: 'avg', label: 'Average of three' },
     { key: 'w90', label: '90% of 1RM', sublabel: 'Heavy singles & doubles' },
     { key: 'w80', label: '80% of 1RM', sublabel: 'Strength: 3-5 reps' },
@@ -44,7 +44,7 @@ export const OneRepMaxCalculatorClient = makeCalculatorClient({
     }
     const epley = w * (1 + reps / 30)
     const brzycki = (w * 36) / (37 - reps)
-    const lander = w / (1.0278 - 0.0278 * reps)
+    const lander = w / (1.013 - 0.0267123 * reps)
     const avg = (epley + brzycki + lander) / 3
     const pct = (p: number) => `${fmtNum(avg * p, 1)} ${unit}`
     return {
@@ -65,7 +65,7 @@ export const OneRepMaxCalculatorClient = makeCalculatorClient({
     if (!(w > 0) || !Number.isInteger(reps) || reps < 1 || reps > 12) return null
     const epley = w * (1 + reps / 30)
     const brzycki = (w * 36) / (37 - reps)
-    const lander = w / (1.0278 - 0.0278 * reps)
+    const lander = w / (1.013 - 0.0267123 * reps)
     const avg = (epley + brzycki + lander) / 3
     const pcts = [95, 90, 85, 80, 75, 70, 65, 60, 55, 50]
     const unit = v.unit === 'lb' ? 'lb' : 'kg'

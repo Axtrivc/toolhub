@@ -79,8 +79,6 @@ function suggestAccessibleFg(fg: string, bg: string): string | null {
   return best ? best.hex : null
 }
 
-const PASS = '✓'
-const FAIL = '✗'
 
 export function ColorContrastClient() {
   const { locale } = useApp()
@@ -183,7 +181,20 @@ export function ColorContrastClient() {
                     : 'border-red-200 bg-red-50 text-red-600 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300'
                 }`}
               >
-                <div className="text-lg font-bold">{row.pass ? PASS : FAIL}</div>
+                <div className="flex items-center justify-center gap-1.5">
+                  {row.pass ? (
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="#16a34a" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="#dc2626" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="m9 9 6 6M15 9l-6 6" />
+                    </svg>
+                  )}
+                  <span className="text-xs font-semibold">{row.pass ? L('passText', 'Pass') : L('failText', 'Fail')}</span>
+                </div>
                 <div className="text-[11px]">{row.label}</div>
               </div>
             ))}

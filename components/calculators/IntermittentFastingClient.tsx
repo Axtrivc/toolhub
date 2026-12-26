@@ -6,6 +6,7 @@ import { ResultActions } from '@/components/ResultActions'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { intermittentFastingCalculatorL10n } from '@/lib/i18n/tools-l10n/intermittent-fasting-calculator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'intermittent-fasting-calculator': intermittentFastingCalculatorL10n })
 
@@ -29,8 +30,8 @@ const IF_PHASES = [
   { from: 0, to: 4, label: 'Digesting', desc: 'Blood sugar & insulin rising', color: 'var(--chart-amber)', labelColor: 'var(--chart-amber-text)' },
   { from: 4, to: 8, label: 'Absorbing', desc: 'Blood sugar falling back', color: 'var(--chart-tan)', labelColor: 'var(--chart-tan-text)' },
   { from: 8, to: 12, label: 'Glycogen use', desc: 'Liver glycogen depleting', color: 'var(--chart-pale)', labelColor: 'var(--chart-pale-text)' },
-  { from: 12, to: 16, label: 'Fat burning', desc: 'Ketosis begins (fat → ketones)', color: 'var(--chart-teal)', labelColor: 'var(--chart-teal-text)' },
-  { from: 16, to: 24, label: 'Deep ketosis', desc: 'Autophagy ramping up (est.)', color: 'var(--chart-ink)', labelColor: 'var(--chart-ink-text)' },
+  { from: 12, to: 16, label: 'Fat burning', desc: 'Fat oxidation rising', color: 'var(--chart-teal)', labelColor: 'var(--chart-teal-text)' },
+  { from: 16, to: 24, label: 'Mild ketosis / fat oxidation', desc: 'Mild ketone production & fat oxidation', color: 'var(--chart-ink)', labelColor: 'var(--chart-ink-text)' },
 ]
 
 /** "HH:MM" → 当日分钟数;非法输入返回 null */
@@ -90,7 +91,11 @@ export function IntermittentFastingClient() {
     if (diff === 0) diff = 1440
     const h = Math.floor(diff / 60)
     const m = diff % 60
-    return { eating, h, m }
+    const fastedHours = (((nowMin - eatEnd) % 1440) + 1440) % 1440 / 60
+    const phase = eating
+      ? null
+      : (IF_PHASES.find((p) => fastedHours >= p.from && fastedHours < p.to) ?? IF_PHASES[IF_PHASES.length - 1])
+    return { eating, h, m, phase }
   }, [nowMin, start, eatStart, eatEnd, fastEnd])
 
   // 时间轴:24h 从第一餐起;进食窗(绿)+ 断食分段(黄→绿渐变按代谢阶段)
@@ -230,26 +235,33 @@ export function IntermittentFastingClient() {
         </div>
       </div>
 
-      {/* 实时状态卡(挂载后填充;SSR 占位保证水合一致) */}
+      {/* 实时状态卡(挂载后填充;SSR 占位保证水合一致):横幅文案与配色随当前代谢阶段切换 */}
       <div
         className="rounded-xl border p-4 text-center"
         style={{
-          borderColor: live ? (live.eating ? 'rgb(var(--primary) / 0.4)' : 'rgb(34 197 94 / 0.4)') : 'rgb(var(--border-strong))',
-          backgroundColor: live ? (live.eating ? 'rgb(var(--primary) / 0.06)' : 'rgb(34 197 94 / 0.06)') : 'rgb(var(--bg-subtle))',
+          borderColor: live ? (live.eating ? 'rgb(var(--primary) / 0.4)' : `color-mix(in srgb, ${live.phase?.color ?? 'var(--chart-teal)'} 40%, transparent)`) : 'rgb(var(--border-strong))',
+          backgroundColor: live ? (live.eating ? 'rgb(var(--primary) / 0.06)' : `color-mix(in srgb, ${live.phase?.color ?? 'var(--chart-teal)'} 12%, transparent)`) : 'rgb(var(--bg-subtle))',
         }}
         role="status"
         aria-live="polite"
       >
         {live ? (
           <>
-            <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'rgb(var(--text-subtle))' }}>
-              {live.eating ? L('statusEating', '🥗 Eating window — open') : L('statusFasting', '🔥 Fasting — fat burning mode')}
+            <div
+              className="text-sm font-bold uppercase tracking-wide"
+              style={{ color: live.eating ? '#2563eb' : (live.phase?.labelColor ?? '#16a34a') }}
+            >
+              {live.eating
+                ? L('statusEating', '🥗 Eating window — digestion active')
+                : `${L('statusFastingLabel', '🌙 Fasting')} — ${L(`phase${live.phase?.from ?? 0}`, live.phase?.label ?? 'Digesting')}`}
             </div>
-            <div className="mt-1 font-serif text-2xl font-normal tabular-nums" style={{ color: live.eating ? 'rgb(var(--primary))' : 'var(--positive-text)' }}>
+            <div className="mt-1 font-serif text-2xl font-normal tabular-nums" style={{ color: live.eating ? 'rgb(var(--primary))' : (live.phase?.labelColor ?? 'var(--positive-text)') }}>
               {live.h}h {live.m}m
             </div>
-            <div className="text-xs" style={{ color: 'rgb(var(--text-subtle))' }}>
-              {live.eating ? L('untilClose', 'until your fasting window starts') : L('untilOpen', 'until your eating window opens')}
+            <div className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
+              {live.eating
+                ? L('untilClose', 'until your fasting window starts')
+                : `${L(`phaseDesc${live.phase?.from ?? 0}`, live.phase?.desc ?? '')} · ${L('untilOpen', 'until your eating window opens')}`}
             </div>
           </>
         ) : (
@@ -335,7 +347,7 @@ export function IntermittentFastingClient() {
       />
 
       <CalculatorNote>
-        {L('note', '⏰ Phase timings (ketosis ≈ 12h+, autophagy ≈ 16-24h) are research-informed estimates — actual metabolic switches vary with what and how much you eat, activity, and your body. This scheduler is general information, not medical advice; pregnant/nursing, diabetic, or underweight people should consult a doctor before extended fasting.')}
+        {L('note', '⏰ Phase timings (fat oxidation ramping ~12h+, mild ketosis / fat oxidation ≈ 16h+) are research-informed estimates — actual metabolic switches vary with what and how much you eat, activity, and your body. This scheduler is general information, not medical advice; pregnant/nursing, diabetic, or underweight people should consult a doctor before extended fasting.')}
       </CalculatorNote>
     </div>
   )

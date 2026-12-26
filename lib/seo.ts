@@ -125,19 +125,8 @@ export function buildHomeMetadata(): Metadata {
  * Do not automatically date evergreen tools or truncate their titles mid-phrase.
  * Google does not mandate a fixed title character count.
  */
-function finalizeSeoTitle(raw: string, fallbackName: string): string {
-  const title = raw.trim().replace(/\s+/g, ' ')
-  const editorialBudget = 70 - (` | ${SITE_NAME}`).length
-  if (title.length <= editorialBudget) return title
-
-  // Pick a complete first clause when the editorial title is too long.
-  for (const separator of [' - ', ' — ', ' | ', ': ']) {
-    const clause = title.split(separator)[0]?.trim()
-    if (clause && clause.length >= 16 && clause.length <= editorialBudget) return clause
-  }
-
-  const fallback = fallbackName.trim()
-  return fallback && fallback.length <= editorialBudget ? fallback : title
+function finalizeSeoTitle(raw: string): string {
+  return raw.trim().replace(/\s+/g, ' ')
 }
 
 /** 生成工具页的 metadata */
@@ -148,7 +137,7 @@ export function buildToolMetadata(slug: string): Metadata {
 
   const url = `${SITE_URL}/tools/${tool.slug}/`
   // Use per-tool factual copy, not the same marketing hook on every page.
-  const title = finalizeSeoTitle(tool.titleLongTail ?? tool.title, tool.name)
+  const title = finalizeSeoTitle(tool.titleLongTail ?? tool.title)
   const description = (tool.descriptionLongTail ?? tool.description).trim()
 
   return {

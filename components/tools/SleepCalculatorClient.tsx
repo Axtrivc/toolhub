@@ -37,7 +37,7 @@ export function SleepCalculatorClient() {
         const d = new Date(base.getTime())
         d.setMinutes(d.getMinutes() - cycles * 90 - 15)
         const wrapped = d.getDate() !== base.getDate()
-        return { cycles, clock: fmtClock(d), tag: wrapped ? L('nextDay', '(next day)') : '' }
+        return { cycles, clock: fmtClock(d), tag: wrapped ? L('previousNight', '(previous night)') : '' }
       })
     }
     return [4, 5, 6, 7, 8, 9].map((cycles) => {

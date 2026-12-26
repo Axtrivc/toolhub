@@ -45,13 +45,17 @@ export function Header() {
   // 尤其是当前焦点在某个 <input> 里时(旧实现因提前 return 漏掉了 preventDefault)。
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault() // 👈 拦截浏览器聚焦地址栏等默认行为
+      const key = typeof e.key === 'string' ? e.key.toLowerCase() : ''
+      if ((e.ctrlKey || e.metaKey) && key === 'k') {
+        e.preventDefault() // 拦截浏览器聚焦地址栏等默认行为
+        if (e.repeat) return
         setSearchOpen((v) => !v)
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // 捕获阶段挂在 window:同时覆盖真实键盘事件、document/输入框派发的
+    // 非冒泡合成事件,以及 bubble 阶段被其他组件 stopPropagation 的场景。
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [])
 
   const openSearch = () => setSearchOpen(true)

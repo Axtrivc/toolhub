@@ -469,8 +469,15 @@ export function CurlConverterClient() {
 
   const result = useMemo<{ parsed?: ParsedCurl; fetch?: string; axios?: string; python?: string; error?: string }>(() => {
     if (!input.trim()) return {}
+    const normalized = input.trim().replace(/^\$\s+/, '').trim()
+    if (!/^curl(?:\s|$)/i.test(normalized)) {
+      return { error: L('errNotCurl', 'Please enter a valid curl command starting with "curl" (for example: curl https://api.example.com).') }
+    }
     try {
-      const parsed = parseCurl(input)
+      const parsed = parseCurl(normalized)
+      if (!parsed.url || parsed.url.startsWith('-') || !/^[a-z0-9]/i.test(parsed.url.replace(/^[a-z]+:\/\//i, ''))) {
+        return { error: L('errNoUrl', 'No valid URL found in this curl command. Add a target URL such as https://api.example.com.') }
+      }
       return {
         parsed,
         fetch: genFetch(parsed),

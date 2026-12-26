@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { BaseConverterClient } from '@/components/tools/BaseConverterClient'
+import { BaseConverterModesClient } from '@/components/tools/MergedToolWrappers'
 import { BaseConverterContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('base-converter')
@@ -17,7 +17,7 @@ export default function BaseConverterPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }} />
       <ToolLayout tool={tool} l10n={getToolL10nRecord('base-converter')}>
-        <BaseConverterClient />
+        <BaseConverterModesClient />
         <BaseConverterContent />
       </ToolLayout>
     </>

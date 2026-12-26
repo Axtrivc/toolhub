@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { CopyButton } from '@/components/CopyButton'
-import { AnimatedNumber, ResultCard, CalculatorNote } from '@/components/calculator/CalculatorField'
+import { ResultCard, CalculatorNote } from '@/components/calculator/CalculatorField'
 import { useApp } from '@/components/providers/AppProviders'
 import { tui } from '@/lib/i18n/tool-l10n-accessors/calculators/ReadingSpeakingTimeClient'
 import { countWords, countSentences, hasCJK } from '@/lib/text-stats'
@@ -226,7 +226,7 @@ export function ReadingSpeakingTimeClient() {
             className="min-w-0 rounded-xl border border-hairline bg-canvas p-4 text-center"
           >
             <div className="font-serif text-xl font-normal tabular-nums sm:text-2xl" style={{ color: 'rgb(var(--text))' }}>
-              <AnimatedNumber value={cell.display} />
+              {cell.display}
             </div>
             <div className="mt-0.5 text-[11px] font-medium uppercase tracking-wide" style={{ color: 'rgb(var(--text-subtle))' }}>
               {cell.label}

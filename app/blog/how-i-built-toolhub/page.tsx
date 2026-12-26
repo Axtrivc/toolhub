@@ -79,7 +79,7 @@ const articleJsonLd = {
   '@type': ['BlogPosting', 'TechArticle'],
   headline: 'How I Built ToolHub: A Static PWA That Stays Sub-Second',
   description:
-    'Architecture and current project metrics: static export, lazy Service-Worker caching, 350 tools, and 1,400 tool-level structured-data blocks.',
+    'Architecture and current project metrics: static export, lazy Service-Worker caching, 334 tools, and tool-level structured-data blocks.',
   datePublished: PUBLISH_DATE,
   dateModified: DATE_MODIFIED,
   author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },

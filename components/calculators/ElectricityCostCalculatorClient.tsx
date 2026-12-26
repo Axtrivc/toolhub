@@ -15,7 +15,7 @@ export const ElectricityCostCalculatorClient = makeCalculatorClient({
   inputs: [
     { key: 'watts', label: 'Power rating', suffix: 'W', default: '1500', slider: { min: 10, max: 5000, step: 10 } },
     { key: 'hours', label: 'Hours used per day', suffix: 'h', default: '4', slider: { min: 0, max: 24, step: 0.5 } },
-    { key: 'rate', label: 'Electricity rate', suffix: '$/kWh', default: '0.15', slider: { min: 0, max: 1, step: 0.01 } },
+    { key: 'rate', label: 'Electricity rate', suffix: '$/kWh', default: '0.18', slider: { min: 0, max: 1, step: 0.01 } },
   ],
   outputs: [
     { key: 'daily', label: 'Cost per day', highlight: true },
@@ -53,5 +53,5 @@ export const ElectricityCostCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '⚡ Find the wattage on the appliance label or its spec sheet. Heaters and dryers (1500-5000 W) dwarf laptops (≈50 W); the yearly line is where surprises live. US residential average: 18.17¢/kWh (EIA, September 2026; checked 2026-12).',
+  note: '⚡ Default rate $0.18/kWh uses the EIA 2026-09 baseline (18.17¢/kWh US residential average, checked 2026-12; edit to match your own utility bill). Find wattage on the appliance label or spec sheet: heaters and dryers (1500-5000 W) dwarf laptops (≈50 W).',
 })

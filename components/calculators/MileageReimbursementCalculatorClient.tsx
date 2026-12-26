@@ -77,7 +77,7 @@ export const MileageReimbursementCalculatorClient = makeCalculatorClient({
       : T('ctx.charitable', 'Volunteer mileage for qualified nonprofits')
     return {
       reimbursement: fmtUSD(miles * rate),
-      rate: `${fmtUSD(rate)}/mile (${yearLabel}${purposeLabel})`,
+      rate: '$' + rate.toFixed(3) + '/mile (' + yearLabel + purposeLabel + ')',
       ctx,
     }
   },

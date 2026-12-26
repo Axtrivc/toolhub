@@ -9,6 +9,7 @@ import { useApp } from '@/components/providers/AppProviders'
 import { MODEL_PRICES } from '@/lib/model-pricing'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { LlmCostCalculatorL10n } from '@/lib/i18n/tools-l10n/llm-cost-calculator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'llm-cost-calculator': LlmCostCalculatorL10n })
 
@@ -44,6 +45,9 @@ export function LlmCostCalculatorClient() {
 
   return (
     <div className="space-y-5">
+      <p className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }} data-model-count={MODEL_PRICES.length}>
+        {L('modelCountLine', 'Per-request, daily, and monthly API costs across {n} models').replace('{n}', String(MODEL_PRICES.length))}
+      </p>
       <div className="grid grid-cols-1 gap-4 rounded-lg p-4 sm:grid-cols-2 lg:grid-cols-4" style={{ backgroundColor: 'rgb(var(--bg-subtle))' }}>
         <CalculatorSliderField id="lc-in" label={L('inLabel', 'Input tokens / request')} value={inputTokens} onChange={setInputTokens} placeholder="2000" min={0} max={100000} step={500} />
         <CalculatorSliderField id="lc-out" label={L('outLabel', 'Output tokens / request')} value={outputTokens} onChange={setOutputTokens} placeholder="800" min={0} max={32000} step={100} />

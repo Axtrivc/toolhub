@@ -14,11 +14,11 @@ import { useApp } from '@/components/providers/AppProviders'
 const en: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Why words beat symbols</h2>
-    <p>A random 10-character password with symbols carries about 65 bits of entropy but costs you a minute to type correctly. A five-word passphrase from a 256-word list carries 40 bits and reads like a sentence fragment. For master passwords and phone keyboards, length you can remember wins over density you cannot.</p>
+    <p>A random 10-character password with symbols carries about 65 bits of entropy but costs you a minute to type correctly. A five-word passphrase from the EFF 7,776-word list carries about 64.6 bits and reads like a sentence fragment. For master passwords and phone keyboards, length you can remember wins over density you cannot.</p>
     <h2>How the entropy math works</h2>
-    <p>Each word is a uniform pick from exactly 256 options, so every word contributes precisely log2(256) = 8 bits — six words give 48 bits, ten give 80. A trailing digit adds log2(10) ≈ 3.3 bits. Capitalization adds at most 1 bit per word and is honestly ignored in the estimate.</p>
+    <p>Each word is a uniform pick from the 7,776 options in the official EFF Large Wordlist, so every word contributes log2(7,776) ≈ 12.92 bits — four words give ~51.7 bits, six give ~77.5, and ten give ~129.2. A trailing digit adds log2(10) ≈ 3.32 bits. Capitalization is left out of the estimate to stay conservative.</p>
     <h2>Choosing your word count</h2>
-    <p>Security teams generally recommend 75-80 bits for high-value accounts (email, password manager, crypto), which means nine or ten words here. Four to five words (32-40 bits) is fine for throwaway logins where a reset costs nothing. For site logins that cap password length, use a character-based password generator instead.</p>
+    <p>Security teams generally recommend 75-80 bits for high-value accounts (email, password manager, crypto), which means six or seven words here (~77.5–90.5 bits). Three to four words (~39–52 bits) is only for low-stakes logins where a reset costs nothing. For site logins that cap password length, use a character-based password generator instead.</p>
     <h2>The mistakes that undo a good passphrase</h2>
     <p>Reusing one passphrase across sites, choosing words from a famous quote or song lyric (attackers test those first), or writing it on a sticky note. The generator draws with the Web Crypto API locally — nothing is transmitted, so the passphrase is only as exposed as the place you store it.</p>
   </section>
@@ -29,9 +29,9 @@ const en: ReactNode = (
 const es: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Por qué las palabras ganan a los símbolos</h2>
-    <p>Una contraseña aleatoria de 10 caracteres con símbolos ronda los 65 bits de entropía, pero te cuesta un minuto teclearla bien. Cinco palabras de una lista de 256 suman 40 bits y se leen como media frase. Para contraseñas maestras y teclados de móvil, la longitud que recuerdas gana a la densidad que no.</p>
+    <p>Una contraseña aleatoria de 10 caracteres con símbolos ronda los 65 bits de entropía, pero te cuesta un minuto teclearla bien. Cinco palabras de la lista EFF de 7.776 suman unos 64,6 bits y se leen como media frase. Para contraseñas maestras y teclados de móvil, la longitud que recuerdas gana a la densidad que no.</p>
     <h2>Cómo funciona la entropía</h2>
-    <p>Cada palabra se sortea uniformemente entre exactamente 256 opciones, así que aporta log2(256) = 8 bits — seis palabras dan 48, diez dan 80. Un dígito final añade log2(10) ≈ 3,3 bits. Capitalizar suma como mucho 1 bit por palabra y se ignora con honestidad.</p>
+    <p>Cada palabra se sortea uniformemente entre 7.776 opciones de la lista oficial EFF, así que aporta log2(7.776) ≈ 12,92 bits — seis palabras dan ~77,5 y siete ~90,5. Un dígito final añade log2(10) ≈ 3,32 bits. La mayúscula se excluye para ser conservadores.</p>
     <h2>Elegir cuántas palabras</h2>
     <p>Los equipos de seguridad suelen recomendar 75-80 bits para cuentas valiosas (correo, gestor de contraseñas, cripto): aquí, nueve o diez palabras. Cuatro o cinco (32-40 bits) bastan para inicios de sesión de usar y tirar. Si el sitio limita la longitud, usa un generador de contraseñas de caracteres.</p>
     <h2>Los errores que arruinan una buena frase</h2>
@@ -43,9 +43,9 @@ const es: ReactNode = (
 const de: ReactNode = (
   <section className="prose-content mt-10 max-w-3xl">
     <h2>Warum Wörter Symbole schlagen</h2>
-    <p>Ein zufälliges 10-Zeichen-Passwort mit Symbolen trägt rund 65 Bits Entropie, kostet dich aber eine Minute sauberen Tippens. Fünf Wörter aus einer 256-Wort-Liste bringen 40 Bits und lesen sich wie ein halber Satz. Für Master-Passwörter und Handytastaturen schlägt Merkbarkeit die Dichte.</p>
+    <p>Ein zufälliges 10-Zeichen-Passwort mit Symbolen trägt rund 65 Bits Entropie, kostet dich aber eine Minute sauberen Tippens. Fünf Wörter aus der 7.776-Wort-EFF-Liste bringen rund 64,6 Bits und lesen sich wie ein halber Satz. Für Master-Passwörter und Handytastaturen schlägt Merkbarkeit die Dichte.</p>
     <h2>Wie die Entropie rechnet</h2>
-    <p>Jedes Wort ist eine gleichmäßige Wahl aus genau 256 Optionen, trägt also log2(256) = 8 Bits bei — sechs Wörter geben 48, zehn 80. Eine Endziffer addiert log2(10) ≈ 3,3 Bits. Großschreibung bringt höchstens 1 Bit pro Wort und wird sauber ignoriert.</p>
+    <p>Jedes Wort ist eine gleichmäßige Wahl aus 7.776 Optionen der offiziellen EFF-Liste und trägt log2(7.776) ≈ 12,92 Bits bei — sechs Wörter geben ~77,5, sieben ~90,5. Eine Endziffer addiert log2(10) ≈ 3,32 Bits. Großschreibung wird konservativ ausgelassen.</p>
     <h2>Die Wortanzahl wählen</h2>
     <p>Für wertvolle Konten (Mail, Passwort-Manager, Krypto) empfehlen Sicherheitsteams meist 75-80 Bits — hier neun oder zehn Wörter. Vier bis fünf Wörter (32-40 Bits) reichen für Wegwerf-Logins. Begrenzt die Seite die Passwortlänge, nimm einen zeichenbasierten Passwort-Generator.</p>
     <h2>Die Fehler, die eine gute Passphrase ruinieren</h2>

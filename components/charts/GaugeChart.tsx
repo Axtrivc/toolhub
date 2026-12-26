@@ -2,10 +2,6 @@
 
 /**
  * 纯 SVG 半环仪表盘 - 零依赖,静态导出友好。
- *
- * 用途:把"落在哪个区间"一眼可见(BMI 4 区间、体脂率区间等)。
- * 特性:多色区带 + 指针(spring 转动)+ 当前值大字 + 区间说明;
- * reduced-motion 时指针直接就位;SSR 首帧渲染终态(值是确定性派生)。
  */
 
 import { ChartCard } from './chartKit'
@@ -26,7 +22,7 @@ export interface GaugeChartProps {
   zones: GaugeZone[]
   /** 中央大字格式化(默认原始数字) */
   formatValue?: (n: number) => string
-  /** 指针下方说明(如当前区间名;由调用方给出已本地化文本) */
+  /** 指针下方说明 */
   caption?: string
   /** 数值位置:默认保留在 SVG 指针区;below 移到图表下方 */
   valueLayout?: 'inside' | 'below'
@@ -38,17 +34,27 @@ const R = 78
 const START = Math.PI // 左端(180°)
 const END = 0 // 右端(0°)
 
+/** 区带撞车时按顺序取用的语义色板(蓝/绿/黄/橙/红/紫/青/灰) */
+const FALLBACK_SEMANTIC_COLORS = [
+  '#3b82f6', '#22c55e', '#eab308', '#f97316', '#ef4444', '#8b5cf6', '#06b6d4', '#64748b',
+]
+
 function pointAt(angle: number, radius: number): { x: number; y: number } {
   return { x: CX + radius * Math.cos(angle), y: CY - radius * Math.sin(angle) }
 }
 
-/** 在半环上画 [fracFrom, fracTo] 的弧路径(strokeWidth 承担带厚度) */
+/**
+ * 在半环上画 [fracFrom, fracTo] 的弧路径(strokeWidth 承担带厚度)。
+ * large-arc-flag 仅在弧度跨度 > 180°(即半环比例 > 1)时为 1 —— 旧代码误用 > 0.5,
+ * 使跨度 > 50% 半环的首段画成 360° 补弧绕到圆环下方,看起来像第一段断裂脱离主环。
+ */
 function arcPath(fracFrom: number, fracTo: number, radius: number): string {
+  if (fracTo <= fracFrom) return ''
   const a1 = START - fracFrom * Math.PI
   const a2 = START - fracTo * Math.PI
   const p1 = pointAt(a1, radius)
   const p2 = pointAt(a2, radius)
-  const large = fracTo - fracFrom > 0.5 ? 1 : 0
+  const large = a1 - a2 > Math.PI + 1e-9 ? 1 : 0
   return `M${p1.x.toFixed(2)},${p1.y.toFixed(2)} A${radius},${radius} 0 ${large} 1 ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`
 }
 
@@ -57,26 +63,42 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
   const clamped = Math.max(min, Math.min(max, Number.isFinite(value) ? value : min))
   const frac = (clamped - min) / range
 
+  // 图例与色带使用同一组互不重复的语义色:原色未与前面重复则保留,重复则依次补入语义色板
+  const zoneColors: string[] = []
+  const usedColors = new Set<string>()
+  zones.forEach((z, i) => {
+    let c = z.color
+    if (usedColors.has(c.toLowerCase())) {
+      c = FALLBACK_SEMANTIC_COLORS.find((sc) => !usedColors.has(sc.toLowerCase()))
+        ?? `hsl(${(i * 67) % 360} 70% 45%)`
+    }
+    usedColors.add(c.toLowerCase())
+    zoneColors.push(c)
+  })
+
   // 区带切分:每段占半环的比例
-  const segs: { fracFrom: number; fracTo: number; zone: GaugeZone }[] = []
+  const segs: { fracFrom: number; fracTo: number; color: string }[] = []
   let prev = min
-  for (const z of zones) {
+  for (let zi = 0; zi < zones.length; zi++) {
+    const z = zones[zi]
     const upTo = Math.min(z.upTo, max)
     if (upTo <= prev) continue
-    segs.push({ fracFrom: (prev - min) / range, fracTo: (upTo - min) / range, zone: z })
+    segs.push({ fracFrom: (prev - min) / range, fracTo: (upTo - min) / range, color: zoneColors[zi] })
     prev = upTo
   }
-  // 最后一段兜底延伸到 max
   if (segs.length > 0 && segs[segs.length - 1].fracTo < 1 && prev < max) {
     segs[segs.length - 1] = { ...segs[segs.length - 1], fracTo: 1 }
   }
 
-  // 当前值落在哪个区带(供指针小球取色)
+  // 当前值落在哪个区带(供数值取色)
+  const activeIdxRaw = zones.findIndex((z) => clamped < z.upTo)
+  const activeIdx = activeIdxRaw >= 0 ? activeIdxRaw : zones.length - 1
+  const activeColor = zoneColors[activeIdx] ?? 'rgb(var(--text))'
 
-  // 指针:从圆心出发的细长三角 + 圆心点;旋转角 = -90°(正上) + frac*180°
+  // 指针:仅扫过内环外侧窄带(半径 48→66),完全不进入中央数值区(半径 ≤ ~43),
+  // 任何旋转角度都不会遮挡数字;圆心与数值之间保持净距。
   const angleDeg = -90 + frac * 180
   const valueText = formatValue ? formatValue(clamped) : String(Math.round(clamped * 10) / 10)
-  // 中心数值画在 SVG 内、轴心圆点上方(带单位的长文案按长度降字号,避免越出弧内沿)
   const valueFontSize = valueText.length > 8 ? 15 : valueText.length > 5 ? 17 : 19
 
   return (
@@ -84,7 +106,6 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
       <div className="flex flex-col items-center">
         <div className="relative w-full max-w-[280px]">
           <svg viewBox="0 0 200 118" className="w-full" role="img" aria-label={`${title ?? 'gauge'}: ${valueText}`}>
-            {/* 底轨 */}
             <path
               d={arcPath(0, 1, R)}
               fill="none"
@@ -92,13 +113,12 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
               strokeWidth={14}
               strokeLinecap="butt"
             />
-            {/* 区带 */}
             {segs.map((s, i) => (
               <path
                 key={i}
                 d={arcPath(s.fracFrom, s.fracTo, R)}
                 fill="none"
-                stroke={s.zone.color}
+                stroke={s.color}
                 strokeWidth={14}
                 strokeLinecap="butt"
                 opacity={0.92}
@@ -116,14 +136,12 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
               style={{ transform: `rotate(${angleDeg}deg)`, transformOrigin: `${CX}px ${CY}px` }}
             >
               <polygon
-                points={`${CX},${CY - R + 20} ${CX - 3.2},${CY - 10} ${CX + 3.2},${CY - 10}`}
+                points={`${CX},${CY - 66} ${CX - 3.2},${CY - 48} ${CX + 3.2},${CY - 48}`}
                 fill="rgb(var(--text))"
               />
             </g>
-            <circle cx={CX} cy={CY} r={5} fill="rgb(var(--text))" />
-            <circle cx={CX} cy={CY} r={2} fill="rgb(var(--bg-card))" />
-            {/* 默认当前值:置于轴心圆点上方(与圆点顶部 y=99 留出间距),
-                画在指针之后并带卡片底色描边光晕,指针划过时数字与小数点仍完整可读 */}
+            <circle cx={CX} cy={CY} r={5} fill="rgb(var(--text))" pointerEvents="none" />
+            <circle cx={CX} cy={CY} r={2} fill="rgb(var(--bg-card))" pointerEvents="none" />
             {valueLayout === 'inside' && (
               <text
                 x={CX}
@@ -131,11 +149,12 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
                 textAnchor="middle"
                 fontSize={valueFontSize}
                 className="chart-number"
-                fill="rgb(var(--text))"
+                fill={activeColor}
                 stroke="rgb(var(--bg-card))"
                 strokeWidth={4}
                 strokeLinejoin="round"
                 paintOrder="stroke"
+                pointerEvents="none"
               >
                 {valueText}
               </text>
@@ -155,11 +174,10 @@ export function GaugeChart({ title, value, min, max, zones, formatValue, caption
             {caption}
           </p>
         )}
-        {/* 区带图例 */}
         <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1.5">
           {zones.map((z, i) => (
             <span key={i} className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: z.color }} aria-hidden="true" />
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: zoneColors[i] }} aria-hidden="true" />
               <span className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
                 {z.label}
               </span>

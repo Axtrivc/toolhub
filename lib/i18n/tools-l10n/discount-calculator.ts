@@ -9,7 +9,7 @@ export const discountCalculatorL10n: ToolL10n = {
   es: {
     formula: {
       formula: 'saved = price × discount%\nfinal = price × (1 − discount%)',
-      explain: 'Un descuento porcentual reduce el precio original. Con descuentos apilados aplícalos en secuencia — cada uno sobre el precio ya rebajado.',
+      explain: 'Un descuento porcentual reduce el precio original. Esta calculadora aplica un descuento por vez; para un segundo descuento introduce el precio ya rebajado.',
     },
     useCases: ['calcular el precio final y el ahorro tras un descuento', 'aplicar descuentos apilados (primero el primero, el resultado como nuevo precio)', 'obtener el precio original a partir del precio de oferta y el porcentaje', 'juzgar al comprar si un descuento realmente merece la pena'],
     faqs: [
@@ -39,7 +39,7 @@ export const discountCalculatorL10n: ToolL10n = {
   de: {
     formula: {
       formula: 'saved = price × discount%\nfinal = price × (1 − discount%)',
-      explain: 'Ein prozentualer Rabatt senkt den Originalpreis. Bei gestaffelten Rabatten nacheinander anwenden — jeder auf den bereits reduzierten Preis.',
+      explain: 'Ein prozentualer Rabatt senkt den Originalpreis. Der Rechner wendet einen Rabatt pro Durchlauf an; für einen zweiten Rabatt den reduzierten Preis neu eingeben.',
     },
     useCases: ['den Endpreis und die Ersparnis nach einem Rabatt berechnen', 'gestaffelte Rabatte anwenden (erst den ersten, das Ergebnis als neuer Preis)', 'den Originalpreis aus Angebotspreis und Prozentsatz zurückrechnen', 'beim Einkaufen beurteilen, ob ein Rabatt wirklich lohnt'],
     faqs: [

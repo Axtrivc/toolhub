@@ -8,7 +8,7 @@
 
 import type { ToolL10n } from '../tool-l10n'
 
-const FORMULA = 'FV = P × (1 + r/n)^(n·t) + PMT × [((1 + r/n)^(n·t) − 1) / (r/n)]'
+const FORMULA = 'FV = P × (1 + APY)^t + PMT × [((1 + r_m)^(12·t) − 1) / r_m],  r_m = (1 + APY)^(1/12) − 1'
 
 export const hysaCalculatorL10n: ToolL10n = {
 
@@ -75,7 +75,7 @@ export const hysaCalculatorL10n: ToolL10n = {
     ],
     formula: {
       formula: FORMULA,
-      explain: 'Crecimiento de una cuenta remunerada. P = depósito inicial, PMT = aportación mensual, r = TAE en decimal, n = capitalizaciones por año (365 si es diaria), t = años. El primer término compone el principal; el segundo, la serie de aportaciones.',
+      explain: 'Crecimiento de una cuenta remunerada. P = depósito inicial, PMT = aportación mensual, APY = TAE (rendimiento efectivo anual), r_m = (1 + APY)^(1/12) − 1, t = años. El primer término compone el principal; el segundo, la serie de aportaciones.',
     },
   },
 
@@ -140,7 +140,7 @@ export const hysaCalculatorL10n: ToolL10n = {
     ],
     formula: {
       formula: FORMULA,
-      explain: 'Wachstumsformel für Tagesgeld. P = Startkapital, PMT = Monatseinzahlung, r = APY als Dezimalzahl, n = Zinsperioden pro Jahr (365 bei täglicher Verzinsung), t = Jahre. Der erste Term verzinst das Startkapital, der zweite die Einzahlungsreihe.',
+      explain: 'Wachstumsformel für Tagesgeld. P = Startkapital, PMT = Monatseinzahlung, APY = effektive Jahresrendite, r_m = (1 + APY)^(1/12) − 1, t = Jahre. Der erste Term verzinst das Startkapital, der zweite die Einzahlungsreihe.',
     },
   },
 }

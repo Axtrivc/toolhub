@@ -7,6 +7,19 @@ import { CopyButton } from '@/components/CopyButton'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { RobotsTxtGeneratorL10n } from '@/lib/i18n/tools-l10n/robots-txt-generator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
+
+/** 仅 AI 训练数据采集爬虫:Block AI training 预设只拦这 7 个 */
+const AI_TRAINING_BOTS = [
+  'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent',
+] as const
+
+/** AI 搜索/问答引用爬虫:Block AI training 明确放行,Block all AI 才拦截 */
+const AI_SEARCH_BOTS = ['PerplexityBot', 'OAI-SearchBot', 'Claude-SearchBot'] as const
+
+/** Block all AI 覆盖的全部 AI 相关爬虫(训练 + 搜索引用 + 其他常见 AI 爬虫) */
+const ALL_AI_BOTS = [...new Set<string>([...AI_TRAINING_BOTS, ...AI_SEARCH_BOTS, 'Cohere-ai', 'Amazonbot'])]
+
 
 const tui = makeRegistryTui({ 'robots-txt-generator': RobotsTxtGeneratorL10n })
 
@@ -33,7 +46,7 @@ export function RobotsTxtGeneratorClient() {
   const [sitemapUrl, setSitemapUrl] = useState('https://example.com/sitemap.xml')
   const [crawlDelay, setCrawlDelay] = useState('')
   const [rules, setRules] = useState<RobotRule[]>([
-    mkRule('*', '/', '/admin/'),
+    mkRule('*', '', '/admin/'),
   ])
 
   const applyPreset = (p: string) => {
@@ -41,39 +54,35 @@ export function RobotsTxtGeneratorClient() {
     if (p === 'allowAll') setRules([mkRule('*', '/', '')])
     else if (p === 'blockAll') setRules([mkRule('*', '', '/')])
     else if (p === 'blockAi') {
-      // 全站常规抓取 + 逐一封禁 AI 训练爬虫(训练数据采集,不影响搜索)
+      // Block AI training:只拦 7 个训练爬虫,并显式放行 PerplexityBot / OAI-SearchBot / Claude-SearchBot;
+      // 不生成任何 User-agent: * 规则块(更不会有空块)。
       setRules([
-        mkRule('*', '/', '/admin/'),
-        ...AI_CRAWLER_BOTS.map((b) => mkRule(b, '', '/')),
+        ...AI_TRAINING_BOTS.map((b) => mkRule(b, '', '/')),
+        ...AI_SEARCH_BOTS.map((b) => mkRule(b, '/', '')),
       ])
-    } else if (p === 'searchNotAi') {
-      // 「允许搜索索引,屏蔽 AI 训练」:Googlebot/Bing 等正常收录,
-      // Google-Extended 只挡 Gemini 训练不挡搜索,其余 AI 爬虫全封
-      setRules([
-        mkRule('*', '/', ''),
-        ...AI_CRAWLER_BOTS.map((b) => mkRule(b, '', '/')),
-      ])
-    } else setRules([mkRule('*', '/', '/admin/')])
+    } else if (p === 'blockAllAi') {
+      // Block all AI:训练爬虫 + 搜索/引用 AI 爬虫全部 Disallow: /
+      setRules(ALL_AI_BOTS.map((b) => mkRule(b, '', '/')))
+    } else setRules([mkRule('*', '', '/admin/')])
   }
 
   const output = useMemo(() => {
-    // 清洗换行:防止规则/URL 里混入的换行符把单条指令拆成多行,破坏 robots.txt 结构
     const clean = (s: string) => s.replace(/[\r\n]+/g, ' ').trim()
     const blocks = rules
       .map((r) => {
         const agent = clean(r.agent)
         const disallow = clean(r.disallow)
         const allow = clean(r.allow)
+        // 空 User-agent(或既无 Disallow 也无 Allow 的空规则行)不输出,杜绝空的 User-agent: * 块
+        if (!agent || (!disallow && !allow)) return null
         const lines = [`User-agent: ${agent}`]
         if (disallow) lines.push(`Disallow: ${disallow}`)
-        if (allow && allow !== '/') lines.push(`Allow: ${allow}`)
-        else if (allow === '/' && disallow === '/') lines.push('Allow: /')
+        if (allow) lines.push(`Allow: ${allow}`)
         return lines.join('\n')
       })
+      .filter((b): b is string => b !== null)
       .join('\n\n')
     const parts = [blocks]
-    // Crawl-delay 只接受非负整秒:乱码/负数/纯 0 不写进产物(静默丢弃该行,
-    // 预览即时可见),避免生成带非法指令的 robots.txt
     const delay = Math.floor(Number(clean(crawlDelay)))
     if (Number.isFinite(delay) && delay > 0) parts.push(`Crawl-delay: ${delay}`)
     if (clean(sitemapUrl)) parts.push(`Sitemap: ${clean(sitemapUrl)}`)
@@ -90,8 +99,8 @@ export function RobotsTxtGeneratorClient() {
           ['standard', L('presetStandard', 'Standard site')],
           ['allowAll', L('presetAllowAll', 'Allow everything')],
           ['blockAll', L('presetBlockAll', 'Block everything')],
-          ['blockAi', L('presetBlockAi', 'Block AI crawlers')],
-          ['searchNotAi', L('presetSearchNotAi', 'Allow search, block AI training')],
+          ['blockAi', L('presetBlockAi', 'Block AI training')],
+          ['blockAllAi', L('presetBlockAllAi', 'Block all AI')],
         ] as const).map(([key, label]) => (
           <button
             key={key} type="button" onClick={() => applyPreset(key)}
@@ -121,8 +130,17 @@ export function RobotsTxtGeneratorClient() {
         </div>
       </div>
 
-      {/* 规则编辑 */}
-      <div className="space-y-3">
+      {/* 规则编辑:桌面端列标题与下方输入列 1:1 对齐 */}
+      <div className="space-y-2">
+        <div
+          className="hidden grid-cols-[1fr_1fr_1fr_auto] gap-3 px-3 text-xs font-semibold uppercase tracking-wide sm:grid"
+          style={{ color: 'rgb(var(--text-muted))' }}
+        >
+          <span>{L('agentLabel', 'User-agent')}</span>
+          <span>{L('disallowHeader', 'Disallow path')}</span>
+          <span>{L('allowHeader', 'Allow path')}</span>
+          <span>{L('actionsHeader', 'Actions')}</span>
+        </div>
         {rules.map((r) => (
           <div key={r.id} className="grid grid-cols-1 gap-3 rounded-lg border p-3 sm:grid-cols-[1fr_1fr_1fr_auto]" style={{ borderColor: 'rgb(var(--border))' }}>
             <input id={`rt-agent-${r.id}`} aria-label={L('agentLabel', 'User-agent')} value={r.agent}
@@ -139,15 +157,16 @@ export function RobotsTxtGeneratorClient() {
               style={{ borderColor: 'rgb(var(--border-strong))', backgroundColor: 'rgb(var(--bg-card))', color: 'rgb(var(--text))' }} />
             <button type="button"
               onClick={() => {
-                // A-5 焦点流:删除规则后焦点落到相邻规则的首个输入框,避免丢到 body
                 const idx = rules.findIndex((x) => x.id === r.id)
                 const neighbor = rules[idx + 1] ?? rules[idx - 1]
                 setRules(rules.filter((x) => x.id !== r.id))
                 if (neighbor) requestAnimationFrame(() => document.getElementById(`rt-agent-${neighbor.id}`)?.focus())
               }}
               aria-label={L('removeRule', 'Remove rule')}
-              className="rounded-lg px-3 text-sm text-muted-ink hover:text-red-500 dark:text-muted-ink" disabled={rules.length <= 1}>
-              ✕
+              className="inline-flex items-center justify-center rounded-lg px-3 text-sm text-slate-400 hover:text-red-500 disabled:opacity-40 dark:text-slate-500" disabled={rules.length <= 1}>
+              <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" />
+              </svg>
             </button>
           </div>
         ))}
@@ -160,14 +179,13 @@ export function RobotsTxtGeneratorClient() {
       {/* 输出预览 */}
       <div>
         <div className="mb-2 flex items-center justify-between">
-          {/* 只读预览标题(非表单控件标签):不能用 <label>,它没有可关联的控件 */}
           <span className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>{L('outputLabel', 'robots.txt')}</span>
           <CopyButton value={output} />
         </div>
         <pre data-code-output className="overflow-x-auto rounded-lg border p-4 font-mono text-sm whitespace-pre-wrap" style={{ borderColor: 'rgb(var(--border))', backgroundColor: 'rgb(var(--bg-subtle))', color: 'rgb(var(--text))' }}>{output}</pre>
       </div>
       <ResultActions summary={output} filename="robots.txt" downloadContent={output} mime="text/plain;charset=utf-8;" />
-      <CalculatorNote>{L('note', '🤖 Place this file at your domain root (example.com/robots.txt). Google ignores Crawl-delay; Bing and Yandex honor it. The AI presets block the 2026 training crawlers (GPTBot, ClaudeBot, PerplexityBot, Bytespider, Google-Extended, Applebot-Extended, Cohere-ai, Amazonbot) — operators currently honor robots.txt. Google-Extended blocks Gemini training without affecting Google Search.')}</CalculatorNote>
+      <CalculatorNote>{L('note', '🤖 Place this file at your domain root (example.com/robots.txt). "Block AI training" blocks only GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider, and Meta-ExternalAgent while explicitly allowing PerplexityBot, OAI-SearchBot, and Claude-SearchBot so AI search citations still work. "Block all AI" blocks training and AI search bots alike. Empty rule rows are never emitted as empty User-agent: * blocks.')}</CalculatorNote>
     </div>
   )
 }

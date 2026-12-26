@@ -26,8 +26,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // 无需屏蔽的页面留空;未来如有不想收录的页面在此加,例如:
-        // disallow: ['/admin/', '/draft/'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

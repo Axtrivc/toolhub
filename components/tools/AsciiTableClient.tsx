@@ -5,6 +5,18 @@ import { CalculatorNote } from '../calculator/CalculatorField'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { AsciiTableL10n } from '@/lib/i18n/tools-l10n/ascii-table'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
+
+const CTRL_DESCRIPTIONS: Record<number, string> = {
+  0: 'Null', 1: 'Start of Heading', 2: 'Start of Text', 3: 'End of Text', 4: 'End of Transmission',
+  5: 'Enquiry', 6: 'Acknowledge', 7: 'Bell', 8: 'Backspace', 9: 'Horizontal Tab', 10: 'Line Feed',
+  11: 'Vertical Tab', 12: 'Form Feed', 13: 'Carriage Return', 14: 'Shift Out', 15: 'Shift In',
+  16: 'Data Link Escape', 17: 'Device Control 1 (XON)', 18: 'Device Control 2', 19: 'Device Control 3 (XOFF)',
+  20: 'Device Control 4', 21: 'Negative Acknowledge', 22: 'Synchronous Idle', 23: 'End of Transmission Block',
+  24: 'Cancel', 25: 'End of Medium', 26: 'Substitute', 27: 'Escape', 28: 'File Separator',
+  29: 'Group Separator', 30: 'Record Separator', 31: 'Unit Separator', 127: 'Delete',
+}
+
 
 const tui = makeRegistryTui({ 'ascii-table': AsciiTableL10n })
 
@@ -21,7 +33,7 @@ function buildAsciiRows(): AsciiRow[] {
       bin: i.toString(2).padStart(8, '0'),
       oct: i.toString(8).padStart(3, '0'),
       // 127(DEL)与 0-31 同为不可打印控制符:空字符格 + 名称标注(note 中对 DEL 的承诺)
-      ch: i === 32 ? '(space)' : i < 32 || i === 127 ? '' : String.fromCharCode(i),
+      ch: i === 32 ? '(space)' : i < 32 ? ctrlNames[i] : i === 127 ? 'DEL' : String.fromCharCode(i),
       name: i < 32 ? ctrlNames[i] : i === 127 ? 'DEL' : undefined,
     })
   }
@@ -73,7 +85,17 @@ export function AsciiTableClient() {
                 <td className="px-3 py-1.5" style={{ color: 'rgb(var(--text))' }}>0x{r.hex}</td>
                 <td className="px-3 py-1.5" style={{ color: 'rgb(var(--text-subtle))' }}>{r.oct}</td>
                 <td className="px-3 py-1.5" style={{ color: 'rgb(var(--text-subtle))' }}>{r.bin}</td>
-                <td className="px-3 py-1.5" style={{ color: 'rgb(var(--text))' }}>{r.name ? `␃ ${r.name}` : r.ch}</td>
+                <td className="px-3 py-1.5" style={{ color: 'rgb(var(--text))' }}>
+                  {r.name ? (
+                    <span
+                      className="inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide"
+                      title={CTRL_DESCRIPTIONS[r.dec] ?? r.name}
+                      style={{ backgroundColor: 'rgb(var(--bg-subtle))', borderColor: 'rgb(var(--border))' }}
+                    >
+                      {r.name}
+                    </span>
+                  ) : r.ch}
+                </td>
               </tr>
             ))}
           </tbody>

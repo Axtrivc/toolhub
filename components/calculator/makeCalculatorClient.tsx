@@ -256,8 +256,22 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
     // 结果区切换为 A/B 并排对比表 + 主结果 Delta 差额徽章。
     const [compareOn, setCompareOn] = useState(false)
     const [bValues, setBValues] = useState<Record<string, string>>({})
+    const applyFieldValue = (
+      prev: Record<string, string>,
+      key: string,
+      v: string,
+    ): Record<string, string> => {
+      const next = { ...prev, [key]: v }
+      const group = config.inputs.find((f) => f.key === key)?.exclusiveGroup
+      if (group && v.trim() !== '') {
+        for (const f of config.inputs) {
+          if (f.key !== key && f.exclusiveGroup === group) next[f.key] = ''
+        }
+      }
+      return next
+    }
     const setBValue = (key: string, v: string) =>
-      setBValues((prev) => ({ ...prev, [key]: v }))
+      setBValues((prev) => applyFieldValue(prev, key, v))
     // B 首次激活时置为 A 的克隆;再次激活(退出后又开)重新克隆当前 A
     const activateCompare = () => {
       setBValues({ ...values })
@@ -322,7 +336,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
     const setValue = (key: string, v: string) => {
       setDirty(true)
       setDraftRestored(false)
-      setValues((prev) => ({ ...prev, [key]: v }))
+      setValues((prev) => applyFieldValue(prev, key, v))
     }
 
     // 一键重置回出厂默认值(全站此前无任何清空入口,只能逐字段手删);
@@ -406,17 +420,27 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
     // 避免构建期与访问期 now 不同导致的水合不一致。
     const [nowDerived, setNowDerived] = useState<Record<string, string>>({})
     useEffect(() => {
-      if (!config.deriveNow) return
-      try {
-        setNowDerived(config.deriveNow(values, locale))
-      } catch {
-        setNowDerived({})
+      const deriveNow = config.deriveNow
+      if (!deriveNow) return
+      const run = () => {
+        try {
+          setNowDerived(deriveNow(values, locale))
+        } catch {
+          setNowDerived({})
+        }
       }
+      run()
+      const timer = setInterval(run, 60_000)
+      return () => clearInterval(timer)
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [values, locale])
+    }, [values, locale, config])
     const mergedResults = useMemo(
       () => ({ ...results, ...nowDerived }),
       [results, nowDerived],
+    )
+    const activeOutputs = useMemo(
+      () => (config.outputsForValues ? config.outputsForValues(values) : config.outputs),
+      [config, values],
     )
 
     // series/compare 派生数据 memo:值/语言未变时不重跑(如 360 期摊销全表),
@@ -490,10 +514,12 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
 
     // 结果摘要(纯文本) - 供 Copy Summary 用。只在有结果且非错误占位时生成。
     const summary = useMemo(() => {
-      const inputLines = config.inputs.map(
-        (f) => `  ${inLabel(f.key, f.label)}: ${values[f.key] ?? ''}${f.suffix ? inSuffix(f.key, f.suffix) : ''}`,
-      )
-      const resultLines = config.outputs.map(
+      const inputLines = config.inputs
+        .filter((f) => !f.visibleIf || f.visibleIf(values))
+        .map(
+          (f) => `  ${inLabel(f.key, f.label)}: ${values[f.key] ?? ''}${f.suffix ? inSuffix(f.key, f.suffix) : ''}`,
+        )
+      const resultLines = activeOutputs.map(
         (o) => `  ${outLabel(o.key, o.label)}: ${mergedResults[o.key] ?? '—'}`,
       )
       return [
@@ -504,7 +530,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
         ...resultLines,
       ].join('\n')
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [config, values, mergedResults, locale])
+    }, [config, values, mergedResults, activeOutputs, locale])
 
     // CSV 导出内容(纯字符串) - 输入与结果三列表格,Excel/Sheets 可直接打开。
     // 实际下载交给 ResultActions(它接受 downloadContent),这里只生成内容。
@@ -512,12 +538,12 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
     const csvContent = useMemo(() => {
       const rows: string[][] = [
         [L('csvField', 'Field'), L('csvType', 'Type'), L('csvValue', 'Value')],
-        ...config.inputs.map((f) => [
+        ...config.inputs.filter((f) => !f.visibleIf || f.visibleIf(values)).map((f) => [
           inLabel(f.key, f.label),
           L('csvInput', 'Input'),
           `${values[f.key] ?? ''}${f.suffix ? inSuffix(f.key, f.suffix) : ''}`,
         ]),
-        ...config.outputs.map((o) => [
+        ...activeOutputs.map((o) => [
           outLabel(o.key, o.label),
           L('csvResult', 'Result'),
           mergedResults[o.key] ?? '—',
@@ -525,7 +551,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
       ]
       return '\uFEFF' + rows.map((r) => r.map(csvEscape).join(',')).join('\n')
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [config, values, mergedResults, locale])
+    }, [config, values, mergedResults, activeOutputs, locale])
 
     const downloadFilename = config.slug
       ? `${config.slug}-result.csv`
@@ -545,7 +571,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
       io.observe(el)
       return () => io.disconnect()
     }, [])
-    const highlightOut = config.outputs.find((o) => o.highlight)
+    const highlightOut = activeOutputs.find((o) => o.highlight)
     const highlightValue = highlightOut ? mergedResults[highlightOut.key] : undefined
     // 主结果是否错误态:compute 用 "⚠️ 文案" 表达校验失败。
     // 此前错误被渲染成主色渐变大字卡,视觉上像正确答案;现降级为红色错误卡。
@@ -713,6 +739,44 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
       )
     }
 
+    const renderInputSection = (
+      vals: Record<string, string>,
+      setV: (key: string, v: string) => void,
+      idPrefix = '',
+    ) => {
+      const isVisible = (f: (typeof config.inputs)[number]) => !f.visibleIf || f.visibleIf(vals)
+      if (config.inputGroups && config.inputGroups.length > 0) {
+        return (
+          <div className={`grid grid-cols-1 gap-4 ${config.inputGroups.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+            {config.inputGroups.map((group, gi) => {
+              const groupFields = group.keys
+                .map((k) => config.inputs.find((f) => f.key === k))
+                .filter((f): f is (typeof config.inputs)[number] => Boolean(f) && isVisible(f!))
+              if (groupFields.length === 0) return null
+              return (
+                <div
+                  key={gi}
+                  data-input-group={group.title}
+                  className="space-y-3 rounded-xl border p-4"
+                  style={{ borderColor: 'rgb(var(--border-strong))', backgroundColor: 'rgb(var(--bg-card))' }}
+                >
+                  <div className="text-sm font-semibold" style={{ color: 'rgb(var(--text))' }}>{L(`inputGroup.${gi}`, group.title)}</div>
+                  <div className="space-y-3">
+                    {groupFields.map((f) => renderInputField(f, vals, setV, idPrefix))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )
+      }
+      return (
+        <div className="grid grid-cols-1 gap-4 rounded-lg p-4 sm:grid-cols-2" style={{ backgroundColor: 'rgb(var(--bg-subtle))' }}>
+          {config.inputs.filter(isVisible).map((f) => renderInputField(f, vals, setV, idPrefix))}
+        </div>
+      )
+    }
+
     return (
       <div className="space-y-6">
         {/* 输入区 + 右上角 Load Sample / Reset 按钮 */}
@@ -768,9 +832,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
         )}
 
         {/* 输入网格(Scenario A):字段渲染器与 B 面板共用 */}
-        <div className="grid grid-cols-1 gap-4 rounded-lg p-4 sm:grid-cols-2" style={{ backgroundColor: 'rgb(var(--bg-subtle))' }}>
-          {config.inputs.map((f) => renderInputField(f, values, setValue))}
-        </div>
+        {renderInputSection(values, setValue)}
 
         {/* ── Scenario B 面板(allowCompare 激活后)──
             克隆 A 参数后独立微调;与 A 同款字段渲染器,仅 id 前缀不同 */}
@@ -798,9 +860,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
                 {L('compareSync', '⟲ Copy A → B')}
               </button>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {config.inputs.map((f) => renderInputField(f, bValues, setBValue, 'cmp-'))}
-            </div>
+            {renderInputSection(bValues, setBValue, 'cmp-')}
           </div>
         )}
 
@@ -878,7 +938,7 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
                   </tr>
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: 'rgb(var(--border))' }}>
-                  {config.outputs.map((o) => {
+                  {activeOutputs.map((o) => {
                     const aV = mergedResults[o.key] ?? '—'
                     const bV = bResults[o.key] ?? '—'
                     const d = deltaOf(aV, bV)
@@ -923,10 +983,10 @@ export function makeCalculatorClient(config: CalculatorConfig): ComponentType {
         <div
           ref={highlightIsError ? undefined : resultsRef}
           className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${
-            config.outputs.length > 8 ? 'lg:grid-cols-4' : config.outputs.length > 4 ? 'lg:grid-cols-3' : ''
+            activeOutputs.length > 8 ? 'lg:grid-cols-4' : activeOutputs.length > 4 ? 'lg:grid-cols-3' : ''
           }`}
         >
-          {config.outputs.map((o) => {
+          {activeOutputs.map((o) => {
             // 错误态时跳过主结果(已在上方红卡单独渲染)
             if (highlightIsError && o === highlightOut) return null
             return (

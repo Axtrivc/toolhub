@@ -8,7 +8,7 @@
 
 import type { ToolL10n } from '../tool-l10n'
 
-const FORMULA = 'Maturity = P × (1 + r/n)^(n·t) · Penalty = P × (r/12) × penalty months'
+const FORMULA = 'Maturity = P × (1 + APY)^t · Penalty = P × r_m × penalty months (r_m = (1 + APY)^(1/12) − 1)'
 
 export const cdCalculatorL10n: ToolL10n = {
 
@@ -54,7 +54,7 @@ export const cdCalculatorL10n: ToolL10n = {
       'cmpseg.1': 'Intereses conservados',
       'cmpseg.2': 'Penalización perdida',
       'chartTitle': 'Mantener hasta vencimiento vs Retirada anticipada',
-      'note': '💰 En la mayoría de bancos de EE. UU., las penalizaciones por retirada anticipada se cobran sobre los intereses generados (nunca sobre el capital) — normalmente 3 meses de interés en CDs cortos y hasta 12 en plazos de 5 años. El deslizador «Retirada anticipada en el» permite simular romper el CD a mitad de plazo. El 4,5 % por defecto refleja una TAE típica de los mejores CD a 1 año (en Bankrate, entre el 4,05 % y el 5,00 %, tipos actualizados del 4 al 10 dic 2026; revisado 2026-12).',
+      'note': '💰 Las penalizaciones por retirada anticipada se descuentan primero de los intereses generados; si no bastan, la mayoría de los bancos descuenta el resto del capital — normalmente 3 meses de interés en CDs cortos y hasta 12 en plazos de 5 años. El deslizador «Retirada anticipada en el» permite simular romper el CD a mitad de plazo.',
     },
     useCases: [
       'comparar un CD de 12 meses al 4,6 % con uno de 18 meses al 4,3 %: 25.000 € rinden unos 1.175 € frente a 1.660 €',
@@ -65,7 +65,7 @@ export const cdCalculatorL10n: ToolL10n = {
     faqs: [
       {
         q: '¿Cómo se capitaliza el interés de un CD?',
-        a: 'La mayoría capitaliza diaria o mensualmente y paga todo al vencimiento. El valor final sigue A = P × (1 + r/n)^(n·t), con n la frecuencia de capitalización y t el plazo en años — la calculadora expone los tres parámetros.',
+        a: 'La mayoría capitaliza diaria o mensualmente y paga todo al vencimiento. El valor final sigue M = P × (1 + APY)^t, porque la TAE ya es el rendimiento efectivo anual y no depende de la frecuencia interna de capitalización.',
       },
       {
         q: '¿Cuál es la penalización típica por retirar antes?',
@@ -82,7 +82,7 @@ export const cdCalculatorL10n: ToolL10n = {
     ],
     formula: {
       formula: FORMULA,
-      explain: 'Valor al vencimiento con r = tipo anual, n = frecuencia de capitalización, t = plazo en años. Un retiro anticipado conserva los intereses devengados menos la penalización, que los bancos expresan en meses de interés sobre el capital — el capital nunca se toca.',
+      explain: 'Valor al vencimiento con r = tipo anual, n = frecuencia de capitalización, t = plazo en años. Un retiro anticipado deduce primero la penalización de los intereses devengados; si los intereses no cubren la penalización, la mayoría de los bancos descuenta la diferencia del principal.',
     },
   },
 
@@ -126,7 +126,7 @@ export const cdCalculatorL10n: ToolL10n = {
       'cmpseg.1': 'Behaltene Zinsen',
       'cmpseg.2': 'Verlorene Strafzinsen',
       'chartTitle': 'Halten bis Fälligkeit vs. Vorzeitige Auszahlung',
-      'note': '💰 Bei den meisten US-Banken gehen Strafzinsen von den aufgelaufenen Zinsen ab (nie vom Kapital) — typisch 3 Monatszinsen bei kurzen Laufzeiten und bis zu 12 bei fünf Jahren. Mit dem Schieberegler »Vorzeitige Auszahlung bei« lässt sich durchspielen, was eine Kündigung mitten in der Laufzeit kostet. Die voreingestellten 4,5 % entsprechen einem typischen Spitzen-APY für 1-Jahres-CDs (bei Bankrate 4,05-5,00 %, Zinsen aktualisiert 4.-10. Dez. 2026; geprüft 2026-12).',
+      'note': '💰 Strafzinsen werden zuerst von den aufgelaufenen Zinsen abgezogen; reichen diese nicht aus, ziehen die meisten Banken den Rest vom Kapital ab — typisch 3 Monatszinsen bei kurzen Laufzeiten und bis zu 12 bei fünf Jahren. Mit dem Schieberegler »Vorzeitige Auszahlung bei« lässt sich durchspielen, was eine Kündigung mitten in der Laufzeit kostet.',
     },
     useCases: [
       'zwölfmonatige CD mit 4,6 % gegen 18 Monate mit 4,3 % rechnen: 25.000 € bringen rund 1.175 € gegen 1.660 € Zinsen',
@@ -137,7 +137,7 @@ export const cdCalculatorL10n: ToolL10n = {
     faqs: [
       {
         q: 'Wie wird der Zins bei einer CD verzinst?',
-        a: 'Die meisten CDs verzinsen täglich oder monatlich und zahlen am Ende alles aus. Der Fälligkeitswert folgt A = P × (1 + r/n)^(n·t) mit n als Zinsfrequenz und t als Laufzeit in Jahren — alle drei Parameter sind im Tool einstellbar.',
+        a: 'Die meisten CDs verzinsen täglich oder monatlich und zahlen am Ende alles aus. Der Fälligkeitswert folgt M = P × (1 + APY)^t, weil der APY bereits der effektive Jahreszins ist und nicht von der internen Zinsfrequenz abhängt.',
       },
       {
         q: 'Was kostet eine vorzeitige Kündigung?',
@@ -154,7 +154,7 @@ export const cdCalculatorL10n: ToolL10n = {
     ],
     formula: {
       formula: FORMULA,
-      explain: 'Fälligkeitswert mit r = Jahreszins, n = Zinsfrequenz, t = Laufzeit in Jahren. Beim vorzeitigen Exit bleiben die angefallenen Zinsen minus Strafe — Banken rechnen sie als Monatszinsen aufs Kapital; das Kapital selbst bleibt unangetastet.',
+      explain: 'Fälligkeitswert mit r = Jahreszins, n = Zinsfrequenz, t = Laufzeit in Jahren. Beim vorzeitigen Exit wird die Strafe zuerst von den aufgelaufenen Zinsen abgezogen; reichen die Zinsen nicht aus, ziehen die meisten Banken den Rest vom Kapital ab.',
     },
   },
 }

@@ -26,9 +26,6 @@ const en: ReactNode = (
         <li>
           <strong>Hot/humid climates:</strong> add 10-20%
         </li>
-        <li>
-          <strong>Pregnancy or breastfeeding:</strong> add 300-700 ml
-        </li>
         <li>Coffee, tea, and food all count toward your total water intake</li>
       </ul>
     </div>
@@ -76,9 +73,6 @@ const es: ReactNode = (
         <li>
           <strong>Climas calurosos/húmedos:</strong> añade un 10-20 %
         </li>
-        <li>
-          <strong>Embarazo o lactancia:</strong> añade 300-700 ml
-        </li>
         <li>El café, el té y la comida cuentan para tu ingesta total de agua</li>
       </ul>
     </div>
@@ -125,9 +119,6 @@ const de: ReactNode = (
         </li>
         <li>
           <strong>Heiße/feuchte Klimate:</strong> plus 10-20 %
-        </li>
-        <li>
-          <strong>Schwangerschaft oder Stillzeit:</strong> plus 300-700 ml
         </li>
         <li>Kaffee, Tee und Essen zählen alle zur gesamten Wasseraufnahme</li>
       </ul>

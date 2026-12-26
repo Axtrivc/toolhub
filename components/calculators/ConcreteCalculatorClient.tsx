@@ -24,15 +24,15 @@ export const ConcreteCalculatorClient = makeCalculatorClient({
       { label: 'Round column', value: 'column' },
       { label: 'Steps', value: 'steps' },
     ]},
-    { key: 'length', label: 'Length', suffix: 'ft', default: '10', slider: { min: 1, max: 120, step: 0.5 } },
-    { key: 'width', label: 'Width', suffix: 'ft', default: '8', slider: { min: 1, max: 120, step: 0.5 } },
-    { key: 'thickness', label: 'Thickness', suffix: 'in', default: '4', slider: { min: 1, max: 24, step: 0.5 } },
-    { key: 'diameter', label: 'Column diameter', suffix: 'in', default: '12', slider: { min: 4, max: 60, step: 1 } },
-    { key: 'height', label: 'Column height', suffix: 'ft', default: '3', slider: { min: 0.5, max: 20, step: 0.5 } },
-    { key: 'quantity', label: 'Columns', default: '1', slider: { min: 1, max: 60, step: 1 } },
-    { key: 'run', label: 'Step tread run', suffix: 'in', default: '11', slider: { min: 6, max: 18, step: 0.5 } },
-    { key: 'rise', label: 'Step rise', suffix: 'in', default: '7', slider: { min: 4, max: 12, step: 0.5 } },
-    { key: 'stepCount', label: 'Number of steps', default: '4', slider: { min: 1, max: 24, step: 1 } },
+    { key: 'length', label: 'Length', suffix: 'ft', default: '10', visibleIf: (v) => v.shape === 'slab', slider: { min: 1, max: 120, step: 0.5 } },
+    { key: 'width', label: 'Width', suffix: 'ft', default: '8', visibleIf: (v) => v.shape === 'slab' || v.shape === 'steps', slider: { min: 1, max: 120, step: 0.5 } },
+    { key: 'thickness', label: 'Thickness', suffix: 'in', default: '4', visibleIf: (v) => v.shape === 'slab', slider: { min: 1, max: 24, step: 0.5 } },
+    { key: 'diameter', label: 'Column diameter', suffix: 'in', default: '12', visibleIf: (v) => v.shape === 'column', slider: { min: 4, max: 60, step: 1 } },
+    { key: 'height', label: 'Column height', suffix: 'ft', default: '3', visibleIf: (v) => v.shape === 'column', slider: { min: 0.5, max: 20, step: 0.5 } },
+    { key: 'quantity', label: 'Columns', default: '1', visibleIf: (v) => v.shape === 'column', slider: { min: 1, max: 60, step: 1 } },
+    { key: 'run', label: 'Step tread run', suffix: 'in', default: '11', visibleIf: (v) => v.shape === 'steps', slider: { min: 6, max: 18, step: 0.5 } },
+    { key: 'rise', label: 'Step rise', suffix: 'in', default: '7', visibleIf: (v) => v.shape === 'steps', slider: { min: 4, max: 12, step: 0.5 } },
+    { key: 'stepCount', label: 'Number of steps', default: '4', visibleIf: (v) => v.shape === 'steps', slider: { min: 1, max: 24, step: 1 } },
     { key: 'waste', label: 'Waste margin', suffix: '%', default: '10', slider: { min: 0, max: 25, step: 1 } },
   ],
   outputs: [
@@ -55,9 +55,13 @@ export const ConcreteCalculatorClient = makeCalculatorClient({
     } else if (v.shape === 'steps') {
       const run = toNumStrict(v.run), rise = toNumStrict(v.rise), w = toNumStrict(v.width)
       const n = Math.max(1, Math.round(toNum(v.stepCount)))
-      if (!(run > 0) || !(rise > 0) || !(w > 0)) ok = false
-      // 每级踏步 ≈ 直角三角棱柱:run×rise/2(in²)×宽(ft)÷144 → ft³
-      else ft3 = ((run * rise) / 2) * (w / 144) * n
+      if (!(run > 0) || !(rise > 0) || !(w > 0) || n < 1) ok = false
+      // 实心台阶(含下方填实部分):第 k 级截面积为 (n - k + 1) × run × rise 之和
+      // volumeCuIn = widthIn × runIn × riseIn × (n × (n + 1) / 2),÷1728 → ft³
+      else {
+        const widthIn = w * 12
+        ft3 = (widthIn * run * rise * ((n * (n + 1)) / 2)) / 1728
+      }
     } else {
       const l = toNumStrict(v.length), w = toNumStrict(v.width), t = toNumStrict(v.thickness)
       if (!(l > 0) || !(w > 0) || !(t > 0)) ok = false
@@ -72,7 +76,7 @@ export const ConcreteCalculatorClient = makeCalculatorClient({
     const withWaste = ft3 * (1 + waste / 100)
     return {
       buyYd: `${fmtNum(withWaste / 27, 2)} yd³`,
-      volFt: `${fmtNum(ft3, 1)} ft³`,
+      volFt: `${fmtNum(ft3, 2)} ft³`,
       bags80: fmtNum(Math.ceil(withWaste / 0.6), 0),
       bags60: fmtNum(Math.ceil(withWaste / 0.45), 0),
       bags40: fmtNum(Math.ceil(withWaste / 0.3), 0),
@@ -89,7 +93,7 @@ export const ConcreteCalculatorClient = makeCalculatorClient({
     } else if (v.shape === 'steps') {
       const run = toNum(v.run), rise = toNum(v.rise), w = toNum(v.width), n = Math.max(1, Math.round(toNum(v.stepCount)))
       if (!(run > 0) || !(rise > 0) || !(w > 0)) return null
-      ft3 = ((run * rise) / 2) * (w / 144) * n
+      ft3 = ((w * 12) * run * rise * ((n * (n + 1)) / 2)) / 1728
     } else {
       const l = toNum(v.length), w = toNum(v.width), t = toNum(v.thickness)
       if (!(l > 0) || !(w > 0) || !(t > 0)) return null

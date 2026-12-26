@@ -17,14 +17,14 @@ const en: ReactNode = (
     <p>
       A <strong>high-yield savings account (HYSA)</strong> pays several times the national average savings rate (0.58% APY) — top online banks
       offer roughly 4-4.4% APY (December 2026) with no monthly fees. Interest compounds daily at most banks and is credited monthly, so your
-      money grows even while you sleep. This calculator projects your balance with daily compounding and regular
+      money grows even while you sleep. This calculator projects your balance from the effective annual yield (APY) and regular
       monthly deposits.
     </p>
 
     <h2>How the math works</h2>
     <p>
-      Daily compounding converts the advertised APY into an effective monthly rate:
-      <code>r = (1 + APY/365)^(365/12) − 1</code>. Each month the balance grows by that rate and your deposit is
+      APY already includes compounding, so it converts directly into an equivalent monthly rate:
+      <code>r = (1 + APY)^(1/12) − 1</code>. Each month the balance grows by that rate and your deposit is
       added. Over years this snowballs — the green gap between the balance curve and your total deposits in the chart
       is pure interest you earned for doing nothing.
     </p>
@@ -58,7 +58,7 @@ const es: ReactNode = (
     <h2>Cómo funciona la matemática</h2>
     <p>
       La capitalización diaria convierte la TAE anunciada en un tipo mensual efectivo:
-      <code>r = (1 + TAE/365)^(365/12) − 1</code>. Cada mes el saldo crece a ese ritmo y se suma tu aportación. Con los años la bola de nieve crece — la franja verde entre la curva de saldo y tu total aportado en el gráfico es interés puro que has ganado sin hacer nada.
+      <code>r = (1 + TAE)^(1/12) − 1</code>. Cada mes el saldo crece a ese ritmo y se suma tu aportación. Con los años la bola de nieve crece — la franja verde entre la curva de saldo y tu total aportado en el gráfico es interés puro que has ganado sin hacer nada.
     </p>
 
     <h2>HYSA frente a CDs y fondos indexados</h2>
@@ -83,8 +83,8 @@ const de: ReactNode = (
 
     <h2>Wie die Rechnung funktioniert</h2>
     <p>
-      Die tägliche Verzinsung übersetzt den beworbenen APY in einen effektiven Monatszins:
-      <code>r = (1 + APY/365)^(365/12) − 1</code>. Jeden Monat wächst der Saldo um diesen Satz, plus deine Sparrate. Über Jahre wächst der Schneeball — die grüne Lücke zwischen Saldo-Kurve und eingezahltem Kapital im Chart ist reiner Zins, den du fürs Nichtstun bekommen hast.
+      Der APY enthält die Zinseszinsen bereits und entspricht direkt diesem effektiven Monatszins:
+      <code>r = (1 + APY)^(1/12) − 1</code>. Jeden Monat wächst der Saldo um diesen Satz, plus deine Sparrate. Über Jahre wächst der Schneeball — die grüne Lücke zwischen Saldo-Kurve und eingezahltem Kapital im Chart ist reiner Zins, den du fürs Nichtstun bekommen hast.
     </p>
 
     <h2>HYSA vs. CDs vs. Indexfonds</h2>

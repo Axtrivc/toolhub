@@ -14,6 +14,7 @@ export const jsonSchemaGeneratorL10n: ToolL10n = {
       'note': '🔒 100% en el cliente — tu JSON se analiza solo en tu navegador y nunca se envía a ningún servidor.',
       'pasteJson': 'Pega tu JSON',
       'schemaTitle': 'JSON Schema (Draft-07)',
+      'schemaTitle202012': 'JSON Schema (Draft 2020-12)',
     },
     useCases: [
       'generar JSON Schema desde JSON online',
@@ -24,7 +25,7 @@ export const jsonSchemaGeneratorL10n: ToolL10n = {
     faqs: [
       {
         q: '¿Qué draft de JSON Schema genera?',
-        a: 'Draft-07. Usa las palabras clave estándar type, properties, required e items que admiten todos los validadores importantes, así que el esquema encaja en la mayoría de pipelines de validación sin cambios.',
+        a: 'Draft 2020-12 por defecto, con conmutador a Draft-07. Ambos usan type, properties, required e items y escriben la URI $schema correspondiente.'
       },
       {
         q: '¿Cómo decide qué campos son obligatorios?',
@@ -44,6 +45,7 @@ export const jsonSchemaGeneratorL10n: ToolL10n = {
       'note': '🔒 100% clientseitig — dein JSON wird nur in deinem Browser analysiert und nie an einen Server gesendet.',
       'pasteJson': 'Füge dein JSON ein',
       'schemaTitle': 'JSON Schema (Draft-07)',
+      'schemaTitle202012': 'JSON Schema (Draft 2020-12)',
     },
     useCases: [
       'JSON Schema aus JSON online erzeugen',
@@ -54,7 +56,7 @@ export const jsonSchemaGeneratorL10n: ToolL10n = {
     faqs: [
       {
         q: 'Welchen JSON-Schema-Draft gibt es aus?',
-        a: 'Draft-07. Es nutzt die Standard-Schlüsselwörter type, properties, required und items, die alle gängigen Validatoren unterstützen, sodass das Schema ohne Änderungen in die meisten Validations-Pipelines passt.',
+        a: 'Standardmäßig Draft 2020-12, umschaltbar auf Draft-07. Beide nutzen type, properties, required und items und schreiben die passende $schema-URI.'
       },
       {
         q: 'Wie wird entschieden, welche Felder erforderlich sind?',

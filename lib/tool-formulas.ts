@@ -71,10 +71,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: balance = $1,200, min% = 2% → 1,200 × 0.02 = $24.\nStep 2: fixed floor = $25.\nStep 3: max(24, 25) = $25.\nResult: the minimum payment is $25. If the balance were $3,000, 2% would be $60, so the percentage would win and the minimum would be $60.",
   },
   "rent-vs-buy-calculator": {
-    formula: "Renting cost = Monthly rent × 12 × Years\nBuying cost = Down payment + Closing costs + ( Mortgage payment + Taxes + Insurance + Maintenance ) × 12 × Years − Appreciation + Selling costs",
-    variables: "Monthly rent = Rent per month ($)\nYears = Comparison period (years)\nDown payment = Cash paid upfront at purchase ($)\nClosing costs = Purchase fees, typically 2-5% of the price ($)\nMortgage payment = Monthly principal and interest ($)\nTaxes, Insurance, Maintenance = Annual ownership costs ($)\nAppreciation = Increase in home value over the period ($)\nSelling costs = Agent commission and closing fees when selling, about 6-8% of the sale price ($)",
-    explain: "Renting costs are simply rent paid over the period. Buying stacks upfront cash and monthly ownership costs, then credits back the home's value gain net of selling fees, so the breakeven usually arrives after several years. Note: the on-page calculator implements a simplified version — down payment + mortgage payments made − ending home equity — and excludes taxes, insurance, maintenance, appreciation, and transaction costs; the full model above shows everything a complete comparison adds.",
-    example: "Step 1: Rent $1,800 per month for 5 years: 1,800 × 12 × 5 = $108,000.\nStep 2: Buy a $350,000 home with 20% down: down payment $70,000 plus closing costs of 3% = $10,500. A $280,000 loan at 6.5% for 30 years costs about $1,770 per month, and taxes, insurance, and maintenance add about $700, so 60 months of ownership costs about $2,470 × 60 = $148,200.\nStep 3: The home appreciates 3% per year: 350,000 × 1.03^5 = 350,000 × 1.159274 ≈ $405,746, a gain of $55,746; selling costs of 6% are $24,345, so the net credit is 55,746 − 24,345 = $31,401.\nStep 4: Buying total = 70,000 + 10,500 + 148,200 − 31,401 = $197,299.\nResult: renting costs about $108,000 versus about $197,300 to buy over 5 years; the gap narrows as equity and appreciation accumulate over longer horizons.",
+    formula: "Down = Home price × down%\nLoan = max(0, Home price − Down)\nMonthly = amortized payment on Loan at rate ÷ 12 over term years\nNet buy cost = Down + Payments made while holding − Ending equity\nRent cost = Monthly rent × holding months   (Ending equity = max(0, Home price − remaining balance))",
+    variables: "Home price = Purchase price ($; assumed flat over the holding period)\nMonthly rent = Comparable monthly rent ($)\ndown% = Down payment percent of home price\nrate = Annual mortgage interest rate (%)\nterm years = Full amortization term of the loan (e.g. 30 years)\nyears = Holding period before comparing totals (holding months = years × 12, capped at 720)\nremaining balance = Loan balance after scheduled monthly amortization ($)",
+    explain: "This calculator intentionally uses a simplified model: Net cost to buy = down payment + mortgage payments made during your stay − equity recovered at sale (home value − remaining loan balance); Rent cost = monthly rent × months. It excludes taxes, insurance, maintenance, closing/selling costs, home appreciation, and investment returns on your cash.",
+    example: "Step 1: Home $400,000, rent $2,000/mo, down 20%, rate 6.8%, term 30 years, hold 7 years (84 months).\nStep 2: Down = $80,000, Loan = $320,000; amortized monthly payment over 360 months = $2,086.16.\nStep 3: Over 84 months you pay ≈ $175,237.49 and remaining balance is ≈ $290,753.15, so ending equity = 400,000 − 290,753.15 = $109,246.85.\nStep 4: Net buy cost = 80,000 + 175,237.49 − 109,246.85 ≈ $145,991; rent cost = 2,000 × 84 = $168,000.\nResult: Buying (~$22,009 cheaper) on this simplified basis — before unmodeled taxes, maintenance, and transaction costs.",
   },
   "down-payment-calculator": {
     formula: "Down payment = price × rate\nLoan = price − down payment",
@@ -83,10 +83,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: price = $400,000, rate = 20% = 0.20.\nStep 2: down payment = 400,000 × 0.20 = $80,000.\nStep 3: loan = 400,000 − 80,000 = $320,000.\nResult: $80,000 cash down and a $320,000 loan; at 20% down there is usually no PMI.",
   },
   "dti-calculator": {
-    formula: "DTI = ( total monthly debt / gross monthly income ) × 100%",
-    variables: "DTI = Debt-to-income ratio (%)\ntotal monthly debt = Sum of monthly debt payments, including the new loan ($)\ngross monthly income = Pre-tax monthly income ($)",
-    explain: "Debt-to-income ratio. Include housing, auto, student, and minimum card payments plus the new loan, divided by gross (pre-tax) monthly income. Lenders usually want this under 36–43%.",
-    example: "Step 1: monthly debts = $1,800 mortgage + $350 car + $200 student loan + $100 card minimums = $2,450.\nStep 2: gross monthly income = $6,500.\nStep 3: 2,450 / 6,500 = 0.377.\nStep 4: 0.377 × 100% = 37.7%.\nResult: DTI is about 37.7% — above the common 36% guideline but under the 43% ceiling many lenders allow.",
+    formula: "DTI = ( monthly debts ÷ gross monthly income ) × 100%\nFront-end 28% max = 0.28 × income\nBack-end 36% max = max(0, 0.36 × income − monthly debts)\nMax mortgage (28/36 rule) = min(0.28 × income, back-end 36% max)",
+    variables: "DTI = Debt-to-income ratio (%)\nmonthly debts = Existing monthly debt payments (housing, auto, student, card minimums; $)\ngross monthly income = Pre-tax monthly income ($)\nfront-end max = 28% housing-only ceiling ($)\nback-end max = Maximum housing payment keeping total DTI ≤ 36% ($)",
+    explain: "Front-end 28% caps housing at 28% of gross income; back-end 36% subtracts existing monthly debts from 36% of income (floored at 0). The 28/36 max mortgage is the smaller of the two, so both rules are satisfied.",
+    example: "Step 1: monthly income = $6,000, existing monthly debts = $1,500 (current DTI = 1,500 ÷ 6,000 = 25.0%).\nStep 2: front-end 28% max = 0.28 × 6,000 = $1,680.\nStep 3: back-end 36% max = max(0, 0.36 × 6,000 − 1,500) = 2,160 − 1,500 = $660.\nResult: max mortgage (28/36 rule) = min($1,680, $660) = $660/month — the back-end rule binds here because existing debt already uses much of the 36% budget.",
   },
   "take-home-pay-calculator": {
     formula: "Pre-tax wages = Gross − 401(k) − Health premium\nFICA = ( Gross − Health premium ) × 7.65%\nFederal income tax = IRS brackets applied to ( annual Pre-tax wages − standard deduction )\nTake-home pay = Gross − Federal income tax − FICA − 401(k) − Health premium",
@@ -107,10 +107,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: hourly rate = $25, standard 40 hours per week.\nStep 2: weekly pay = 25 × 40 = $1,000.\nStep 3: annual salary = 1,000 × 52 = $52,000 (2,080 hours).\nResult: $25 per hour equals about $52,000 per year before taxes.",
   },
   "salary-converter": {
-    formula: "Annual = hourly × 2080\nMonthly = annual / 12",
-    variables: "Annual = Gross annual salary ($)\nhourly = Hourly wage ($/hour)\n2080 = Working hours per year (40 hours/week × 52 weeks)\nMonthly = Gross monthly salary ($)",
-    explain: "Converts between hourly, weekly, monthly, and annual pay. Assumes 2,080 working hours per year (40 h × 52 w); adjust the hours for a different schedule.",
-    example: "Step 1: hourly = $25.00.\nStep 2: Annual = 25 × 2080 = $52,000.\nStep 3: Monthly = 52,000 / 12 ≈ $4,333.33.\nStep 4: Cross-check: weekly = 25 × 40 = $1,000, biweekly = $2,000.\nResult: $25/hour is about $52,000 per year or $4,333.33 per month before taxes and deductions.",
+    formula: "Annual: from monthly = amount × 12, semimonthly = amount × 24, biweekly = amount × 26, weekly = amount × 52, hourly = amount × hours/week × 52\nThen: monthly = annual ÷ 12, semimonthly = annual ÷ 24, biweekly = annual ÷ 26, weekly = annual ÷ 52, hourly = annual ÷ (hours/week × 52)",
+    variables: "amount = Pay amount per selected period ($)\nunit = Selected pay period (annual, monthly, semimonthly, biweekly, weekly, hourly)\nhours/week = Paid hours per week used only for hourly conversion (defaults to 40 if ≤ 0)\nannual = Normalized gross annual salary ($)",
+    explain: "First normalizes your chosen pay period to annual salary (12 monthly, 24 semi-monthly, 26 bi-weekly, and 52 weekly paychecks per year), then derives every other pay period. Hourly conversion uses your hours per week × 52.",
+    example: "Step 1: amount = $60,000 per year, hours/week = 40 → annual = $60,000.\nStep 2: monthly = 60,000 ÷ 12 = $5,000; semimonthly = 60,000 ÷ 24 = $2,500.\nStep 3: biweekly = 60,000 ÷ 26 ≈ $2,307.69; weekly = 60,000 ÷ 52 ≈ $1,153.85.\nStep 4: hourly = 60,000 ÷ (40 × 52) = 60,000 ÷ 2,080 ≈ $28.85/hour.\nResult: $60,000/year corresponds to $5,000/month or about $28.85/hour at 40 h/week.",
   },
 
   // ───────── 储蓄 / 投资 / 退休 ─────────
@@ -133,16 +133,16 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: nominal rate r = 5% = 0.05 with monthly compounding, so n = 12.\nStep 2: r/n = 0.05 / 12 = 0.0041667.\nStep 3: (1.0041667)^12 ≈ 1.05116.\nStep 4: APY = 1.05116 − 1 = 0.05116 = 5.12%.\nResult: the account really earns about 5.12% per year — a $10,000 deposit grows to about $10,512 in one year.",
   },
   "hysa-calculator": {
-    formula: "FV = P × (1 + r/n)^(n·t) + PMT × [((1 + r/n)^(n·t) − 1) / (r/n)]",
-    variables: "FV = Balance at the end ($)\nP = Initial deposit ($)\nPMT = Deposit added each compounding period ($; monthly deposits pair with n = 12)\nr = Annual percentage yield (decimal)\nn = Compounding periods per year (12 monthly, 365 daily)\nt = Years",
-    explain: "High-yield savings growth. P = initial deposit, PMT = monthly deposit, r = APY (decimal), n = compounding periods per year (365 for daily), t = years. The first term compounds the principal; the second grows the deposit stream.",
-    example: "Step 1: P = $10,000, PMT = $500/month, APY 4.25% → r = 0.0425, n = 12, t = 2; r/n = 0.0035417, n·t = 24.\nStep 2: (1 + r/n)^(n·t) = 1.0035417^24 ≈ 1.08855.\nStep 3: principal term = 10,000 × 1.08855 = $10,885.53.\nStep 4: deposit term = 500 × ((1.08855 − 1) / 0.0035417) = 500 × 25.003 ≈ $12,501.60.\nResult: FV ≈ 10,885.53 + 12,501.60 = $23,387 after 2 years — $22,000 deposited plus about $1,387 in interest.",
+    formula: "r_m = (1 + APY)^(1/12) − 1\nFV = P × (1 + APY)^t + PMT × [ ((1 + r_m)^(12·t) − 1) / r_m ]   (for monthly deposits credited at month end)",
+    variables: "FV = Balance at the end ($)\nP = Initial deposit ($)\nPMT = Monthly deposit added each month ($)\nAPY = Annual percentage yield, the effective annual return (decimal, e.g. 4.25% = 0.0425)\nr_m = Equivalent monthly growth rate = (1 + APY)^(1/12) − 1\nt = Time horizon (years)",
+    explain: "APY is already the effective annual yield after compounding, so principal alone grows by (1 + APY)^t regardless of whether the bank compounds daily or monthly internally. Monthly deposits compound at the equivalent monthly rate r_m = (1 + APY)^(1/12) − 1.",
+    example: "Step 1: P = $10,000, PMT = $500/month, APY = 4.25% (0.0425), t = 2 years (24 months); r_m = 1.0425^(1/12) − 1 ≈ 0.0034745.\nStep 2: Principal alone after 2 years = 10,000 × 1.0425^2 = $10,868.06 (independent of compounding frequency).\nStep 3: Simulating month by month (balance = balance × (1 + r_m) + 500 for 24 months) gives final balance ≈ $23,359.99.\nResult: total deposited = $22,000, interest earned ≈ $1,359.99 — the same APY produces this effective annual yield whatever the internal compounding frequency.",
   },
   "cd-calculator": {
-    formula: "Maturity = P × (1 + r/n)^(n·t) · Penalty = P × (r/12) × penalty months",
-    variables: "Maturity = Value at the end of the term ($)\nP = Principal deposit ($)\nr = Annual interest rate (decimal)\nn = Compounding periods per year (12 for monthly)\nt = Term length (years)\nPenalty = Early-withdrawal penalty ($)\npenalty months = Months of interest forfeited",
-    explain: "Certificate of Deposit value at maturity with r = annual rate, n = compounding frequency, t = term in years. An early exit keeps accrued interest minus the penalty, which banks quote as months of interest on principal — never touching principal itself.",
-    example: "Step 1: P = $25,000, 12-month CD at 4.60% compounded monthly → r = 0.046, n = 12, t = 1.\nStep 2: (1 + 0.046/12)^12 = 1.0038333^12 ≈ 1.04698.\nStep 3: Maturity = 25,000 × 1.04698 ≈ $26,174.55 (about $1,174.55 interest earned).\nStep 4: one month of interest = 25,000 × 0.046 / 12 ≈ $95.83; a 3-month penalty = 3 × 95.83 = $287.50.\nResult: the CD matures at about $26,174.55; cashing out early costs about $287.50 of earned interest.",
+    formula: "Maturity = P × (1 + APY)^t\nPenalty = P × r_m × penalty months,  where r_m = (1 + APY)^(1/12) − 1\nEarly payout = max(0, P × (1 + APY)^(m/12) − Penalty)",
+    variables: "Maturity = Value at the end of the term ($)\nP = Principal deposit ($)\nAPY = Annual percentage yield (effective annual rate, decimal)\nt = Term length in years (months ÷ 12)\nm = Months held before early withdrawal\nPenalty = Early-withdrawal penalty in months of interest ($)",
+    explain: "Maturity uses APY directly as effective annual yield: M = P × (1 + APY)^t, so the result does not depend on compounding frequency. On early exit the penalty is deducted from accrued interest first; if accrued interest is not enough to cover the penalty, most banks deduct the shortfall from principal.",
+    example: "Step 1: P = $25,000, 12-month CD at 4.60% APY → maturity = 25,000 × 1.046 = $26,150.00 ($1,150.00 interest).\nStep 2: Equivalent monthly rate r_m = 1.046^(1/12) − 1 ≈ 0.0037548; a 3-month penalty = 25,000 × 0.0037548 × 3 ≈ $281.61.\nStep 3: Exit at 6 months: balance = 25,000 × 1.046^(6/12) ≈ $25,568.54 (accrued interest $568.54); payout = 25,568.54 − 281.61 = $25,286.92.\nResult: if accrued interest were only $14.73 against a $49.11 penalty, banks deduct the $34.38 shortfall from principal — not capped at interest.",
   },
   "savings-goal-calculator": {
     formula: "FV = P(1+r)^n + PMT × [ ((1+r)^n − 1) / r ]",
@@ -207,10 +207,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
 
   // ───────── 商业 / 定价 / 平台与 AI 费用 ─────────
   "unit-price-calculator": {
-    formula: "Unit price = total price / quantity",
-    variables: "Unit price = Price per single unit ($ per unit)\ntotal price = Price of the whole package ($)\nquantity = Number of units in the package (items, ounces, meters, ...)",
-    explain: "Price per single unit (per ounce, per item, per meter). Comparing unit prices — not package prices — reveals the true best buy when sizes differ.",
-    example: "Step 1: large jar: $6.48 / 24 oz = $0.27 per oz.\nStep 2: small jar: $4.20 / 12 oz = $0.35 per oz.\nStep 3: compare 0.27 vs 0.35.\nResult: the 24 oz jar is the better buy at $0.27 per oz, even though it costs more at the register.",
+    formula: "Price per base unit = (package price ÷ package size) ÷ base-unit factor per package unit\nShared base units: weight → kg, volume → L, count → ct",
+    variables: "package price = Total price of the package ($)\npackage size = Amount in the package (in the chosen unit: g, kg, oz, lb, mg, ml, l, or ct)\nbase-unit factor = Conversion from the chosen unit to its family base unit (kg = 1000 g, L = 1000 ml, ct = 1)",
+    explain: "Both options are normalized to the same base unit per measurement family — kilograms (kg) for weight, liters (L) for volume, and items (ct) for count — so $/g, $/kg, $/oz, and $/lb can be compared directly on one scale. Different families (weight vs volume vs count) are never declared a winner.",
+    example: "Step 1: Option 1 is $12.99 for 500 g → 500 g = 0.5 kg → unit price = 12.99 ÷ 0.5 = $25.98/kg.\nStep 2: Option 2 is $19.99 for 750 g → 0.75 kg → unit price = 19.99 ÷ 0.75 = $26.65/kg.\nStep 3: Both prices are shown on the same $/kg scale ($25.98 vs $26.65) even if entered in different units.\nResult: Option 1 is the better deal at $25.98/kg vs $26.65/kg.",
   },
   "markup-calculator": {
     formula: "Selling price = cost × (1 + markup%)",
@@ -286,9 +286,9 @@ export const toolFormulas: Record<string, ToolFormula> = {
   },
   "discount-calculator": {
     formula: "saved = price × discount%\nfinal = price × (1 − discount%)",
-    variables: "saved = Amount saved ($)\nprice = Original price ($)\ndiscount% = Discount rate (decimal, e.g. 0.30 for 30%)\nfinal = Sale price ($)",
-    explain: "A percentage discount reduces the original price. For stacked discounts apply them in sequence — each acts on the already-reduced price.",
-    example: "Step 1: price = $180, discount 30% → saved = 180 × 0.30 = $54.\nStep 2: final = 180 − 54 = $126.\nStep 3: stacked extra 10% off the reduced price: 126 × 0.10 = $12.60 → 126 − 12.60 = $113.40.\nResult: total saved = 180 − 113.40 = $66.60, an effective 37% off (not the 40% you might guess).",
+    variables: "saved = Amount saved ($)\nprice = Original price ($)\ndiscount% = Discount rate (decimal, e.g. 0.30 for 30%)\nfinal = Sale price after that single discount ($)",
+    explain: "A percentage discount reduces the original price by that fraction. The calculator applies one discount per pass; to apply a second discount manually, run it again using the first reduced price as the new original price.",
+    example: "Step 1: price = $180, discount = 30% → saved = 180 × 0.30 = $54.\nStep 2: final = 180 × (1 − 0.30) = 180 − 54 = $126.\nStep 3 (optional manual second pass): to take an additional 10% off the reduced price, enter price = 126 and discount = 10% → $12.60 more saved ($113.40 final).\nResult: one 30% discount on $180 saves $54 and brings the price to $126.00.",
   },
   "sales-tax-calculator": {
     formula: "tax = price × rate\ntotal = price × (1 + rate)",
@@ -321,15 +321,15 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: workload = 20M input tokens and 4M output tokens per month; model priced at $2 per 1M input and $10 per 1M output (Claude Sonnet 5.5 list rates).\nStep 2: input cost = 20 × $2 = $40.\nStep 3: output cost = 4 × $10 = $40.\nResult: about $80 per month at list rates — prompt caching could cut the input side substantially.",
   },
   "embedding-price-calculator": {
-    formula: "Indexing cost = documents × tokens/doc ÷ 1,000,000 × P\nMonthly query cost = queries/day × tokens/query × 30 ÷ 1,000,000 × P\nTotal first month = Indexing cost + Monthly query cost",
-    variables: "documents = Number of texts to embed once (count)\ntokens/doc = Average tokens per document (tokens)\nqueries/day = Search or retrieval queries per day\ntokens/query = Average tokens per query (tokens)\nP = Model price ($ per 1M tokens)\ndimensions = Embedding vector size (e.g. 1536); affects storage, not token price\nIndexing cost = One-time cost to embed the whole corpus ($)\nMonthly query cost = Recurring cost to embed daily queries ($)",
-    explain: "Embeddings are billed only on input tokens, so cost is simply tokens ÷ 1,000,000 × price with no output component. The one-time corpus indexing is usually small next to recurring query traffic, and the price per million tokens is the main lever that separates providers on the same workload.",
-    example: "Step 1: corpus = 50,000 documents × 400 tokens = 20,000,000 tokens.\nStep 2: Model A at $0.02 per 1M tokens → indexing = 20 × 0.02 = $0.40 one time.\nStep 3: traffic = 5,000 queries/day × 40 tokens = 200,000 tokens/day → × 30 = 6,000,000 tokens/month → 6 × 0.02 = $0.12/month.\nStep 4: Model B at $0.10 per 1M tokens → indexing = 20 × 0.10 = $2.00; queries = 6 × 0.10 = $0.60/month.\nResult: first-month total is $0.52 on Model A vs $2.60 on Model B — a 5× price gap passes straight through to the bill.",
+    formula: "Tokens per run = documents × tokens/doc\nCost per run = Tokens per run ÷ 1,000,000 × P\nMonthly cost = Cost per run × runs per month\nVector storage = documents × dims × 4 bytes (float32)",
+    variables: "documents = Number of documents to embed per run (count)\ntokens/doc = Average tokens per document (tokens)\nruns per month = Re-embed runs per month (count)\nP = Model input price ($ per 1M tokens; embeddings bill input tokens only)\ndims = Embedding dimensions (float32 vector size affects storage, not per-token price)",
+    explain: "Embedding APIs bill input tokens only. This calculator computes token volume and dollar cost per embedding run from your document count and average tokens, multiplies by monthly re-embed runs for monthly spend, and shows vector storage from dimensions.",
+    example: "Step 1: documents = 50,000, average 400 tokens/doc → 20,000,000 tokens (20M tokens) per run.\nStep 2: OpenAI text-embedding-3-small at P = $0.02/M: cost per run = 20 × 0.02 = $0.40.\nStep 3: With 1 re-embed run per month, monthly cost = $0.40 × 1 = $0.40; 10 runs/month would be $4.00.\nStep 4: On Cohere Embed 5 Fast ($0.08/M) one run = $1.60/month; Cohere Embed 5 Pro ($0.12/M) one run = $2.40/month.\nResult: monthly spend scales linearly with documents × tokens/doc × runs per month × model price per 1M tokens.",
   },
   "context-window-checker": {
     formula: "tokens ≈ characters ÷ 4\nfill = tokens ÷ context window × 100\nremaining = context window − tokens",
     variables: "tokens = Estimated token count (1 token ≈ 4 characters of English, closer to 3 for code)\ncharacters = Character count of the pasted text or code\ncontext window = Model's maximum context (tokens, e.g. 128,000)\nfill = Percentage of the window your text occupies (%)\nremaining = Tokens left for instructions, other files, and the model's reply",
-    explain: "Estimates come from the rule of thumb that one token averages about 4 English characters, so a quick character count predicts usage without running a real tokenizer. Dividing by each model's context window shows how much of that model's memory your text consumes and how much room is left for everything else.",
+    explain: "Fill % = tokens ÷ context window × 100. Percentages are rendered in plain decimals: values below 0.01% show as <0.01% (never scientific notation such as 2.5e-3). Model window limits checked 2026-12. Output tokens share the same window, so reserve room for the response and system prompt.",
     example: "Step 1: paste 48,000 characters of code → tokens ≈ 48,000 ÷ 4 = 12,000.\nStep 2: on a 128,000-token window: fill = 12,000 ÷ 128,000 = 9.4%.\nStep 3: remaining = 128,000 − 12,000 = 116,000 tokens.\nStep 4: on a 32,000-token window: fill = 12,000 ÷ 32,000 = 37.5%, leaving only 20,000 tokens.\nResult: the same paste is a light 9.4% load on a large-context model but over a third of a small one.",
   },
   "token-visualizer": {
@@ -347,16 +347,16 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: Purchase $25,000, resale $12,000, 5 years → depreciation = 25,000 − 12,000 = $13,000.\nStep 2: Fuel: 15,000 km/yr ÷ 100 × 7.5 L/100km × $1.60/L = $1,800 per year → × 5 = $9,000.\nStep 3: Insurance + maintenance = (1,200 + 800) × 5 = $10,000; total = 13,000 + 9,000 + 10,000 = $32,000.\nStep 4: Monthly = 32,000 ÷ 60 ≈ $533.33; per km = 32,000 ÷ 75,000 ≈ $0.43.\nResult: the car truly costs about $533 per month, or about $0.43 per kilometre.",
   },
   "fuel-cost-calculator": {
-    formula: "Fuel used = Distance ÷ MPG\nTrip cost = Fuel used × Price per gallon\nCost per person = Trip cost ÷ Passengers\nMetric: Liters = Distance km ÷ 100 × L per 100 km",
-    variables: "Distance = Trip length (miles)\nMPG = Vehicle fuel efficiency (miles per gallon)\nFuel used = Gallons required (gal)\nPrice per gallon = Current fuel price ($/gal)\nTrip cost = Total fuel cost ($)\nPassengers = People sharing the cost",
-    explain: "Divide the trip length by your vehicle's efficiency to get gallons burned, then multiply by the pump price. Splitting the total across passengers turns it into a fair per-person share.",
-    example: "Step 1: A 480-mile trip in a car averaging 28 MPG with gas at $3.40 per gallon.\nStep 2: Fuel used = 480 ÷ 28 = 17.143 gallons.\nStep 3: Trip cost = 17.143 × 3.40 ≈ $58.29.\nStep 4: Three people split it: 58.29 ÷ 3 ≈ $19.43 per person.\nResult: the trip costs about $58.29 in fuel, or $19.43 each for 3 passengers.",
+    formula: "Trip distance = Distance × (2 if round trip, else 1)\nLiters = Trip distance × consumption (L/100km) ÷ 100\nTotal fuel cost = Liters × fuel price ($/L)\nPer person = Total cost ÷ people   ·   Cost per 100 km = (L/100km) × ($/L)",
+    variables: "Distance = One-way trip length (km)\nconsumption = Fuel consumption in liters per 100 km (L/100km)\nprice = Fuel price per liter ($/L)\npeople = Number of people splitting the fuel cost (minimum 1)\nroundTrip = Trip type: one way (×1) or round trip (×2)",
+    explain: "Everything is metric (km, L/100km, $/L): consumption per 100 km converts trip distance straight into liters burned, and multiplying by price per liter gives trip cost. Round trip doubles the distance; passengers divide the bill equally.",
+    example: "Step 1: Distance = 400 km (one way), consumption = 7.5 L/100km, price = $1.65/L, people = 2.\nStep 2: Liters = 400 × 7.5 ÷ 100 = 30.0 L.\nStep 3: Total cost = 30 × 1.65 = $49.50.\nStep 4: Per person = 49.50 ÷ 2 = $24.75; cost per 100 km = 7.5 × 1.65 = $12.38.\nResult: the 400 km trip uses 30.0 L and costs $49.50 total ($24.75 per person for 2 people).",
   },
   "electricity-cost-calculator": {
-    formula: "kWh = Watts ÷ 1000 × Hours\nCost = kWh × Rate per kWh\nMonthly cost = Watts ÷ 1000 × Hours per day × 30.44 × Rate per kWh\nYearly cost = Watts ÷ 1000 × Hours per day × 365 × Rate per kWh",
-    variables: "Watts = Appliance power draw (W)\nHours = Hours used per day\nkWh = Energy consumed (kilowatt-hours)\nRate per kWh = Electricity price ($ per kWh; US average about $0.17)\nCost per day, month, year = Running cost over each period ($)",
-    explain: "A watt is a rate of energy use, so cost is power times hours, converted to kilowatt-hours and priced at your utility rate. The same three inputs scale the estimate to any day, month, or year.",
-    example: "Step 1: A 1,500 W space heater runs 5 hours per day at $0.17 per kWh.\nStep 2: Energy = 1,500 ÷ 1000 × 5 = 7.5 kWh per day.\nStep 3: Daily cost = 7.5 × 0.17 = $1.275 ≈ $1.28.\nStep 4: Monthly = 1.275 × 30.44 = $38.81; yearly = 1.275 × 365 = $465.38.\nResult: the heater costs about $1.28 per day, $38.81 per month, and $465.38 per year to run.",
+    formula: "kWh per day = Watts ÷ 1000 × Hours per day\nCost per day = kWh per day × Rate ($/kWh)\nMonthly cost = Daily cost × 30.44   ·   Yearly cost = Daily cost × 365",
+    variables: "Watts = Appliance power draw (W)\nHours per day = Daily usage hours (0-24)\nkWh = Kilowatt-hours of energy per day\nRate = Electricity price in $/kWh (default $0.18/kWh, EIA 2026-09 baseline)",
+    explain: "Energy used is power × time converted to kilowatt-hours, priced at your per-kWh rate. The default $0.18/kWh matches the EIA 2026-09 baseline; monthly uses 30.44 days (365 ÷ 12) and yearly uses 365 days.",
+    example: "Step 1: 1,500 W space heater running 4 hours per day at the default $0.18/kWh (EIA 2026-09 baseline).\nStep 2: Energy = 1,500 ÷ 1000 × 4 = 6.0 kWh per day.\nStep 3: Daily cost = 6.0 × 0.18 = $1.08.\nStep 4: Monthly = 1.08 × 30.44 = $32.88; yearly = 1.08 × 365 = $394.20.\nResult: the heater costs $1.08 per day, about $32.88 per month, and $394.20 per year at $0.18/kWh.",
   },
   "paint-calculator": {
     formula: "wall area = Room perimeter × Wall height\nnet area = wall area − (doors × 1.85 + windows × 1.4)\nliters = net area × coats ÷ 10, then × 1.1 margin, rounded up\n(1 L covers ≈ 10 m² per coat ≈ 400 ft² per US gallon; door ≈ 1.85 m², window ≈ 1.4 m²)",
@@ -415,10 +415,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: A man 5 ft 10 in tall = 70 inches.\nStep 2: Inches over 5 feet = 70 − 60 = 10.\nStep 3: 2.3 × 10 = 23 kg above the 50 kg baseline.\nStep 4: 50 + 23 = 73 kg ≈ 161 lb.\nResult: estimated ideal weight about 73 kg (161 lb).",
   },
   "water-intake-calculator": {
-    formula: "Water (ml) ≈ 35 ml × weight (kg)   [ ≈ 0.5 oz × weight (lb) ]",
-    variables: "Water (ml) = Daily water intake target (milliliters)\nweight (kg) = Body weight (kilograms)\nweight (lb) = Body weight (pounds)\noz = Fluid ounces per day (1 oz ≈ 30 ml)\n35 = Baseline milliliters of water per kg of body weight",
-    explain: "A common hydration baseline: about half your body weight in pounds, taken as ounces per day — roughly 35 ml per kg. The calculator then adjusts this baseline upward for exercise, hot climate, and pregnancy.",
-    example: "Step 1: Body weight 68 kg (about 150 lb).\nStep 2: 35 × 68 = 2,380 ml.\nStep 3: Cross-check in imperial: 0.5 × 150 = 75 oz ≈ 2,219 ml, the same ballpark.\nResult: about 2,380 ml (roughly 2.4 liters) of water per day before adjustments for exercise, heat, or pregnancy.",
+    formula: "Water (ml) = weight (kg) × 35 + exercise (min/day) × 12\nHot / humid climate: Water (ml) = Water (ml) × 1.1",
+    variables: "weight (kg) = Body weight in kilograms (lb inputs converted automatically)\nexercise = Daily exercise duration (minutes per day)\n35 = Baseline ml of water per kg of body weight\n12 = Extra ml added per minute of daily exercise\n1.1 = 10% hot-climate multiplier applied to the subtotal",
+    explain: "The baseline is 35 ml per kg of body weight, plus 12 ml for each minute of daily exercise (360 ml per 30 minutes). Selecting a hot/humid climate multiplies the total by 1.1 (+10%).",
+    example: "Step 1: Body weight 70 kg, exercise 30 min/day, normal climate.\nStep 2: Baseline = 70 × 35 = 2,450 ml; exercise addition = 30 × 12 = 360 ml.\nStep 3: Total = 2,450 + 360 = 2,810 ml (2.81 liters).\nStep 4: If climate were hot/humid, total = 2,810 × 1.1 = 3,091 ml (3.09 L).\nResult: about 2.81 L/day (or 3.09 L/day in hot/humid conditions) for the default inputs.",
   },
   "protein-intake-calculator": {
     formula: "Protein (g/day) = W × f\nf: 0.8 (RDA, sedentary), 1.2-1.6 (active), 1.6-2.2 (building muscle; higher end also for fat loss)",
@@ -549,10 +549,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: Add 1/3 + 1/4.\nStep 2: Numerator = (1 × 4) + (3 × 1) = 7; denominator = 3 × 4 = 12.\nStep 3: GCD(7, 12) = 1, so 7/12 is already in lowest terms.\nResult: 1/3 + 1/4 = 7/12 ≈ 0.583.",
   },
   "ratio-calculator": {
-    formula: "a : b = (a/g) : (b/g),    g = GCD(a, b)",
-    variables: "a, b = The two terms of the ratio\ng = GCD(a, b), the largest number dividing both terms",
-    explain: "Simplify a ratio by dividing both terms by their greatest common divisor. Scaling multiplies both terms by the same factor so the proportion is preserved.",
-    example: "Step 1: Simplify 36 : 60.\nStep 2: GCD(36, 60) = 12.\nStep 3: 36 / 12 = 3 and 60 / 12 = 5.\nResult: 36 : 60 = 3 : 5.",
+    formula: "A : B = C : D   (A·D = B·C)\nLeave one blank: A = B·C/D,  B = A·D/C,  C = A·D/B,  D = B·C/A",
+    variables: "A, B, C, D = The four terms of the proportion A : B = C : D\nOne blank field = The unknown term solved from the other three",
+    explain: "Cross-multiplying A/B = C/D gives A·D = B·C, so leaving exactly one of A, B, C, or D blank solves that term directly. Entering all four shows the comparison and the D implied by A : B.",
+    example: "Step 1: Proportion 3 : 4 = 9 : D (A = 3, B = 4, C = 9, D left blank).\nStep 2: D = B × C ÷ A = 4 × 9 ÷ 3 = 36 ÷ 3 = 12.\nStep 3: Check: 3/4 = 0.75 and 9/12 = 0.75 — equal ratios.\nResult: 3 : 4 = 9 : 12 (solved D = 12).",
   },
   "average-calculator": {
     formula: "mean = ( Σ xᵢ ) / n",
@@ -568,7 +568,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
   },
   "percentile-calculator": {
     formula: "rank = ( P / 100 ) × (n − 1)",
-    variables: "rank = 0-based position in the sorted list\nP = Percentile to find (0-100)\nn = Number of data points",
+    variables: "rank = 0-based position in the sorted list\nP = Percentile to find (must be 0-100; out-of-range values show an error)\nn = Number of data points",
     explain: "Position of the P-th percentile in a sorted list of n values. The value is then interpolated between neighboring ranks when rank is not a whole number.",
     example: "Step 1: Sorted scores 3, 5, 8, 10, 14 (n = 5); find the 50th percentile.\nStep 2: rank = (50 / 100) × (5 − 1) = 0.5 × 4 = 2.\nStep 3: Rank 2 is the third value: 8. The rank is a whole number, so no interpolation is needed.\nResult: the 50th percentile (median) is 8.",
   },
@@ -847,10 +847,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: A 64-character hex key uses a charset of 16.\nStep 2: keyspace bits = 64 × log₂(16) = 64 × 4 = 256 bits.\nStep 3: 256 bits ÷ 8 = 32 bytes of raw key material.\nResult: a 64-character hex key carries the same 256-bit strength as 32 random bytes.",
   },
   "uuid-generator": {
-    formula: "random bits = 128 − 6 = 122 (RFC 4122 v4)\ncollision probability p ≈ n² / 2^123 for n generated UUIDs (birthday bound)",
-    variables: "128: total bits in a UUID\n6: fixed bits (4 version bits plus 2 variant bits)\n122: cryptographically random bits in a v4 UUID\nn: number of UUIDs generated\np: approximate probability that at least one pair of UUIDs collides",
-    explain: "A v4 UUID has 128 bits, but 6 are fixed by the version and variant fields, leaving 122 random bits. The birthday bound says collisions become plausible only when n approaches 2^61.5, so p stays near zero for any realistic n.",
-    example: "Step 1: A v4 UUID stores 122 random bits (128 minus 6 fixed version/variant bits).\nStep 2: Generate n = 1 billion = 10^9 UUIDs.\nStep 3: p ≈ n² / 2^123 = 10^18 ÷ (1.06 × 10^37) ≈ 9.4 × 10^−20.\nResult: even a billion UUIDs collide with probability about 1 in 10 billion billion.",
+    formula: "v4 random bits = 128 − 6 = 122 (RFC 9562 v4)\nv7 layout = 48-bit Unix ms timestamp + ver 7 (4 bits) + rand_a (12 bits) + var (2 bits) + rand_b (62 bits)\nv4 collision probability p ≈ n² / 2^123 for n generated UUIDs (birthday bound)",
+    variables: "128: total bits in any UUID (RFC 9562, which obsoletes RFC 4122)\n6: fixed bits in v4 (4 version bits plus 2 variant bits)\n122: cryptographically random bits in a v4 UUID\nv7: time-ordered layout with 48-bit millisecond timestamp and 74 random bits (12 rand_a + 62 rand_b)\nn: number of UUIDs generated\np: approximate probability that at least one pair collides",
+    explain: "RFC 9562 (2024) standardizes UUIDs and obsoletes RFC 4122. A random v4 UUID has 122 random bits, making collisions negligible up to astronomical volumes. Version 7 embeds a 48-bit Unix millisecond timestamp in the leading bits so UUIDs sort by creation time, followed by 74 random bits and standard version/variant bits.",
+    example: "Step 1: A v4 UUID stores 122 random bits (128 minus 6 fixed version/variant bits); a v7 UUID stores 48 timestamp bits plus 74 random bits.\nStep 2: Generate n = 1 billion = 10^9 v4 UUIDs.\nStep 3: p ≈ n² / 2^123 = 10^18 ÷ (1.06 × 10^37) ≈ 9.4 × 10^−20.\nResult: even a billion random v4 UUIDs collide with probability about 1 in 10 billion billion.",
   },
   "qr-code-generator": {
     formula: "modules per side = 21 + 4 × (version − 1)\nerror correction: L 7%, M 15%, Q 25%, H 30% of codewords recoverable\nquiet zone = 4 modules on each side",
@@ -931,10 +931,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: age 8 → 10 years to enrollment; annual cost $30,000; inflation 5%; return 6%; current savings $10,000.\nStep 2: first-year cost = 30,000 × 1.05^10 = $48,867; total = 30,000 × (1.05^10 + 1.05^11 + 1.05^12 + 1.05^13) = $210,622.\nStep 3: FV of savings = 10,000 × 1.005^120 = $18,194; gap = 210,622 − 18,194 = $192,428.\nStep 4: annuity factor = (1.005^120 − 1) ÷ 0.005 = 163.88; monthly = 192,428 ÷ 163.88 = $1,174.21.\nResult: save about $1,174 a month on top of the existing $10,000 to fully fund four years at a $30,000-today school.",
   },
   "401k-match-calculator": {
-    formula: "Your contribution = Salary × Your %\nEmployer match = Salary × Match rate × min(Your %, Match limit %)\nMax match = Salary × Match rate × Match limit %\nFree money left = Max match − Employer match",
-    variables: "Salary = Annual gross salary ($)\nYour % = Your elective deferral as a percent of salary\nMatch rate = Employer dollars per dollar you contribute (50% = 50¢)\nMatch limit % = Salary percentage the match applies to\nEmployer match = Annual employer contribution earned ($)\nFree money left = Match forgone by contributing below the limit ($)",
-    explain: "The match only applies to the first slice of your pay defined by the limit, so contributions above the cap keep growing tax-advantaged but stop earning matching dollars. The unclaimed figure is the raise you get simply by raising your deferral percentage.",
-    example: "Step 1: salary $75,000, you contribute 4%, match 50% up to 6%.\nStep 2: your contribution = 75,000 × 0.04 = $3,000.\nStep 3: matched portion = min(4%, 6%) = 4% → match = 75,000 × 0.50 × 0.04 = $1,500.\nStep 4: max match = 75,000 × 0.50 × 0.06 = $2,250; free money left = 2,250 − 1,500 = $750.\nResult: raising your deferral from 4% to 6% adds $1,500 of salary deferral and captures the remaining $750 of employer match.",
+    formula: "comp for match = min(Salary, §401(a)(17) comp cap for tax year)\nYour contribution = min(Salary × Your %, elective deferral limit for tax year)\nMatched % = min(Your %, Match limit %, deferral limit ÷ comp for match × 100)\nEmployer match = comp for match × Match rate × Matched %\nMax match = comp for match × Match rate × Match limit %   ·   Free money left = max(0, Max match − Employer match)",
+    variables: "Salary = Annual gross salary ($)\nTax year = 2026 (deferral limit $24,500, comp cap $360,000 — IRS Notice 2025-67) or 2027 ($25,500, $375,000 — IRS Notice 2026-66)\nYour % = Your elective deferral percentage of salary\nMatch rate = Employer cents matched per dollar you contribute (50¢/$ = 50%)\nMatch limit % = Percentage of pay up to which the employer matches",
+    explain: "IRS elective deferral and annual compensation caps depend on the selected tax year (2026 vs 2027 switch). The employer match applies only up to Match limit % of pay, and total employee deferrals cannot exceed the year's $24,500 (2026) or $25,500 (2027) limit. When Free money left on table reaches $0, the contribution reminder is hidden.",
+    example: "Step 1: Tax year 2026 (limit $24,500, comp cap $360,000), salary $75,000, you contribute 4%, employer matches 50% up to 6%.\nStep 2: Your contribution = 75,000 × 0.04 = $3,000 (well under the $24,500 IRS limit); comp for match = $75,000.\nStep 3: Matched % = min(4%, 6%, 32.67%) = 4% → Employer match = 75,000 × 0.50 × 0.04 = $1,500.\nStep 4: Max match = 75,000 × 0.50 × 0.06 = $2,250 → Free money left on table = 2,250 − 1,500 = $750.\nResult: raising your contribution from 4% to 6% lifts the match to $2,250, Free money left drops to $0, and the reminder sublabel disappears. Switching to 2027 applies the $25,500 / $375,000 IRS caps.",
   },
   "social-security-break-even-calculator": {
     formula: "FRA (months) = 66y + 2mo × (birth year − 1954) for 1955-59; 67y for 1960+\nReduction % = 5/9 × min(months early, 36) + 5/12 × max(0, months early − 36)\nBenefit at 62 = PIA × (1 − Reduction %)\nBenefit at 70 = PIA × (1 + 2/3 × months delayed past FRA)\nBreak-even = age where the delayed claim's cumulative total overtakes the earlier claim's",
@@ -973,10 +973,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: total budget $800; 5 family, 6 friends, 4 coworkers.\nStep 2: gift pool = 800 × 0.70 = $560; decorations = $120; food & hosting = $120.\nStep 3: family = 560 × 0.60 = $336 ÷ 5 = $67.20 per person; friends = 560 × 0.30 = $168 ÷ 6 = $28.00 each.\nStep 4: coworkers = 560 × 0.10 = $56 ÷ 4 = $14.00 each.\nResult: $67.20 per family member, $28.00 per friend, $14.00 per coworker, with $240 held back for decor and food.",
   },
   "one-rep-max-calculator": {
-    formula: "Epley: 1RM = w × (1 + reps/30)\nBrzycki: 1RM = w × 36 / (37 − reps)\nLander: 1RM = w / (1.0278 − 0.0278 × reps)",
+    formula: "Epley: 1RM = w × (1 + reps/30)\nBrzycki: 1RM = w × 36 / (37 − reps)\nLander: 1RM = w / (1.013 − 0.0267123 × reps)",
     variables: "1RM = Estimated one-rep maximum (kg or lb)\nw = Weight lifted in the set (kg or lb)\nreps = Repetitions completed in that set (1-12)\nTraining weight = 1RM × percentage (50-95%)",
-    explain: "Each formula back-calculates the heaviest single load implied by a submaximal set. Epley reads highest, Brzycki and Lander run 3-5% lower, and all three lose accuracy past 12 reps where endurance takes over. The percentage table multiplies the three-formula average.",
-    example: "Step 1: A hard set of 100 kg × 5 reps.\nStep 2: Epley = 100 × (1 + 5/30) = 100 × 1.1667 = 116.7 kg.\nStep 3: Brzycki = 100 × 36 / (37 − 5) = 3,600 / 32 = 112.5 kg; Lander = 100 / (1.0278 − 0.139) = 100 / 0.8888 = 112.5 kg.\nStep 4: Average = (116.7 + 112.5 + 112.5) / 3 ≈ 113.9 kg.\nResult: estimated 1RM ≈ 113.9 kg; a strength set at 80% is 113.9 × 0.80 ≈ 91.1 kg and 90% ≈ 102.5 kg.",
+    explain: "Each formula back-calculates the heaviest single load implied by a submaximal set. Lander (1984) uses denominator 1.013 − 0.0267123 × reps; at low reps all three agree closely, and all lose accuracy past ~12 reps where endurance takes over. The percentage table multiplies the three-formula average.",
+    example: "Step 1: A hard set of 160 kg × 8 reps.\nStep 2: Epley = 160 × (1 + 8/30) = 160 × 1.2667 ≈ 202.67 kg.\nStep 3: Brzycki = 160 × 36 / (37 − 8) = 5,760 / 29 ≈ 198.62 kg; Lander = 160 / (1.013 − 0.0267123 × 8) = 160 / 0.7993016 ≈ 200.17 kg (≈ 200.2 kg).\nStep 4: Average = (202.67 + 198.62 + 200.17) / 3 ≈ 200.49 kg.\nResult: estimated 1RM ≈ 200.5 kg on average; 80% ≈ 160.4 kg and 90% ≈ 180.4 kg.",
   },
   "race-time-predictor": {
     formula: "T₂ = T₁ × (D₂ / D₁)^1.06\npace = T₂ / D₂ (min per km)",
@@ -1039,10 +1039,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: $25 price in a 15% category: referral = 25 × 0.15 = $3.75.\nStep 2: FBA fee $5.00 → Amazon fees total 3.75 + 5.00 = $8.75.\nStep 3: landed cost = $8 goods + $2 prep = $10; profit = 25 − 8.75 − 10 = $6.25.\nStep 4: margin = 6.25 ÷ 25 = 25.0%; ROI = 6.25 ÷ 10 = 62.5%.",
   },
   "square-fee-calculator": {
-    formula: "Forward: fee = A × r + f, net = A − fee\nReverse: charge = (net + f) ÷ (1 − r)\nEffective rate = fee ÷ charge",
-    variables: "A = ticket amount ($)\nr = percentage rate as a decimal (in-person 2.6% = 0.026)\nf = fixed fee ($0.10 in person, $0.30 online)\nnet = deposit after fees ($)\ncharge = amount to invoice in reverse mode ($)",
-    explain: "Same two-mode math as any flat-rate processor. The fixed cents matter more than the percentage on small tickets, so effective rate falls as the ticket grows.",
-    example: "Step 1: Forward, $100 tap at 2.6% + 10¢: fee = 100 × 0.026 + 0.10 = $2.70; net = $97.30; effective rate 2.70%.\nStep 2: Reverse, target net $100: charge = (100 + 0.10) ÷ (1 − 0.026) = 100.10 ÷ 0.974 ≈ $102.77.\nStep 3: A $5 tap has an effective rate of (0.13 ÷ 5) + 2.6% = 4.60% — the fixed cents double the cost.",
+    formula: "Forward: fee = A × r + f, net = A − fee\nReverse: charge = (net + f) ÷ (1 − r)\nEffective rate = fee ÷ charge × 100%\nIn-person tap/dip rate: r = 2.6% (0.026) and f = $0.15 (2.6% + 15¢)",
+    variables: "A = ticket amount ($)\nr = percentage rate as a decimal (in-person 2.6% = 0.026)\nf = fixed fee ($0.15 in person at 2.6% + 15¢, $0.30 online)\nnet = deposit after fees ($)\ncharge = amount to invoice in reverse mode ($)",
+    explain: "The default forward settings are 2.6% + 15¢ in person (so a $100 sale pays a $2.75 fee and nets $97.25). Reverse mode solves the customer charge that leaves your target net after both percentage and fixed fees.",
+    example: "Step 1: Forward, $100 tap at 2.6% + 15¢: fee = 100 × 0.026 + 0.15 = $2.75; net = 100 − 2.75 = $97.25; effective rate = 2.75%.\nStep 2: Reverse, target net $100: charge = (100 + 0.15) ÷ (1 − 0.026) = 100.15 ÷ 0.974 ≈ $102.82 (fee $2.82, net $100.00).\nStep 3: On a $5 tap at 2.6% + 15¢, fee = $0.13 + $0.15 = $0.28, so effective rate = 0.28 ÷ 5 = 5.60%.\nResult: $100 in-person charge → $2.75 fee, $97.25 net; small tickets carry a higher effective percentage.",
   },
   "youtube-money-calculator": {
     formula: "Monthly $ = (Views ÷ 1,000) × RPM\nYearly $ = Monthly $ × 12",
@@ -1069,10 +1069,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: $45 monthly plan used 8 times: cost per visit = 45 ÷ 8 = $5.63.\nStep 2: drop-in $15 → break-even = 45 ÷ 15 = 3 visits/month.\nStep 3: monthly swing = 8 × 15 − 45 = +$75 in favor of the membership; yearly cost = 45 × 12 = $540.\nResult: at 8 visits the membership wins by $75/month against paying per visit.",
   },
   "concrete-calculator": {
-    formula: "Slab: V(ft³) = L × W × (T ÷ 12)\nColumn: V = π × (D ÷ 24)² × H × n\nSteps: V = n × (run × rise ÷ 2) × W ÷ 144\nOrder volume = V × (1 + waste%) · yd³ = order volume ÷ 27\nBags = ⌈order volume ÷ yield⌉ (80 lb = 0.60 ft³, 60 lb = 0.45 ft³, 40 lb = 0.30 ft³)",
-    variables: "L, W = slab length and width (ft)\nT = slab thickness (in, converted to feet by ÷12)\nD = column diameter (in; radius in feet = D ÷ 24) · H = column height (ft) · n = number of columns\nrun, rise = step tread depth and riser height (in) · W = step width (ft)\nwaste% = spill/cut allowance (e.g. 10)\nyield = hardened volume one bag produces (ft³)",
-    explain: "All shapes reduce to volume in cubic feet; thickness in inches converts by dividing by 12. The waste margin is applied before any conversion, and every bag count rounds up because partial bags cannot be bought.",
-    example: "Step 1: Slab 10 ft × 8 ft at 4 in thick: V = 10 × 8 × (4 ÷ 12) = 26.67 ft³.\nStep 2: Add 10% waste: 26.67 × 1.10 = 29.33 ft³ = 29.33 ÷ 27 = 1.09 yd³.\nStep 3: 80 lb bags = ⌈29.33 ÷ 0.60⌉ = 49.\nStep 4: 60 lb bags = ⌈29.33 ÷ 0.45⌉ = 66; 40 lb bags = ⌈29.33 ÷ 0.30⌉ = 98.\nResult: order 1.09 yd³ — or 49 eighty-pound bags for the same pour.",
+    formula: "Slab: V(ft³) = L × W × (T ÷ 12)\nColumn: V = π × (D ÷ 24)² × H × n\nSteps: V = widthIn × runIn × riseIn × n(n + 1) ÷ 2 ÷ 1728   (widthIn = W_ft × 12)\nOrder volume = V × (1 + waste%) · yd³ = order volume ÷ 27\nBags = ⌈order volume ÷ yield⌉ (80 lb = 0.60 ft³, 60 lb = 0.45 ft³, 40 lb = 0.30 ft³)",
+    variables: "L, W = slab length and width (ft); for steps W is width in feet\nT = slab thickness (in, converted to feet by ÷12)\nD = column diameter (in; radius in feet = D ÷ 24) · H = column height (ft) · n = number of columns\nrunIn, riseIn = step tread run and riser height (in) · widthIn = step width (in) · n for steps = number of risers\nwaste% = spill/cut allowance (e.g. 10)\nyield = hardened volume one bag produces (ft³)",
+    explain: "All shapes reduce to volume in cubic feet. Solid steps form an arithmetic stack of slabs: step 1 contains n rises, step 2 n−1, …, totaling widthIn × runIn × riseIn × n(n+1)/2 cubic inches, divided by 1,728 to get ft³. Waste margin is applied before conversion and bag counts round up.",
+    example: "Step 1 (Steps mode): width 5 ft (60 in), run 11 in, rise 7 in, n = 4 steps → volumeCuIn = 60 × 11 × 7 × (4 × 5 ÷ 2) = 46,200 in³.\nStep 2: Exact volume = 46,200 ÷ 1,728 = 26.7361 ≈ 26.74 ft³ (about 0.99 yd³ exact).\nStep 3: Add 10% waste → 26.7361 × 1.10 = 29.41 ft³ = 29.41 ÷ 27 ≈ 1.09 yd³ to order.\nResult: order 1.09 yd³ — or ⌈29.41 ÷ 0.60⌉ = 50 eighty-pound bags. (Slab reference: 10×8 ft at 4 in is 26.67 ft³.)",
   },
   "mulch-calculator": {
     formula: "V(ft³) = L × W × (depth ÷ 12)\nyd³ = V ÷ 27\nbags = ⌈V ÷ bag size⌉ (bag size 2 or 3 ft³)\ncost = bags × price per bag",
@@ -1120,7 +1120,7 @@ export const toolFormulas: Record<string, ToolFormula> = {
     formula: "Year-1 income = Shares × Annual dividend per share\nDividend yield = Annual dividend ÷ Share price\nEach year (DRIP): income = shares × DPS → buy income ÷ price new shares → DPS ×= (1 + growth)\nFinal-year income = shares(∞) × DPS(∞)",
     variables: "Shares = Position size (shares)\nAnnual dividend per share = Quarterly payout × 4 ($)\nDividend growth = Annual dividend raise (%)\nDRIP = Reinvest dividends toggle; shares purchased with each payout at the entered price",
     explain: "Yield normalizes the payout to price, while the DRIP projection compounds annually: every dividend buys new shares that pay their own dividends, and the payout itself grows at the dividend-growth rate. The share price is held constant so the chart isolates income compounding from price forecasting.",
-    example: "Step 1: 200 shares at $50 with a $2.40 annual dividend → year-1 income = 200 × 2.40 = $480.00; yield = 2.40 ÷ 50 = 4.80%.\nStep 2: year 1 DRIP buys 480 ÷ 50 = 9.6 new shares (209.6 total); dividend grows to 2.40 × 1.03 = $2.472.\nStep 3: repeat for 10 years → total dividends collected = $7,084.08 and shares grow to ≈ 341.7 (141.7 added).\nStep 4: year-10 income = 321.5 shares × $3.1315 ≈ $1,006.90, versus $645.08 with no reinvestment — DRIP adds over 28% more cumulative income in ten years.",
+    example: "Step 1: 200 shares at $50 with a $2.40 annual dividend → year-1 income = 200 × 2.40 = $480.00; yield = 2.40 ÷ 50 = 4.80%.\nStep 2: year 1 DRIP buys 480 ÷ 50 = 9.6 new shares (209.6 total at end of year 1); annual dividend per share grows 3%/yr.\nStep 3: repeating for 10 years → total dividends collected = $7,084.08 and shares grow from 200 to ≈ 341.68 (141.7 shares added by DRIP).\nStep 4: year-10 income (before that year's DRIP purchase) = 321.5 shares × $3.1315 ≈ $1,006.90, versus $626.29 with no reinvestment (200 shares × $3.1315).\nResult: DRIP produces $1,006.90 vs $626.29 year-10 income (about 60.8% higher) and lifts 10-year cumulative dividends from $5,502.66 to $7,084.08 (+28.7%).",
   },
   "dca-calculator": {
     formula: "Contributions n = months × (per-year frequency ÷ 12)\nPrice path (linear): p(i) = start + (end − start) × i ÷ (n − 1)\nShares = Σ amount ÷ p(i)\nAverage cost = (amount × n) ÷ Shares\nDCA value = Shares × end price\nLump-sum value = (amount × n ÷ start price) × end price",
@@ -1177,10 +1177,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: Cost = $50,000, salvage = $5,000, life = 5 years → depreciable amount = $45,000.\nStep 2: Straight line: 45,000 ÷ 5 = $9,000 per year; first 3 years = $27,000.\nStep 3: DDB rate = 2 ÷ 5 = 40%: year 1 = 50,000 × 0.40 = $20,000 (book $30,000).\nStep 4: SYD denominator = 5×6÷2 = 15: year 1 = 45,000 × 5/15 = $15,000.\nResult: on the same truck, year-1 depreciation is $9,000 straight line, $20,000 double-declining, or $15,000 SYD — all ending at the $5,000 salvage value.",
   },
   "mileage-reimbursement-calculator": {
-    formula: "Reimbursement = Miles × Rate\n2026 Jul–Dec rates: business $0.76 · medical $0.235 · moving $0.235 · charitable $0.14\n2026 Jan–Jun rates: business $0.725 · medical $0.205 · moving $0.205 · charitable $0.14\n2025 rates: business $0.70 · medical $0.21 · moving $0.21 · charitable $0.14",
-    variables: "Miles = Business, medical, moving, or charitable miles driven\nRate = IRS standard rate for the purpose and year ($/mile), or a custom employer rate",
-    explain: "The IRS standard mileage rate bundles fuel, maintenance, insurance, registration, and depreciation into one per-mile price, so it lands well above fuel-only cost. Medical and moving mileage share a rate; the charitable rate is set by statute. Employers may pay any rate, but only up to the IRS figure stays tax-free under an accountable plan.",
-    example: "Step 1: Miles = 1,200 (client visits), July–December 2026, purpose business.\nStep 2: Rate = $0.76 per mile.\nStep 3: Reimbursement = 1,200 × 0.76 = $912.00.\nStep 4: Same miles at the other Jul–Dec 2026 rates: medical/moving 1,200 × 0.235 = $282.00; charitable 1,200 × 0.14 = $168.00.\nResult: 1,200 business miles reimburse at $912.00 in the second half of 2026 — more than five times what the same volunteer miles would.",
+    formula: "Reimbursement = Miles × Rate\n2026 Jul–Dec: business $0.760 · medical/moving $0.235 · charitable $0.14\n2026 Jan–Jun: business $0.725 · medical/moving $0.205 · charitable $0.14\n2025: business $0.70 · medical/moving $0.21 · charitable $0.14  ·  2024: business $0.67 · medical $0.21 · charitable $0.14",
+    variables: "Miles = Business, medical, moving, or charitable miles driven\nRate = IRS standard rate ($/mile) for the selected half-year/year and purpose, or custom employer rate\nDisplay: Rate applied is shown to 3 decimal places (e.g. $0.235/mile) so half-cent rates are never rounded away",
+    explain: "The IRS standard mileage rate bundles fuel, maintenance, insurance, and depreciation into one per-mile figure. Medical and moving share a rate; 2026 medical/moving is $0.205/mile (Jan–Jun) and $0.235/mile (Jul–Dec), shown as exact 3-decimal rates.",
+    example: "Step 1: Miles = 1,200, rate year 2026 (Jul–Dec), purpose medical → Rate = $0.235/mile (displayed with 3 decimals).\nStep 2: Reimbursement = 1,200 × 0.235 = $282.00.\nStep 3: Same 1,200 miles for business in 2026 Jul–Dec at $0.760/mile = $912.00; in 2025 at $0.700/mile = $840.00.\nResult: 1,200 medical miles at $0.235/mile reimburse $282.00 — displayed without rounding $0.235 up to $0.24.",
   },
   "contractor-vs-employee-calculator": {
     formula: "1099: SE tax = 15.3% × (pay × 0.9235, SS capped) · income tax = rate × (pay − SE tax/2 − health)\nW-2: FICA = 7.65% × pay (SS capped) · income tax = rate × (pay − premiums)\nNet = pay − taxes − benefits cost (+ W-2 match value)",
@@ -1261,10 +1261,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: Flour 500 g, water 350 g, levain 100 g at 100% hydration, salt 2%.\nStep 2: Hydration = 350 ÷ 500 = 70.0%.\nStep 3: Levain splits into 50 g water + 50 g flour.\nStep 4: Effective = (350 + 50) ÷ (500 + 50) = 400 ÷ 550 = 72.7%.\nStep 5: Salt = 500 × 2% = 10 g; dough weight = 500 + 350 + 100 + 10 = 960 g.\nResult: 70.0% hydration, 72.7% effective — matching the sample run.",
   },
   "ovulation-calculator": {
-    formula: "Ovulation day = LMP + (Cycle length − Luteal phase)\nFertile window = Ovulation − 5 days … Ovulation + 1 day\nNext period = LMP + Cycle length",
+    formula: "Ovulation day = LMP + (Cycle length − Luteal phase)\nFertile window = Ovulation − 5 days … Ovulation (6 days)\nNext period = LMP + Cycle length",
     variables: "LMP = First day of the last menstrual period\nCycle length = Days from one period to the next (21-45)\nLuteal phase = Days between ovulation and the next period (13-15 for most people; 14 by default)\nFertile window = The ~6 days when conception is possible (sperm survive up to 5 days, the egg ~24 h)",
     explain: "The luteal phase is stable while the follicular phase varies, so ovulation is predicted backward from the NEXT period rather than forward from the last one. That is why two very different cycle lengths can still ovulate around the same day before their next period.",
-    example: "Step 1: LMP = 2026-10-01, cycle length = 28 days, luteal phase = 14 days.\nStep 2: Ovulation = Oct 1 + (28 − 14) = Oct 1 + 14 days = 2026-10-15.\nStep 3: fertile window = Oct 15 − 5 = 2026-10-10 through Oct 15 + 1 = 2026-10-16 (6 days).\nStep 4: next period = Oct 1 + 28 = 2026-10-29.\nResult: ovulation on 2026-10-15, fertile window Oct 10-16, next period expected 2026-10-29.",
+    example: "Step 1: LMP = 2026-10-01, cycle length = 28 days, luteal phase = 14 days.\nStep 2: Ovulation = Oct 1 + (28 − 14) = Oct 1 + 14 days = 2026-10-15.\nStep 3: fertile window = Ovulation − 5 days to Ovulation = 2026-10-10 through 2026-10-15 (6 days inclusive).\nStep 4: next period = Oct 1 + 28 = 2026-10-29; countdowns ('next period in' / 'status') are recomputed on the client after mount from the real current date.\nResult: ovulation on 2026-10-15, fertile window Oct 10–15 (6 days), next period expected 2026-10-29.",
   },
   "pregnancy-weight-gain-calculator": {
     formula: "BMI = Pre-pregnancy weight ÷ height(m)²\nExpected gain = 0.5–2 kg (trimester 1) + (week − 13) × weekly rate, after week 13\nWeekly rates: 0.51 / 0.42 / 0.28 / 0.22 kg per week for underweight / normal / overweight / obese\nTotal ranges (singleton): 12.5–18 / 11.5–16 / 7–11.5 / 5–9 kg\nTotal ranges (twins): — / 17–25 / 14–23 / 11–19 kg",
@@ -1405,10 +1405,10 @@ export const toolFormulas: Record<string, ToolFormula> = {
     example: "Step 1: T = 25°C, RH = 60%.\nStep 2: γ = ln(0.60) + 17.27·25/262.7 = −0.5108 + 1.6433 = 1.1325.\nStep 3: Td = 237.7 × 1.1325 / (17.27 − 1.1325) = 269.2 / 16.14 = 16.7°C (= 62.0°F).\nStep 4: es(25) = 6.112·e^(17.62·25/268.12) = 6.112 × 5.168 = 31.59 hPa.\nStep 5: AH = 216.7 × 0.60 × 31.59 / 298.15 = 13.8 g/m³.\nResult: dew point 16.7°C, absolute humidity 13.8 g/m³ — noticeably humid, matching the calculator.",
   },
   "passphrase-generator": {
-    formula: "Entropy bits = W × log2(N) + D × log2(10)\nWith N = 256: bits = 8W + 3.32D",
-    variables: "W = Number of words drawn\nN = Wordlist size (256 words built into the page)\nD = Number of trailing random digits\nbits = Search space measured in powers of two",
-    explain: "Each word is a uniform pick from exactly 256 equally likely options, so a word always contributes exactly log2(256) = 8 bits. Each appended digit multiplies the space by 10, adding log2(10) ≈ 3.32 bits. Capitalization adds at most 1 bit per word and is deliberately excluded.",
-    example: "Step 1: 4 words, 0 digits: 4 × 8 = 32 bits (throwaway logins only).\nStep 2: 6 words, 1 digit: 6 × 8 + 3.32 = 51.32 → rounds to 51 bits.\nStep 3: 10 words, 0 digits: 80 bits (high-value accounts).\nStep 4: 10 words, 2 digits: 80 + 6.64 = 86.64 → 87 bits.\nResult: exactly the figures the generator displays for those settings.",
+    formula: "Entropy bits = W × log2(N) + D × log2(10)\nWith N = 7,776 (EFF Large Wordlist): bits ≈ 12.9248 × W + 3.3219 × D (displayed rounded)",
+    variables: "W = Number of words drawn\nN = Wordlist size (7,776 words in the official EFF Large Wordlist)\nD = Number of trailing random digits\nbits = Entropy in bits (rounded to the nearest whole bit for display)",
+    explain: "Each word is a uniform pick from exactly 7,776 equally likely options, so every word contributes log2(7,776) ≈ 12.9248 bits (about 12.92 bits per word). Each appended digit multiplies the space by 10, adding log2(10) ≈ 3.32 bits. Capitalization is conservatively excluded.",
+    example: "Step 1: 4 words, 0 digits: 4 × 12.9248 = 51.70 → displays 52 bits.\nStep 2: 6 words, 1 digit: 6 × 12.9248 + 3.3219 = 80.87 → displays 81 bits.\nStep 3: 10 words, 0 digits: 10 × 12.9248 = 129.25 → displays 129 bits.\nStep 4: 10 words, 2 digits: 129.25 + 6.64 = 135.89 → displays 136 bits.\nResult: exactly the figures the generator displays for those settings.",
   },
   "border-radius-generator": {
     formula: "border-radius: hTL hTR hBR hBL [ / vTL vTR vBR vBL ]\nCollapse: all 4 equal → 1 value; hTL=hBR & hTR=hBL → 2; hTR=hBL → 3\n% radii resolve against the side they touch (h → width, v → height)",

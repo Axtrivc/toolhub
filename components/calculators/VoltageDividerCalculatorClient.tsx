@@ -36,8 +36,8 @@ export const VoltageDividerCalculatorClient = makeCalculatorClient({
     },
     { key: 'vin', label: 'Input voltage (Vin)', suffix: 'V', default: '12', slider: { min: 1, max: 48, step: 0.5 } },
     { key: 'r1', label: 'Resistor R1', suffix: 'Ω', default: '10000', slider: { min: 100, max: 100000, step: 100 } },
-    { key: 'r2', label: 'Resistor R2', suffix: 'Ω', default: '4700', slider: { min: 100, max: 100000, step: 100 } },
-    { key: 'targetVout', label: 'Target Vout', suffix: 'V', default: '3.3', slider: { min: 0.5, max: 24, step: 0.1 } },
+    { key: 'r2', label: 'Resistor R2', suffix: 'Ω', default: '4700', visibleIf: (v) => v.mode !== 'solve', slider: { min: 100, max: 100000, step: 100 } },
+    { key: 'targetVout', label: 'Target Vout', suffix: 'V', default: '3.3', visibleIf: (v) => v.mode === 'solve', slider: { min: 0.5, max: 24, step: 0.1 } },
   ],
   outputs: [
     { key: 'vout', label: 'Output voltage (Vout)', highlight: true },

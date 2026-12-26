@@ -20,6 +20,7 @@ export const LlmCostCalculatorL10n: ToolL10n = {
       { q: '¿Son fiables los precios?', a: 'La tabla se verificó en 2026-12 contra las listas oficiales y OpenRouter, pero los precios de los LLM cambian cada trimestre. Para un presupuesto formal, recalcula con la tarifa vigente en la web del proveedor.' },
     ],
     ui: {
+      'modelCountLine': 'Coste por petición, diario y mensual en {n} modelos',
       'cacheLabel': 'Tasa de acierto de caché de prompts',
       'chartTitle': 'Coste mensual por modelo',
       'costLabel': 'al mes',
@@ -52,6 +53,7 @@ export const LlmCostCalculatorL10n: ToolL10n = {
       { q: 'Wie verlässlich sind die Preise?', a: 'Die Tabelle wurde 2026-12 gegen die Herstellerlisten und OpenRouter geprüft, aber LLM-Preise ändern sich quartalsweise. Für ein verbindliches Budget mit der tagesaktuellen Preisliste des Anbieters nachrechnen.' },
     ],
     ui: {
+      'modelCountLine': 'Kosten pro Anfrage, Tag und Monat für {n} Modelle',
       'cacheLabel': 'Prompt-Cache-Trefferquote',
       'chartTitle': 'Monatskosten je Modell',
       'costLabel': 'pro Monat',

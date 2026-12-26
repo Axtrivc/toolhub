@@ -6,6 +6,7 @@ import { CopyButton } from '@/components/CopyButton'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { BorderRadiusGeneratorL10n } from '@/lib/i18n/tools-l10n/border-radius-generator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'border-radius-generator': BorderRadiusGeneratorL10n })
 
@@ -98,6 +99,7 @@ export function BorderRadiusGeneratorClient() {
     const hasPct = [p.tl, p.tr, p.br, p.bl].some((x) => x.includes('%'))
     setUnit(hasPct ? '%' : 'px')
     setElliptical(p.ell)
+    if (p.key === 'presetBlob') setLinkAll(false)
     setTl(strip(p.tl)); setTr(strip(p.tr)); setBr(strip(p.br)); setBl(strip(p.bl))
     const v0 = 'vtl' in p ? strip(p.vtl) : '8'
     const v1 = 'vtr' in p ? strip(p.vtr) : '8'

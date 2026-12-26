@@ -24,15 +24,6 @@ export const HysaCalculatorClient = makeCalculatorClient({
     { key: 'monthly', label: 'Monthly deposit', suffix: '$', default: '500', slider: { min: 0, max: 5000, step: 50 } },
     { key: 'apy', label: 'APY (annual yield)', suffix: '%', default: '4.2', slider: { min: 0, max: 8, step: 0.05 } },
     { key: 'years', label: 'Time horizon', suffix: 'years', default: '5', slider: { min: 1, max: 30, step: 1 } },
-    {
-      key: 'compound',
-      label: 'Compounding',
-      default: 'daily',
-      options: [
-        { label: 'Daily (typical HYSA)', value: 'daily' },
-        { label: 'Monthly', value: 'monthly' },
-      ],
-    },
   ],
   outputs: [
     { key: 'finalBalance', label: 'Final balance', highlight: true },
@@ -52,9 +43,9 @@ export const HysaCalculatorClient = makeCalculatorClient({
         totalInterest: '—', totalDeposited: '—', avgMonthlyInterest: '—',
       }
     }
-    // 日/月复利折算成等效月利率:r_m = (1 + APY/n)^(n/12) − 1
-    const n = v.compound === 'monthly' ? 12 : 365
-    const monthlyRate = n === 12 ? apy / 100 / 12 : Math.pow(1 + apy / 100 / 365, 365 / 12) - 1
+    // APY 已是有效年化收益率:等效月增长率 r_m = (1 + APY)^(1/12) − 1,
+    // 不再把 APY 当名义 APR 代入 (1 + APY/n)^(n·t)(否则随复利频率虚增收益)。
+    const monthlyRate = Math.pow(1 + apy / 100, 1 / 12) - 1
     let bal = initial
     const months = Math.round(years * 12)
     for (let m = 0; m < months; m++) bal = bal * (1 + monthlyRate) + monthly
@@ -85,8 +76,7 @@ export const HysaCalculatorClient = makeCalculatorClient({
     const apy = toNum(v.apy)
     const years = Math.round(toNum(v.years))
     if (!(initial >= 0) || !(monthly >= 0) || !(apy >= 0) || !(years > 0) || years > 60) return null
-    const n = v.compound === 'monthly' ? 12 : 365
-    const monthlyRate = n === 12 ? apy / 100 / 12 : Math.pow(1 + apy / 100 / 365, 365 / 12) - 1
+    const monthlyRate = Math.pow(1 + apy / 100, 1 / 12) - 1
     const balance: number[] = [initial]
     const deposited: number[] = [initial]
     const xLabels: string[] = ['Y0']
@@ -107,5 +97,5 @@ export const HysaCalculatorClient = makeCalculatorClient({
       formatY: (nn) => fmtUSD(nn, 0),
     }
   },
-  note: '🏦 Most US high-yield savings accounts compound daily and credit interest monthly. Rates are variable — this projection assumes your APY stays constant, so treat it as a planning estimate, not a guarantee. The 4.2% default is a typical top online-bank APY (Bankrate\'s best accounts ranged 3.95%-4.40% as of Dec 11, 2026; checked 2026-12).',
+  note: '🏦 APY (annual percentage yield) already includes compounding, so effective growth follows (1 + APY)^t (equivalent monthly rate = (1 + APY)^(1/12) − 1) regardless of internal daily or monthly compounding. Rates are variable — treat projections as estimates, not guarantees. The 4.2% default is a typical top online-bank APY (Bankrate\'s best accounts ranged 3.95%-4.40% as of Dec 11, 2026; checked 2026-12).',
 })

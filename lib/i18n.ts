@@ -668,7 +668,9 @@ export type CategoryKey =
   | 'Game Tools'
   | 'Pet Tools'
   | 'Home Calculators'
-  | 'Speech to Text'
+  | 'Audio & Speech Tools'
+  | 'Electronics Tools'
+  | 'Weather & Climate Tools'
   | 'PDF Tools'
 
 const categoryDicts: Record<Locale, Partial<Record<CategoryKey, string>>> = {
@@ -690,7 +692,9 @@ const categoryDicts: Record<Locale, Partial<Record<CategoryKey, string>>> = {
     'Game Tools': 'Juegos',
     'Pet Tools': 'Mascotas',
     'Home Calculators': 'Calculadoras del hogar',
-    'Speech to Text': 'Voz a texto',
+    'Audio & Speech Tools': 'Herramientas de audio y voz',
+    'Electronics Tools': 'Electrónica',
+    'Weather & Climate Tools': 'Clima y meteorología',
     'PDF Tools': 'Herramientas PDF',
   },
   de: {
@@ -709,7 +713,9 @@ const categoryDicts: Record<Locale, Partial<Record<CategoryKey, string>>> = {
     'Game Tools': 'Spiele',
     'Pet Tools': 'Haustiere',
     'Home Calculators': 'Haushaltsrechner',
-    'Speech to Text': 'Sprache-zu-Text',
+    'Audio & Speech Tools': 'Audio- und Sprach-Tools',
+    'Electronics Tools': 'Elektronik',
+    'Weather & Climate Tools': 'Wetter und Klima',
     'PDF Tools': 'PDF-Werkzeuge',
   },
 }

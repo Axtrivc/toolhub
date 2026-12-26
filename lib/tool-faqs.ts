@@ -24,6 +24,16 @@ export interface FaqPair {
 }
 
 export const toolFaqs: Record<string, FaqPair[]> = {
+  'case-converter': [
+    {
+      q: 'Which case modes are included?',
+      a: 'Five modes: UPPERCASE, lowercase, Title Case, Sentence case, and Slug to Title (which turns hyphen- or underscore-separated slugs back into readable titles).',
+    },
+    {
+      q: 'Does case conversion change Chinese characters?',
+      a: 'Chinese characters have no letter case, so they stay unchanged. The case modes are designed for Latin letters and use Unicode-aware word and sentence boundaries.',
+    },
+  ],
   // ══════════ _batch5-contents(12 个)══════════
   'color-converter': [
     {
@@ -498,7 +508,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'How much water should I drink a day?',
-      a: 'A common baseline is 30–35 ml per kg of body weight — about half your weight in pounds, in ounces. A 70 kg adult lands near 2.45 L daily before adjusting for exercise, hot climate, or pregnancy, which this calculator adds on top.',
+      a: 'A common baseline is 30–35 ml per kg of body weight — about half your weight in pounds, in ounces. A 70 kg adult lands near 2.45 L daily before this calculator adds exercise minutes (12 ml per minute) and hot-climate adjustments (+10%).',
     },
     {
       q: 'Can you drink too much water?',
@@ -1541,7 +1551,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'json-schema-generator': [
     {
       q: 'Which JSON Schema draft does it output?',
-      a: 'Draft-07. It uses the standard "type", "properties", "required", and "items" keywords that all major validators support, so the schema drops into most existing validation pipelines without changes.',
+      a: 'Draft 2020-12 by default, with a Draft-07 switch above the input. Both use the standard "type", "properties", "required", and "items" keywords and write the matching $schema URI so validators load the right dialect.',
     },
     {
       q: 'How does it decide which fields are "required"?',
@@ -1952,7 +1962,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'Does the block-AI preset really work?',
-      a: 'It emits explicit disallow rules for the major AI training crawlers — GPTBot, ClaudeBot, PerplexityBot, Bytespider, Google-Extended, Applebot-Extended, Cohere-ai, and Amazonbot. Those operators currently honor robots.txt, so it works as long as they keep doing so; treat it as a respected request, not a technical wall.',
+      a: '"Block AI training" blocks only the seven training crawlers — GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider, and Meta-ExternalAgent — while explicitly allowing PerplexityBot, OAI-SearchBot, and Claude-SearchBot so AI search answers can still cite you. Choose "Block all AI" to block those search bots too. Operators that honor robots.txt respect these rules; treat them as a standard, not a technical firewall.',
     },
     {
       q: 'Why is my crawl-delay ignored?',
@@ -2521,7 +2531,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'hysa-calculator': [
     {
       q: 'How is HYSA interest calculated?',
-      a: 'Most high-yield savings accounts compound daily and credit interest monthly: your balance grows by (1 + APY/365)^365 per year. This calculator converts that into an effective monthly rate and projects your balance with deposits included.',
+      a: 'APY is already the effective annual yield, so principal grows by (1 + APY)^t per year t regardless of daily or monthly compounding. The calculator converts APY to the equivalent monthly rate (1 + APY)^(1/12) − 1 and projects month by month with your deposits included.',
     },
     {
       q: 'Is HYSA interest taxable?',
@@ -2535,15 +2545,15 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'cd-calculator': [
     {
       q: 'How is CD interest compounded?',
-      a: 'Most CDs compound daily or monthly and pay the full amount at maturity. The maturity value follows A = P × (1 + r/n)^(n·t), with n the compounding frequency and t the term in years — this calculator exposes all three.',
+      a: 'The maturity value follows M = P × (1 + APY)^t, where t is the term in years. Because APY is the effective annual yield, it already accounts for compounding — choosing daily vs monthly compounding at the same APY gives the same maturity value.',
     },
     {
       q: 'What is a typical early-withdrawal penalty?',
-      a: 'US banks commonly charge 1 month of interest for CDs under a year, 3 months for 1-4 year terms, and 6-12 months for 5-year CDs. The penalty comes out of accrued interest, never principal — but exiting very early can wipe out everything you earned.',
+      a: 'US banks commonly charge 1 month of interest for CDs under a year, 3 months for 1-4 year terms, and 6-12 months for 5-year CDs. The penalty is deducted from accrued interest first; if accrued interest is not enough to cover the penalty, most banks deduct the shortfall from principal.',
     },
     {
       q: 'What happens if I withdraw at exactly 50% of the term?',
-      a: 'Use the "Early exit at" slider: you accrue half the term\'s interest, then forfeit the penalty months. If the penalty exceeds accrued interest, you simply get your principal back — the tool never shows less than you deposited.',
+      a: 'Use the "Early exit at" slider: you accrue interest up to that point, then forfeit the penalty months. If the penalty exceeds accrued interest, the remaining penalty comes out of principal — so your early-exit payout can be less than you originally deposited.',
     },
   ],
   'break-even-calculator': [
@@ -3561,11 +3571,11 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'square-fee-calculator': [
     {
       q: 'What are Square\u2019s fees?',
-      a: 'Square US pricing: 2.6% + 10¢ for tapped, dipped, or QR payments in person; 2.9% + 30¢ for Square Online; 3.5% + 15¢ for manually keyed-in cards; 3.3% + 30¢ for invoices paid by card. Standard plans have no monthly fee.',
+      a: 'Square US pricing: 2.6% + 15¢ for tapped, dipped, or QR payments in person; 3.3% + 30¢ for Square Online checkout and card-paid invoices on the free plan (2.9% + 30¢ on Plus/Premium); 3.5% + 15¢ for manually keyed-in cards. Standard plans have no monthly fee.',
     },
     {
       q: 'Why is my effective rate higher than 2.6%?',
-      a: 'The 10¢ fixed fee dominates small tickets: on a $5 coffee it adds 2%, making the effective rate 4.6%. Average across a full day of mixed tickets for the number that actually matters.',
+      a: 'The 15¢ fixed fee dominates small tickets: on a $5 coffee it adds 3 percentage points on top of 2.6%, making the effective rate 5.6% ($0.28 total fee, $4.72 net). Average across a full day of mixed tickets for the number that actually matters.',
     },
     {
       q: 'How do I pass Square fees to customers?',
@@ -4659,11 +4669,11 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'passphrase-generator': [
     {
       q: 'How many words should I use?',
-      a: 'Six words from the 256-word list give 48 bits of entropy; ten words give 80 bits, the level security teams recommend for high-value accounts. Four words (32 bits) only suit throwaway logins.',
+      a: 'With the EFF 7,776-word list (~12.92 bits per word), six words give about 77.5 bits (displays 78) and seven give about 90.5 bits (displays 90) — plenty for high-value accounts. Four words (~52 bits) only suit low-stakes throwaway logins.',
     },
     {
       q: 'How is the entropy calculated?',
-      a: 'Each word is a uniform pick from exactly 256 options, so every word contributes log2(256) = 8 bits, and each trailing digit adds log2(10) ≈ 3.3 bits. Capitalization adds at most 1 bit per word and is left out of the estimate.',
+      a: 'Each word is a uniform pick from the 7,776-word EFF Large Wordlist, so every word contributes log2(7,776) ≈ 12.92 bits, and each trailing digit adds log2(10) ≈ 3.32 bits. Capitalization is left out of the estimate to stay conservative.',
     },
     {
       q: 'Passphrase or random password - which should I use?',
@@ -5077,7 +5087,7 @@ export const toolFaqs: Record<string, FaqPair[]> = {
     },
     {
       q: 'Which browsers are supported?',
-      a: 'Any Chromium-based browser (Chrome, Edge, Brave, Opera) with live microphone input. Firefox and Safari do not expose the Web Speech API for speech recognition, so the tool shows a clear "not supported" notice instead of failing silently.',
+      a: 'Try a current desktop version of Chrome or Edge. Live dictation requires the browser’s speech recognition API, microphone permission, and a reachable speech service. The tool shows a message when the API is missing or the service reports an error.',
     },
     {
       q: 'Why does recognition need an internet connection?',
@@ -5127,11 +5137,11 @@ export const toolFaqs: Record<string, FaqPair[]> = {
   'pdf-compressor': [
     {
       q: 'How does the compression work?',
-      a: 'The PDF is rebuilt with pdf-lib using compressed object streams: duplicate and obsolete internal objects are dropped and the file structure is rewritten more efficiently. Your page content and images are not re-encoded.',
+      a: 'The tool re-saves the document with pdf-lib using compressed object streams for eligible PDF objects. Page content and images are not re-encoded.',
     },
     {
       q: 'Will my file definitely get smaller?',
-      a: 'Not guaranteed. Files produced by bloated exporters often shrink noticeably, but already-optimized or scanned PDFs can stay the same size — or even grow slightly. The tool always shows exact before-and-after sizes so you see the truth and can keep whichever file is smaller.',
+      a: 'The result can be smaller, the same size, or larger. Files that already use compressed object streams may have little room for savings. Compare the before and after sizes to see what changed.',
     },
     {
       q: 'Does it compress images inside the PDF?',

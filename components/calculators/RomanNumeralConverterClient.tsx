@@ -24,8 +24,8 @@ export const RomanNumeralConverterClient = makeCalculatorClient({
   slug: 'roman-numeral-converter',
   l10n: RomanNumeralConverterL10n,
   inputs: [
-    { key: 'num', label: 'Number (1-3999)', default: '2024', slider: { min: 1, max: 3999, step: 1 } },
-    { key: 'roman', label: 'Or Roman numeral', type: 'text', default: '', placeholder: 'MMXXIV' },
+    { key: 'num', label: 'Number (1-3999)', default: '2026', exclusiveGroup: 'roman-num', slider: { min: 1, max: 3999, step: 1 } },
+    { key: 'roman', label: 'Or Roman numeral', type: 'text', default: '', placeholder: 'MMXXVI', exclusiveGroup: 'roman-num' },
   ],
   outputs: [
     { key: 'result', label: 'Converted value', highlight: true },

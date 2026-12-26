@@ -46,6 +46,10 @@ interface CleanOptions {
   stripUrls: boolean
   stripHtml: boolean
   lowercase: boolean
+  dedupeLines: boolean
+  sortOrder: 'none' | 'asc' | 'desc' | 'numeric'
+  joinMode: 'newline' | 'space' | 'single' | 'custom'
+  joinSeparator: string
 }
 
 function escapeForCharClass(s: string): string {
@@ -74,11 +78,30 @@ function cleanText(input: string, opts: CleanOptions): string {
   if (opts.collapseSpaces) out = out.replace(/[^\S\n]+/g, ' ')
   if (opts.trimLines) out = out.split('\n').map((l) => l.trim()).join('\n')
   if (opts.removeEmptyLines) out = out.split('\n').filter((l) => l.trim() !== '').join('\n')
+  // 合并自 remove-duplicate-lines / sort-lines 的行级操作:去重 → 排序(A–Z / Z–A) → Join(含合并单行与自定义分隔)
+  if (opts.dedupeLines || opts.sortOrder !== 'none' || opts.joinMode !== 'newline') {
+    let lines = out ? out.split('\n') : []
+    if (opts.dedupeLines) {
+      const seen = new Set<string>()
+      lines = lines.filter((l) => {
+        if (seen.has(l)) return false
+        seen.add(l)
+        return true
+      })
+    }
+    if (opts.sortOrder === 'asc') lines = [...lines].sort((a, b) => a.localeCompare(b))
+    else if (opts.sortOrder === 'desc') lines = [...lines].sort((a, b) => b.localeCompare(a))
+    else if (opts.sortOrder === 'numeric') lines = [...lines].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    if (opts.joinMode === 'single') return lines.join(' ').replace(/\s+/g, ' ').trim()
+    if (opts.joinMode === 'space') return lines.join(' ')
+    if (opts.joinMode === 'custom') return lines.join(opts.joinSeparator)
+    return lines.join('\n')
+  }
   return out
 }
 
 interface ToggleDef {
-  key: keyof Omit<CleanOptions, 'keepChars'>
+  key: 'stripEmojis' | 'removeAccents' | 'removeSpecial' | 'collapseSpaces' | 'trimLines' | 'removeEmptyLines' | 'stripUrls' | 'stripHtml' | 'lowercase' | 'dedupeLines'
   label: string
   hint: string
 }
@@ -93,6 +116,7 @@ const TOGGLES: ToggleDef[] = [
   { key: 'collapseSpaces', label: 'Collapse multiple spaces', hint: 'a    b → a b' },
   { key: 'trimLines', label: 'Trim each line', hint: 'Removes leading/trailing whitespace per line' },
   { key: 'removeEmptyLines', label: 'Remove empty lines', hint: 'Deletes blank lines' },
+  { key: 'dedupeLines', label: 'Remove duplicate lines', hint: 'Keeps first occurrence of each line (case-sensitive)' },
 ]
 
 const inputStyle = {
@@ -123,6 +147,10 @@ export function TextScrubberClient({
     stripUrls: false,
     stripHtml: false,
     lowercase: false,
+    dedupeLines: false,
+    sortOrder: 'none',
+    joinMode: 'newline',
+    joinSeparator: ', ',
   })
 
   const output = useMemo(() => cleanText(input, opts), [input, opts])
@@ -203,6 +231,34 @@ export function TextScrubberClient({
         ))}
       </div>
 
+      {/* 行排序与 Join(承接 remove-duplicate-lines / sort-lines 功能) */}
+      <div className="grid grid-cols-1 gap-4 rounded-lg border p-4 sm:grid-cols-2" style={{ borderColor: 'rgb(var(--border))' }}>
+        <div>
+          <label htmlFor="tc-sort-order" className="mb-1.5 block text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>Sort lines</label>
+          <select id="tc-sort-order" value={opts.sortOrder} onChange={(e) => setOpts((prev) => ({ ...prev, sortOrder: e.target.value as CleanOptions['sortOrder'] }))} className="w-full rounded-lg border p-2.5 text-sm" style={inputStyle}>
+            <option value="none">No sorting</option>
+            <option value="asc">A–Z (alphabetical ascending)</option>
+            <option value="desc">Z–A (alphabetical descending)</option>
+            <option value="numeric">Numeric order (9 before 10)</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="tc-join-mode" className="mb-1.5 block text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>Join</label>
+          <select id="tc-join-mode" value={opts.joinMode} onChange={(e) => setOpts((prev) => ({ ...prev, joinMode: e.target.value as CleanOptions['joinMode'] }))} className="w-full rounded-lg border p-2.5 text-sm" style={inputStyle}>
+            <option value="newline">Newlines (keep multi-line)</option>
+            <option value="space">Spaces (paragraph)</option>
+            <option value="single">Single line (merge all lines)</option>
+            <option value="custom">Custom separator</option>
+          </select>
+        </div>
+        {opts.joinMode === 'custom' && (
+          <div className="sm:col-span-2">
+            <label htmlFor="tc-join-sep" className="mb-1.5 block text-xs font-medium" style={{ color: 'rgb(var(--text-muted))' }}>Join separator</label>
+            <input id="tc-join-sep" type="text" value={opts.joinSeparator} onChange={(e) => setOpts((prev) => ({ ...prev, joinSeparator: e.target.value }))} className="w-full rounded-lg border p-2.5 font-mono text-sm" style={inputStyle} />
+          </div>
+        )}
+      </div>
+
       {/* 特殊字符保留集 */}
       {opts.removeSpecial && (
         <div>
@@ -234,6 +290,7 @@ export function TextScrubberClient({
             <CopyButton value={output} label={L('copy', 'Copy')} />
           </div>
           <textarea
+            id="scrub-output"
             readOnly
             aria-label={L('cleanedText', 'Cleaned text')}
             value={output}
@@ -253,7 +310,7 @@ export function TextScrubberClient({
       )}
 
       <p className="rounded-md p-3 text-xs" style={{ backgroundColor: 'rgb(var(--bg-subtle))', color: 'rgb(var(--text-subtle))' }}>
-        {L('note', '🔒 100% client-side — your text never leaves your browser.')}
+        {L('note', '🔒 100% client-side — your text never leaves your browser. Includes line deduplication, A–Z / Z–A sorting, and Join (single-line merge or custom separator).')}
       </p>
     </div>
   )

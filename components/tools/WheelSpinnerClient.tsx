@@ -7,6 +7,7 @@ import { getCalculatorSample } from '@/lib/tool-samples'
 import { randInt } from './batch14FunTools.shared'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { WheelSpinnerL10n } from '@/lib/i18n/tools-l10n/wheel-spinner'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'wheel-spinner': WheelSpinnerL10n })
 
@@ -64,15 +65,46 @@ export function WheelSpinnerClient() {
             <div aria-hidden="true" className="absolute left-1/2 top-[-8px] z-10 -translate-x-1/2 text-2xl" style={{ color: 'rgb(var(--text))' }}>▼</div>
             <div
               role="img"
-              aria-label={L('wheelAlt', 'Prize wheel')}
-              className="h-full w-full rounded-full border-8 transition-transform duration-[4000ms] motion-reduce:transition-none"
+              aria-label={L('wheelAlt', 'Prize wheel') + ': ' + items.join(', ')}
+              className="h-full w-full rounded-full border-8 shadow-lg transition-transform duration-[4000ms] motion-reduce:transition-none"
               style={{
                 background: gradient,
                 borderColor: 'rgb(var(--bg-card))',
                 transform: `rotate(${angle}deg)`,
                 transitionTimingFunction: 'cubic-bezier(0.15, 0.9, 0.25, 1)',
+                position: 'relative',
+                overflow: 'hidden',
               }}
-            />
+            >
+              {items.map((label, i) => {
+                const segDeg = 360 / items.length
+                const midDeg = i * segDeg + segDeg / 2
+                return (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    data-wheel-label={label}
+                    style={{
+                      position: 'absolute',
+                      left: '50%',
+                      top: '50%',
+                      transform: `translate(-50%, -50%) rotate(${midDeg}deg) translateY(-86px)`,
+                      color: '#ffffff',
+                      fontWeight: 700,
+                      fontSize: items.length <= 6 ? '12px' : items.length <= 9 ? '11px' : '10px',
+                      textShadow: '0 1px 3px rgba(0,0,0,0.55)',
+                      whiteSpace: 'nowrap',
+                      textAlign: 'center',
+                      maxWidth: items.length <= 6 ? '96px' : items.length <= 9 ? '80px' : '64px',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {label}
+                  </span>
+                )
+              })}
+            </div>
             <button
               type="button" onClick={spin} disabled={items.length < 2 || spinning}
               className="absolute left-1/2 top-1/2 z-10 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-sm font-bold text-slate-800 transition-colors disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-800 dark:text-slate-100"

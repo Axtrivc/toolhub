@@ -18,11 +18,20 @@ function minifyCss(css: string): string {
   let s = css
     .replace(/\/\*![\s\S]*?\*\//g, (m) => { kept.push(m); return `\u0001${kept.length - 1}\u0001` })
     .replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, (m) => { kept.push(m); return `\u0001${kept.length - 1}\u0001` })
-  // 去普通注释 → 折叠空白 → 删除安全标点旁的空格
+  // 去普通注释 → 折叠空白
   s = s
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
     .trim()
+  // 保护 CSS 自定义属性(--*:)的值:token 流中的 0px、0.5 等不能按普通长度单位规则剥离!
+  // 占位符 \u0002N\u0002 不含冒号/分号/花括号/空格,跳过下面全部空白与零值单位折叠步骤。
+  const customProps: string[] = []
+  s = s.replace(/--[A-Za-z0-9_-]+\s*:\s*[^;{}]+/g, (m) => {
+    customProps.push(m.replace(/^(\s*--[A-Za-z0-9_-]+\s*):\s*/, '$1:').trim())
+    return `\u0002${customProps.length - 1}\u0002`
+  })
+  // 删除安全标点旁的空格
+  s = s
     .replace(/ *\{ */g, '{')
     .replace(/ *\} */g, '}')
     .replace(/ ?; ?/g, ';')
@@ -38,7 +47,8 @@ function minifyCss(css: string): string {
     .replace(/(^|\})([^{}]*)\{\}/g, '$1')
     .replace(/(^|[: ,(;{])0(?:px|em|rem|vh|vw|vmin|vmax|cm|mm|q|in|pt|pc|ch|ex)(?=[;}), ]|$)/g, '$10')
     .replace(/(^|[: ,(;{])0\.(?=\d)/g, '$1.')
-  // 还原字符串与重要注释
+  // 还原自定义属性值(先于 \u0001 还原,使其中的字符串占位符一并恢复),再还原字符串与重要注释
+  s = s.replace(/\u0002(\d+)\u0002/g, (_, i) => customProps[Number(i)] ?? '')
   s = s.replace(/\u0001(\d+)\u0001/g, (_, i) => kept[Number(i)] ?? '')
   return s
 }

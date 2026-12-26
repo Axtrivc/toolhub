@@ -5,6 +5,7 @@ import { CalculatorNote, ResultCard } from '../calculator/CalculatorField'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { ReadingLevelCheckerL10n } from '@/lib/i18n/tools-l10n/reading-level-checker'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'reading-level-checker': ReadingLevelCheckerL10n })
 
@@ -47,13 +48,13 @@ export function ReadingLevelCheckerClient() {
 
   const easeLabel =
     stats == null ? '' :
-    stats.ease >= 90 ? L('easeVeryEasy', 'Very easy — 5th grade') :
-    stats.ease >= 80 ? L('easeEasy', 'Easy — 6th grade') :
-    stats.ease >= 70 ? L('easeFairlyEasy', 'Fairly easy — 7th grade') :
-    stats.ease >= 60 ? L('easeStandard', 'Standard — 8th-9th grade') :
-    stats.ease >= 50 ? L('easeFairlyHard', 'Fairly difficult — 10th-12th grade') :
-    stats.ease >= 30 ? L('easeDifficult', 'Difficult — college level') :
-    L('easeVeryHard', 'Very confusing — graduate level')
+    stats.ease >= 90 ? L('easeVeryEasy', 'Very easy') :
+    stats.ease >= 80 ? L('easeEasy', 'Easy') :
+    stats.ease >= 70 ? L('easeFairlyEasy', 'Fairly easy') :
+    stats.ease >= 60 ? L('easeStandard', 'Standard') :
+    stats.ease >= 50 ? L('easeFairlyHard', 'Fairly difficult') :
+    stats.ease >= 30 ? L('easeDifficult', 'Difficult') :
+    L('easeVeryHard', 'Very difficult')
 
   return (
     <div className="space-y-5">

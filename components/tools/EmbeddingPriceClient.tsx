@@ -8,6 +8,7 @@ import { fmtUSD } from '@/lib/format'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { EmbeddingPriceCalculatorL10n } from '@/lib/i18n/tools-l10n/embedding-price-calculator'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
 
 const tui = makeRegistryTui({ 'embedding-price-calculator': EmbeddingPriceCalculatorL10n })
 

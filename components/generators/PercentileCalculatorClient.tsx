@@ -5,6 +5,7 @@ import { fmtNum, toNum } from '@/lib/format'
 import { percentileCalculatorL10n } from '@/lib/i18n/tools-l10n/percentile-calculator'
 import { parseDataset } from './batchGenerators.shared'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
+import { toNumStrict } from '@/lib/format'
 
 const tui = makeRegistryTui({ 'percentile-calculator': percentileCalculatorL10n })
 
@@ -24,7 +25,11 @@ export const PercentileCalculatorClient = makeCalculatorClient({
     if (unsorted.length === 0) return { result: '—' }
     // 线性插值按位次取数,必须升序(与原实现一致)
     const nums = unsorted.slice().sort((a, b) => a - b)
-    const p = Math.min(100, Math.max(0, toNum(v.p)))
+    const pRaw = String(v.p ?? '').trim() === '' ? NaN : toNumStrict(v.p)
+    if (!Number.isFinite(pRaw) || pRaw < 0 || pRaw > 100) {
+      return { result: `⚠️ ${T('errRange', 'Percentile must be a number between 0 and 100 (got: ' + String(v.p) + ')')}` }
+    }
+    const p = pRaw
     // 线性插值法
     const rank = (p / 100) * (nums.length - 1)
     const lo = Math.floor(rank)
@@ -38,7 +43,8 @@ export const PercentileCalculatorClient = makeCalculatorClient({
     const { nums: unsorted } = parseDataset(v.numbers)
     if (unsorted.length < 2) return null
     const nums = unsorted.slice().sort((a, b) => a - b)
-    const p = Math.min(100, Math.max(0, toNum(v.p)))
+    const p = String(v.p ?? '').trim() === '' ? NaN : toNumStrict(v.p)
+    if (!Number.isFinite(p) || p < 0 || p > 100) return null
     const rank = (p / 100) * (nums.length - 1)
     const lo = Math.floor(rank), hi = Math.ceil(rank)
     const result = lo === hi ? nums[lo] : nums[lo] + (rank - lo) * (nums[hi] - nums[lo])

@@ -22,17 +22,17 @@ const en: ReactNode = (
 
     <h2>How maturity value is calculated</h2>
     <p>
-      The balance grows as <code>A = P × (1 + r/n)^(n·t)</code>, where r is the annual rate, n the compounding
-      frequency (daily, monthly, or quarterly), and t the term in years. Because the rate is fixed, the maturity
-      value is known to the penny on day one — that certainty is the whole point of a CD.
+      Because the input is APY (the effective annual yield), the balance grows as <code>M = P × (1 + APY)^t</code>,
+      where t is the term in years. APY already includes compounding, so daily vs monthly compounding at the same APY
+      yields the same maturity value — known to the penny on day one.
     </p>
 
     <h2>Modeling the early-exit penalty</h2>
     <p>
       US banks typically charge <strong>1 month of interest</strong> for CDs under 12 months, <strong>3 months</strong>{' '}
       for 12-48 month terms, and <strong>6-12 months</strong>{' '}
-      for 5-year CDs. Penalties come out of accrued interest,
-      never principal — but if you exit in month 2 of a 3-month CD, the penalty can wipe out everything you earned.
+      for 5-year CDs. Penalties are deducted from accrued interest first;
+      if accrued interest is not enough to cover the penalty, most banks deduct the remaining amount from principal.
       Use the &quot;Early exit at&quot; slider to see exactly what breaking the CD would cost you at any point.
     </p>
 
@@ -56,12 +56,12 @@ const es: ReactNode = (
 
     <h2>Cómo se calcula el valor al vencimiento</h2>
     <p>
-      El saldo crece según <code>A = P × (1 + r/n)^(n·t)</code>, donde r es el tipo anual, n la frecuencia de capitalización (diaria, mensual o trimestral) y t el plazo en años. Como el tipo es fijo, el valor al vencimiento se conoce al céntimo desde el primer día — esa certeza es la esencia de un CD.
+      El saldo crece según <code>M = P × (1 + TAE)^t</code>, donde TAE es el rendimiento efectivo anual y t el plazo en años (la TAE ya incluye la capitalización, así que la frecuencia interna no cambia el resultado). Como el tipo es fijo, el valor al vencimiento se conoce al céntimo desde el primer día — esa certeza es la esencia de un CD.
     </p>
 
     <h2>Modelar la penalización por salir antes</h2>
     <p>
-      Los bancos estadounidenses suelen cobrar <strong>1 mes de intereses</strong> en CDs de menos de 12 meses, <strong>3 meses</strong> en plazos de 12-48 meses y <strong>6-12 meses</strong> en CDs a 5 años. La penalización se descuenta de los intereses devengados, nunca del capital — pero si sales en el mes 2 de un CD a 3 meses, puede borrarte todo lo ganado. Usa el deslizador «Retirada anticipada en el» para ver exactamente lo que cuesta romper el CD en cualquier momento.
+      Los bancos estadounidenses suelen cobrar <strong>1 mes de intereses</strong> en CDs de menos de 12 meses, <strong>3 meses</strong> en plazos de 12-48 meses y <strong>6-12 meses</strong> en CDs a 5 años. La penalización se descuenta primero de los intereses devengados; si los intereses acumulados no bastan para cubrirla, la mayoría de los bancos descuenta el resto del principal. Usa el deslizador «Retirada anticipada en el» para ver exactamente lo que cuesta romper el CD en cualquier momento.
     </p>
 
     <h2>La escalera de CDs</h2>
@@ -86,7 +86,7 @@ const de: ReactNode = (
 
     <h2>Die Strafe beim vorzeitigen Exit modellieren</h2>
     <p>
-      US-Banken verlangen typisch <strong>1 Monatszins</strong> bei CDs unter 12 Monaten, <strong>3 Monate</strong> bei Laufzeiten von 12-48 Monaten und <strong>6-12 Monate</strong> bei Fünfjahres-CDs. Die Strafe geht von den angelaufenen Zinsen ab, niemals vom Kapital — steigst du aber im Monat 2 eines 3-Monats-CD aus, kann sie die kompletten Erträge ausradieren. Mit dem Regler »Vorzeitige Auszahlung bei« siehst du genau, was eine Kündigung zu jedem Zeitpunkt kostet.
+      US-Banken verlangen typisch <strong>1 Monatszins</strong> bei CDs unter 12 Monaten, <strong>3 Monate</strong> bei Laufzeiten von 12-48 Monaten und <strong>6-12 Monate</strong> bei Fünfjahres-CDs. Die Strafe wird zuerst von den aufgelaufenen Zinsen abgezogen; reichen die aufgelaufenen Zinsen nicht aus, ziehen die meisten Banken den fehlenden Betrag vom Kapital ab. Mit dem Regler »Vorzeitige Auszahlung bei« siehst du genau, was eine Kündigung zu jedem Zeitpunkt kostet.
     </p>
 
     <h2>Die CD-Treppe (Laddering)</h2>

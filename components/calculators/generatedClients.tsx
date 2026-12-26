@@ -136,7 +136,7 @@ export const DiscountCalculatorClient = makeCalculatorClient({
       formatTotal: (n) => fmtUSD(n),
     }
   },
-  note: '🛍️ To stack two discounts, calculate the first discount, then use the result as the new original price.',
+  note: '🛍️ Calculates one percentage discount per pass. To apply a second discount manually, enter the first reduced price as the new original price.',
 })
 
 // ───────────────────────────────────────────

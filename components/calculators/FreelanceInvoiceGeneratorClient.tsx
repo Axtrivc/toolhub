@@ -299,10 +299,13 @@ ${itemRows}
                     onClick={() => removeItem(it.id)}
                     disabled={items.length <= 1}
                     aria-label={`${L('removeItemPrefix', 'Remove item ')}${idx + 1}`}
-                    className="rounded-lg border px-2.5 py-2 text-sm transition disabled:cursor-not-allowed disabled:opacity-40"
+                    title={`${L('removeItemPrefix', 'Remove item ')}${idx + 1}`}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition disabled:cursor-not-allowed disabled:opacity-40"
                     style={{ borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}
                   >
-                    ✕
+                    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+                      <path d="M5 5l10 10M15 5L5 15" />
+                    </svg>
                   </button>
                 </div>
               ))}

@@ -30,7 +30,9 @@ const CATEGORY_ICONS: Record<string, string> = {
   'Game Tools': 'dices',
   'Pet Tools': 'dog',
   'Home Calculators': 'house',
-  'Speech to Text': 'mic',
+  'Audio & Speech Tools': 'mic',
+  'Electronics Tools': 'zap',
+  'Weather & Climate Tools': 'calculator',
   'PDF Tools': 'file-text',
 }
 
@@ -40,6 +42,7 @@ const CATEGORY_ICONS: Record<string, string> = {
  * 命名跟 tool.slug 完全一致;CATEGORY_ICONS 仅作未列出工具的安全兜底。
  */
 const STAR_ICONS: Record<string, string> = {
+  'case-converter': 'case-upper',
   'speech-to-text': 'mic',
   'pdf-merger': 'layers',
   'pdf-splitter': 'scissors',

@@ -6,6 +6,7 @@ import { ResultActions } from '../ResultActions'
 import { useApp } from '@/components/providers/AppProviders'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { emailExtractorL10n } from '@/lib/i18n/tools-l10n/email-extractor'
+import { makeTextTool } from '@/components/tools/makeTextTool'
 
 const tui = makeRegistryTui({ 'email-extractor': emailExtractorL10n })
 
@@ -20,10 +21,16 @@ const PUBLIC_EMAIL_DOMAINS = new Set([
   'mail.ru', 'yandex.ru', 'yandex.com', 'list.ru', 'bk.ru', 'inbox.ru',
 ])
 
-/** 提取全部邮箱:句末尾句点剥除 + 去重(保持出现顺序) */
+/** 提取全部邮箱:句末尾句点剥除 + 不区分大小写去重(保持首次出现顺序与原大小写) */
 function extractEmails(text: string): string[] {
   const matches = (text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || []).map((m) => m.replace(/\.+$/, ''))
-  return [...new Set(matches)]
+  const seen = new Set<string>()
+  return matches.filter((e) => {
+    const k = e.toLowerCase()
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
 }
 
 export function EmailExtractorClient() {
@@ -113,8 +120,8 @@ export function EmailExtractorClient() {
           <label className="text-sm font-medium" style={{ color: 'rgb(var(--text-muted))' }}>
             {L('outputLabel', 'Extracted emails')}
             {analysis.kept.length > 0 && (
-              <span className="ml-2 font-normal text-xs" style={{ color: 'rgb(var(--text-subtle))' }}>
-                {L('foundN', '{n} unique').replace('{n}', analysis.kept.toLocaleString('en-US'))}
+              <span className="ml-2 font-normal text-xs" style={{ color: 'rgb(var(--text-faint))' }}>
+                {L('foundN', '{n} unique').replace('{n}', analysis.kept.length.toLocaleString('en-US'))}
                 {filterPublic && analysis.all.length > analysis.kept.length && (
                   ` · ${L('filteredN', '{n} public removed').replace('{n}', String(analysis.all.length - analysis.kept.length))}`
                 )}

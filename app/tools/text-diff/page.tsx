@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { TextDiffClient } from '@/components/texttools/TextDiffClient'
+import { TextDiffModesClient } from '@/components/tools/MergedToolWrappers'
 import { TextDiffContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('text-diff')
@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }} />
       <ToolLayout tool={tool} l10n={getToolL10nRecord('text-diff')}>
-        <TextDiffClient />
+        <TextDiffModesClient />
         <TextDiffContent />
       </ToolLayout>
     </>

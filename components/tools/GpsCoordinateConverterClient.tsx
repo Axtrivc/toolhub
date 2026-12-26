@@ -40,11 +40,11 @@ function parseCoordPart(tokens: string[], southOrWest: string, northOrEast: stri
     hemisphere = toks[toks.length - 1]
     toks.pop()
   }
-  // 剥掉 ° ' " 与 d/m/s 记号后取数字
-  const nums = toks
-    .map((t) => t.replace(/[°ºd'′"″mMsS]/g, ''))
-    .filter((t) => t !== '')
-    .map(Number)
+  // 直接按数字段提取:兼容无空格紧凑 DMS(如 33°51'54")与带空格格式;
+  // 旧写法剥掉符号后把整个 token 拼成一个数(33°51'54" → 335154),导致紧凑 DMS 解析失败。
+  const joined = toks.join(' ')
+  const matches = joined.match(/-?\d+(?:\.\d+)?/g)
+  const nums = matches ? matches.map(Number) : []
   if (nums.length === 0 || nums.length > 3 || nums.some((n) => !isFinite(n))) return null
   const [deg, min = 0, sec = 0] = nums
   if (Math.abs(min) >= 60 || Math.abs(sec) >= 60) return null

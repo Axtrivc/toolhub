@@ -39,7 +39,22 @@ export function HashComparatorClient() {
           <ResultCard label={L('verdict', 'Verdict')}
             highlight={result.match}
             error={!result.match}
-            value={result.match ? `✓ ${L('match', 'MATCH — digests are identical')}` : `✗ ${L('mismatch', 'MISMATCH — do not trust this file')}`}
+            value={
+              <span className="inline-flex flex-wrap items-center justify-center gap-2">
+                {result.match ? (
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="#16a34a" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="#dc2626" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 9 6 6M15 9l-6 6" />
+                  </svg>
+                )}
+                <span>{result.match ? L('match', 'MATCH — digests are identical') : L('mismatch', 'MISMATCH — do not trust this file')}</span>
+              </span>
+            }
           />
           {!result.match && !result.note && (
             <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-300">

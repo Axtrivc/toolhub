@@ -36,11 +36,12 @@ export function URLExtractorClient() {
   }, [locale])
 
   const analysis = useMemo(() => {
+    // 显式排除中文汉字、CJK 标点、全角字符与零宽字符,避免中文顿号/句号粘连进 URL
     const matches =
-      text.match(/https?:\/\/[^\s<>"']+/g)?.map((u) => {
+      text.match(/https?:\/\/[^\s<>"'、。，；：！？（）【】《》「」『』〔〕…—～\u200B-\u200D\u3000-\u303F\u3400-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]+/gi)?.map((u) => {
         // 剥掉被句子标点污染的尾部;尾部右括号按计数剥到平衡为止——
         // 既保住 Wikipedia 内嵌括号 URL,又能剥掉包住链接的那层句子右括号
-        let cleaned = u.replace(/[.,;:!?]+$/, '')
+        let cleaned = u.replace(/[.,;:!?~]+$/g, '')
         while (cleaned.endsWith(')')) {
           const opens = (cleaned.match(/\(/g) || []).length
           const closes = (cleaned.match(/\)/g) || []).length
@@ -48,7 +49,7 @@ export function URLExtractorClient() {
           else break
         }
         return cleaned
-      }) ?? []
+      }).filter((u) => /^https?:\/\/[a-z0-9]/i.test(u)) ?? []
     const unique = [...new Set(matches)]
     const urls = filterAssets ? unique.filter((u) => !STATIC_ASSET_RE.test(u)) : unique
     // 唯一主域名聚合(数量降序,同数量按域名排序保证确定性)

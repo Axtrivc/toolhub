@@ -162,10 +162,17 @@ function mergeSchemas(schemas: Schema[]): Schema {
   return { anyOf: unique }
 }
 
-/** 入口:解析 JSON,生成带 $schema 的 Draft-07 schema(pretty 2 空格) */
-function generateSchema(jsonStr: string): string {
+export type SchemaDraft = '2020-12' | 'draft-07'
+
+const DRAFT_SCHEMA_URL: Record<SchemaDraft, string> = {
+  '2020-12': 'https://json-schema.org/draft/2020-12/schema',
+  'draft-07': 'http://json-schema.org/draft-07/schema#',
+}
+
+/** 入口:解析 JSON,按所选规范版本生成带 $schema 的 schema(默认 Draft 2020-12) */
+function generateSchema(jsonStr: string, draft: SchemaDraft = '2020-12'): string {
   const parsed: unknown = JSON.parse(jsonStr)
-  const root: Schema = { $schema: 'http://json-schema.org/draft-07/schema#', ...schemaFor(parsed) }
+  const root: Schema = { $schema: DRAFT_SCHEMA_URL[draft], ...schemaFor(parsed) }
   return JSON.stringify(root, null, 2)
 }
 
@@ -174,16 +181,17 @@ export function JsonSchemaGeneratorClient() {
   const L = (key: string, fb: string) => tui('json-schema-generator', locale, key, fb)
 
   const [input, setInput] = useState('')
+  const [draft, setDraft] = useState<SchemaDraft>('2020-12')
 
   const result = useMemo<{ output?: string; error?: string }>(() => {
     if (!input.trim()) return {}
     try {
-      return { output: generateSchema(input) }
+      return { output: generateSchema(input, draft) }
     } catch (e) {
       return { error: e instanceof Error ? e.message : L('invalidJson', 'Invalid JSON') }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input, locale])
+  }, [input, draft, locale])
 
   const handleLoadSample = useCallback(() => setInput(SAMPLE_JSON), [])
 
@@ -225,6 +233,21 @@ export function JsonSchemaGeneratorClient() {
         />
       </div>
 
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="JSON Schema draft">
+        {([['2020-12', 'Draft 2020-12 (default)'], ['draft-07', 'Draft-07']] as const).map(([d, label]) => (
+          <button
+            key={d}
+            type="button"
+            aria-pressed={draft === d}
+            onClick={() => setDraft(d)}
+            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${draft === d ? 'bg-brand-600 text-white border-brand-600' : 'hover:bg-brand-50 dark:hover:bg-brand-950/40'}`}
+            style={draft === d ? undefined : { borderColor: 'rgb(var(--border-strong))', color: 'rgb(var(--text-muted))' }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* 错误提示(随输入逐键重算,礼貌播报) */}
       {result.error && (
         <div role="status" className="rounded-lg border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/30 p-4 text-sm text-red-700 dark:text-red-300">
@@ -237,7 +260,7 @@ export function JsonSchemaGeneratorClient() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold" style={{ color: 'rgb(var(--text))' }}>
-              {L('schemaTitle', 'JSON Schema (Draft-07)')}
+              {draft === '2020-12' ? L('schemaTitle202012', 'JSON Schema (Draft 2020-12)') : L('schemaTitle', 'JSON Schema (Draft-07)')}
             </span>
             <CopyButton value={result.output} label={L('copy', 'Copy')} />
           </div>

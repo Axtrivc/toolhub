@@ -17,7 +17,9 @@ export const DTICalculatorClient = makeCalculatorClient({
   ],
   outputs: [
     { key: 'dti', label: 'Debt-to-income ratio', highlight: true },
-    { key: 'max', label: 'Max mortgage payment (28% rule)' },
+    { key: 'max', label: 'Max mortgage (28/36 rule)', sublabel: 'min(front-end 28%, back-end 36% minus debts)' },
+    { key: 'front28', label: 'Front-end max (28% rule)', sublabel: '28% of gross monthly income' },
+    { key: 'back36', label: 'Back-end max (36% less debt)', sublabel: 'max(0, 36% of income − monthly debts)' },
     { key: 'verdict', label: 'Lender assessment' },
   ],
   compute: (v, locale) => {
@@ -26,15 +28,16 @@ export const DTICalculatorClient = makeCalculatorClient({
     const debts = toNum(v.debts)
     // 收入为 0/空时无法计算比率,不能给「健康」结论
     if (inc <= 0) {
-      return { dti: '—', max: '—', verdict: `⚠️ ${T('errIncome', 'Enter your monthly income')}` }
+      return { dti: '—', max: '—', front28: '—', back36: '—', verdict: `⚠️ ${T('errIncome', 'Enter your monthly income')}` }
     }
     // 负债务会显示「−25% ✓ Healthy」的荒谬结论
     if (debts < 0) {
-      return { dti: '—', max: '—', verdict: `⚠️ ${T('errNonNegative', 'Values cannot be negative')}` }
+      return { dti: '—', max: '—', front28: '—', back36: '—', verdict: `⚠️ ${T('errNonNegative', 'Values cannot be negative')}` }
     }
     const dti = (debts / inc) * 100
-    // 28% 前端法则还要被 36% 后端约束:最大月供不能让总 DTI(含既有债务)超 36%,且不为负
-    const max28 = Math.max(0, Math.min(inc * 0.28, inc * 0.36 - debts))
+    const front28 = inc * 0.28
+    const back36 = Math.max(0, inc * 0.36 - debts)
+    const max28 = Math.min(front28, back36)
     let verdict: string
     if (dti < 36) verdict = T('verdictHealthy', '✓ Healthy — most lenders approve')
     // 43% 是多数贷款方的上限,恰为 43% 仍属「已达上限」而非「被拒」
@@ -43,6 +46,8 @@ export const DTICalculatorClient = makeCalculatorClient({
     return {
       dti: `${fmtNum(dti, 1)}%`,
       max: fmtUSD(max28),
+      front28: fmtUSD(front28),
+      back36: fmtUSD(back36),
       verdict,
     }
   },
@@ -60,5 +65,5 @@ export const DTICalculatorClient = makeCalculatorClient({
     ],
     formatValue: (n) => `${n.toFixed(1)}%`,
   },
-  note: '🏦 DTI is what lenders use to evaluate loan eligibility. Below 36% is healthy, 43% is typically the max for mortgages.',
+  note: '🏦 Front-end 28% rule = 0.28 × income (housing only). Back-end 36% rule = max(0, 0.36 × income − monthly debts). Max mortgage (28/36 rule) = min(0.28 × income, back-end max). Existing DTI below 36% is healthy; 43% is typically the back-end ceiling many lenders allow.',
 })

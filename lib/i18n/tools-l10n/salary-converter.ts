@@ -8,10 +8,10 @@ export const salaryConverterL10n: ToolL10n = {
 
   es: {
     formula: {
-      formula: 'Annual = hourly × 2080\nMonthly = annual / 12',
+      formula: 'Annual = monthly × 12 · semimonthly × 24 · biweekly × 26 · weekly × 52 · hourly × hours/week × 52\nThen derive monthly, semimonthly, biweekly, weekly, hourly from annual',
       variables:
         'Annual = salario bruto anual ($)\nhourly = salario por hora ($/hora)\n2080 = horas de trabajo al año (40 horas/semana × 52 semanas)\nMonthly = salario bruto mensual ($)',
-      explain: 'Convierte entre paga por hora, semana, mes y año. Asume 2.080 horas laborales al año (40 h × 52 semanas); ajusta las horas para otro horario.',
+      explain: 'Convierte entre paga anual, mensual, semi-mensual, quincenal, semanal y por hora. Para la conversión por hora usa tus horas por semana (por defecto 40 h).',
       example:
         'Paso 1: hourly = $25.00.\nPaso 2: Annual = 25 × 2080 = $52,000.\nPaso 3: Monthly = 52,000 / 12 ≈ $4,333.33.\nPaso 4: comprobación: weekly = 25 × 40 = $1,000, biweekly = $2,000.\nResultado: $25/hora son unos $52,000 al año o $4,333.33 al mes antes de impuestos y deducciones.',
     },
@@ -36,10 +36,10 @@ export const salaryConverterL10n: ToolL10n = {
   },
   de: {
     formula: {
-      formula: 'Annual = hourly × 2080\nMonthly = annual / 12',
+      formula: 'Annual = monthly × 12 · semimonthly × 24 · biweekly × 26 · weekly × 52 · hourly × hours/week × 52\nThen derive monthly, semimonthly, biweekly, weekly, hourly from annual',
       variables:
         'Annual = Bruttojahresgehalt ($)\nhourly = Stundenlohn ($/Stunde)\n2080 = Arbeitsstunden pro Jahr (40 Stunden/Woche × 52 Wochen)\nMonthly = Bruttomonatsgehalt ($)',
-      explain: 'Rechnet zwischen Stunden-, Wochen-, Monats- und Jahreslohn um. Setzt 2.080 Arbeitsstunden pro Jahr (40 Std. × 52 Wochen) voraus; Stunden für andere Modelle anpassen.',
+      explain: 'Rechnet zwischen Jahres-, Monats-, Halbmonats-, Zwei-Wochen-, Wochen- und Stundenlohn um. Für Stundenlohn werden deine Wochenstunden genutzt (Standard 40 h).',
       example:
         'Schritt 1: hourly = $25.00.\nSchritt 2: Annual = 25 × 2080 = $52,000.\nSchritt 3: Monthly = 52,000 / 12 ≈ $4,333.33.\nSchritt 4: Gegenprobe: weekly = 25 × 40 = $1,000, biweekly = $2,000.\nErgebnis: $25/Stunde sind etwa $52,000 pro Jahr oder $4,333.33 pro Monat vor Steuern und Abzügen.',
     },

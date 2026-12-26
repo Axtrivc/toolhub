@@ -6,7 +6,7 @@ export function ElectricityCostCalculatorContent() {
   return (
     <section className="prose-content mt-10 max-w-3xl">
       <h2>The formula</h2>
-      <p>Cost = watts ÷ 1000 × hours × price per kWh. A 1500 W space heater running 4 hours at $0.15/kWh costs $0.90 per day — about $27 per month if used daily. Small numbers compound fast.</p>
+      <p>Cost = watts ÷ 1000 × hours × price per kWh. A 1500 W space heater running 4 hours at the $0.18/kWh EIA 2026-09 baseline costs $1.08 per day — about $32.88 per month (at 30.44 days) if used daily. Small numbers compound fast.</p>
       <h2>Finding your electricity rate</h2>
       <p>Your utility bill states price per kWh; include supply plus delivery charges for the true number (US residential average ≈ $0.18/kWh — 18.17¢ in September 2026 per EIA&apos;s Electric Power Monthly — EU typically €0.20–0.40).</p>
       <h2>Hidden standby loads</h2>

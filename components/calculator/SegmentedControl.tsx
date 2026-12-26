@@ -1,22 +1,18 @@
 'use client'
 
-// Adapted from guanmo-ai/ui-moments (MIT) — Leaf Tabs.
-import { useLayoutEffect, useRef } from 'react'
-import { animateIfAllowed, momentTiming } from '../motion/moments'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 /**
  * iOS/macOS 风格分段控件(Segmented Control)。
  *
- * 工厂对选项 ≤4 个的 select 字段自动改用本控件:
- *  - 灰底圆角容器 + 白色滑块指示器(transform 平移,spring 缓动),
- *    与 macOS System Settings / iOS 表单的分段控件同族;
- *  - 指示器宽度 = (容器宽 - 两侧 padding) / 段数,translateX(段序 × 100%)
- *    做滑动 —— 只动 transform,无布局抖动;
- *  - 按钮语义用 aria-pressed(切换型控件),键盘 Tab + Enter/Space 可达;
- *  - 选项文字不截断:窄屏放不下时自动换行(居中,最多两行常见文案),
- *    flex 拉伸保证各段等高,滑块指示器 inset-y 自适应变高的行;
- *  - SSR 首帧渲染当前值对应位置(确定性,hydration 安全),无入场动画。
- *  - 切换时指示器沿 Y 轴轻倾 12°，与滑动同步。首帧和减少动态效果时跳过。
+ * 高亮滑块定位策略:
+ *  - 直接测量当前激活按钮的真实 offsetLeft / offsetTop / offsetWidth / offsetHeight,
+ *    不再用「总宽 ÷ 段数」估算,兼容按钮宽度不一致、折行、滚动条与缩放;
+ *  - 在 useLayoutEffect 中同步写入位置与尺寸(浏览器绘制前完成),且指示器不加
+ *    transform/left 过渡延迟 —— 点击选项或预设后首帧即 100% 对齐,无偏左/卡顿;
+ *  - ResizeObserver 监听容器与每个按钮尺寸变化,字体加载/换行变化后自动重测。
  */
 export function SegmentedControl({
   options,
@@ -28,9 +24,7 @@ export function SegmentedControl({
   options: { label: string; value: string }[]
   value: string
   onChange: (v: string) => void
-  /** 字段标签(select 的 label 文本),作 radiogroup 的可访问名称 */
   ariaLabel?: string
-  /** 字段 id(与 <label htmlFor> 对应;渲染在容器上) */
   id?: string
 }) {
   const n = options.length
@@ -38,49 +32,80 @@ export function SegmentedControl({
     0,
     options.findIndex((o) => o.value === value),
   )
-  const faceRef = useRef<HTMLDivElement>(null)
-  const prevIdx = useRef(idx)
-  useLayoutEffect(() => {
-    const from = prevIdx.current
-    prevIdx.current = idx
-    if (from === idx) return
-    const turn = idx > from ? -12 : 12
-    const tilt = animateIfAllowed(
-      faceRef.current,
-      [
-        { transform: 'perspective(600px) rotateY(0deg)' },
-        { transform: `perspective(600px) rotateY(${turn}deg) scaleY(1.02)` },
-        { transform: 'perspective(600px) rotateY(0deg)' },
-      ],
-      momentTiming('control', 'slide'),
-    )
-    return () => tilt?.cancel()
-  }, [idx])
+  const containerRef = useRef<HTMLDivElement>(null)
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
+
+  useIsoLayoutEffect(() => {
+    const measure = () => {
+      const btn = buttonRefs.current[idx]
+      if (!btn || !containerRef.current) return
+      const left = btn.offsetLeft
+      const top = btn.offsetTop
+      const width = btn.offsetWidth
+      const height = btn.offsetHeight
+      setBox((prev) =>
+        prev && prev.left === left && prev.top === top && prev.width === width && prev.height === height
+          ? prev
+          : { left, top, width, height },
+      )
+    }
+    measure()
+    let ro: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure)
+      if (containerRef.current) ro.observe(containerRef.current)
+      for (const btn of buttonRefs.current) if (btn) ro.observe(btn)
+    }
+    window.addEventListener('resize', measure)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [idx, options, value])
+
+  const indicatorStyle: React.CSSProperties = box
+    ? {
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.width}px`,
+        height: `${box.height}px`,
+        transition: 'none',
+      }
+    : {
+        left: '0.25rem',
+        width: `calc((100% - 0.5rem) / ${Math.max(1, n)})`,
+        top: '0.25rem',
+        bottom: '0.25rem',
+        transform: `translateX(${idx * 100}%)`,
+        transition: 'none',
+      }
 
   return (
     <div
+      ref={containerRef}
       id={id}
       role="group"
       aria-label={ariaLabel}
+      data-active-index={idx}
       className="relative flex w-full gap-0 rounded-xl border border-hairline bg-canvas p-1 text-sm"
     >
-      {/* 滑块指示器:绝对定位 + translateX 滑动(width 不含容器左右 padding) */}
       <div
         aria-hidden="true"
-        className="moment-segment absolute inset-y-1"
+        data-segment-indicator="true"
+        className="pointer-events-none absolute rounded-lg shadow-sm"
         style={{
-          width: `calc((100% - 0.5rem) / ${n})`,
-          left: '0.25rem',
-          transform: `translateX(${idx * 100}%)`,
+          ...indicatorStyle,
+          backgroundColor: 'rgb(var(--bg-card))',
+          border: '1px solid rgb(var(--border))',
         }}
-      >
-        <div ref={faceRef} className="h-full w-full rounded-lg bg-surface-card" />
-      </div>
-      {options.map((o) => {
+      />
+      {options.map((o, i) => {
         const selected = o.value === value
         return (
           <button
             key={o.value}
+            ref={(el) => { buttonRefs.current[i] = el }}
             type="button"
             onClick={() => onChange(o.value)}
             aria-pressed={selected}

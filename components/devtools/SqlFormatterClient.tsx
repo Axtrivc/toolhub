@@ -158,21 +158,85 @@ const SQL_KEYWORDS = new Set([
   'TABLE','INDEX','VIEW','UNIQUE','DEFAULT','CONSTRAINT',
 ])
 
-/** 格式化 SQL:按 TOP_KEYWORDS 换行 + 括号内缩进 + 逗号后换行 */
+/** 不作为函数名合并的前导词(SQL 子句/运算符关键字后接括号不属于标量函数调用) */
+const NON_FUNC_WORDS = new Set([
+  'SELECT', 'FROM', 'WHERE', 'GROUP', 'ORDER', 'BY', 'HAVING', 'LIMIT', 'OFFSET',
+  'AND', 'OR', 'NOT', 'IN', 'ON', 'AS', 'IS', 'NULL', 'LIKE', 'BETWEEN', 'EXISTS',
+  'ALL', 'ANY', 'SOME', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'JOIN', 'LEFT',
+  'RIGHT', 'INNER', 'OUTER', 'FULL', 'CROSS', 'UNION', 'INSERT', 'INTO', 'VALUES',
+  'UPDATE', 'SET', 'DELETE', 'CREATE', 'TABLE', 'DISTINCT', 'WITH',
+])
+
+/** 将标量函数调用(如 COUNT ( o.id ))折叠为单个 token('COUNT(o.id)'),内部无空格不拆行 */
+function groupFunctionCalls(tokens: string[]): string[] {
+  const out: string[] = []
+  let i = 0
+  while (i < tokens.length) {
+    const t = tokens[i]
+    if (tokens[i + 1] === '(' && /^[A-Za-z_][\w$]*$/.test(t) && !NON_FUNC_WORDS.has(t.toUpperCase())) {
+      let depth = 0
+      let end = -1
+      let hasSubquery = false
+      for (let j = i + 1; j < tokens.length; j++) {
+        if (tokens[j] === '(') depth++
+        else if (tokens[j] === ')') {
+          depth--
+          if (depth === 0) { end = j; break }
+        }
+        if (normalizeKw(tokens[j]) === 'SELECT') hasSubquery = true
+      }
+      if (end > 0 && !hasSubquery) {
+        const inner = groupFunctionCalls(tokens.slice(i + 2, end))
+        out.push(`${t.toUpperCase()}(${renderInlineTokens(inner)})`)
+        i = end + 1
+        continue
+      }
+    }
+    out.push(t)
+    i++
+  }
+  return out
+}
+
+/** 单行内 token 紧凑拼接:逗号后一个空格、括号内侧无空格、运算符两侧各一空格 */
+function renderInlineTokens(toks: string[]): string {
+  let s = ''
+  for (const raw of toks) {
+    const upper = normalizeKw(raw)
+    const isKw = SQL_KEYWORDS.has(upper)
+    const tok = isKw ? upper : raw
+    if (!s) {
+      s = tok
+    } else if (tok === ',' || tok === ')' || tok === ';') {
+      s = s.trimEnd() + tok
+    } else if (tok === '(') {
+      // 非函数名后的分组括号留一个空格(如 IN (...))
+      s = /[A-Za-z0-9_)]$/.test(s) ? s + '(' : s + ' ('
+    } else if (s.endsWith('(') || s.endsWith('.')) {
+      s += tok
+    } else {
+      s += ' ' + tok
+    }
+  }
+  return s
+}
+
+/** 格式化 SQL:主关键字顶头换行;SELECT/GROUP BY/ORDER BY 字段列表逐项缩进;函数调用保持单行 */
 function formatSql(sql: string): string {
   const raw = tokenize(sql)
-  const tokens = mergeMultiword(raw)
+  const tokens = groupFunctionCalls(mergeMultiword(raw))
   const lines: string[] = []
   let indent = 0
-  // 当前括号深度:子查询里的主子句也要跟着往里缩,而不是顶到第 0 列
   let parenDepth = 0
-  let currentLine = ''
+  let lineTokens: string[] = []
+  let fieldList: { baseIndent: number; parenDepth: number } | null = null
 
   const pushLine = () => {
-    if (currentLine.trim()) {
-      lines.push('  '.repeat(indent) + currentLine.trim())
+    const rendered = renderInlineTokens(lineTokens)
+    if (rendered.trim()) {
+      lines.push('  '.repeat(indent) + rendered)
     }
-    currentLine = ''
+    lineTokens = []
   }
 
   for (let i = 0; i < tokens.length; i++) {
@@ -181,52 +245,59 @@ function formatSql(sql: string): string {
 
     if (TOP_KEYWORDS.has(upper)) {
       pushLine()
-      // JOIN 系列保持在 FROM 下层;主子句顶头(子查询内随括号深度缩进)
+      fieldList = null
       const base = parenDepth
-      if (upper === 'ON') {
+      if (upper === 'SELECT' || upper === 'GROUP BY' || upper === 'ORDER BY') {
+        indent = base
+        lineTokens = [upper]
+        pushLine()
+        indent = base + 1
+        fieldList = { baseIndent: base, parenDepth }
+      } else if (upper === 'ON') {
         indent = base + 2
-        currentLine = upper + ' '
+        lineTokens = [upper]
       } else if (upper.includes('JOIN')) {
         indent = base + 1
-        currentLine = upper + ' '
+        lineTokens = [upper]
       } else if (upper === 'VALUES' || upper === 'SET') {
         indent = base + 1
-        currentLine = upper + ' '
+        lineTokens = [upper]
       } else {
         indent = base
-        currentLine = upper + ' '
+        lineTokens = [upper]
       }
       continue
     }
 
     if (tok === '(') {
-      currentLine = currentLine.trimEnd() + ' ('
       pushLine()
       indent++
       parenDepth++
+      lineTokens.push('(')
       continue
     }
     if (tok === ')') {
       pushLine()
       indent = Math.max(0, indent - 1)
       parenDepth = Math.max(0, parenDepth - 1)
-      currentLine = ') '
+      lineTokens = [')']
       continue
     }
     if (tok === ',') {
-      currentLine = currentLine.trimEnd() + ','
-      pushLine()
+      lineTokens.push(',')
+      if (fieldList && parenDepth === fieldList.parenDepth) {
+        pushLine()
+        indent = fieldList.baseIndent + 1
+      }
       continue
     }
     if (tok === ';') {
-      currentLine = currentLine.trimEnd() + ';'
+      lineTokens.push(';')
       pushLine()
       continue
     }
 
-    // 普通标识符:仅真正的 SQL 关键字大写，其余标识符(表名/列名)保留原大小写
-    const isKeyword = SQL_KEYWORDS.has(tok.toUpperCase())
-    currentLine += (isKeyword ? tok.toUpperCase() : tok) + ' '
+    lineTokens.push(SQL_KEYWORDS.has(tok.toUpperCase()) ? tok.toUpperCase() : tok)
     // 行注释必须独占行尾,否则同行后续 token 会被并进注释里
     if (tok.startsWith('--')) pushLine()
   }

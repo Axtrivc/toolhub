@@ -28,6 +28,7 @@ interface Options {
   joinMode: 'newline' | 'space' | 'single'
   dedupe: boolean
   sortAZ: boolean
+  sortZA: boolean
 }
 
 const DEFAULTS: Options = {
@@ -37,6 +38,7 @@ const DEFAULTS: Options = {
   joinMode: 'newline',
   dedupe: false,
   sortAZ: false,
+  sortZA: false,
 }
 
 export function TextCleanerClient({
@@ -53,7 +55,12 @@ export function TextCleanerClient({
   const [opts, setOpts] = useState<Options>(DEFAULTS)
 
   const setOpt = <K extends keyof Options>(key: K, value: Options[K]) =>
-    setOpts((prev) => ({ ...prev, [key]: value }))
+    setOpts((prev) => {
+      const next = { ...prev, [key]: value }
+      if (key === 'sortAZ' && value === true) next.sortZA = false
+      if (key === 'sortZA' && value === true) next.sortAZ = false
+      return next
+    })
 
   const handleLoadSample = useCallback(() => setInput(SAMPLE), [])
 
@@ -72,6 +79,7 @@ export function TextCleanerClient({
       })
     }
     if (opts.sortAZ) lines = [...lines].sort((a, b) => a.localeCompare(b))
+    if (opts.sortZA) lines = [...lines].sort((a, b) => b.localeCompare(a))
     if (opts.collapseSpaces) lines = lines.map((l) => l.replace(/\s+/g, ' ').trim())
 
     const sep = opts.joinMode === 'newline' ? '\n' : opts.joinMode === 'space' ? ' ' : ' '
@@ -106,6 +114,7 @@ export function TextCleanerClient({
         {checkbox('dropEmptyLines', L('dropEmptyLines', 'Remove empty lines'))}
         {checkbox('dedupe', L('dedupe', 'Remove duplicate lines'))}
         {checkbox('sortAZ', L('sortAZ', 'Sort A → Z'))}
+        {checkbox('sortZA', L('sortZA', 'Sort Z → A'))}
         {/* 移动端 2 列网格下 "Join:"+select 自然宽度超出单列(390px 视口溢出卡片右缘、
             zh 标签被挤成逐字竖排),故小屏跨满整行,sm+ 回到单列 */}
         <label className="col-span-2 flex items-center gap-2 text-sm sm:col-span-1" style={{ color: 'rgb(var(--text-muted))' }}>

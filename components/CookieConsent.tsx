@@ -104,7 +104,7 @@ export function CookieConsent() {
         {locale === 'de' ? 'Optionale Cookies zulassen?' : locale === 'es' ? '¿Permitir cookies opcionales?' : 'Allow optional cookies?'}{' '}
         <Link href="/privacy/" className="text-primary underline">{privacyLabel}</Link>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => decide('all')}
@@ -118,6 +118,18 @@ export function CookieConsent() {
           className="btn border border-on-dark/20 bg-dark-elevated text-sm text-on-dark"
         >
           {t(locale, 'cookieNecessaryOnly')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setVisible(false)}
+          aria-label="Close cookie banner"
+          title="Close"
+          className="ml-4 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-sm transition hover:bg-slate-100 sm:ml-6 dark:hover:bg-slate-800"
+          style={{ borderColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}
+        >
+          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
         </button>
       </div>
     </div>

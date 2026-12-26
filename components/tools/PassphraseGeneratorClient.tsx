@@ -7,6 +7,17 @@ import { useApp } from '@/components/providers/AppProviders'
 import { randInt } from './batch34Tools.shared'
 import { makeRegistryTui } from '@/lib/i18n/tool-l10n-core'
 import { PassphraseGeneratorL10n } from '@/lib/i18n/tools-l10n/passphrase-generator'
+import { EFF_WORDS } from '@/lib/eff-wordlist'
+import { CalculatorField } from '@/components/calculator/CalculatorField'
+
+// ══════════════════════ 🔑 Passphrase Generator ══════════════════════
+
+/**
+ * 内建 256 词英文常用词表(3-9 字母、无撇号)。
+ * 2^8 = 256 → 每个词恰好贡献 8 位熵,估算不需要对数心算。
+ */
+const PASSPHRASE_WORDS: readonly string[] = EFF_WORDS
+
 
 const tui = makeRegistryTui({ 'passphrase-generator': PassphraseGeneratorL10n })
 
@@ -56,7 +67,7 @@ export function PassphraseGeneratorClient() {
   const generate = useCallback(() => {
     const words: string[] = []
     for (let i = 0; i < wordCount; i++) {
-      const w = WORDS_256[randInt(WORDS_256.length)]
+      const w = PASSPHRASE_WORDS[randInt(PASSPHRASE_WORDS.length)]
       words.push(capitalize ? w[0].toUpperCase() + w.slice(1) : w)
     }
     let out = words.join(sep)
@@ -69,8 +80,8 @@ export function PassphraseGeneratorClient() {
     generate()
   }, [generate])
 
-  // 熵:词表恰 256 词 → 每词恰 8 bits;十进制后缀每位 log2(10) ≈ 3.32 bits
-  const bits = Math.round(wordCount * Math.log2(WORDS_256.length) + digits * Math.log2(10))
+  // 熵:EFF 大词表恰 7,776 词 → 每词 log2(7776) ≈ 12.92 bits;十进制后缀每位 log2(10) ≈ 3.32 bits
+  const bits = Math.round(wordCount * Math.log2(PASSPHRASE_WORDS.length) + digits * Math.log2(10))
   const verdict =
     bits >= 80 ? L('verdictGreat', 'Excellent') :
     bits >= 64 ? L('verdictStrong', 'Strong') :
@@ -90,7 +101,7 @@ export function PassphraseGeneratorClient() {
         </div>
         <div className="mt-3 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400 sm:text-sm">
           <span>{L('entropyLabel', 'Entropy')}: <strong>{bits} {L('bits', 'bits')}</strong> · {verdict}</span>
-          <span className="hidden sm:inline">{L('entropyHint', 'Each word adds exactly 8 bits (256-word list); each digit adds ~3.3.')}</span>
+          <span className="hidden sm:inline">{L('entropyHint', 'Each word adds ~12.92 bits (7,776-word EFF list); each digit adds ~3.32.')}</span>
         </div>
       </div>
 
@@ -135,7 +146,7 @@ export function PassphraseGeneratorClient() {
         </label>
       </div>
 
-      <CalculatorNote>{L('note', '🔑 Words are drawn from a built-in 256-word list with crypto-grade randomness: four words give 32 bits, six give 48, and ten give a full 80. Memorable and typeable — unlike a 16-character symbol soup. Generation is 100% offline.')}</CalculatorNote>
+      <CalculatorNote>{L('note', '🔑 Words are drawn from the EFF Large Wordlist (7,776 words, log2(7776) ≈ 12.92 bits/word) with crypto-grade randomness: four words give ~51.7 bits, six give ~77.5, and seven give ~90.5. Generation is 100% offline.')}</CalculatorNote>
     </div>
   )
 }

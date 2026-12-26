@@ -4,7 +4,7 @@ import { getTool } from '@/lib/tools'
 import { buildToolMetadata, buildToolJsonLd, jsonLdStringify } from '@/lib/seo'
 import { ToolLayout } from '@/components/ToolLayout'
 import { getToolL10nRecord } from '@/lib/i18n/tool-l10n'
-import { BinaryToTextClient } from '@/components/texttools/BinaryToTextClient'
+import { BinaryTextDualClient } from '@/components/texttools/MergedConverters'
 import { BinaryToTextContent } from './content'
 
 export const metadata: Metadata = buildToolMetadata('binary-to-text')
@@ -17,7 +17,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdStringify(jsonLd) }} />
       <ToolLayout tool={tool} l10n={getToolL10nRecord('binary-to-text')}>
-        <BinaryToTextClient />
+        <BinaryTextDualClient />
         <BinaryToTextContent />
       </ToolLayout>
     </>

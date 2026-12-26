@@ -79,8 +79,9 @@ export const OvulationCalculatorClient = makeCalculatorClient({
     if (isNaN(t) || !Number.isInteger(cycle) || cycle < 21 || cycle > 45 || luteal < 9 || luteal > 16) {
       return { status: '—', nextPeriodIn: '—' }
     }
+    // 按用户本地日历日对齐到 UTC 午夜,避免 UTC 日期在本地傍晚/凌晨偏一天
     const now = new Date()
-    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
     const cycleMs = cycle * MS_DAY
     let ov = t + (cycle - luteal) * MS_DAY
     // 窗口已完全过去则整周期后移。周期数直接按整除向上取整,不再用

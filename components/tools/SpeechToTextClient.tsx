@@ -232,7 +232,7 @@ export function SpeechToTextClient() {
 
       <div>
         <label htmlFor="stt-interim" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          {L("interimLabel", "Listening…")}
+          {listening ? L("interimLabel", "Listening…") : paused ? L("interimPausedLabel", "Paused — interim text") : L("interimIdleLabel", "Speech preview (not listening)")}
         </label>
         <div id="stt-interim" aria-live="polite" className="min-h-[2.5rem] rounded-lg border p-3 text-sm italic" style={inputStyle}>
           {interim || "—"}
@@ -256,7 +256,7 @@ export function SpeechToTextClient() {
             {fmt(L("charStats", "≈ {c} characters · {w} words"), { c: transcript.length, w: words })}
           </span>
           <span className="flex flex-wrap gap-2">
-            <button type="button" className="btn btn-secondary text-sm" disabled={!transcript} onClick={() => void copyTranscript()}>⧉</button>
+            <button type="button" className="btn btn-secondary inline-flex items-center gap-1.5 text-sm" aria-label={L("copyButton", "Copy")} title={L("copyButton", "Copy")} disabled={!transcript} onClick={() => void copyTranscript()}><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>{L("copyButton", "Copy")}</button>
             <button type="button" className="btn btn-secondary text-sm" disabled={!transcript && !interim} onClick={() => { setTranscript(""); setInterim(""); setError(""); }}>{L("clearButton", "Clear")}</button>
             <button type="button" className="btn btn-primary text-sm" disabled={!transcript} onClick={downloadTxt}>{L("downloadTxt", "Download .txt")}</button>
           </span>

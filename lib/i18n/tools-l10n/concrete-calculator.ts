@@ -12,7 +12,7 @@ export const ConcreteCalculatorL10n: ToolL10n = {
       { q: '¿Cuántos sacos de 80 lb necesito para una losa de 10×10?', a: 'Con 4 pulgadas de espesor, una losa de 10×10 ocupa 33,3 ft³ —unos 1,23 yd³. Con el 10% de margen pides 1,36 yd³, es decir 62 sacos de 80 lb si mezclas a mano.' },
       { q: '¿Cuántos sacos hacen una yarda cúbica?', a: 'Un saco de 80 lb rinde 0,60 ft³, así que una yarda completa son 45 sacos; 60 de 60 lb o 90 de 40 lb. Pasada una yarda, el hormigón preparado por camión sale más barato y mucho más cómodo.' },
       { q: '¿Por qué añadir un 10% de margen?', a: 'Los derrames, una base irregular y las paredes de excavación más anchas consumen volumen. El 10% es el estándar del oficio para trabajo encofrado; súbelo al 15% en zapatas cavadas a mano, donde las medidas se desvían.' },
-      { q: '¿Cómo calcula columnas y escalones?', a: 'Las columnas circulares usan π × (diámetro ÷ 2)² × altura × cantidad. Los escalones se tratan como prismas triangulares —huella × contrahuélo ÷ 2, por ancho, por peldaño—, que es el volumen real de una escalera encofrada contra la casa.' },
+      { q: '¿Cómo calcula columnas y escalones?', a: 'Las columnas circulares usan π × (diámetro ÷ 2)² × altura × cantidad. Los escalones macizos usan ancho × huella × contrahuella × n(n + 1) ÷ 2 pulgadas cúbicas (÷ 1.728 para ft³), sumando cada peldaño completo apoyado sobre el anterior.' },
     ],
     ui: {
       'in.shape': 'Forma',
